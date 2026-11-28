@@ -89,7 +89,8 @@ schwächer zu sehen; `tool/faehigkeit_icons.py` zeichnet ihn nicht mehr), **Wied
 blauen Wirbel (nachgebessert), **Zehrung** einen blutroten Schlag mit
 Spritzern und Schwaden, **Donnerkeil** einen gelben Blitz als Pfeil mit
 türkisen Ausläufern (nachgebessert; flach, füllt nur ein Drittel der
-Höhe). Beim Verpixeln zählt seitdem nur
+Höhe), **Eisball** eine Eiskugel mit Wirbel und Schweif (nachgebessert).
+Beim Verpixeln zählt seitdem nur
 Weiß als Hintergrund, das mit dem Bildrand zusammenhängt — sonst bekam
 der helle Nebel Löcher. Bei Vorlagen,
 die schon Pixel-Art sind, nimmt das Verpixeln je Block die **häufigste**
