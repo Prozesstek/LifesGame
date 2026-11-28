@@ -56,7 +56,7 @@ abstract final class MoveIcons {
     'breath': 'assets/Faehigkeiten/Atemzug.png',
 
     // Frederiks zehn und zwei Ultimates (ADR-0073)
-    'glutspur': 'assets/Faehigkeiten/Glutspur.png',
+    'glutspur': 'assets/Faehigkeiten/Feuerdash.png',
     'fanghaken': 'assets/Faehigkeiten/Fanghaken.png',
     'glueckstrank': 'assets/Faehigkeiten/Glueckstrank.png',
     'wiederkehr': 'assets/Faehigkeiten/Wiederkehr.png',
