@@ -320,7 +320,9 @@ BILDER = {
     # Schattenschritt trägt seit dem 28.11.2026 AktivesBretts Gestalt im
     # Schatten — nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
     # 'Schattenschritt': schattenschritt,
-    'Kampfrausch': kampfrausch,
+    # Kampfrausch trägt seit dem 29.11.2026 AktivesBretts brüllenden
+    # Krieger — nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
+    # 'Kampfrausch': kampfrausch,
     'Kriegsschrei': kriegsschrei,
     'Spiegelbild': spiegelbild,
     # Parade trägt seit dem 26.11.2026 AktivesBretts Schild mit Funken —
