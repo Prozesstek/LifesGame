@@ -1144,7 +1144,7 @@ abstract final class PitAbilities {
   static const PitAbility glutspur = PitAbility(
     id: 'glutspur',
     fs: 0.5,
-    name: 'Glutspur',
+    name: 'Feuerdash',
     kind: PitKind.umgebung,
     manaCost: 22,
     cooldown: 8,
