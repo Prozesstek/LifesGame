@@ -91,10 +91,12 @@ Spritzern und Schwaden, **Donnerkeil** einen gelben Blitz als Pfeil mit
 türkisen Ausläufern (nachgebessert; flach, füllt nur ein Drittel der
 Höhe), **Eisball** eine Eiskugel mit Wirbel und Schweif (nachgebessert),
 **Falke** einen herabstoßenden Falken mit Windlinien (statt des
-umgefärbten Platzhalters). **Glutspur heißt jetzt Feuerdash** und trägt
+umgefärbten Platzhalters), **Giftmoor** einen grünen Giftsumpf mit
+Schwaden in einem Erdrand. **Glutspur heißt jetzt Feuerdash** und trägt
 einen Feuerball (das Bild heißt `Feuerdash.png`, die Id `glutspur`
 bleibt). **Kampfrausch** trägt einen brüllenden Krieger in einer
-Explosion (`tool/faehigkeit_icons.py` zeichnet ihn nicht mehr). Beim Verpixeln zählt seitdem nur
+Explosion (`tool/faehigkeit_icons.py` zeichnet ihn nicht mehr),
+**Kraftschlag** eine Panzerfaust mit Feuerbogen (nachgebessert). Beim Verpixeln zählt seitdem nur
 Weiß als Hintergrund, das mit dem Bildrand zusammenhängt — sonst bekam
 der helle Nebel Löcher. Bei Vorlagen,
 die schon Pixel-Art sind, nimmt das Verpixeln je Block die **häufigste**
