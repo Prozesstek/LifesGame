@@ -1023,7 +1023,7 @@ abstract final class PitAbilities {
   /// ganze Bildschirm und nichts mehr zu zielen.
   static const PitAbility zeitdehnung = PitAbility(
     id: 'zeitdehnung',
-    name: 'Zeitdehnung',
+    name: 'Zeitblase',
     kind: PitKind.schutz,
     manaCost: 35,
     cooldown: 20,
@@ -1421,10 +1421,10 @@ abstract final class PitAbilities {
     tint: PitTint.lava,
   );
 
-  /// Ein Schrei, der die Nahen erstarren lässt und Mut macht.
+  /// Die Nahen erstarren vor Schreck, und der Held trifft härter.
   static const PitAbility kriegsschrei = PitAbility(
     id: 'kriegsschrei',
-    name: 'Kriegsschrei',
+    name: 'Schreckstarre',
     kind: PitKind.angriff,
     manaCost: 24,
     cooldown: 15,

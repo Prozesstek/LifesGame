@@ -323,8 +323,12 @@ BILDER = {
     # Kampfrausch trägt seit dem 29.11.2026 AktivesBretts brüllenden
     # Krieger — nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
     # 'Kampfrausch': kampfrausch,
-    'Kriegsschrei': kriegsschrei,
-    'Spiegelbild': spiegelbild,
+    # Kriegsschrei heißt seit dem 29.11.2026 Schreckstarre und trägt AktivesBretts
+    # Totenkopf im Kristallkranz — nicht mehr hier gezeichnet.
+    # 'Kriegsschrei': kriegsschrei,
+    # Spiegelbild trägt seit dem 29.11.2026 AktivesBretts Spiegel mit
+    # Gestalt — nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
+    # 'Spiegelbild': spiegelbild,
     # Parade trägt seit dem 26.11.2026 AktivesBretts Schild mit Funken —
     # nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
     # 'Parade': parade,
