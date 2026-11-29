@@ -103,7 +103,8 @@ einem Kranz aus Kristallen (nachgebessert; das Bild heißt
 `tool/faehigkeit_icons.py` zeichnet es nicht mehr). **Sandsturm** trägt
 einen Sandwirbel (auf Pergament fallen die äußeren Bögen fast weg),
 **Seelenraub** eine blaue Energiekugel mit grünen Ranken und violetten
-Schweifen. Beim Verpixeln zählt seitdem nur
+Schweifen, **Steinschlag** einen Felsbrocken, der in die Erde schlägt
+(auf dunklem Grund verschwindet die Erde fast). Beim Verpixeln zählt seitdem nur
 Weiß als Hintergrund, das mit dem Bildrand zusammenhängt — sonst bekam
 der helle Nebel Löcher. Bei Vorlagen,
 die schon Pixel-Art sind, nimmt das Verpixeln je Block die **häufigste**
