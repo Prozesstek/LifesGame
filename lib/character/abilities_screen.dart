@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:abilities/abilities.dart';
 import 'package:action_combat/action_combat.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +28,8 @@ import 'abilities_controller.dart';
 import 'faehigkeit_ordnung.dart';
 import 'widgets/ability_sheet.dart';
 import 'widgets/ability_slots_row.dart';
+import 'widgets/faehigkeit_feld.dart';
+import 'widgets/faehigkeiten_hintergrund.dart';
 import 'widgets/ultimate_platz.dart';
 
 /// Der Fähigkeiten-Bildschirm: vier Plätze oben, der ganze Katalog
@@ -58,7 +58,7 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
 
   /// Vier Bilder je Reihe. Bei 390 Pixeln Breite bleiben je rund 80 —
   /// genug für das 36er-Bild und zwei Zeilen Name darunter.
-  static const int _columns = 4;
+  static const int _columns = FaehigkeitRahmen.spalten;
 
   final ScrollController _scroll = ScrollController();
 
@@ -95,117 +95,122 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
     final zieheUltimate =
         gezogen != null && AbilityCatalog.ultimateByMoveId(gezogen) != null;
 
-    return Scaffold(
-      appBar: SchildLeiste(
-        titel: 'Fähigkeiten',
-        actions: const <Widget>[SammlungKnopf(art: SammelArt.faehigkeiten)],
-      ),
-      body: MentorFlaeche(
-        ort: MentorOrt.faehigkeiten,
-        child: SafeArea(
-          child: Align(
-            // **Oben, nicht in der Mitte**: Ein kurzer Inhalt — wenige
-            // eigene Fähigkeiten, ein leerer Rucksack — rutschte sonst in
-            // die Mitte des Bildschirms (beim Ansehen gefunden, 20.10.).
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: _maxWidth),
-              // **Kein ListView**, aus demselben Grund wie bei der
-              // Ausrüstung: Beim Hochrollen während des Ziehens verwürfe sie
-              // die Kachel, von der gezogen wird.
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    // Wohin die neue Fähigkeit soll, liegt mit im Licht
-                    // des Mentors (ADR-0095) — ohne eigenen Punkt, und
-                    // nur dieser eine Platz (08.11.2026).
-                    AbilitySlotsRow(
-                      licht: _lichtPlatz(
-                        ref.watch(ersterStartProvider).schritt,
-                        chosen,
-                        level.level,
-                      ),
-                      einladen: offen.any((id) => !chosen.contains(id)),
-                      level: level.level,
-                      weaponMove: weaponMove,
-                      chosen: chosen,
-                      gezogen: _gezogen,
-                      gewaehlt: _waehlt,
-                      // Dieselbe Grenze wie bei den Platz-Knöpfen im Blatt:
-                      // die belegten plus der nächste leere.
-                      // Eine Ultimate liegt nie auf einem der drei Plätze.
-                      nimmtAn: (slot) =>
-                          !zieheUltimate &&
-                          slot >= 2 &&
-                          slot - 2 < _belegung(chosen, level.level).length,
-                      onAblegen: _lege,
-                      onTapSlot: (slot) => _tippePlatz(
-                        context,
-                        ref,
-                        slot: slot,
-                        weaponMove: weaponMove,
-                        attack: attack,
-                        offen: offen,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    UltimatePlatz(
-                      level: level.level,
-                      ultimate: chosen.ultimate,
-                      zieht: _gezogen != null,
-                      nimmtAn:
-                          zieheUltimate &&
-                          AbilitySlots.ultimateOpenAt(level.level),
-                      einladen: offeneUltimates.isNotEmpty,
-                      onAblegen: _legeUltimate,
-                      onTap: () => _tippeUltimatePlatz(
-                        context,
-                        ref,
-                        offen: offeneUltimates,
-                        attack: attack,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      children: <Widget>[
-                        const Icon(
-                          Icons.auto_awesome,
-                          size: 20,
-                          color: Palette.textOnDark,
+    // **Die Ruinen dahinter** (29.11.2026): Das Bild liegt unter der
+    // durchsichtigen Seite, auch hinter dem Schild.
+    return FaehigkeitenHintergrund(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: SchildLeiste(
+          titel: 'Fähigkeiten',
+          actions: const <Widget>[SammlungKnopf(art: SammelArt.faehigkeiten)],
+        ),
+        body: MentorFlaeche(
+          ort: MentorOrt.faehigkeiten,
+          child: SafeArea(
+            child: Align(
+              // **Oben, nicht in der Mitte**: Ein kurzer Inhalt — wenige
+              // eigene Fähigkeiten, ein leerer Rucksack — rutschte sonst in
+              // die Mitte des Bildschirms (beim Ansehen gefunden, 20.10.).
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _maxWidth),
+                // **Kein ListView**, aus demselben Grund wie bei der
+                // Ausrüstung: Beim Hochrollen während des Ziehens verwürfe sie
+                // die Kachel, von der gezogen wird.
+                child: SingleChildScrollView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      // Wohin die neue Fähigkeit soll, liegt mit im Licht
+                      // des Mentors (ADR-0095) — ohne eigenen Punkt, und
+                      // nur dieser eine Platz (08.11.2026).
+                      AbilitySlotsRow(
+                        licht: _lichtPlatz(
+                          ref.watch(ersterStartProvider).schritt,
+                          chosen,
+                          level.level,
                         ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '${offen.length} / ${AbilityCatalog.choosable.length}',
-                          semanticsLabel:
-                              '${offen.length} von '
-                              '${AbilityCatalog.choosable.length} '
-                              'freigeschaltet',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: Palette.textOnDark,
+                        einladen: offen.any((id) => !chosen.contains(id)),
+                        level: level.level,
+                        weaponMove: weaponMove,
+                        chosen: chosen,
+                        gezogen: _gezogen,
+                        gewaehlt: _waehlt,
+                        // Dieselbe Grenze wie bei den Platz-Knöpfen im Blatt:
+                        // die belegten plus der nächste leere.
+                        // Eine Ultimate liegt nie auf einem der drei Plätze.
+                        nimmtAn: (slot) =>
+                            !zieheUltimate &&
+                            slot >= 2 &&
+                            slot - 2 < _belegung(chosen, level.level).length,
+                        onAblegen: _lege,
+                        onTapSlot: (slot) => _tippePlatz(
+                          context,
+                          ref,
+                          slot: slot,
+                          weaponMove: weaponMove,
+                          attack: attack,
+                          offen: offen,
+                        ),
+                        // Die Ultimate darunter, in der Mitte.
+                        ende: UltimatePlatz(
+                          level: level.level,
+                          ultimate: chosen.ultimate,
+                          zieht: _gezogen != null,
+                          nimmtAn:
+                              zieheUltimate &&
+                              AbilitySlots.ultimateOpenAt(level.level),
+                          einladen: offeneUltimates.isNotEmpty,
+                          onAblegen: _legeUltimate,
+                          onTap: () => _tippeUltimatePlatz(
+                            context,
+                            ref,
+                            offen: offeneUltimates,
+                            attack: attack,
                           ),
                         ),
-                        const Spacer(),
-                        _Ordnungswahl(
-                          aktiv: _ordnung,
-                          onWaehle: (o) => setState(() => _ordnung = o),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    _raster(
-                      context,
-                      ref,
-                      offen: offen,
-                      offeneUltimates: offeneUltimates,
-                      chosen: chosen,
-                      attack: attack,
-                    ),
-                  ],
+                      ),
+                      const SizedBox(height: 20),
+                      Row(
+                        children: <Widget>[
+                          const Icon(
+                            Icons.auto_awesome,
+                            size: 20,
+                            color: Palette.text,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            '${offen.length} / ${AbilityCatalog.choosable.length}',
+                            semanticsLabel:
+                                '${offen.length} von '
+                                '${AbilityCatalog.choosable.length} '
+                                'freigeschaltet',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: Palette.text,
+                            ),
+                          ),
+                          const Spacer(),
+                          _Ordnungswahl(
+                            aktiv: _ordnung,
+                            onWaehle: (o) => setState(() => _ordnung = o),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      _raster(
+                        context,
+                        ref,
+                        offen: offen,
+                        offeneUltimates: offeneUltimates,
+                        chosen: chosen,
+                        attack: attack,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -244,9 +249,9 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       crossAxisCount: _columns,
-      mainAxisSpacing: 8,
-      crossAxisSpacing: 8,
-      childAspectRatio: 0.78,
+      mainAxisSpacing: FaehigkeitRahmen.abstand,
+      crossAxisSpacing: FaehigkeitRahmen.abstand,
+      childAspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
       children: <Widget>[
         for (final ability in eigene)
           HaltenUndZiehen<String>(
@@ -323,21 +328,18 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
             rahmenFarbe: Palette.rahmenGoldHell,
             onStart: () => _beginneZiehen(ability.moveId),
             onEnde: _beendeZiehen,
-            child: UltimateRand(
-              hell: true,
-              child: _Kachel(
+            child: _Kachel(
+              ability: ability,
+              unlocked: true,
+              imEinsatz: chosen.ultimate == ability.moveId,
+              ausgeblendet: _gezogen == ability.moveId,
+              ultimate: true,
+              onTap: () => _zeigeUltimate(
+                context,
+                ref,
                 ability: ability,
                 unlocked: true,
-                imEinsatz: chosen.ultimate == ability.moveId,
-                ausgeblendet: _gezogen == ability.moveId,
-                ohneRand: true,
-                onTap: () => _zeigeUltimate(
-                  context,
-                  ref,
-                  ability: ability,
-                  unlocked: true,
-                  attack: attack,
-                ),
+                attack: attack,
               ),
             ),
           ),
@@ -665,7 +667,7 @@ class _Kachel extends StatelessWidget {
     required this.imEinsatz,
     required this.onTap,
     this.ausgeblendet = false,
-    this.ohneRand = false,
+    this.ultimate = false,
     this.neu = false,
   });
 
@@ -676,8 +678,9 @@ class _Kachel extends StatelessWidget {
   static Key neuKey(String moveId) =>
       ValueKey<String>('faehigkeit-neu-$moveId');
 
-  /// Ohne eigenen Rand — wenn ihn schon der Doppelrand der Ultimate trägt.
-  final bool ohneRand;
+  /// Eine Ultimate: goldener Innenrahmen und ein Stern statt des Steins —
+  /// sie hat keine Seltenheit.
+  final bool ultimate;
 
   final Ability ability;
   final bool unlocked;
@@ -707,9 +710,12 @@ class _Kachel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final farbe = RarityBadge.colorOfStufe(ability.rarity.index);
+    final rahmen = RarityBadge.rahmenOfStufe(ability.rarity.index);
     final name = pitNameOf(ability.moveId) ?? ability.moveId;
 
+    // **Im Holzrahmen** (29.11.2026): Der Innenrahmen und der Stein oben
+    // rechts sagen die Seltenheit — auch, wenn sie angelegt ist; das sagt
+    // der Haken unten rechts.
     return Opacity(
       opacity: ausgeblendet ? 0.3 : 1,
       child: Semantics(
@@ -718,87 +724,51 @@ class _Kachel extends StatelessWidget {
             ? '$name, freigeschaltet'
             : '$name, noch nicht freigeschaltet',
         child: Druck(
-          child: Material(
-            color: unlocked ? Palette.surface : Palette.surfaceSunken,
-            borderRadius: BorderRadius.circular(10),
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(3, 4, 3, 6),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: ohneRand && !imEinsatz
-                      ? null
-                      : Border.all(
-                          color: imEinsatz
-                              ? Palette.accent
-                              : farbe.withValues(alpha: unlocked ? 0.7 : 0.25),
-                          width: imEinsatz ? 2 : 1,
-                        ),
-                ),
-                child: Column(
-                  children: <Widget>[
-                    Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, platz) => Center(
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: <Widget>[
-                              _bild(
-                                math
-                                    .min(platz.maxWidth, platz.maxHeight)
-                                    .floorToDouble(),
-                              ),
-                              if (neu)
-                                Positioned(
-                                  right: -6,
-                                  top: -6,
-                                  child: ZielPunkt(
-                                    key: neuKey(ability.moveId),
-                                    groesse: 12,
-                                  ),
-                                ),
-                              if (!unlocked)
-                                const Positioned(
-                                  right: -2,
-                                  bottom: -2,
-                                  child: Icon(
-                                    Icons.lock,
-                                    size: 12,
-                                    color: Palette.muted,
-                                  ),
-                                ),
-                              if (imEinsatz)
-                                const Positioned(
-                                  right: -2,
-                                  bottom: -2,
-                                  child: Icon(
-                                    Icons.check_circle,
-                                    size: 12,
-                                    color: Palette.accent,
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      name,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 9,
-                        height: 1.15,
-                        color: unlocked ? Palette.text : Palette.muted,
-                      ),
-                    ),
-                  ],
+          child: InkWell(
+            onTap: onTap,
+            child: FaehigkeitFeld(
+              bild: _bild,
+              farbe: ultimate
+                  ? Palette.rahmenGoldHell
+                  : rahmen.withValues(alpha: unlocked ? 1 : 0.35),
+              zeichen: ultimate ? FeldZeichen.stern : FeldZeichen.stein,
+              golden: ultimate,
+              innen: unlocked ? Palette.surface : Palette.surfaceSunken,
+              unten: Text(
+                name,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1.1,
+                  color: unlocked ? Palette.text : Palette.muted,
                 ),
               ),
+              ecken: <Widget>[
+                if (neu)
+                  Positioned(
+                    left: 2,
+                    top: 2,
+                    child: ZielPunkt(key: neuKey(ability.moveId), groesse: 12),
+                  ),
+                if (!unlocked)
+                  const Positioned(
+                    right: 3,
+                    bottom: 3,
+                    child: Icon(Icons.lock, size: 14, color: Palette.muted),
+                  ),
+                if (imEinsatz)
+                  const Positioned(
+                    right: 3,
+                    bottom: 3,
+                    child: Icon(
+                      Icons.check_circle,
+                      size: 14,
+                      color: Palette.accent,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),

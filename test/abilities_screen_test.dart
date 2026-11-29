@@ -86,7 +86,7 @@ void main() {
   }
 
   group('Die vier Plätze', () {
-    testWidgets('auf Level 1 ist nur der Waffenplatz offen', (tester) async {
+    testWidgets('auf Level 1 sind alle drei Plätze gesperrt', (tester) async {
       useTallView(tester);
       await tester.pumpWidget(appMit(const SaveData.empty()));
 
@@ -105,19 +105,11 @@ void main() {
       );
     });
 
-    testWidgets('ohne Waffe trägt Platz 1 trotzdem etwas', (tester) async {
-      // Der wichtigste Fall: Auf Level 1 ist Platz 1 der einzige offene.
-      // Wäre er leer, hätte ein frischer Charakter keinen einzigen Zug.
-      useTallView(tester);
-      await tester.pumpWidget(appMit(const SaveData.empty()));
-
-      final rueckfall = PitWeapons.byMoveId(AbilityCatalog.fallbackMoveId)!;
-      expect(find.text(rueckfall.name), findsOneWidget);
-    });
-
-    testWidgets('Platz 1 zeigt die Fähigkeit der Waffe, nicht die Waffe', (
+    testWidgets('der Zug der Waffe steht nicht bei den Plätzen', (
       tester,
     ) async {
+      // Seit dem 29.11.2026 (AktivesBrett): Er kommt mit der Waffe, wählen
+      // lässt er sich nicht — weder ohne Waffe noch mit einer.
       useTallView(tester);
       final klinge = GearCatalog.all.firstWhere(
         (i) => i.slot == GearSlot.waffe,
@@ -126,12 +118,11 @@ void main() {
         angebot(klinge.id),
         availableGold: klinge.price,
       );
-
       await tester.pumpWidget(appMit(aufLevel(1, loadout: loadout)));
 
       final move = PitWeapons.byMoveId(AbilityCatalog.weaponMoves[klinge.id]!)!;
-      expect(find.text(move.name), findsWidgets);
-      expect(find.text(klinge.name), findsNothing);
+      expect(find.text(move.name), findsNothing);
+      expect(find.bySemanticsLabel(RegExp('^Platz 1')), findsNothing);
     });
 
     testWidgets('auf Level 2 geht der zweite Platz auf (ADR-0079)', (
@@ -243,24 +234,6 @@ void main() {
       expect(find.textContaining('Sammlung'), findsOneWidget);
       expect(wackelnd(), findsNothing);
     });
-
-    testWidgets('der Waffenplatz zeigt seine Werte, legt aber nichts an', (
-      tester,
-    ) async {
-      useTallView(tester);
-      await tester.pumpWidget(appMit(aufLevel(10)));
-
-      final rueckfall = PitWeapons.byMoveId(AbilityCatalog.fallbackMoveId)!;
-      await tester.tap(find.text(rueckfall.name));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Grundangriff — schlägt von selbst'), findsOneWidget);
-      expect(find.text('Auf welchen Platz?'), findsNothing);
-      expect(
-        find.textContaining('Kommt von der getragenen Waffe'),
-        findsOneWidget,
-      );
-    });
   });
 
   group('Ziehen wie beim Deckbau (ADR-0057)', () {
@@ -351,21 +324,6 @@ void main() {
       );
 
       expect(containerOf(tester).read(chosenAbilitiesProvider).isEmpty, isTrue);
-    });
-
-    testWidgets('der Waffenplatz nimmt nichts an', (tester) async {
-      useTallView(tester);
-      await tester.pumpWidget(appMit(aufLevel(10)));
-
-      final rueckfall = PitWeapons.byMoveId(AbilityCatalog.fallbackMoveId)!;
-      await ziehe(
-        tester,
-        PitAbilities.funkenstoss.name,
-        find.text(rueckfall.name).first,
-      );
-
-      expect(containerOf(tester).read(chosenAbilitiesProvider).isEmpty, isTrue);
-      expect(find.text(rueckfall.name), findsWidgets);
     });
 
     testWidgets('eine gesperrte steht gar nicht da', (tester) async {

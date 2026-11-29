@@ -4,12 +4,32 @@ import 'package:progression/progression.dart';
 
 import '../../action/pit_text.dart';
 import '../../combat/move_icon.dart';
+import '../../gear/widgets/rarity_badge.dart';
+import 'faehigkeit_feld.dart';
 import '../../mentor/scheinwerfer.dart';
 import '../../ui/druck.dart';
 import '../../ui/halten_und_ziehen.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
 import '../../ui/level_abzeichen.dart';
+
+/// **Wie groß eine Fähigkeit steht und wie dick ihr Rahmen ist** — eine
+/// Stelle für die Plätze oben, den Platz der Ultimate und das Raster
+/// darunter (29.11.2026), damit die Bilder überall gleich groß sind.
+abstract final class FaehigkeitRahmen {
+  /// Breite durch Höhe einer Kachel.
+  static const double seitenverhaeltnis = 0.85;
+
+  /// Wie viele nebeneinander stehen — oben die drei Plätze, unten das
+  /// Raster (29.11.2026: drei statt vier, damit die Bilder größer werden).
+  static const int spalten = 3;
+
+  /// Der Abstand zwischen zwei Kacheln.
+  static const double abstand = 6;
+
+  /// Der Rahmen in der Farbe der Seltenheit, dick genug, um sie zu lesen.
+  static const double breite = 3;
+}
 
 /// Die vier Fähigkeitsslots nebeneinander.
 ///
@@ -40,8 +60,13 @@ class AbilitySlotsRow extends StatelessWidget {
     this.onAblegen = _legtNichts,
     this.einladen = false,
     this.licht,
+    this.ende,
     super.key,
   });
+
+  /// Was unter den drei Plätzen in der Mitte steht — der Platz der
+  /// Ultimate.
+  final Widget? ende;
 
   /// Der Platz (ab 1), der im Licht des Mentors liegt, oder null
   /// (08.11.2026). **Nur dieser eine**, nicht die ganze Reihe — sonst
@@ -94,8 +119,11 @@ class AbilitySlotsRow extends StatelessWidget {
       children: <Widget>[
         Row(
           children: <Widget>[
-            for (var slot = 1; slot <= AbilitySlots.total; slot++) ...<Widget>[
-              if (slot > 1) const SizedBox(width: 8),
+            // **Der Platz der Waffe steht nicht mehr hier** (29.11.2026,
+            // AktivesBrett): Ihr Zug kommt mit der Waffe, wählen lässt er
+            // sich nicht. Die Zählung bleibt, Platz 2 ist der erste.
+            for (var slot = 2; slot <= AbilitySlots.total; slot++) ...<Widget>[
+              if (slot > 2) const SizedBox(width: FaehigkeitRahmen.abstand),
               Expanded(
                 // Immer eingehüllt, nur an- und abgeschaltet: Sonst baute
                 // sich der Platz neu, sobald das Licht wechselt
@@ -139,6 +167,20 @@ class AbilitySlotsRow extends StatelessWidget {
             ],
           ],
         ),
+        // Die Ultimate darunter, in der Mitte, so breit wie ein Platz.
+        if (ende case final ende?) ...<Widget>[
+          const SizedBox(height: FaehigkeitRahmen.abstand),
+          LayoutBuilder(
+            builder: (context, platz) {
+              const n = AbilitySlots.total - 1;
+              final breite =
+                  (platz.maxWidth - FaehigkeitRahmen.abstand * (n - 1)) / n;
+              return Center(
+                child: SizedBox(width: breite, child: ende),
+              );
+            },
+          ),
+        ],
       ],
     );
   }
@@ -199,8 +241,21 @@ class _Slot extends StatelessWidget {
   final String? move;
   final VoidCallback? onTap;
 
-  /// Kantenlänge des Bildes auf einem Platz.
-  static const double _bildSeite = 32;
+  /// Der Rahmen in der Farbe der Seltenheit; die Waffe hat keine im
+  /// Katalog und trägt den Akzent, ein leerer Platz bleibt dunkel.
+  Color get _rahmen {
+    final id = move;
+    if (id == null) return Palette.background;
+    final ability = AbilityCatalog.byMoveId(id);
+    if (ability == null) return Palette.accent;
+    return RarityBadge.rahmenOfStufe(ability.rarity.index);
+  }
+
+  /// Ohne Seltenheit im Katalog — dann trägt der Platz keinen Stein.
+  bool get _seltenheitLos {
+    final id = move;
+    return id == null || AbilityCatalog.byMoveId(id) == null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -220,63 +275,43 @@ class _Slot extends StatelessWidget {
         excludeSemantics: true,
         child: Druck(
           enabled: onTap != null,
-          child: Material(
-            color: Palette.surface,
-            borderRadius: BorderRadius.circular(10),
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 4,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: dragState.randFarbe(
-                      move == null ? Palette.background : Palette.accent,
-                    ),
-                    width: dragState.randBreite(1),
-                  ),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    if (isOpen && belegt != null)
-                      MoveBild(
-                        moveId: belegt,
-                        side: _bildSeite,
-                        fallback: zeichen,
-                      )
-                    else
-                      SizedBox.square(
-                        dimension: _bildSeite,
+          child: InkWell(
+            onTap: onTap,
+            // **So groß wie eine Kachel im Raster**, im selben Holzrahmen
+            // (29.11.2026): Innenrahmen und Stein sagen die Seltenheit.
+            child: AspectRatio(
+              aspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
+              child: FaehigkeitFeld(
+                farbe: dragState.randFarbe(_rahmen),
+                randBreite: dragState.randBreite(FaehigkeitFeld.innenRand),
+                zeichen: belegt == null || _seltenheitLos
+                    ? FeldZeichen.keins
+                    : FeldZeichen.stein,
+                innen: isOpen ? Palette.surface : Palette.surfaceSunken,
+                bild: (seite) => isOpen && belegt != null
+                    ? MoveBild(moveId: belegt, side: seite, fallback: zeichen)
+                    : SizedBox.square(
+                        dimension: seite,
                         child: Center(child: zeichen),
                       ),
-                    const SizedBox(height: 6),
-                    // Belegt: der Name. Gesperrt: das Level als Abzeichen.
-                    // Leer: nichts, das Plus sagt es.
-                    if (!isOpen)
-                      LevelAbzeichen(
+                // Belegt: der Name. Gesperrt: das Level als Abzeichen.
+                // Leer: nichts, das Plus sagt es.
+                unten: !isOpen
+                    ? LevelAbzeichen(
                         level: AbilitySlots.levelForSlot(slot) ?? 0,
-                        size: 24,
+                        size: 22,
                       )
-                    else if (belegt != null)
-                      Text(
-                        _caption,
+                    : Text(
+                        belegt == null ? '' : _caption,
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 10,
+                          fontSize: 11,
+                          height: 1.1,
                           color: Palette.text,
                         ),
-                      )
-                    else
-                      const SizedBox(height: 24),
-                  ],
-                ),
+                      ),
               ),
             ),
           ),

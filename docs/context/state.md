@@ -16,6 +16,69 @@
 
 ---
 
+## 29.11.2026, danach: Fähigkeiten so groß wie unten, Rahmen in der Seltenheit
+
+AktivesBrett, mit Screenshot: „die Fähigkeiten oben genau so groß machst
+wie sie unten sind damit man die icons gut erkennt, auch die Ultimative
+Fähigkeit und mach bitte den Rahmen dicker, damit man gut erkennt welche
+Seltenheit eine Fähigkeit hat“.
+
+| Was | Wie |
+|---|---|
+| **Plätze oben** | so breit und hoch wie eine Kachel im Raster, das Bild füllt den Platz; Name in 9 Punkten darunter |
+| **Ultimate** | eine Kachel derselben Größe, links unter dem Platz der Waffe, mit dem goldenen Doppelrand |
+| **Rahmen** | 3 statt 1 Punkt, in der Rahmenfarbe der Seltenheit (`RarityBadge.rahmenOfStufe`) — im Raster und auf den Plätzen |
+| **Maße** | an einer Stelle (`FaehigkeitRahmen`: Seitenverhältnis, Spalten, Abstand, Breite) |
+
+**Ohne Rückfrage entschieden:** Eine angelegte Fähigkeit im Raster trägt
+jetzt auch den Rahmen ihrer Seltenheit statt des Akzents — dass sie
+angelegt ist, sagt der Haken unten rechts. Die Waffe hat im Katalog keine
+Seltenheit und trägt auf ihrem Platz den Akzent, ein leerer Platz einen
+dunklen Rand.
+
+In 390 × 844 im Test gerendert und angesehen. **Nicht am Handy.**
+
+**Danach** (AktivesBrett: „pack bitte die Fähigkeit der Waffe raus, die
+hat dort glaube ich nix zu suchen“): **Der Platz der Waffe steht nicht
+mehr bei den Fähigkeiten.** Oben stehen die drei wählbaren Plätze, rechts
+daneben als vierte Kachel die Ultimate (`AbilitySlotsRow.ende`). Der
+Grundangriff kommt weiter mit der Waffe in den Kampf, nur zu sehen ist er
+hier nicht mehr; die Zählung der Plätze bleibt (der erste ist Platz 2).
+Vier Tests zum Waffenplatz sind durch einen ersetzt, der prüft, dass er
+fehlt.
+
+**Und** (AktivesBrett, mit einem KI-Bild): **Hinter den Fähigkeiten liegen
+Ruinen bei Nacht** — Steinboden, Fackeln, Banner, Runensteine, oben ein
+leuchtender Kristall vor Burg und Mond (`FaehigkeitenHintergrund`,
+`assets/UI/Faehigkeiten_Hintergrund.png`). Das Bild ist auf ein Raster
+von 4 Pixeln gelegt (248 × 396, je Bildpunkt die häufigste Farbe der
+Blockmitte) und wird **hart vergrößert**, damit es scharf bleibt; es
+füllt den Bildschirm, am Handy fallen die Ränder links und rechts zum
+Teil weg. **Ein erster Versuch auf dem groben Raster der KI (etwa 10
+Pixel, 96 Bildpunkte breit) war zu klotzig** — die feinen Teile der
+Vorlage sind kleiner gezeichnet. **Welche KI, ist offen**
+(`assets/UI/HERKUNFT.md`).
+
+**Zuletzt** (AktivesBrett, mit Skizze): **Jede Fähigkeit steht im
+Holzrahmen der App** (`FaehigkeitFeld`, `GehrungsMaler` mit 9 statt 12
+Punkten Holz): innen Pergament mit dem Bild, direkt am Innenrand ein
+Rahmen in der Farbe der Seltenheit, oben rechts daran ein kleiner
+Edelstein in derselben Farbe; die Ultimate trägt Gold und einen Stern.
+Eine Stelle für Plätze, Ultimate und Raster; `UltimateRand` steht hier
+nicht mehr, nur noch im Blatt.
+
+**Danach** (AktivesBrett, im Browser angesehen): **drei statt vier
+nebeneinander**, damit die Bilder größer werden (`FaehigkeitRahmen`:
+3 Spalten, Abstand 6, Seitenverhältnis 0,85); **der Name steht mit im
+Rahmen** unter dem Bild, dunkel auf Pergament, 11 Punkte; **die Ultimate
+steht mittig unter den drei Plätzen** (`AbilitySlotsRow.ende`) und trägt
+**einen Rahmen aus Gold** statt Holz (`_GoldRahmen`) mit goldenen Steinen
+in den Ecken — auch leer und gesperrt. Ein Glanz mit kreisenden Strahlen
+dahinter war gebaut und ist wieder weg (AktivesBrett: „mach die animation
+weg“).
+
+---
+
 ## 29.11.2026: der Entwicklermodus in den Einstellungen
 
 AktivesBrett: den Dev-Modus „in die Einstellungen packen sodass man ihn zu
