@@ -112,7 +112,10 @@ Flanken fast unter). **Zeitdehnung heißt jetzt Zeitblase** (die Id
 `zeitdehnung` und der Dateiname `Zeitdehnung.png` bleiben) und trägt eine
 Uhr in einer leuchtenden Blase mit Zahnrädern. **Zweiter Atem** trägt
 einen Krieger mit Schild, der grün ausatmet (das Gesicht geht bei 64
-fast verloren; `tool/faehigkeit_icons.py` zeichnet ihn nicht mehr). Beim Verpixeln zählt seitdem nur
+fast verloren; `tool/faehigkeit_icons.py` zeichnet ihn nicht mehr).
+**Sternenfall** trägt einen Sternenregen mit Einschlag; die vier Sterne
+sind nach dem Verpixeln von Hand als Pixelsterne nachgezeichnet, sonst
+liefen ihre Zacken bei 64 zu Klecksen zusammen. Beim Verpixeln zählt seitdem nur
 Weiß als Hintergrund, das mit dem Bildrand zusammenhängt — sonst bekam
 der helle Nebel Löcher. Bei Vorlagen,
 die schon Pixel-Art sind, nimmt das Verpixeln je Block die **häufigste**
