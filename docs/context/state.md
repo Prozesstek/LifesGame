@@ -100,7 +100,8 @@ Explosion (`tool/faehigkeit_icons.py` zeichnet ihn nicht mehr),
 **Kriegsschrei heißt jetzt Schreckstarre** und trägt einen Totenkopf in
 einem Kranz aus Kristallen (nachgebessert; das Bild heißt
 `Schreckstarre.png`, die Id `kriegsschrei` bleibt;
-`tool/faehigkeit_icons.py` zeichnet es nicht mehr). Beim Verpixeln zählt seitdem nur
+`tool/faehigkeit_icons.py` zeichnet es nicht mehr). **Sandsturm** trägt
+einen Sandwirbel (auf Pergament fallen die äußeren Bögen fast weg). Beim Verpixeln zählt seitdem nur
 Weiß als Hintergrund, das mit dem Bildrand zusammenhängt — sonst bekam
 der helle Nebel Löcher. Bei Vorlagen,
 die schon Pixel-Art sind, nimmt das Verpixeln je Block die **häufigste**
