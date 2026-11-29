@@ -119,7 +119,7 @@ liefen ihre Zacken bei 64 zu Klecksen zusammen. **Fleischfressende
 Pflanze** trägt eine Pflanze mit aufgerissenem Maul, Zähnen und
 dornigen Ranken, **Rückspulen** einen blauen Bogenpfeil mit
 Doppelpfeilen und Funken (`tool/faehigkeit_icons.py` zeichnet ihn nicht
-mehr). Beim Verpixeln zählt seitdem nur
+mehr), **Wassergrube** einen Wasserstrudel mit dunklem Kern. Beim Verpixeln zählt seitdem nur
 Weiß als Hintergrund, das mit dem Bildrand zusammenhängt — sonst bekam
 der helle Nebel Löcher. Bei Vorlagen,
 die schon Pixel-Art sind, nimmt das Verpixeln je Block die **häufigste**
