@@ -344,7 +344,9 @@ BILDER = {
     # Zweiter Atem trägt seit dem 29.11.2026 AktivesBretts Krieger mit
     # grünem Atem — nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
     # 'ZweiterAtem': zweiter_atem,
-    'Bestform': bestform,
+    # Bestform trägt seit dem 29.11.2026 AktivesBretts Wappen mit Krone —
+    # nicht mehr hier gezeichnet, sonst überschriebe ein Lauf es.
+    # 'Bestform': bestform,
     # Rückspulen trägt seit dem 29.11.2026 AktivesBretts Bogenpfeil —
     # nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
     # 'Rueckspulen': rueckspulen,
