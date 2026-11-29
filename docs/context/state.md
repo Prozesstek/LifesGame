@@ -108,7 +108,8 @@ Schweifen, **Steinschlag** einen Felsbrocken, der in die Erde schlägt
 mit Klinge tritt (nachgebessert; nutzt die volle Breite von 64;
 `tool/faehigkeit_icons.py` zeichnet es nicht mehr), **Vulkanbruch** einen
 ausbrechenden Vulkan mit Lavaströmen (auf dunklem Grund gehen Rauch und
-Flanken fast unter). Beim Verpixeln zählt seitdem nur
+Flanken fast unter). **Zeitdehnung heißt jetzt Zeitblase** (die Id
+`zeitdehnung` und das Bild bleiben). Beim Verpixeln zählt seitdem nur
 Weiß als Hintergrund, das mit dem Bildrand zusammenhängt — sonst bekam
 der helle Nebel Löcher. Bei Vorlagen,
 die schon Pixel-Art sind, nimmt das Verpixeln je Block die **häufigste**

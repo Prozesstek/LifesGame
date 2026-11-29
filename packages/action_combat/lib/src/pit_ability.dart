@@ -1023,7 +1023,7 @@ abstract final class PitAbilities {
   /// ganze Bildschirm und nichts mehr zu zielen.
   static const PitAbility zeitdehnung = PitAbility(
     id: 'zeitdehnung',
-    name: 'Zeitdehnung',
+    name: 'Zeitblase',
     kind: PitKind.schutz,
     manaCost: 35,
     cooldown: 20,
