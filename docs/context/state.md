@@ -48,13 +48,16 @@ Vier Tests zum Waffenplatz sind durch einen ersetzt, der prüft, dass er
 fehlt.
 
 **Und** (AktivesBrett, mit einem KI-Bild): **Hinter den Fähigkeiten liegen
-Ruinen bei Nacht** — Steinboden, Fackeln, Runensteine, Mond
-(`FaehigkeitenHintergrund`, `assets/UI/Faehigkeiten_Hintergrund.png`).
-Das Bild ist auf sein eigenes Raster gelegt (96 × 153, je Bildpunkt die
-häufigste Farbe der Blockmitte) und wird **hart vergrößert**, damit es
-scharf bleibt; es füllt den Bildschirm, am Handy fallen die Ränder
-links und rechts zum Teil weg, und ein Bildpunkt ist dort etwa 5,5
-Punkte groß. **Welche KI, ist offen** (`assets/UI/HERKUNFT.md`).
+Ruinen bei Nacht** — Steinboden, Fackeln, Banner, Runensteine, oben ein
+leuchtender Kristall vor Burg und Mond (`FaehigkeitenHintergrund`,
+`assets/UI/Faehigkeiten_Hintergrund.png`). Das Bild ist auf ein Raster
+von 4 Pixeln gelegt (248 × 396, je Bildpunkt die häufigste Farbe der
+Blockmitte) und wird **hart vergrößert**, damit es scharf bleibt; es
+füllt den Bildschirm, am Handy fallen die Ränder links und rechts zum
+Teil weg. **Ein erster Versuch auf dem groben Raster der KI (etwa 10
+Pixel, 96 Bildpunkte breit) war zu klotzig** — die feinen Teile der
+Vorlage sind kleiner gezeichnet. **Welche KI, ist offen**
+(`assets/UI/HERKUNFT.md`).
 
 ---
 

@@ -8,7 +8,7 @@ unter „Offen“ oder sind mit pxl gezeichnet (`tool/pixel/`).
 |---|---|
 | `Laden.jpg` | **mit Gemini erzeugt** (Google), von AktivesBrett, 22.11.2026 („Neu laden.jpg“), unverändert übernommen. Die Fassung vom 21.11. stammte ebenfalls aus einer KI. |
 | `Laden_Pfosten_links.png`, `Laden_Pfosten_rechts.png` | aus `Laden.jpg` ausgeschnitten (`x` 0–12 und 420–432, `y` 430–600) |
-| `Faehigkeiten_Hintergrund.png` | aus einem KI-Bild von AktivesBrett, 29.11.2026 (Ruinen bei Nacht, 992 × 1586); **welche KI, ist offen**. Auf sein Raster gelegt: 96 × 153, je Bildpunkt die häufigste Farbe der Blockmitte |
+| `Faehigkeiten_Hintergrund.png` | aus einem KI-Bild von AktivesBrett, 29.11.2026 (Ruinen mit Kristall bei Nacht, 992 × 1586); **welche KI, ist offen**. Auf ein Raster von 4 Pixeln gelegt: 248 × 396, je Bildpunkt die häufigste Farbe der Blockmitte |
 
 **Vor dem Store prüfen:** Ob die Nutzungsbedingungen von Gemini die
 kommerzielle Nutzung erlauben, und unter welchem Konto erzeugt wurde.
