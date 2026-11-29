@@ -30,6 +30,7 @@ import 'abilities_controller.dart';
 import 'faehigkeit_ordnung.dart';
 import 'widgets/ability_sheet.dart';
 import 'widgets/ability_slots_row.dart';
+import 'widgets/faehigkeiten_hintergrund.dart';
 import 'widgets/ultimate_platz.dart';
 
 /// Der Fähigkeiten-Bildschirm: vier Plätze oben, der ganze Katalog
@@ -95,117 +96,122 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
     final zieheUltimate =
         gezogen != null && AbilityCatalog.ultimateByMoveId(gezogen) != null;
 
-    return Scaffold(
-      appBar: SchildLeiste(
-        titel: 'Fähigkeiten',
-        actions: const <Widget>[SammlungKnopf(art: SammelArt.faehigkeiten)],
-      ),
-      body: MentorFlaeche(
-        ort: MentorOrt.faehigkeiten,
-        child: SafeArea(
-          child: Align(
-            // **Oben, nicht in der Mitte**: Ein kurzer Inhalt — wenige
-            // eigene Fähigkeiten, ein leerer Rucksack — rutschte sonst in
-            // die Mitte des Bildschirms (beim Ansehen gefunden, 20.10.).
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: _maxWidth),
-              // **Kein ListView**, aus demselben Grund wie bei der
-              // Ausrüstung: Beim Hochrollen während des Ziehens verwürfe sie
-              // die Kachel, von der gezogen wird.
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    // Wohin die neue Fähigkeit soll, liegt mit im Licht
-                    // des Mentors (ADR-0095) — ohne eigenen Punkt, und
-                    // nur dieser eine Platz (08.11.2026).
-                    AbilitySlotsRow(
-                      licht: _lichtPlatz(
-                        ref.watch(ersterStartProvider).schritt,
-                        chosen,
-                        level.level,
-                      ),
-                      einladen: offen.any((id) => !chosen.contains(id)),
-                      level: level.level,
-                      weaponMove: weaponMove,
-                      chosen: chosen,
-                      gezogen: _gezogen,
-                      gewaehlt: _waehlt,
-                      // Dieselbe Grenze wie bei den Platz-Knöpfen im Blatt:
-                      // die belegten plus der nächste leere.
-                      // Eine Ultimate liegt nie auf einem der drei Plätze.
-                      nimmtAn: (slot) =>
-                          !zieheUltimate &&
-                          slot >= 2 &&
-                          slot - 2 < _belegung(chosen, level.level).length,
-                      onAblegen: _lege,
-                      onTapSlot: (slot) => _tippePlatz(
-                        context,
-                        ref,
-                        slot: slot,
-                        weaponMove: weaponMove,
-                        attack: attack,
-                        offen: offen,
-                      ),
-                      // Die Ultimate rechts daneben, als vierte Kachel.
-                      ende: UltimatePlatz(
+    // **Die Ruinen dahinter** (29.11.2026): Das Bild liegt unter der
+    // durchsichtigen Seite, auch hinter dem Schild.
+    return FaehigkeitenHintergrund(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: SchildLeiste(
+          titel: 'Fähigkeiten',
+          actions: const <Widget>[SammlungKnopf(art: SammelArt.faehigkeiten)],
+        ),
+        body: MentorFlaeche(
+          ort: MentorOrt.faehigkeiten,
+          child: SafeArea(
+            child: Align(
+              // **Oben, nicht in der Mitte**: Ein kurzer Inhalt — wenige
+              // eigene Fähigkeiten, ein leerer Rucksack — rutschte sonst in
+              // die Mitte des Bildschirms (beim Ansehen gefunden, 20.10.).
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _maxWidth),
+                // **Kein ListView**, aus demselben Grund wie bei der
+                // Ausrüstung: Beim Hochrollen während des Ziehens verwürfe sie
+                // die Kachel, von der gezogen wird.
+                child: SingleChildScrollView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      // Wohin die neue Fähigkeit soll, liegt mit im Licht
+                      // des Mentors (ADR-0095) — ohne eigenen Punkt, und
+                      // nur dieser eine Platz (08.11.2026).
+                      AbilitySlotsRow(
+                        licht: _lichtPlatz(
+                          ref.watch(ersterStartProvider).schritt,
+                          chosen,
+                          level.level,
+                        ),
+                        einladen: offen.any((id) => !chosen.contains(id)),
                         level: level.level,
-                        ultimate: chosen.ultimate,
-                        zieht: _gezogen != null,
-                        nimmtAn:
-                            zieheUltimate &&
-                            AbilitySlots.ultimateOpenAt(level.level),
-                        einladen: offeneUltimates.isNotEmpty,
-                        onAblegen: _legeUltimate,
-                        onTap: () => _tippeUltimatePlatz(
+                        weaponMove: weaponMove,
+                        chosen: chosen,
+                        gezogen: _gezogen,
+                        gewaehlt: _waehlt,
+                        // Dieselbe Grenze wie bei den Platz-Knöpfen im Blatt:
+                        // die belegten plus der nächste leere.
+                        // Eine Ultimate liegt nie auf einem der drei Plätze.
+                        nimmtAn: (slot) =>
+                            !zieheUltimate &&
+                            slot >= 2 &&
+                            slot - 2 < _belegung(chosen, level.level).length,
+                        onAblegen: _lege,
+                        onTapSlot: (slot) => _tippePlatz(
                           context,
                           ref,
-                          offen: offeneUltimates,
+                          slot: slot,
+                          weaponMove: weaponMove,
                           attack: attack,
+                          offen: offen,
                         ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      children: <Widget>[
-                        const Icon(
-                          Icons.auto_awesome,
-                          size: 20,
-                          color: Palette.textOnDark,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '${offen.length} / ${AbilityCatalog.choosable.length}',
-                          semanticsLabel:
-                              '${offen.length} von '
-                              '${AbilityCatalog.choosable.length} '
-                              'freigeschaltet',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: Palette.textOnDark,
+                        // Die Ultimate rechts daneben, als vierte Kachel.
+                        ende: UltimatePlatz(
+                          level: level.level,
+                          ultimate: chosen.ultimate,
+                          zieht: _gezogen != null,
+                          nimmtAn:
+                              zieheUltimate &&
+                              AbilitySlots.ultimateOpenAt(level.level),
+                          einladen: offeneUltimates.isNotEmpty,
+                          onAblegen: _legeUltimate,
+                          onTap: () => _tippeUltimatePlatz(
+                            context,
+                            ref,
+                            offen: offeneUltimates,
+                            attack: attack,
                           ),
                         ),
-                        const Spacer(),
-                        _Ordnungswahl(
-                          aktiv: _ordnung,
-                          onWaehle: (o) => setState(() => _ordnung = o),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    _raster(
-                      context,
-                      ref,
-                      offen: offen,
-                      offeneUltimates: offeneUltimates,
-                      chosen: chosen,
-                      attack: attack,
-                    ),
-                  ],
+                      ),
+                      const SizedBox(height: 20),
+                      Row(
+                        children: <Widget>[
+                          const Icon(
+                            Icons.auto_awesome,
+                            size: 20,
+                            color: Palette.textOnDark,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            '${offen.length} / ${AbilityCatalog.choosable.length}',
+                            semanticsLabel:
+                                '${offen.length} von '
+                                '${AbilityCatalog.choosable.length} '
+                                'freigeschaltet',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: Palette.textOnDark,
+                            ),
+                          ),
+                          const Spacer(),
+                          _Ordnungswahl(
+                            aktiv: _ordnung,
+                            onWaehle: (o) => setState(() => _ordnung = o),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      _raster(
+                        context,
+                        ref,
+                        offen: offen,
+                        offeneUltimates: offeneUltimates,
+                        chosen: chosen,
+                        attack: attack,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

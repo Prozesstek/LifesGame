@@ -47,6 +47,15 @@ hier nicht mehr; die Zählung der Plätze bleibt (der erste ist Platz 2).
 Vier Tests zum Waffenplatz sind durch einen ersetzt, der prüft, dass er
 fehlt.
 
+**Und** (AktivesBrett, mit einem KI-Bild): **Hinter den Fähigkeiten liegen
+Ruinen bei Nacht** — Steinboden, Fackeln, Runensteine, Mond
+(`FaehigkeitenHintergrund`, `assets/UI/Faehigkeiten_Hintergrund.png`).
+Das Bild ist auf sein eigenes Raster gelegt (96 × 153, je Bildpunkt die
+häufigste Farbe der Blockmitte) und wird **hart vergrößert**, damit es
+scharf bleibt; es füllt den Bildschirm, am Handy fallen die Ränder
+links und rechts zum Teil weg, und ein Bildpunkt ist dort etwa 5,5
+Punkte groß. **Welche KI, ist offen** (`assets/UI/HERKUNFT.md`).
+
 ---
 
 ## 29.11.2026: der Entwicklermodus in den Einstellungen
