@@ -64,9 +64,18 @@ Holzrahmen der App** (`FaehigkeitFeld`, `GehrungsMaler` mit 9 statt 12
 Punkten Holz): innen Pergament mit dem Bild, direkt am Innenrand ein
 Rahmen in der Farbe der Seltenheit, oben rechts daran ein kleiner
 Edelstein in derselben Farbe; die Ultimate trägt Gold und einen Stern.
-Der Name steht darunter auf dem Hintergrund, hell mit Schatten. Eine
-Stelle für Plätze, Ultimate und Raster; `UltimateRand` steht hier nicht
-mehr, nur noch im Blatt.
+Eine Stelle für Plätze, Ultimate und Raster; `UltimateRand` steht hier
+nicht mehr, nur noch im Blatt.
+
+**Danach** (AktivesBrett, im Browser angesehen): **drei statt vier
+nebeneinander**, damit die Bilder größer werden (`FaehigkeitRahmen`:
+3 Spalten, Abstand 6, Seitenverhältnis 0,85); **der Name steht mit im
+Rahmen** unter dem Bild, dunkel auf Pergament, 11 Punkte; **die Ultimate
+steht mittig unter den drei Plätzen** (`AbilitySlotsRow.ende`) und trägt
+**einen Rahmen aus Gold** statt Holz (`_GoldRahmen`) mit goldenen Steinen
+in den Ecken — auch leer und gesperrt. Ein Glanz mit kreisenden Strahlen
+dahinter war gebaut und ist wieder weg (AktivesBrett: „mach die animation
+weg“).
 
 ---
 

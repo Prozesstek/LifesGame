@@ -18,13 +18,14 @@ import '../../ui/level_abzeichen.dart';
 /// darunter (29.11.2026), damit die Bilder überall gleich groß sind.
 abstract final class FaehigkeitRahmen {
   /// Breite durch Höhe einer Kachel.
-  static const double seitenverhaeltnis = 0.78;
+  static const double seitenverhaeltnis = 0.85;
 
-  /// Wie viele nebeneinander stehen — oben die vier Plätze, unten das Raster.
-  static const int spalten = 4;
+  /// Wie viele nebeneinander stehen — oben die drei Plätze, unten das
+  /// Raster (29.11.2026: drei statt vier, damit die Bilder größer werden).
+  static const int spalten = 3;
 
   /// Der Abstand zwischen zwei Kacheln.
-  static const double abstand = 8;
+  static const double abstand = 6;
 
   /// Der Rahmen in der Farbe der Seltenheit, dick genug, um sie zu lesen.
   static const double breite = 3;
@@ -63,8 +64,8 @@ class AbilitySlotsRow extends StatelessWidget {
     super.key,
   });
 
-  /// Was als vierte Kachel rechts in der Reihe steht — der Platz der
-  /// Ultimate, seit der Platz der Waffe fehlt.
+  /// Was unter den drei Plätzen in der Mitte steht — der Platz der
+  /// Ultimate.
   final Widget? ende;
 
   /// Der Platz (ab 1), der im Licht des Mentors liegt, oder null
@@ -164,12 +165,22 @@ class AbilitySlotsRow extends StatelessWidget {
                 ),
               ),
             ],
-            if (ende case final ende?) ...<Widget>[
-              const SizedBox(width: FaehigkeitRahmen.abstand),
-              Expanded(child: ende),
-            ],
           ],
         ),
+        // Die Ultimate darunter, in der Mitte, so breit wie ein Platz.
+        if (ende case final ende?) ...<Widget>[
+          const SizedBox(height: FaehigkeitRahmen.abstand),
+          LayoutBuilder(
+            builder: (context, platz) {
+              const n = AbilitySlots.total - 1;
+              final breite =
+                  (platz.maxWidth - FaehigkeitRahmen.abstand * (n - 1)) / n;
+              return Center(
+                child: SizedBox(width: breite, child: ende),
+              );
+            },
+          ),
+        ],
       ],
     );
   }
@@ -296,9 +307,9 @@ class _Slot extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 9,
-                          height: 1.2,
-                          color: Palette.textOnDark,
+                          fontSize: 11,
+                          height: 1.1,
+                          color: Palette.text,
                         ),
                       ),
               ),

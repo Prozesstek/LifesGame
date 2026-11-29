@@ -154,7 +154,7 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
                           attack: attack,
                           offen: offen,
                         ),
-                        // Die Ultimate rechts daneben, als vierte Kachel.
+                        // Die Ultimate darunter, in der Mitte.
                         ende: UltimatePlatz(
                           level: level.level,
                           ultimate: chosen.ultimate,
@@ -178,7 +178,7 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
                           const Icon(
                             Icons.auto_awesome,
                             size: 20,
-                            color: Palette.textOnDark,
+                            color: Palette.text,
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -190,7 +190,7 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
                             style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
-                              color: Palette.textOnDark,
+                              color: Palette.text,
                             ),
                           ),
                           const Spacer(),
@@ -732,6 +732,7 @@ class _Kachel extends StatelessWidget {
                   ? Palette.rahmenGoldHell
                   : rahmen.withValues(alpha: unlocked ? 1 : 0.35),
               zeichen: ultimate ? FeldZeichen.stern : FeldZeichen.stein,
+              golden: ultimate,
               innen: unlocked ? Palette.surface : Palette.surfaceSunken,
               unten: Text(
                 name,
@@ -739,9 +740,9 @@ class _Kachel extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 9,
-                  height: 1.15,
-                  color: unlocked ? Palette.textOnDark : Palette.textOnDarkDim,
+                  fontSize: 11,
+                  height: 1.1,
+                  color: unlocked ? Palette.text : Palette.muted,
                 ),
               ),
               ecken: <Widget>[

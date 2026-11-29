@@ -20,7 +20,7 @@ enum FeldZeichen {
 /// **Eine Fähigkeit im Holzrahmen** (29.11.2026, AktivesBretts Skizze):
 /// der Rahmen der App auf Gehrung, darin Pergament mit dem Bild, direkt am
 /// Innenrand ein Rahmen in der Farbe der Seltenheit, oben rechts daran ein
-/// kleiner Stein in derselben Farbe. Darunter der Name.
+/// kleiner Stein in derselben Farbe. Unter dem Bild der Name.
 ///
 /// **Eine Stelle** für die Plätze, den Platz der Ultimate und das Raster —
 /// sonst sähen sie verschieden aus.
@@ -33,6 +33,7 @@ class FaehigkeitFeld extends StatelessWidget {
     this.randBreite = innenRand,
     this.innen = Palette.surface,
     this.ecken = const <Widget>[],
+    this.golden = false,
     super.key,
   });
 
@@ -42,7 +43,7 @@ class FaehigkeitFeld extends StatelessWidget {
   /// Die Farbe des Innenrahmens und des Steins.
   final Color farbe;
 
-  /// Was unter dem Rahmen steht: der Name, oder das Level eines gesperrten
+  /// Was unter dem Bild steht: der Name, oder das Level eines gesperrten
   /// Platzes.
   final Widget unten;
 
@@ -58,95 +59,207 @@ class FaehigkeitFeld extends StatelessWidget {
   /// als `Positioned` im Quadrat des Rahmens.
   final List<Widget> ecken;
 
+  /// **Eine Ultimate glänzt** (29.11.2026): ein Rahmen aus Gold statt
+  /// Holz, in jeder Ecke ein goldener Stein.
+  final bool golden;
+
   /// Die Dicke des farbigen Innenrahmens.
   static const double innenRand = 3;
 
-  /// Die Höhe der Zeile darunter.
-  static const double untenHoehe = 24;
+  /// Die Höhe der Zeile mit dem Namen im Rahmen — zwei Zeilen.
+  static const double untenHoehe = 28;
 
   /// Die Breite des Holzes. Etwas schmaler als auf den Karten
   /// (`GehrungsMaler.breite` = 12), sonst bliebe für das Bild zu wenig.
-  static const double holz = 9;
+  static const double holz = 10;
 
+  /// **Der Name steht mit im Rahmen** (29.11.2026), unter dem Bild auf dem
+  /// Pergament.
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, platz) {
-              final seite = math
-                  .min(platz.maxWidth, platz.maxHeight)
-                  .floorToDouble();
-              return Center(
-                child: SizedBox.square(dimension: seite, child: _rahmen(seite)),
-              );
-            },
-          ),
-        ),
-        const SizedBox(height: 2),
-        SizedBox(
-          height: untenHoehe,
-          // Ein Schatten unter dem Namen, damit er auf dem Bild dahinter
-          // lesbar bleibt.
-          child: Center(
-            child: DefaultTextStyle.merge(
-              style: const TextStyle(
-                shadows: <Shadow>[
-                  Shadow(color: Color(0xE6000000), blurRadius: 3),
-                  Shadow(color: Color(0xE6000000), offset: Offset(0, 1)),
-                ],
+    return LayoutBuilder(
+      builder: (context, platz) {
+        final innenRect = (Offset.zero & platz.biggest).deflate(holz);
+        return Stack(
+          clipBehavior: Clip.none,
+          children: <Widget>[
+            Positioned.fill(
+              child: CustomPaint(
+                painter: golden
+                    ? _GoldRahmen(breite: holz, mitte: innen)
+                    : GehrungsMaler(
+                        pixel: holz / GehrungsMaler.breite,
+                        mitte: innen,
+                      ),
               ),
-              child: unten,
             ),
-          ),
-        ),
-      ],
+            Positioned.fromRect(
+              rect: innenRect,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border.all(color: farbe, width: randBreite),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(3, 3, 3, 2),
+                  child: Column(
+                    children: <Widget>[
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, frei) => Center(
+                            child: bild(
+                              math
+                                  .min(frei.maxWidth, frei.maxHeight)
+                                  .floorToDouble(),
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: untenHoehe,
+                        child: Center(child: unten),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            if (zeichen != FeldZeichen.keins)
+              Positioned(
+                // Auf der Ecke des Innenrahmens, halb über dem Holz.
+                left: innenRect.right - 8,
+                top: innenRect.top - 8,
+                child: CustomPaint(
+                  size: const Size.square(16),
+                  painter: _Stein(
+                    farbe: farbe,
+                    stern: zeichen == FeldZeichen.stern,
+                  ),
+                ),
+              ),
+            if (golden)
+              for (final (l, o) in const <(bool, bool)>[
+                (true, true),
+                (false, true),
+                (true, false),
+                (false, false),
+              ])
+                Positioned(
+                  left: l ? -3 : null,
+                  right: l ? null : -3,
+                  top: o ? -3 : null,
+                  bottom: o ? null : -3,
+                  child: const CustomPaint(
+                    size: Size.square(14),
+                    painter: _Stein(farbe: Palette.gold, stern: false),
+                  ),
+                ),
+            ...ecken,
+          ],
+        );
+      },
     );
+  }
+}
+
+/// **Ein Rahmen aus Gold** für die Ultimate (29.11.2026, AktivesBretts
+/// Beispiel): vier Leisten auf Gehrung, oben und links im Licht, unten und
+/// rechts im Schatten, in der Mitte jeder Leiste eine helle Rille, außen und
+/// innen eine dunkle Kante.
+class _GoldRahmen extends CustomPainter {
+  const _GoldRahmen({required this.breite, required this.mitte});
+
+  final double breite;
+  final Color mitte;
+
+  static const Color _kante = Color(0xFF5A3A0C);
+  static const Color _licht = Color(0xFFFFE27A);
+  static const Color _gold = Color(0xFFF2B830);
+  static const Color _schatten = Color(0xFFB8801C);
+  static const Color _glanz = Color(0xFFFFF4C4);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final aussen = Offset.zero & size;
+    final innen = aussen.deflate(breite);
+    canvas.drawRect(innen, Paint()..color = mitte);
+
+    // Vier Trapeze: oben, rechts, unten, links.
+    Path trapez(Offset a, Offset b, Offset c, Offset d) => Path()
+      ..moveTo(a.dx, a.dy)
+      ..lineTo(b.dx, b.dy)
+      ..lineTo(c.dx, c.dy)
+      ..lineTo(d.dx, d.dy)
+      ..close();
+    final leisten = <(Path, Color)>[
+      (
+        trapez(aussen.topLeft, aussen.topRight, innen.topRight, innen.topLeft),
+        _licht,
+      ),
+      (
+        trapez(
+          aussen.topRight,
+          aussen.bottomRight,
+          innen.bottomRight,
+          innen.topRight,
+        ),
+        _schatten,
+      ),
+      (
+        trapez(
+          aussen.bottomRight,
+          aussen.bottomLeft,
+          innen.bottomLeft,
+          innen.bottomRight,
+        ),
+        _schatten,
+      ),
+      (
+        trapez(
+          aussen.bottomLeft,
+          aussen.topLeft,
+          innen.topLeft,
+          innen.bottomLeft,
+        ),
+        _gold,
+      ),
+    ];
+    for (final (pfad, farbe) in leisten) {
+      canvas.drawPath(pfad, Paint()..color = farbe);
+    }
+
+    // Die helle Rille in der Mitte jeder Leiste.
+    final rille = aussen.deflate(breite / 2);
+    canvas.drawRect(
+      rille,
+      Paint()
+        ..color = _glanz.withValues(alpha: 0.7)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
+    );
+
+    // Die Gehrungen als feine Linien.
+    final linie = Paint()
+      ..color = _kante.withValues(alpha: 0.5)
+      ..strokeWidth = 1;
+    canvas
+      ..drawLine(aussen.topLeft, innen.topLeft, linie)
+      ..drawLine(aussen.topRight, innen.topRight, linie)
+      ..drawLine(aussen.bottomLeft, innen.bottomLeft, linie)
+      ..drawLine(aussen.bottomRight, innen.bottomRight, linie);
+
+    // Dunkle Kante außen und innen.
+    final kante = Paint()
+      ..color = _kante
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    canvas
+      ..drawRect(aussen.deflate(0.75), kante)
+      ..drawRect(innen, kante);
   }
 
-  Widget _rahmen(double seite) {
-    final innenRect = (Offset.zero & Size.square(seite)).deflate(holz);
-    final bildSeite = (innenRect.shortestSide - 2 * randBreite - 4)
-        .floorToDouble()
-        .clamp(0.0, double.infinity);
-    return Stack(
-      clipBehavior: Clip.none,
-      children: <Widget>[
-        Positioned.fill(
-          child: CustomPaint(
-            painter: GehrungsMaler(
-              pixel: holz / GehrungsMaler.breite,
-              mitte: innen,
-            ),
-          ),
-        ),
-        Positioned.fromRect(
-          rect: innenRect,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border.all(color: farbe, width: randBreite),
-            ),
-            child: Center(child: bild(bildSeite)),
-          ),
-        ),
-        if (zeichen != FeldZeichen.keins)
-          Positioned(
-            // Auf der Ecke des Innenrahmens, halb über dem Holz.
-            left: innenRect.right - 7,
-            top: innenRect.top - 7,
-            child: CustomPaint(
-              size: const Size.square(14),
-              painter: _Stein(
-                farbe: farbe,
-                stern: zeichen == FeldZeichen.stern,
-              ),
-            ),
-          ),
-        ...ecken,
-      ],
-    );
-  }
+  @override
+  bool shouldRepaint(_GoldRahmen alt) =>
+      alt.breite != breite || alt.mitte != mitte;
 }
 
 /// Der kleine Stein oben rechts: eine Raute mit dunklem Rand und Glanz —

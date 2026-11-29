@@ -129,6 +129,7 @@ class UltimatePlatz extends StatelessWidget {
                     ),
                     randBreite: zustand.randBreite(FaehigkeitFeld.innenRand),
                     zeichen: offen ? FeldZeichen.stern : FeldZeichen.keins,
+                    golden: true,
                     innen: offen ? Palette.surface : Palette.surfaceSunken,
                     bild: (seite) => offen && belegt != null
                         ? MoveBild(
@@ -155,9 +156,9 @@ class UltimatePlatz extends StatelessWidget {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 9,
-                              height: 1.2,
-                              color: Palette.textOnDark,
+                              fontSize: 11,
+                              height: 1.1,
+                              color: Palette.text,
                             ),
                           )
                         : const LevelAbzeichen(
