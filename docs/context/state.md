@@ -106,7 +106,9 @@ einen Sandwirbel (auf Pergament fallen die äußeren Bögen fast weg),
 Schweifen, **Steinschlag** einen Felsbrocken, der in die Erde schlägt
 (nachgebessert), **Spiegelbild** einen Spiegel, aus dem eine Gestalt
 mit Klinge tritt (nachgebessert; nutzt die volle Breite von 64;
-`tool/faehigkeit_icons.py` zeichnet es nicht mehr). Beim Verpixeln zählt seitdem nur
+`tool/faehigkeit_icons.py` zeichnet es nicht mehr), **Vulkanbruch** einen
+ausbrechenden Vulkan mit Lavaströmen (auf dunklem Grund gehen Rauch und
+Flanken fast unter). Beim Verpixeln zählt seitdem nur
 Weiß als Hintergrund, das mit dem Bildrand zusammenhängt — sonst bekam
 der helle Nebel Löcher. Bei Vorlagen,
 die schon Pixel-Art sind, nimmt das Verpixeln je Block die **häufigste**
