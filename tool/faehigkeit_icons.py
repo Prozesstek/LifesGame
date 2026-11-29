@@ -341,7 +341,9 @@ BILDER = {
     # Rammbock trägt seit dem 28.11.2026 AktivesBretts Widderkopf im Feuer —
     # nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
     # 'Rammbock': rammbock,
-    'ZweiterAtem': zweiter_atem,
+    # Zweiter Atem trägt seit dem 29.11.2026 AktivesBretts Krieger mit
+    # grünem Atem — nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
+    # 'ZweiterAtem': zweiter_atem,
     'Bestform': bestform,
     'Rueckspulen': rueckspulen,
 }
