@@ -75,7 +75,7 @@ abstract final class MoveIcons {
     'zinseszins': 'assets/Faehigkeiten/Zinseszins.png',
     'schattenschritt': 'assets/Faehigkeiten/Schattenschritt.png',
     'kampfrausch': 'assets/Faehigkeiten/Kampfrausch.png',
-    'kriegsschrei': 'assets/Faehigkeiten/Kriegsschrei.png',
+    'kriegsschrei': 'assets/Faehigkeiten/Schreckstarre.png',
     'spiegelbild': 'assets/Faehigkeiten/Spiegelbild.png',
     'parade': 'assets/Faehigkeiten/Parade.png',
     'ruhepuls': 'assets/Faehigkeiten/Ruhepuls.png',

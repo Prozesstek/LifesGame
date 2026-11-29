@@ -96,7 +96,11 @@ Schwaden in einem Erdrand. **Glutspur heißt jetzt Feuerdash** und trägt
 einen Feuerball (das Bild heißt `Feuerdash.png`, die Id `glutspur`
 bleibt). **Kampfrausch** trägt einen brüllenden Krieger in einer
 Explosion (`tool/faehigkeit_icons.py` zeichnet ihn nicht mehr),
-**Kraftschlag** eine Panzerfaust mit Feuerbogen (nachgebessert). Beim Verpixeln zählt seitdem nur
+**Kraftschlag** eine Panzerfaust mit Feuerbogen (nachgebessert).
+**Kriegsschrei heißt jetzt Schreckstarre** und trägt einen Totenkopf in
+einem Kranz aus Kristallen (nachgebessert; das Bild heißt
+`Schreckstarre.png`, die Id `kriegsschrei` bleibt;
+`tool/faehigkeit_icons.py` zeichnet es nicht mehr). Beim Verpixeln zählt seitdem nur
 Weiß als Hintergrund, das mit dem Bildrand zusammenhängt — sonst bekam
 der helle Nebel Löcher. Bei Vorlagen,
 die schon Pixel-Art sind, nimmt das Verpixeln je Block die **häufigste**
