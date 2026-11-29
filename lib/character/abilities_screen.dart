@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:abilities/abilities.dart';
 import 'package:action_combat/action_combat.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +28,7 @@ import 'abilities_controller.dart';
 import 'faehigkeit_ordnung.dart';
 import 'widgets/ability_sheet.dart';
 import 'widgets/ability_slots_row.dart';
+import 'widgets/faehigkeit_feld.dart';
 import 'widgets/faehigkeiten_hintergrund.dart';
 import 'widgets/ultimate_platz.dart';
 
@@ -329,21 +328,18 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
             rahmenFarbe: Palette.rahmenGoldHell,
             onStart: () => _beginneZiehen(ability.moveId),
             onEnde: _beendeZiehen,
-            child: UltimateRand(
-              hell: true,
-              child: _Kachel(
+            child: _Kachel(
+              ability: ability,
+              unlocked: true,
+              imEinsatz: chosen.ultimate == ability.moveId,
+              ausgeblendet: _gezogen == ability.moveId,
+              ultimate: true,
+              onTap: () => _zeigeUltimate(
+                context,
+                ref,
                 ability: ability,
                 unlocked: true,
-                imEinsatz: chosen.ultimate == ability.moveId,
-                ausgeblendet: _gezogen == ability.moveId,
-                ohneRand: true,
-                onTap: () => _zeigeUltimate(
-                  context,
-                  ref,
-                  ability: ability,
-                  unlocked: true,
-                  attack: attack,
-                ),
+                attack: attack,
               ),
             ),
           ),
@@ -671,7 +667,7 @@ class _Kachel extends StatelessWidget {
     required this.imEinsatz,
     required this.onTap,
     this.ausgeblendet = false,
-    this.ohneRand = false,
+    this.ultimate = false,
     this.neu = false,
   });
 
@@ -682,8 +678,9 @@ class _Kachel extends StatelessWidget {
   static Key neuKey(String moveId) =>
       ValueKey<String>('faehigkeit-neu-$moveId');
 
-  /// Ohne eigenen Rand — wenn ihn schon der Doppelrand der Ultimate trägt.
-  final bool ohneRand;
+  /// Eine Ultimate: goldener Innenrahmen und ein Stern statt des Steins —
+  /// sie hat keine Seltenheit.
+  final bool ultimate;
 
   final Ability ability;
   final bool unlocked;
@@ -716,6 +713,9 @@ class _Kachel extends StatelessWidget {
     final rahmen = RarityBadge.rahmenOfStufe(ability.rarity.index);
     final name = pitNameOf(ability.moveId) ?? ability.moveId;
 
+    // **Im Holzrahmen** (29.11.2026): Der Innenrahmen und der Stein oben
+    // rechts sagen die Seltenheit — auch, wenn sie angelegt ist; das sagt
+    // der Haken unten rechts.
     return Opacity(
       opacity: ausgeblendet ? 0.3 : 1,
       child: Semantics(
@@ -724,87 +724,50 @@ class _Kachel extends StatelessWidget {
             ? '$name, freigeschaltet'
             : '$name, noch nicht freigeschaltet',
         child: Druck(
-          child: Material(
-            color: unlocked ? Palette.surface : Palette.surfaceSunken,
-            borderRadius: BorderRadius.circular(10),
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(3, 4, 3, 6),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  // **Der Rahmen sagt die Seltenheit** (29.11.2026), auch
-                  // wenn sie angelegt ist — das sagt der Haken unten rechts.
-                  border: ohneRand
-                      ? null
-                      : Border.all(
-                          color: rahmen.withValues(alpha: unlocked ? 1 : 0.35),
-                          width: FaehigkeitRahmen.breite,
-                        ),
-                ),
-                child: Column(
-                  children: <Widget>[
-                    Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, platz) => Center(
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: <Widget>[
-                              _bild(
-                                math
-                                    .min(platz.maxWidth, platz.maxHeight)
-                                    .floorToDouble(),
-                              ),
-                              if (neu)
-                                Positioned(
-                                  right: -6,
-                                  top: -6,
-                                  child: ZielPunkt(
-                                    key: neuKey(ability.moveId),
-                                    groesse: 12,
-                                  ),
-                                ),
-                              if (!unlocked)
-                                const Positioned(
-                                  right: -2,
-                                  bottom: -2,
-                                  child: Icon(
-                                    Icons.lock,
-                                    size: 12,
-                                    color: Palette.muted,
-                                  ),
-                                ),
-                              if (imEinsatz)
-                                const Positioned(
-                                  right: -2,
-                                  bottom: -2,
-                                  child: Icon(
-                                    Icons.check_circle,
-                                    size: 12,
-                                    color: Palette.accent,
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      name,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 9,
-                        height: 1.15,
-                        color: unlocked ? Palette.text : Palette.muted,
-                      ),
-                    ),
-                  ],
+          child: InkWell(
+            onTap: onTap,
+            child: FaehigkeitFeld(
+              bild: _bild,
+              farbe: ultimate
+                  ? Palette.rahmenGoldHell
+                  : rahmen.withValues(alpha: unlocked ? 1 : 0.35),
+              zeichen: ultimate ? FeldZeichen.stern : FeldZeichen.stein,
+              innen: unlocked ? Palette.surface : Palette.surfaceSunken,
+              unten: Text(
+                name,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 9,
+                  height: 1.15,
+                  color: unlocked ? Palette.textOnDark : Palette.textOnDarkDim,
                 ),
               ),
+              ecken: <Widget>[
+                if (neu)
+                  Positioned(
+                    left: 2,
+                    top: 2,
+                    child: ZielPunkt(key: neuKey(ability.moveId), groesse: 12),
+                  ),
+                if (!unlocked)
+                  const Positioned(
+                    right: 3,
+                    bottom: 3,
+                    child: Icon(Icons.lock, size: 14, color: Palette.muted),
+                  ),
+                if (imEinsatz)
+                  const Positioned(
+                    right: 3,
+                    bottom: 3,
+                    child: Icon(
+                      Icons.check_circle,
+                      size: 14,
+                      color: Palette.accent,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),

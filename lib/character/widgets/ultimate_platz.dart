@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:progression/progression.dart';
 
@@ -8,6 +6,7 @@ import '../../ui/druck.dart';
 import '../../ui/halten_und_ziehen.dart';
 import '../../ui/level_abzeichen.dart';
 import '../../ui/palette.dart';
+import 'faehigkeit_feld.dart';
 import 'ability_slots_row.dart';
 
 /// Der **goldene Doppelrand** einer Ultimate (ADR-0073) — eine Stelle für
@@ -119,75 +118,52 @@ class UltimatePlatz extends StatelessWidget {
               excludeSemantics: true,
               child: Druck(
                 enabled: offen,
-                child: UltimateRand(
-                  hell: offen,
-                  child: Material(
-                    color: offen ? Palette.surface : Palette.surfaceSunken,
-                    borderRadius: BorderRadius.circular(7),
-                    child: InkWell(
-                      key: const Key('ultimate-platz'),
-                      onTap: offen ? onTap : null,
-                      borderRadius: BorderRadius.circular(7),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(2, 3, 2, 4),
-                        child: Column(
-                          children: <Widget>[
-                            Expanded(
-                              child: LayoutBuilder(
-                                builder: (context, platz) {
-                                  final seite = math
-                                      .min(platz.maxWidth, platz.maxHeight)
-                                      .floorToDouble();
-                                  return Center(
-                                    child: offen && belegt != null
-                                        ? MoveBild(
-                                            moveId: belegt,
-                                            side: seite,
-                                            fallback: const Icon(
-                                              Icons.auto_awesome,
-                                              color: Palette.gold,
-                                            ),
-                                          )
-                                        : SizedBox.square(
-                                            dimension: seite,
-                                            child: Icon(
-                                              offen
-                                                  ? Icons.add_circle_outline
-                                                  : Icons.lock_outline,
-                                              color: Palette.muted,
-                                            ),
-                                          ),
-                                  );
-                                },
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            if (offen)
-                              SizedBox(
-                                height: 22,
-                                child: Text(
-                                  belegt == null
-                                      ? ''
-                                      : pitNameOf(belegt) ?? belegt,
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 9,
-                                    height: 1.2,
-                                    color: Palette.text,
-                                  ),
-                                ),
-                              )
-                            else
-                              const LevelAbzeichen(
-                                level: AbilitySlots.ultimateLevel,
-                                size: 22,
-                              ),
-                          ],
-                        ),
-                      ),
+                // Im selben Holzrahmen wie jede Fähigkeit (29.11.2026):
+                // goldener Innenrahmen und ein Stern statt des Steins.
+                child: InkWell(
+                  key: const Key('ultimate-platz'),
+                  onTap: offen ? onTap : null,
+                  child: FaehigkeitFeld(
+                    farbe: zustand.randFarbe(
+                      offen ? Palette.rahmenGoldHell : Palette.rahmenGoldDunkel,
                     ),
+                    randBreite: zustand.randBreite(FaehigkeitFeld.innenRand),
+                    zeichen: offen ? FeldZeichen.stern : FeldZeichen.keins,
+                    innen: offen ? Palette.surface : Palette.surfaceSunken,
+                    bild: (seite) => offen && belegt != null
+                        ? MoveBild(
+                            moveId: belegt,
+                            side: seite,
+                            fallback: const Icon(
+                              Icons.auto_awesome,
+                              color: Palette.gold,
+                            ),
+                          )
+                        : SizedBox.square(
+                            dimension: seite,
+                            child: Icon(
+                              offen
+                                  ? Icons.add_circle_outline
+                                  : Icons.lock_outline,
+                              color: Palette.muted,
+                            ),
+                          ),
+                    unten: offen
+                        ? Text(
+                            belegt == null ? '' : pitNameOf(belegt) ?? belegt,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 9,
+                              height: 1.2,
+                              color: Palette.textOnDark,
+                            ),
+                          )
+                        : const LevelAbzeichen(
+                            level: AbilitySlots.ultimateLevel,
+                            size: 22,
+                          ),
                   ),
                 ),
               ),

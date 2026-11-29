@@ -59,6 +59,15 @@ Pixel, 96 Bildpunkte breit) war zu klotzig** — die feinen Teile der
 Vorlage sind kleiner gezeichnet. **Welche KI, ist offen**
 (`assets/UI/HERKUNFT.md`).
 
+**Zuletzt** (AktivesBrett, mit Skizze): **Jede Fähigkeit steht im
+Holzrahmen der App** (`FaehigkeitFeld`, `GehrungsMaler` mit 9 statt 12
+Punkten Holz): innen Pergament mit dem Bild, direkt am Innenrand ein
+Rahmen in der Farbe der Seltenheit, oben rechts daran ein kleiner
+Edelstein in derselben Farbe; die Ultimate trägt Gold und einen Stern.
+Der Name steht darunter auf dem Hintergrund, hell mit Schatten. Eine
+Stelle für Plätze, Ultimate und Raster; `UltimateRand` steht hier nicht
+mehr, nur noch im Blatt.
+
 ---
 
 ## 29.11.2026: der Entwicklermodus in den Einstellungen

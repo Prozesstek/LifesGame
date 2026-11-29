@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:abilities/abilities.dart';
 import 'package:flutter/material.dart';
 import 'package:progression/progression.dart';
@@ -7,6 +5,7 @@ import 'package:progression/progression.dart';
 import '../../action/pit_text.dart';
 import '../../combat/move_icon.dart';
 import '../../gear/widgets/rarity_badge.dart';
+import 'faehigkeit_feld.dart';
 import '../../mentor/scheinwerfer.dart';
 import '../../ui/druck.dart';
 import '../../ui/halten_und_ziehen.dart';
@@ -241,6 +240,12 @@ class _Slot extends StatelessWidget {
     return RarityBadge.rahmenOfStufe(ability.rarity.index);
   }
 
+  /// Ohne Seltenheit im Katalog — dann trägt der Platz keinen Stein.
+  bool get _seltenheitLos {
+    final id = move;
+    return id == null || AbilityCatalog.byMoveId(id) == null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final belegt = move;
@@ -259,74 +264,43 @@ class _Slot extends StatelessWidget {
         excludeSemantics: true,
         child: Druck(
           enabled: onTap != null,
-          child: Material(
-            color: Palette.surface,
-            borderRadius: BorderRadius.circular(10),
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(10),
-              // **So groß wie eine Kachel im Raster** (29.11.2026): gleiche
-              // Breite, gleiches Seitenverhältnis, das Bild füllt den Platz.
-              child: AspectRatio(
-                aspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(3, 4, 3, 6),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: dragState.randFarbe(_rahmen),
-                      width: dragState.randBreite(FaehigkeitRahmen.breite),
-                    ),
-                  ),
-                  child: Column(
-                    children: <Widget>[
-                      Expanded(
-                        child: LayoutBuilder(
-                          builder: (context, platz) {
-                            final seite = math
-                                .min(platz.maxWidth, platz.maxHeight)
-                                .floorToDouble();
-                            return Center(
-                              child: isOpen && belegt != null
-                                  ? MoveBild(
-                                      moveId: belegt,
-                                      side: seite,
-                                      fallback: zeichen,
-                                    )
-                                  : SizedBox.square(
-                                      dimension: seite,
-                                      child: Center(child: zeichen),
-                                    ),
-                            );
-                          },
+          child: InkWell(
+            onTap: onTap,
+            // **So groß wie eine Kachel im Raster**, im selben Holzrahmen
+            // (29.11.2026): Innenrahmen und Stein sagen die Seltenheit.
+            child: AspectRatio(
+              aspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
+              child: FaehigkeitFeld(
+                farbe: dragState.randFarbe(_rahmen),
+                randBreite: dragState.randBreite(FaehigkeitFeld.innenRand),
+                zeichen: belegt == null || _seltenheitLos
+                    ? FeldZeichen.keins
+                    : FeldZeichen.stein,
+                innen: isOpen ? Palette.surface : Palette.surfaceSunken,
+                bild: (seite) => isOpen && belegt != null
+                    ? MoveBild(moveId: belegt, side: seite, fallback: zeichen)
+                    : SizedBox.square(
+                        dimension: seite,
+                        child: Center(child: zeichen),
+                      ),
+                // Belegt: der Name. Gesperrt: das Level als Abzeichen.
+                // Leer: nichts, das Plus sagt es.
+                unten: !isOpen
+                    ? LevelAbzeichen(
+                        level: AbilitySlots.levelForSlot(slot) ?? 0,
+                        size: 22,
+                      )
+                    : Text(
+                        belegt == null ? '' : _caption,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 9,
+                          height: 1.2,
+                          color: Palette.textOnDark,
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      // Belegt: der Name. Gesperrt: das Level als Abzeichen.
-                      // Leer: nichts, das Plus sagt es.
-                      if (!isOpen)
-                        LevelAbzeichen(
-                          level: AbilitySlots.levelForSlot(slot) ?? 0,
-                          size: 22,
-                        )
-                      else
-                        SizedBox(
-                          height: 24,
-                          child: Text(
-                            belegt == null ? '' : _caption,
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 9,
-                              height: 1.2,
-                              color: Palette.text,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
               ),
             ),
           ),
