@@ -150,22 +150,22 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
                         attack: attack,
                         offen: offen,
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    UltimatePlatz(
-                      level: level.level,
-                      ultimate: chosen.ultimate,
-                      zieht: _gezogen != null,
-                      nimmtAn:
-                          zieheUltimate &&
-                          AbilitySlots.ultimateOpenAt(level.level),
-                      einladen: offeneUltimates.isNotEmpty,
-                      onAblegen: _legeUltimate,
-                      onTap: () => _tippeUltimatePlatz(
-                        context,
-                        ref,
-                        offen: offeneUltimates,
-                        attack: attack,
+                      // Die Ultimate rechts daneben, als vierte Kachel.
+                      ende: UltimatePlatz(
+                        level: level.level,
+                        ultimate: chosen.ultimate,
+                        zieht: _gezogen != null,
+                        nimmtAn:
+                            zieheUltimate &&
+                            AbilitySlots.ultimateOpenAt(level.level),
+                        einladen: offeneUltimates.isNotEmpty,
+                        onAblegen: _legeUltimate,
+                        onTap: () => _tippeUltimatePlatz(
+                          context,
+                          ref,
+                          offen: offeneUltimates,
+                          attack: attack,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 20),

@@ -60,8 +60,13 @@ class AbilitySlotsRow extends StatelessWidget {
     this.onAblegen = _legtNichts,
     this.einladen = false,
     this.licht,
+    this.ende,
     super.key,
   });
+
+  /// Was als vierte Kachel rechts in der Reihe steht — der Platz der
+  /// Ultimate, seit der Platz der Waffe fehlt.
+  final Widget? ende;
 
   /// Der Platz (ab 1), der im Licht des Mentors liegt, oder null
   /// (08.11.2026). **Nur dieser eine**, nicht die ganze Reihe — sonst
@@ -114,8 +119,11 @@ class AbilitySlotsRow extends StatelessWidget {
       children: <Widget>[
         Row(
           children: <Widget>[
-            for (var slot = 1; slot <= AbilitySlots.total; slot++) ...<Widget>[
-              if (slot > 1) const SizedBox(width: FaehigkeitRahmen.abstand),
+            // **Der Platz der Waffe steht nicht mehr hier** (29.11.2026,
+            // AktivesBrett): Ihr Zug kommt mit der Waffe, wählen lässt er
+            // sich nicht. Die Zählung bleibt, Platz 2 ist der erste.
+            for (var slot = 2; slot <= AbilitySlots.total; slot++) ...<Widget>[
+              if (slot > 2) const SizedBox(width: FaehigkeitRahmen.abstand),
               Expanded(
                 // Immer eingehüllt, nur an- und abgeschaltet: Sonst baute
                 // sich der Platz neu, sobald das Licht wechselt
@@ -156,6 +164,10 @@ class AbilitySlotsRow extends StatelessWidget {
                   ),
                 ),
               ),
+            ],
+            if (ende case final ende?) ...<Widget>[
+              const SizedBox(width: FaehigkeitRahmen.abstand),
+              Expanded(child: ende),
             ],
           ],
         ),

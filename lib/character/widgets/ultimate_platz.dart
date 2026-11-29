@@ -83,24 +83,11 @@ class UltimatePlatz extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // **So groß wie eine Kachel** (29.11.2026): eine Spalte breit, links
-    // unter dem Platz der Waffe.
-    return LayoutBuilder(
-      builder: (context, platz) {
-        const n = FaehigkeitRahmen.spalten;
-        final breite =
-            (platz.maxWidth - FaehigkeitRahmen.abstand * (n - 1)) / n;
-        return Align(
-          alignment: Alignment.centerLeft,
-          child: SizedBox(
-            width: breite,
-            child: AspectRatio(
-              aspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
-              child: _platz(context),
-            ),
-          ),
-        );
-      },
+    // **So groß wie eine Kachel** (29.11.2026): die vierte in der Reihe
+    // der Plätze, die Breite gibt die Reihe vor.
+    return AspectRatio(
+      aspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
+      child: _platz(context),
     );
   }
 

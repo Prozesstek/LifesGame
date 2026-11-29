@@ -38,6 +38,15 @@ dunklen Rand.
 
 In 390 × 844 im Test gerendert und angesehen. **Nicht am Handy.**
 
+**Danach** (AktivesBrett: „pack bitte die Fähigkeit der Waffe raus, die
+hat dort glaube ich nix zu suchen“): **Der Platz der Waffe steht nicht
+mehr bei den Fähigkeiten.** Oben stehen die drei wählbaren Plätze, rechts
+daneben als vierte Kachel die Ultimate (`AbilitySlotsRow.ende`). Der
+Grundangriff kommt weiter mit der Waffe in den Kampf, nur zu sehen ist er
+hier nicht mehr; die Zählung der Plätze bleibt (der erste ist Platz 2).
+Vier Tests zum Waffenplatz sind durch einen ersetzt, der prüft, dass er
+fehlt.
+
 ---
 
 ## 29.11.2026: der Entwicklermodus in den Einstellungen
