@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../audio/sound_effects.dart';
+import '../dev/dev_controller.dart';
+import '../dev/dev_screen.dart';
 import '../ui/holz.dart';
 import '../ui/palette.dart';
 import '../ui/schild_leiste.dart';
@@ -16,6 +18,7 @@ class EinstellungenScreen extends ConsumerWidget {
   static const Key lautstaerkeKey = ValueKey<String>('einstellung-laut');
   static const Key linksKey = ValueKey<String>('einstellung-links');
   static const Key rechtsKey = ValueKey<String>('einstellung-rechts');
+  static const Key entwicklerKey = ValueKey<String>('einstellung-entwickler');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -112,10 +115,48 @@ class EinstellungenScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
+                if (devModeAvailable) ...<Widget>[
+                  const SizedBox(height: 16),
+                  const _Entwicklermodus(),
+                ],
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Der Weg in den Entwicklermodus — **nur, wo es ihn gibt**
+/// (`devModeAvailable`): im Debug-Build und in der Entwicklerfassung
+/// (ADR-0038). Die Store-Fassung kennt ihn nicht.
+class _Entwicklermodus extends ConsumerWidget {
+  const _Entwicklermodus();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return HolzKarte(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const _Kopf(icon: Icons.science_outlined, text: 'Entwicklermodus'),
+          OutlinedButton.icon(
+            key: EinstellungenScreen.entwicklerKey,
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => const DevScreen())),
+            icon: const Icon(Icons.science_outlined, color: Palette.accent),
+            label: Text(
+              ref.watch(activeSlotProvider).label,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Palette.text),
+            ),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+            ),
+          ),
+        ],
       ),
     );
   }

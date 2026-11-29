@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lifes_game/action/ability_buttons.dart';
 import 'package:lifes_game/action/action_game.dart';
 import 'package:lifes_game/audio/sound_effects.dart';
+import 'package:lifes_game/dev/dev_controller.dart';
+import 'package:lifes_game/dev/dev_screen.dart';
 import 'package:lifes_game/einstellungen/einstellungen.dart';
 import 'package:lifes_game/einstellungen/einstellungen_screen.dart';
 import 'package:lifes_game/home/erster_start.dart';
@@ -139,4 +141,29 @@ void main() {
     const stats = ActionStats.frisch; // Energie 8, wie Level 1
     expect(stats.manaRegen, closeTo(1, 1e-9));
   });
+
+  testWidgets(
+    'im Debug-Build führen die Einstellungen in den Entwicklermodus',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            einstellungenSpeicherProvider.overrideWithValue(
+              EinstellungenImSpeicher(),
+            ),
+            soundPlayerProvider.overrideWithValue(_MerkSpieler()),
+          ],
+          child: const MaterialApp(home: EinstellungenScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(devModeAvailable, isTrue, reason: 'Tests laufen im Debug-Build');
+      await tester.ensureVisible(find.byKey(EinstellungenScreen.entwicklerKey));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(EinstellungenScreen.entwicklerKey));
+      await tester.pumpAndSettle();
+      expect(find.byType(DevScreen), findsOneWidget);
+    },
+  );
 }
