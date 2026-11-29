@@ -345,7 +345,9 @@ BILDER = {
     # grünem Atem — nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
     # 'ZweiterAtem': zweiter_atem,
     'Bestform': bestform,
-    'Rueckspulen': rueckspulen,
+    # Rückspulen trägt seit dem 29.11.2026 AktivesBretts Bogenpfeil —
+    # nicht mehr hier gezeichnet, sonst überschriebe ein Lauf ihn.
+    # 'Rueckspulen': rueckspulen,
 }
 
 if __name__ == '__main__':
