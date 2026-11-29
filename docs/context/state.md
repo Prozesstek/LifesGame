@@ -12,7 +12,28 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 22.11.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 29.11.2026 · AktivesBrett
+
+---
+
+## 29.11.2026: der Entwicklermodus in den Einstellungen
+
+AktivesBrett: den Dev-Modus „in die Einstellungen packen sodass man ihn zu
+jeder Zeit erreichen kann auch in der APK“. In einer Rückfrage gewählt:
+**nur in der Tester-APK**, nicht im Store.
+
+| Was | Wie |
+|---|---|
+| **Einstellungen** | eine dritte Karte „Entwicklermodus“ mit dem Knopf dorthin, darauf der geladene Stand — nur, wo `devModeAvailable` gilt |
+| **Tester-APK** | `flutter build apk --release --dart-define=ENTWICKLERFASSUNG=true --dart-define-from-file=feedback.json` (ADR-0038) |
+| **Store-Fassung** | unverändert ohne Entwicklermodus |
+
+**Achtung:** Die Entwicklerfassung hat einen **eigenen Speicher**
+(Präfix `lifes_game_entwickler.`). Über die normale APK installiert,
+sieht sie den echten Spielstand nicht — er ist nicht weg, die normale APK
+liest ihn wieder.
+
+App-Tests: `einstellungen_test.dart` 7 (vorher 6).
 
 ---
 
