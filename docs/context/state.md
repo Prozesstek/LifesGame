@@ -109,7 +109,23 @@ mit Klinge tritt (nachgebessert; nutzt die volle Breite von 64;
 `tool/faehigkeit_icons.py` zeichnet es nicht mehr), **Vulkanbruch** einen
 ausbrechenden Vulkan mit Lavaströmen (auf dunklem Grund gehen Rauch und
 Flanken fast unter). **Zeitdehnung heißt jetzt Zeitblase** (die Id
-`zeitdehnung` und das Bild bleiben). Beim Verpixeln zählt seitdem nur
+`zeitdehnung` und der Dateiname `Zeitdehnung.png` bleiben) und trägt eine
+Uhr in einer leuchtenden Blase mit Zahnrädern. **Zweiter Atem** trägt
+einen Krieger mit Schild, der grün ausatmet (das Gesicht geht bei 64
+fast verloren; `tool/faehigkeit_icons.py` zeichnet ihn nicht mehr).
+**Sternenfall** trägt einen Sternenregen mit Einschlag; die vier Sterne
+sind nach dem Verpixeln von Hand als Pixelsterne nachgezeichnet, sonst
+liefen ihre Zacken bei 64 zu Klecksen zusammen. **Fleischfressende
+Pflanze** trägt eine Pflanze mit aufgerissenem Maul, Zähnen und
+dornigen Ranken, **Rückspulen** einen blauen Bogenpfeil mit
+Doppelpfeilen und Funken (`tool/faehigkeit_icons.py` zeichnet ihn nicht
+mehr), **Wassergrube** einen Wasserstrudel mit dunklem Kern,
+**Steinhaut** einen Krieger in Steinrüstung mit Moos und glühenden Rissen
+(mit 48 statt 24 Farben verpixelt, sonst wurde er einheitlich braun; auf
+dunklem Grund eher schwach), **Bestform** ein Wappen mit Krone, Schild,
+Schwert und Flammenflügeln (`tool/faehigkeit_icons.py` zeichnet es nicht
+mehr; **dasselbe Bild steht als Platzhalter-Abbildung** auf der Seite „Ein
+Muskel passt sich an“ und zeigt dort jetzt das Wappen). Beim Verpixeln zählt seitdem nur
 Weiß als Hintergrund, das mit dem Bildrand zusammenhängt — sonst bekam
 der helle Nebel Löcher. Bei Vorlagen,
 die schon Pixel-Art sind, nimmt das Verpixeln je Block die **häufigste**
