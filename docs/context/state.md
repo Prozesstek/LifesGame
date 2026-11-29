@@ -16,6 +16,30 @@
 
 ---
 
+## 29.11.2026, danach: Fähigkeiten so groß wie unten, Rahmen in der Seltenheit
+
+AktivesBrett, mit Screenshot: „die Fähigkeiten oben genau so groß machst
+wie sie unten sind damit man die icons gut erkennt, auch die Ultimative
+Fähigkeit und mach bitte den Rahmen dicker, damit man gut erkennt welche
+Seltenheit eine Fähigkeit hat“.
+
+| Was | Wie |
+|---|---|
+| **Plätze oben** | so breit und hoch wie eine Kachel im Raster, das Bild füllt den Platz; Name in 9 Punkten darunter |
+| **Ultimate** | eine Kachel derselben Größe, links unter dem Platz der Waffe, mit dem goldenen Doppelrand |
+| **Rahmen** | 3 statt 1 Punkt, in der Rahmenfarbe der Seltenheit (`RarityBadge.rahmenOfStufe`) — im Raster und auf den Plätzen |
+| **Maße** | an einer Stelle (`FaehigkeitRahmen`: Seitenverhältnis, Spalten, Abstand, Breite) |
+
+**Ohne Rückfrage entschieden:** Eine angelegte Fähigkeit im Raster trägt
+jetzt auch den Rahmen ihrer Seltenheit statt des Akzents — dass sie
+angelegt ist, sagt der Haken unten rechts. Die Waffe hat im Katalog keine
+Seltenheit und trägt auf ihrem Platz den Akzent, ein leerer Platz einen
+dunklen Rand.
+
+In 390 × 844 im Test gerendert und angesehen. **Nicht am Handy.**
+
+---
+
 ## 29.11.2026: der Entwicklermodus in den Einstellungen
 
 AktivesBrett: den Dev-Modus „in die Einstellungen packen sodass man ihn zu

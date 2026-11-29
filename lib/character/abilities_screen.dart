@@ -58,7 +58,7 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
 
   /// Vier Bilder je Reihe. Bei 390 Pixeln Breite bleiben je rund 80 —
   /// genug für das 36er-Bild und zwei Zeilen Name darunter.
-  static const int _columns = 4;
+  static const int _columns = FaehigkeitRahmen.spalten;
 
   final ScrollController _scroll = ScrollController();
 
@@ -244,9 +244,9 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       crossAxisCount: _columns,
-      mainAxisSpacing: 8,
-      crossAxisSpacing: 8,
-      childAspectRatio: 0.78,
+      mainAxisSpacing: FaehigkeitRahmen.abstand,
+      crossAxisSpacing: FaehigkeitRahmen.abstand,
+      childAspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
       children: <Widget>[
         for (final ability in eigene)
           HaltenUndZiehen<String>(
@@ -707,7 +707,7 @@ class _Kachel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final farbe = RarityBadge.colorOfStufe(ability.rarity.index);
+    final rahmen = RarityBadge.rahmenOfStufe(ability.rarity.index);
     final name = pitNameOf(ability.moveId) ?? ability.moveId;
 
     return Opacity(
@@ -728,13 +728,13 @@ class _Kachel extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(3, 4, 3, 6),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  border: ohneRand && !imEinsatz
+                  // **Der Rahmen sagt die Seltenheit** (29.11.2026), auch
+                  // wenn sie angelegt ist — das sagt der Haken unten rechts.
+                  border: ohneRand
                       ? null
                       : Border.all(
-                          color: imEinsatz
-                              ? Palette.accent
-                              : farbe.withValues(alpha: unlocked ? 0.7 : 0.25),
-                          width: imEinsatz ? 2 : 1,
+                          color: rahmen.withValues(alpha: unlocked ? 1 : 0.35),
+                          width: FaehigkeitRahmen.breite,
                         ),
                 ),
                 child: Column(

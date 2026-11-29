@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:progression/progression.dart';
 
@@ -79,10 +81,30 @@ class UltimatePlatz extends StatelessWidget {
   /// Ob er aufleuchtet: offen, leer, und es gibt eine freigeschaltete.
   final bool einladen;
 
-  static const double _bildSeite = 40;
-
   @override
   Widget build(BuildContext context) {
+    // **So groß wie eine Kachel** (29.11.2026): eine Spalte breit, links
+    // unter dem Platz der Waffe.
+    return LayoutBuilder(
+      builder: (context, platz) {
+        const n = FaehigkeitRahmen.spalten;
+        final breite =
+            (platz.maxWidth - FaehigkeitRahmen.abstand * (n - 1)) / n;
+        return Align(
+          alignment: Alignment.centerLeft,
+          child: SizedBox(
+            width: breite,
+            child: AspectRatio(
+              aspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
+              child: _platz(context),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _platz(BuildContext context) {
     final offen = AbilitySlots.ultimateOpenAt(level);
     final belegt = ultimate;
     return DragTarget<String>(
@@ -120,60 +142,61 @@ class UltimatePlatz extends StatelessWidget {
                       onTap: offen ? onTap : null,
                       borderRadius: BorderRadius.circular(7),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
-                        ),
-                        child: Row(
+                        padding: const EdgeInsets.fromLTRB(2, 3, 2, 4),
+                        child: Column(
                           children: <Widget>[
-                            if (offen && belegt != null)
-                              MoveBild(
-                                moveId: belegt,
-                                side: _bildSeite,
-                                fallback: const Icon(
-                                  Icons.auto_awesome,
-                                  color: Palette.gold,
+                            Expanded(
+                              child: LayoutBuilder(
+                                builder: (context, platz) {
+                                  final seite = math
+                                      .min(platz.maxWidth, platz.maxHeight)
+                                      .floorToDouble();
+                                  return Center(
+                                    child: offen && belegt != null
+                                        ? MoveBild(
+                                            moveId: belegt,
+                                            side: seite,
+                                            fallback: const Icon(
+                                              Icons.auto_awesome,
+                                              color: Palette.gold,
+                                            ),
+                                          )
+                                        : SizedBox.square(
+                                            dimension: seite,
+                                            child: Icon(
+                                              offen
+                                                  ? Icons.add_circle_outline
+                                                  : Icons.lock_outline,
+                                              color: Palette.muted,
+                                            ),
+                                          ),
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            if (offen)
+                              SizedBox(
+                                height: 22,
+                                child: Text(
+                                  belegt == null
+                                      ? ''
+                                      : pitNameOf(belegt) ?? belegt,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 9,
+                                    height: 1.2,
+                                    color: Palette.text,
+                                  ),
                                 ),
                               )
                             else
-                              SizedBox.square(
-                                dimension: _bildSeite,
-                                child: Icon(
-                                  offen
-                                      ? Icons.add_circle_outline
-                                      : Icons.lock_outline,
-                                  color: Palette.muted,
-                                ),
+                              const LevelAbzeichen(
+                                level: AbilitySlots.ultimateLevel,
+                                size: 22,
                               ),
-                            const SizedBox(width: 10),
-                            const Icon(
-                              Icons.auto_awesome,
-                              size: 18,
-                              color: Palette.gold,
-                            ),
-                            const SizedBox(width: 6),
-                            Flexible(
-                              child: offen
-                                  ? Text(
-                                      belegt == null
-                                          ? ''
-                                          : pitNameOf(belegt) ?? belegt,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.bold,
-                                        color: Palette.text,
-                                      ),
-                                    )
-                                  : const Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: LevelAbzeichen(
-                                        level: AbilitySlots.ultimateLevel,
-                                        size: 24,
-                                      ),
-                                    ),
-                            ),
                           ],
                         ),
                       ),

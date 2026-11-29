@@ -1,15 +1,35 @@
+import 'dart:math' as math;
+
 import 'package:abilities/abilities.dart';
 import 'package:flutter/material.dart';
 import 'package:progression/progression.dart';
 
 import '../../action/pit_text.dart';
 import '../../combat/move_icon.dart';
+import '../../gear/widgets/rarity_badge.dart';
 import '../../mentor/scheinwerfer.dart';
 import '../../ui/druck.dart';
 import '../../ui/halten_und_ziehen.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
 import '../../ui/level_abzeichen.dart';
+
+/// **Wie groß eine Fähigkeit steht und wie dick ihr Rahmen ist** — eine
+/// Stelle für die Plätze oben, den Platz der Ultimate und das Raster
+/// darunter (29.11.2026), damit die Bilder überall gleich groß sind.
+abstract final class FaehigkeitRahmen {
+  /// Breite durch Höhe einer Kachel.
+  static const double seitenverhaeltnis = 0.78;
+
+  /// Wie viele nebeneinander stehen — oben die vier Plätze, unten das Raster.
+  static const int spalten = 4;
+
+  /// Der Abstand zwischen zwei Kacheln.
+  static const double abstand = 8;
+
+  /// Der Rahmen in der Farbe der Seltenheit, dick genug, um sie zu lesen.
+  static const double breite = 3;
+}
 
 /// Die vier Fähigkeitsslots nebeneinander.
 ///
@@ -95,7 +115,7 @@ class AbilitySlotsRow extends StatelessWidget {
         Row(
           children: <Widget>[
             for (var slot = 1; slot <= AbilitySlots.total; slot++) ...<Widget>[
-              if (slot > 1) const SizedBox(width: 8),
+              if (slot > 1) const SizedBox(width: FaehigkeitRahmen.abstand),
               Expanded(
                 // Immer eingehüllt, nur an- und abgeschaltet: Sonst baute
                 // sich der Platz neu, sobald das Licht wechselt
@@ -199,8 +219,15 @@ class _Slot extends StatelessWidget {
   final String? move;
   final VoidCallback? onTap;
 
-  /// Kantenlänge des Bildes auf einem Platz.
-  static const double _bildSeite = 32;
+  /// Der Rahmen in der Farbe der Seltenheit; die Waffe hat keine im
+  /// Katalog und trägt den Akzent, ein leerer Platz bleibt dunkel.
+  Color get _rahmen {
+    final id = move;
+    if (id == null) return Palette.background;
+    final ability = AbilityCatalog.byMoveId(id);
+    if (ability == null) return Palette.accent;
+    return RarityBadge.rahmenOfStufe(ability.rarity.index);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -226,56 +253,67 @@ class _Slot extends StatelessWidget {
             child: InkWell(
               onTap: onTap,
               borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 4,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: dragState.randFarbe(
-                      move == null ? Palette.background : Palette.accent,
+              // **So groß wie eine Kachel im Raster** (29.11.2026): gleiche
+              // Breite, gleiches Seitenverhältnis, das Bild füllt den Platz.
+              child: AspectRatio(
+                aspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(3, 4, 3, 6),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: dragState.randFarbe(_rahmen),
+                      width: dragState.randBreite(FaehigkeitRahmen.breite),
                     ),
-                    width: dragState.randBreite(1),
                   ),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    if (isOpen && belegt != null)
-                      MoveBild(
-                        moveId: belegt,
-                        side: _bildSeite,
-                        fallback: zeichen,
-                      )
-                    else
-                      SizedBox.square(
-                        dimension: _bildSeite,
-                        child: Center(child: zeichen),
-                      ),
-                    const SizedBox(height: 6),
-                    // Belegt: der Name. Gesperrt: das Level als Abzeichen.
-                    // Leer: nichts, das Plus sagt es.
-                    if (!isOpen)
-                      LevelAbzeichen(
-                        level: AbilitySlots.levelForSlot(slot) ?? 0,
-                        size: 24,
-                      )
-                    else if (belegt != null)
-                      Text(
-                        _caption,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: Palette.text,
+                  child: Column(
+                    children: <Widget>[
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, platz) {
+                            final seite = math
+                                .min(platz.maxWidth, platz.maxHeight)
+                                .floorToDouble();
+                            return Center(
+                              child: isOpen && belegt != null
+                                  ? MoveBild(
+                                      moveId: belegt,
+                                      side: seite,
+                                      fallback: zeichen,
+                                    )
+                                  : SizedBox.square(
+                                      dimension: seite,
+                                      child: Center(child: zeichen),
+                                    ),
+                            );
+                          },
                         ),
-                      )
-                    else
-                      const SizedBox(height: 24),
-                  ],
+                      ),
+                      const SizedBox(height: 2),
+                      // Belegt: der Name. Gesperrt: das Level als Abzeichen.
+                      // Leer: nichts, das Plus sagt es.
+                      if (!isOpen)
+                        LevelAbzeichen(
+                          level: AbilitySlots.levelForSlot(slot) ?? 0,
+                          size: 22,
+                        )
+                      else
+                        SizedBox(
+                          height: 24,
+                          child: Text(
+                            belegt == null ? '' : _caption,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 9,
+                              height: 1.2,
+                              color: Palette.text,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
