@@ -74,6 +74,13 @@ dem Ordner des Ladenbilds; `FigurPose`). Kopf und Beine stammen aus
 | **Hände** | je Pose ein Bild, das **über** Waffe und Rüstung liegt (`Charakter_<Pose>_Hand.png`) — die Finger umschließen den Griff, die Hand vor der Brust liegt auf der Rüstung |
 | **Alte Wege** | `figur_ausruestung.py`, `item_icons.py` und `blutsichel.px.js` schreiben keine Waffen auf der Figur mehr |
 
+**Hinter der Ausrüstung liegt eine Schmiede bei Nacht** — Esse,
+Amboss, Waffenständer, Kronleuchter (AktivesBretts KI-Bild auf einem
+Raster von 4 Pixeln, 189 × 336, hart vergrößert,
+`assets/UI/Ausruestung_Hintergrund.png`). Eine Stelle für solche Bilder:
+`PixelHintergrund` (`lib/ui/pixel_hintergrund.dart`), auch für die
+Ruinen der Fähigkeiten.
+
 **Offen:** Die Waffen sind Platzhalter aus den Ladenbildern; der
 Streitkolben wirkt klobig. Die Rüstungen sind für die alte Haltung
 gemacht — der gestreckte Arm steht ohne Ärmel heraus. **Nicht am Handy,

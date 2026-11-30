@@ -14,6 +14,7 @@ import '../character/widgets/set_card.dart';
 import '../ui/druck.dart';
 import '../ui/halten_und_ziehen.dart';
 import '../ui/palette.dart';
+import '../ui/pixel_hintergrund.dart';
 import '../ui/pixel_art.dart';
 import 'gear_controller.dart';
 import 'gear_grouping.dart';
@@ -211,140 +212,146 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
     // Was inzwischen verkauft, gesperrt oder angelegt ist, fällt heraus.
     final auswahl = VerkaufAuswahl.bereinigt(loadout, _auswahl);
 
-    return Scaffold(
-      appBar: SchildLeiste(
-        leading: const ZurueckPfeil(schritt: Schritt.geschenk),
-        titel: 'Ausrüstung',
-        actions: const <Widget>[SammlungKnopf(art: SammelArt.ausruestung)],
-      ),
-      body: MentorFlaeche(
-        ort: MentorOrt.ausruestung,
-        child: SafeArea(
-          child: Align(
-            // **Oben, nicht in der Mitte**: Ein kurzer Inhalt — wenige
-            // eigene Fähigkeiten, ein leerer Rucksack — rutschte sonst in
-            // die Mitte des Bildschirms (beim Ansehen gefunden, 20.10.).
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: EquipmentScreen._maxWidth,
-              ),
-              // **Kein ListView.** Eine ListView baut nur, was in der Nähe
-              // des Sichtbaren liegt. Wer ein Stück von unten zieht und die
-              // Fläche nach oben rollt, bekäme seine Kachel dabei verworfen,
-              // und mit ihr das Ende des Ziehens. 48 Kacheln sind wenig genug,
-              // um sie alle gebaut zu halten.
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    _Anziehpuppe(
-                      links: _linkeSeite,
-                      rechts: _rechteSeite,
-                      figur: CharacterFigure(
-                        worn: <String>[
-                          for (final slot in GearSlot.values)
-                            ?loadout.equippedCopyIn(slot)?.itemId,
-                        ],
-                      ),
-                      platz: (slot) => _Ablage(
-                        slot: slot,
-                        gezogen: _gezogen,
-                        onAblegen: _lege,
-                        // Im Rundgang zeigt der Mentor auf das erste
-                        // angelegte Stück: das zum Sperren (07.11.2026).
-                        child: (dragState) => Zeigefinger(
-                          schritt: Schritt.sperren,
-                          aktiv: slot == _erstesAngelegtes(loadout),
-                          radius: 10,
-                          eng: true,
-                          child: EquipmentSlotTile(
-                            slot: slot,
-                            equipped: loadout.equippedCopyIn(slot),
-                            hasAny: loadout.copiesIn(slot).isNotEmpty,
-                            dragState: dragState,
-                            onTap: () => _tippePlatz(slot, loadout),
+    // **Die Schmiede dahinter** (AktivesBrett, 30.11.2026): Das Bild liegt
+    // unter der durchsichtigen Seite, auch hinter dem Schild.
+    return PixelHintergrund(
+      bild: PixelHintergrund.schmiede,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: SchildLeiste(
+          leading: const ZurueckPfeil(schritt: Schritt.geschenk),
+          titel: 'Ausrüstung',
+          actions: const <Widget>[SammlungKnopf(art: SammelArt.ausruestung)],
+        ),
+        body: MentorFlaeche(
+          ort: MentorOrt.ausruestung,
+          child: SafeArea(
+            child: Align(
+              // **Oben, nicht in der Mitte**: Ein kurzer Inhalt — wenige
+              // eigene Fähigkeiten, ein leerer Rucksack — rutschte sonst in
+              // die Mitte des Bildschirms (beim Ansehen gefunden, 20.10.).
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: EquipmentScreen._maxWidth,
+                ),
+                // **Kein ListView.** Eine ListView baut nur, was in der Nähe
+                // des Sichtbaren liegt. Wer ein Stück von unten zieht und die
+                // Fläche nach oben rollt, bekäme seine Kachel dabei verworfen,
+                // und mit ihr das Ende des Ziehens. 48 Kacheln sind wenig genug,
+                // um sie alle gebaut zu halten.
+                child: SingleChildScrollView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      _Anziehpuppe(
+                        links: _linkeSeite,
+                        rechts: _rechteSeite,
+                        figur: CharacterFigure(
+                          worn: <String>[
+                            for (final slot in GearSlot.values)
+                              ?loadout.equippedCopyIn(slot)?.itemId,
+                          ],
+                        ),
+                        platz: (slot) => _Ablage(
+                          slot: slot,
+                          gezogen: _gezogen,
+                          onAblegen: _lege,
+                          // Im Rundgang zeigt der Mentor auf das erste
+                          // angelegte Stück: das zum Sperren (07.11.2026).
+                          child: (dragState) => Zeigefinger(
+                            schritt: Schritt.sperren,
+                            aktiv: slot == _erstesAngelegtes(loadout),
+                            radius: 10,
+                            eng: true,
+                            child: EquipmentSlotTile(
+                              slot: slot,
+                              equipped: loadout.equippedCopyIn(slot),
+                              hasAny: loadout.copiesIn(slot).isNotEmpty,
+                              dragState: dragState,
+                              onTap: () => _tippePlatz(slot, loadout),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    // **Nur sichtbar, wenn etwas anliegt.** Eine Karte, die
-                    // „keine Sets" sagt, ist eine Zeile über nichts.
-                    if (loadout.wearsAnySetPiece) ...<Widget>[
-                      const SizedBox(height: 16),
-                      SetCard(loadout: loadout),
-                    ],
-                    // **Aufräumen je Seltenheit** (Issue #137): ein Knopf für
-                    // jede, in der etwas Schlechteres liegt. Gesperrtes bleibt.
-                    // Nur sichtbar, wenn es etwas zu räumen gibt.
-                    if (loadout.junk.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 16),
-                      _Aufraeumen(loadout: loadout),
-                    ],
-                    // **Mit Häkchen verkaufen** (ADR-0083): wie Aufräumen,
-                    // aber man wählt selbst, was geht.
-                    if (rucksack.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 12),
-                      VerkaufLeiste(
-                        waehlen: _waehlen,
-                        anzahl: auswahl.length,
-                        gold: VerkaufAuswahl.erloes(loadout, auswahl),
-                        onUmschalten: _umschalten,
-                        onVerkaufen: _verkaufeAuswahl,
-                        aufDunkel: true,
-                      ),
-                    ],
-                    const SizedBox(height: 20),
-                    // Wie viel im Rucksack liegt, und wie geordnet wird —
-                    // ohne Worte.
-                    Row(
-                      children: <Widget>[
-                        const Icon(
-                          Icons.backpack_outlined,
-                          size: 20,
-                          color: Palette.textOnDark,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '${rucksack.length}',
-                          semanticsLabel:
-                              '${rucksack.length} Stück im Rucksack',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: Palette.textOnDark,
-                          ),
-                        ),
-                        const Spacer(),
-                        _Gruppenwahl(
-                          aktiv: _gruppierung,
-                          onWaehle: (g) => setState(() => _gruppierung = g),
+                      // **Nur sichtbar, wenn etwas anliegt.** Eine Karte, die
+                      // „keine Sets" sagt, ist eine Zeile über nichts.
+                      if (loadout.wearsAnySetPiece) ...<Widget>[
+                        const SizedBox(height: 16),
+                        SetCard(loadout: loadout),
+                      ],
+                      // **Aufräumen je Seltenheit** (Issue #137): ein Knopf für
+                      // jede, in der etwas Schlechteres liegt. Gesperrtes bleibt.
+                      // Nur sichtbar, wenn es etwas zu räumen gibt.
+                      if (loadout.junk.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 16),
+                        _Aufraeumen(loadout: loadout),
+                      ],
+                      // **Mit Häkchen verkaufen** (ADR-0083): wie Aufräumen,
+                      // aber man wählt selbst, was geht.
+                      if (rucksack.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 12),
+                        VerkaufLeiste(
+                          waehlen: _waehlen,
+                          anzahl: auswahl.length,
+                          gold: VerkaufAuswahl.erloes(loadout, auswahl),
+                          onUmschalten: _umschalten,
+                          onVerkaufen: _verkaufeAuswahl,
+                          aufDunkel: true,
                         ),
                       ],
-                    ),
-                    const SizedBox(height: 12),
-                    for (final gruppe in groupGear(_gruppierung))
-                      ..._gruppe(
-                        gruppe,
-                        loadout: loadout,
-                        rucksack: rucksack,
-                        auswahl: auswahl,
+                      const SizedBox(height: 20),
+                      // Wie viel im Rucksack liegt, und wie geordnet wird —
+                      // ohne Worte.
+                      Row(
+                        children: <Widget>[
+                          const Icon(
+                            Icons.backpack_outlined,
+                            size: 20,
+                            color: Palette.textOnDark,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            '${rucksack.length}',
+                            semanticsLabel:
+                                '${rucksack.length} Stück im Rucksack',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: Palette.textOnDark,
+                            ),
+                          ),
+                          const Spacer(),
+                          _Gruppenwahl(
+                            aktiv: _gruppierung,
+                            onWaehle: (g) => setState(() => _gruppierung = g),
+                          ),
+                        ],
                       ),
-                    const SizedBox(height: 4),
-                    FilledButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const ShopScreen(),
+                      const SizedBox(height: 12),
+                      for (final gruppe in groupGear(_gruppierung))
+                        ..._gruppe(
+                          gruppe,
+                          loadout: loadout,
+                          rucksack: rucksack,
+                          auswahl: auswahl,
+                        ),
+                      const SizedBox(height: 4),
+                      FilledButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const ShopScreen(),
+                          ),
+                        ),
+                        child: const Icon(
+                          Icons.storefront_outlined,
+                          semanticLabel: 'Zum Laden',
                         ),
                       ),
-                      child: const Icon(
-                        Icons.storefront_outlined,
-                        semanticLabel: 'Zum Laden',
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
