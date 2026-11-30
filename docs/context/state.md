@@ -81,6 +81,17 @@ Raster von 4 Pixeln, 189 × 336, hart vergrößert,
 `PixelHintergrund` (`lib/ui/pixel_hintergrund.dart`), auch für die
 Ruinen der Fähigkeiten.
 
+**Die Schmiede ist schon wieder weg** (AktivesBrett, am selben Abend):
+Hinter der Ausrüstung liegt jetzt ein **Saal bei Nacht** — Bogenfenster
+mit Burg und Mond, Banner, Fackeln, Kristallkugel, in der Mitte ein
+Podest mit leuchtenden Runen (KI-Bild, 248 × 396, dieselbe Datei).
+**Die Figur steht auf dem Podest**: Das Bild richtet sich nach ihren
+Füßen und wird dafür so weit vergrößert, dass es trotzdem den Bildschirm
+füllt (`PodestHintergrund`, `lib/gear/widgets/podest_hintergrund.dart`).
+Gemessen wird nach dem Bild, so, als wäre nicht gerollt — rollt man den
+Rucksack hoch, geht die Figur vom Podest. In 390 × 844 und 360 × 640
+gerendert. App 1223. **Nicht am Handy.**
+
 **Offen:** Die Waffen sind Platzhalter aus den Ladenbildern; der
 Streitkolben wirkt klobig. Die Rüstungen sind für die alte Haltung
 gemacht — der gestreckte Arm steht ohne Ärmel heraus. **Nicht am Handy,

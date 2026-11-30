@@ -14,7 +14,6 @@ import '../character/widgets/set_card.dart';
 import '../ui/druck.dart';
 import '../ui/halten_und_ziehen.dart';
 import '../ui/palette.dart';
-import '../ui/pixel_hintergrund.dart';
 import '../ui/pixel_art.dart';
 import 'gear_controller.dart';
 import 'gear_grouping.dart';
@@ -24,6 +23,7 @@ import 'shop_screen.dart';
 import 'verkauf_auswahl.dart';
 import 'widgets/character_figure.dart';
 import 'widgets/gear_sheet.dart';
+import 'widgets/podest_hintergrund.dart';
 import 'widgets/rarity_badge.dart';
 import 'widgets/verkauf_leiste.dart';
 import '../ui/gold_icon.dart';
@@ -97,6 +97,7 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   static const int _columns = FaehigkeitRahmen.spalten;
 
   final ScrollController _scroll = ScrollController();
+  final GlobalKey _figurKey = GlobalKey();
 
   /// Was gerade gezogen wird, oder null. Die Plätze lesen es, um zu
   /// zeigen, wohin das Stück gehört.
@@ -212,10 +213,12 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
     // Was inzwischen verkauft, gesperrt oder angelegt ist, fällt heraus.
     final auswahl = VerkaufAuswahl.bereinigt(loadout, _auswahl);
 
-    // **Die Schmiede dahinter** (AktivesBrett, 30.11.2026): Das Bild liegt
-    // unter der durchsichtigen Seite, auch hinter dem Schild.
-    return PixelHintergrund(
-      bild: PixelHintergrund.schmiede,
+    // **Der Saal dahinter, die Figur auf dem Podest** (AktivesBrett,
+    // 30.11.2026): Das Bild liegt unter der durchsichtigen Seite, auch
+    // hinter dem Schild, und richtet sich nach den Füßen der Figur.
+    return PodestHintergrund(
+      figurKey: _figurKey,
+      scroll: _scroll,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: SchildLeiste(
@@ -250,6 +253,7 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
                         links: _linkeSeite,
                         rechts: _rechteSeite,
                         figur: CharacterFigure(
+                          key: _figurKey,
                           worn: <String>[
                             for (final slot in GearSlot.values)
                               ?loadout.equippedCopyIn(slot)?.itemId,
