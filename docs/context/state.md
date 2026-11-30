@@ -104,7 +104,9 @@ Lederwicklung, Eisenspitze), verpixelt **ohne eigenen Umriss** —
 AktivesBrett: „mach so wie das bild ist“.
 **Der Wanderstab** trägt einen knorrigen Ast, dessen Krone einen blauen
 Kristall hält, mit Wicklung und Eisenring (ebenso ohne Umriss, auf der
-Figur neu erzeugt).
+Figur neu erzeugt). **Der Kriegsstab** trägt einen dunklen Stab mit
+Stachelkrone um rote Steine, Spitze, roter Wicklung mit Bändern und
+eisernem Fuß.
 
 **Hinter der Ausrüstung liegt eine Schmiede bei Nacht** — Esse,
 Amboss, Waffenständer, Kronleuchter (AktivesBretts KI-Bild auf einem
