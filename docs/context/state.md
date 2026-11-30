@@ -12,7 +12,24 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 29.11.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 30.11.2026 · AktivesBrett
+
+---
+
+## 30.11.2026: Blutsichel und Vampirhelm aus KI-Vorlagen
+
+AktivesBrett, mit zwei Bildern: die **Blutsichel** (rote Klinge mit
+Blutspritzern, schwarzer Schaft mit roten Steinen, Fledermausflügel) und
+ein Helm, den er **Vampirhelm** nennt — **die Fledermaushaube heißt jetzt
+so** (Id `gear-fledermaushaube` und Dateiname bleiben). Beide auf 64 × 64
+verpixelt (häufigste Farbe je Block).
+
+**Nur die Ladenbilder sind neu.** Auf der Figur tragen beide weiter die
+gezeichneten Fassungen aus `tool/pixel/` (`Charakter_Blutsichel.png`,
+`Charakter_Fledermaushaube.png`); in `blutsichel.px.js` und
+`fledermaushaube.px.js` steht, dass sie die Ladenbilder nicht mehr
+schreiben dürfen. Auf dunklem Grund ist der schwarze Schaft der Sichel
+kaum zu sehen. **Woher die Vorlagen stammen, ist offen.**
 
 ---
 

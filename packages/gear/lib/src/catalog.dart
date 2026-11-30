@@ -689,7 +689,7 @@ abstract final class GearCatalog {
     GearItem(
       id: 'gear-fledermaushaube',
       setId: 'set-vampir',
-      name: 'Fledermaushaube',
+      name: 'Vampirhelm',
       slot: GearSlot.helm,
       rarity: GearRarity.epic,
       power: 'kraft-lebensraub-haube',
