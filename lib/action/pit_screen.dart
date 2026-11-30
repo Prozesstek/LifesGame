@@ -102,7 +102,7 @@ class _PitScreenState extends ConsumerState<PitScreen> {
     final loadout = ref.read(loadoutProvider);
     final veraenderungen = pitModifiersFor(
       ref.read(activeSetsProvider),
-      <GearItem>[for (final slot in GearSlot.values) ?loadout.equippedIn(slot)],
+      <GearItem>[for (final c in loadout.getragene) ?c.item],
     );
     final waffe = plaetze.firstWhere(
       (id) => PitWeapons.byMoveId(id) != null,
@@ -329,7 +329,7 @@ class _PitScreenState extends ConsumerState<PitScreen> {
     final slot = beute.item?.slot;
     final getragen = slot == null
         ? null
-        : ref.read(loadoutProvider).equippedCopyIn(slot);
+        : ref.read(loadoutProvider).vergleichsStueck(slot);
     final selten = (beute.item?.rarity.index ?? 0) >= GearRarity.rare.index;
     final anlegen = await showLoot(
       context,

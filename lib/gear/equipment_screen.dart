@@ -23,6 +23,7 @@ import 'shop_screen.dart';
 import 'verkauf_auswahl.dart';
 import 'widgets/character_figure.dart';
 import 'widgets/gear_sheet.dart';
+import 'widgets/getragene_werte.dart';
 import 'widgets/podest_hintergrund.dart';
 import 'widgets/rarity_badge.dart';
 import 'widgets/verkauf_leiste.dart';
@@ -65,12 +66,18 @@ class EquipmentScreen extends ConsumerStatefulWidget {
 class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   /// Der erste Platz, auf dem etwas liegt — dorthin zeigt der Mentor beim
   /// Sperren.
-  static GearSlot? _erstesAngelegtes(Loadout loadout) {
+  static _Platz? _erstesAngelegtes(Loadout loadout) {
     for (final slot in GearSlot.values) {
-      if (loadout.equippedCopyIn(slot) != null) return slot;
+      if (loadout.equippedCopyIn(slot) != null) {
+        return (slot: slot, zweiter: false);
+      }
     }
     return null;
   }
+
+  /// Was auf einem Platz an der Figur liegt.
+  static GearCopy? _getragen(Loadout loadout, _Platz platz) =>
+      platz.zweiter ? loadout.zweiterRing : loadout.equippedCopyIn(platz.slot);
 
   /// Die Ordnung des Rasters. Sie gehört zur Ansicht, nicht zum
   /// Spielstand: Wer den Bildschirm wieder öffnet, sieht wieder A bis Z.
@@ -79,17 +86,19 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   /// Welche Plätze links und rechts der Figur stehen, von oben nach
   /// unten. Links, was sie am Leib trägt, rechts, was sie hält und
   /// umhängt. Die Hose (30.11.2026) steht links zwischen Rüstung und
-  /// Schuhen; links sind es damit vier.
-  static const List<GearSlot> _linkeSeite = <GearSlot>[
-    GearSlot.helm,
-    GearSlot.ruestung,
-    GearSlot.hose,
-    GearSlot.schuhe,
+  /// Schuhen; links sind es damit vier. **Rechts zwei Ringe**
+  /// (AktivesBrett, 30.11.2026), damit sind es auch dort vier.
+  static const List<_Platz> _linkeSeite = <_Platz>[
+    (slot: GearSlot.helm, zweiter: false),
+    (slot: GearSlot.ruestung, zweiter: false),
+    (slot: GearSlot.hose, zweiter: false),
+    (slot: GearSlot.schuhe, zweiter: false),
   ];
-  static const List<GearSlot> _rechteSeite = <GearSlot>[
-    GearSlot.waffe,
-    GearSlot.ring,
-    GearSlot.talisman,
+  static const List<_Platz> _rechteSeite = <_Platz>[
+    (slot: GearSlot.waffe, zweiter: false),
+    (slot: GearSlot.ring, zweiter: false),
+    (slot: GearSlot.ring, zweiter: true),
+    (slot: GearSlot.talisman, zweiter: false),
   ];
 
   /// Drei Spalten wie bei den Fähigkeiten (AktivesBrett, 30.11.2026) —
@@ -152,26 +161,31 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
 
   /// Legt genau das gezogene Exemplar an — seit jedes eine eigene
   /// Kachel hat, ist klar, welches gemeint ist.
-  void _lege(GearCopy copy) {
+  void _lege(GearCopy copy, _Platz platz) {
     _beendeZiehen();
     final item = copy.item;
     if (item == null) return;
-    ref.read(loadoutProvider.notifier).equip(copy.uid);
+    final notifier = ref.read(loadoutProvider.notifier);
+    if (item.slot == GearSlot.ring) {
+      notifier.equipRing(copy.uid, zweiter: platz.zweiter);
+    } else {
+      notifier.equip(copy.uid);
+    }
     HapticFeedback.selectionClick();
     _sage('${item.name} angelegt.');
   }
 
   /// Ein belegter Platz zeigt das Blatt seines Stücks. Ein leerer sagt,
   /// wie er sich füllt, statt ein Auswahlblatt zu öffnen.
-  void _tippePlatz(GearSlot slot, Loadout loadout) {
-    final getragen = loadout.equippedCopyIn(slot);
+  void _tippePlatz(_Platz platz, Loadout loadout) {
+    final getragen = _getragen(loadout, platz);
     final item = getragen?.item;
     if (item != null) {
       showGearSheet(context, item, exemplar: getragen);
       return;
     }
     _sage(
-      loadout.copiesIn(slot).isEmpty
+      loadout.copiesIn(platz.slot).isEmpty
           ? 'Für diesen Platz hast du noch nichts. Stücke kommen aus dem '
                 'Laden und als Beute des Bosses.'
           : 'Halte unten ein Stück gedrückt und zieh es hierher.',
@@ -259,27 +273,34 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
                               ?loadout.equippedCopyIn(slot)?.itemId,
                           ],
                         ),
-                        platz: (slot) => _Ablage(
-                          slot: slot,
+                        platz: (platz) => _Ablage(
+                          slot: platz.slot,
                           gezogen: _gezogen,
-                          onAblegen: _lege,
+                          onAblegen: (copy) => _lege(copy, platz),
                           // Im Rundgang zeigt der Mentor auf das erste
                           // angelegte Stück: das zum Sperren (07.11.2026).
                           child: (dragState) => Zeigefinger(
                             schritt: Schritt.sperren,
-                            aktiv: slot == _erstesAngelegtes(loadout),
+                            aktiv: platz == _erstesAngelegtes(loadout),
                             radius: 10,
                             eng: true,
                             child: EquipmentSlotTile(
-                              slot: slot,
-                              equipped: loadout.equippedCopyIn(slot),
-                              hasAny: loadout.copiesIn(slot).isNotEmpty,
+                              slot: platz.slot,
+                              name: platz.zweiter
+                                  ? '${platz.slot.label} 2'
+                                  : null,
+                              equipped: _getragen(loadout, platz),
+                              hasAny: loadout.copiesIn(platz.slot).isNotEmpty,
                               dragState: dragState,
-                              onTap: () => _tippePlatz(slot, loadout),
+                              onTap: () => _tippePlatz(platz, loadout),
                             ),
                           ),
                         ),
                       ),
+                      // **Was alles Angelegte bringt** (AktivesBrett,
+                      // 30.11.2026): direkt unter der Figur, darunter das Set.
+                      const SizedBox(height: 16),
+                      GetrageneWerte(bonus: loadout.bonus),
                       // **Nur sichtbar, wenn etwas anliegt.** Eine Karte, die
                       // „keine Sets" sagt, ist eine Zeile über nichts.
                       if (loadout.wearsAnySetPiece) ...<Widget>[
@@ -476,6 +497,10 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   }
 }
 
+/// Ein Platz an der Figur: ein Platz des Katalogs, beim Ring auch der
+/// zweite (AktivesBrett, 30.11.2026).
+typedef _Platz = ({GearSlot slot, bool zweiter});
+
 /// Die Figur in der Mitte, Plätze links und rechts (Frederik, 28.09.;
 /// links vier seit der Hose, 30.11.2026) — wie in einem Rollenspiel,
 /// statt eines Rasters darüber.
@@ -490,10 +515,10 @@ class _Anziehpuppe extends StatelessWidget {
     required this.platz,
   });
 
-  final List<GearSlot> links;
-  final List<GearSlot> rechts;
+  final List<_Platz> links;
+  final List<_Platz> rechts;
   final Widget figur;
-  final Widget Function(GearSlot slot) platz;
+  final Widget Function(_Platz platz) platz;
 
   static const double platzHoehe = 112;
   static const double abstand = 8;
@@ -502,13 +527,13 @@ class _Anziehpuppe extends StatelessWidget {
   static double hoehe(int plaetze) =>
       plaetze * platzHoehe + (plaetze - 1) * abstand;
 
-  Widget _seite(List<GearSlot> slots) {
+  Widget _seite(List<_Platz> plaetze) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        for (final (i, slot) in slots.indexed) ...<Widget>[
+        for (final (i, p) in plaetze.indexed) ...<Widget>[
           if (i > 0) const SizedBox(height: abstand),
-          SizedBox(height: platzHoehe, child: platz(slot)),
+          SizedBox(height: platzHoehe, child: platz(p)),
         ],
       ],
     );

@@ -373,7 +373,7 @@ void main() {
       }
     });
 
-    testWidgets('die Ausrüstung zeigt alle sechs Plätze', (tester) async {
+    testWidgets('die Ausrüstung zeigt alle Plätze', (tester) async {
       // Die Plätze standen bis ADR-0057 im Charakter.
       useTallView(tester);
       await tester.pumpWidget(
@@ -391,9 +391,11 @@ void main() {
       // Ohne einen einzigen Kauf sagt jede Kachel, *warum* sie leer ist.
       // „leer" heißt gekauft, aber nicht angelegt -- das ist ein anderer
       // Zustand und steht seit dem Umbau aufs Raster auch anders da.
+      // Dazu der zweite Ring (30.11.2026).
+      expect(find.bySemanticsLabel(RegExp('^Ring 2:')), findsOneWidget);
       expect(
         find.bySemanticsLabel(RegExp('nichts gekauft')),
-        findsNWidgets(GearSlot.values.length),
+        findsNWidgets(GearSlot.values.length + 1),
       );
       expect(find.text('leer'), findsNothing);
     });

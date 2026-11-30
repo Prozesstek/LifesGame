@@ -121,17 +121,23 @@ void main() {
       find.byWidgetPredicate((w) => w is ExemplarKachel && w.copy.uid == uid);
 
   group('Die sechs Plätze', () {
-    testWidgets('alle sechs sind sichtbar, auch die leeren', (tester) async {
+    testWidgets('alle Plätze sind sichtbar, auch die leeren', (tester) async {
       useTallView(tester);
       await tester.pumpWidget(appMit(const SaveData.empty()));
 
       for (final slot in GearSlot.values) {
-        expect(aufDenPlaetzen(slot.label), findsOneWidget);
+        // Zwei Ringe seit dem 30.11.2026: „Ring:“ und „Ring 2:“.
+        expect(
+          aufDenPlaetzen('${slot.label}:'),
+          findsOneWidget,
+          reason: slot.label,
+        );
       }
+      expect(aufDenPlaetzen('Ring 2:'), findsOneWidget);
       // Ohne Gekauftes sagt jede Kachel, warum sie leer ist.
       expect(
         aufDenPlaetzen('nichts gekauft'),
-        findsNWidgets(GearSlot.values.length),
+        findsNWidgets(GearSlot.values.length + 1),
       );
     });
 

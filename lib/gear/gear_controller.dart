@@ -157,8 +157,18 @@ class GearController extends Notifier<Loadout> {
     state = state.equip(uid);
   }
 
+  /// Ein Ring auf den ersten oder den zweiten Ringplatz (30.11.2026).
+  void equipRing(String uid, {required bool zweiter}) {
+    state = state.equipRing(uid, zweiter: zweiter);
+  }
+
   void unequip(GearSlot slot) {
     state = state.unequip(slot);
+  }
+
+  /// Legt genau dieses Exemplar ab — auch den zweiten Ring.
+  void ablegen(String uid) {
+    state = state.ablegen(uid);
   }
 
   /// Sperrt ein Exemplar oder gibt es frei (Issue #137).

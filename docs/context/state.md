@@ -16,6 +16,25 @@
 
 ---
 
+## 30.11.2026, abends: zwei Ringe, Werte unter der Figur
+
+AktivesBrett, mit zwei Bildern (eine Kachel aus dem Rucksack, eine
+Wertetafel): die Plätze oben „so wie bei den items unten“, „noch einen
+slot für ringe“, und unter dem Angelegten die Werte, darunter das Set.
+[ADR-0105](../decisions/0105-zwei-ringe.md).
+
+| Was | Wie |
+|---|---|
+| **Plätze** | im Holzrahmen wie im Rucksack (`EquipmentSlotTile` über `FaehigkeitFeld`): Innenrahmen und Stein in der Farbe der Seltenheit, Name darunter; leer ein Umriss auf dunklem Grund |
+| **Zweiter Ring** | rechts unter dem ersten, rechts und links je vier Plätze; im Spielstand `equipped.ring2`, kein neuer `GearSlot` |
+| **Werte** | unter der Figur eine Karte mit allem, was das Angelegte bringt: Angriffsschaden, Fähigkeitsstärke, Leben, Abwehr immer, Mana, Regeneration, Abklingzeit, wenn da (`GetrageneWerte`, `CopyText.summe`) |
+| **Set** | darunter, wie bisher (`SetCard`) |
+
+App 1223, gear 156. In 390 Breite gerendert. **Nicht am Handy;
+`pit_sim` mit zwei Ringen nicht gelaufen.**
+
+---
+
 ## 30.11.2026, danach: ein Platz für Hosen, der Laden würfelt
 
 AktivesBrett, mit einer Vorlage für eine Hose: „bei Ausrüstung einen
@@ -74,6 +93,16 @@ dem Ordner des Ladenbilds; `FigurPose`). Kopf und Beine stammen aus
 | **Hände** | je Pose ein Bild, das **über** Waffe und Rüstung liegt (`Charakter_<Pose>_Hand.png`) — die Finger umschließen den Griff, die Hand vor der Brust liegt auf der Rüstung |
 | **Alte Wege** | `figur_ausruestung.py`, `item_icons.py` und `blutsichel.px.js` schreiben keine Waffen auf der Figur mehr |
 
+**Neue Ladenbilder für den Streitkolben** (Kolben mit gezacktem
+Eisenkopf, Lederwicklung) **und die Geschliffene Klinge** (Langschwert
+mit Parierstange und Goldring): KI-Vorlagen, von Claude auf 64 × 64
+verpixelt, von AktivesBrett danach von Hand nachgebessert. Die Fassungen
+auf der Figur sind daraus neu erzeugt (`tool/figur_posen.py`). Damit ist
+der klobige Streitkolben weg.
+**Der Langspeer** trägt ebenso ein neues Bild (Holzschaft mit
+Lederwicklung, Eisenspitze), verpixelt **ohne eigenen Umriss** —
+AktivesBrett: „mach so wie das bild ist“.
+
 **Hinter der Ausrüstung liegt eine Schmiede bei Nacht** — Esse,
 Amboss, Waffenständer, Kronleuchter (AktivesBretts KI-Bild auf einem
 Raster von 4 Pixeln, 189 × 336, hart vergrößert,
@@ -92,8 +121,7 @@ Gemessen wird nach dem Bild, so, als wäre nicht gerollt — rollt man den
 Rucksack hoch, geht die Figur vom Podest. In 390 × 844 und 360 × 640
 gerendert. App 1223. **Nicht am Handy.**
 
-**Offen:** Die Waffen sind Platzhalter aus den Ladenbildern; der
-Streitkolben wirkt klobig. Die Rüstungen sind für die alte Haltung
+**Offen:** Die Waffen sind Platzhalter aus den Ladenbildern. Die Rüstungen sind für die alte Haltung
 gemacht — der gestreckte Arm steht ohne Ärmel heraus. **Nicht am Handy,
 Frederik hat es nicht gesehen.**
 

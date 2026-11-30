@@ -2,9 +2,26 @@ import 'package:gear/gear.dart';
 
 /// Eine Zeile der Werte eines Exemplars: was es bringt, und — wenn auf
 /// dem Platz schon etwas liegt — wie viel mehr oder weniger als das.
+/// Welcher Wert eine Zeile ist — für sein Zeichen.
+enum GearWert {
+  angriff(immer: true),
+  staerke(immer: true),
+  leben(immer: true),
+  abwehr(immer: true),
+  mana(),
+  regeneration(),
+  abklingzeit();
+
+  const GearWert({this.immer = false});
+
+  /// Ob er in der Summe auch bei null dasteht.
+  final bool immer;
+}
+
 class StatLine {
   const StatLine({
     required this.label,
+    this.wert,
     required this.value,
     this.diff,
     this.teiler = 1,
@@ -13,6 +30,9 @@ class StatLine {
 
   /// „Angriffsschaden", „Leben", …
   final String label;
+
+  /// Welcher Wert es ist, oder null.
+  final GearWert? wert;
 
   /// Was dieses Exemplar bringt, im Kampfmassstab.
   final int value;
@@ -87,35 +107,54 @@ abstract final class CopyText {
   /// Manaregeneration und Abklingzeit standen gar nicht da.
   static List<StatLine> lines(GearCopy copy, {GearCopy? worn}) {
     final vergleich = worn == null || worn.uid == copy.uid ? null : worn;
-    final a = copy.bonus;
-    final b = vergleich?.bonus;
-    final werte = <(String, int, int, int, String)>[
-      ('Angriffsschaden', a.attack, b?.attack ?? 0, 1, ''),
-      ('Fähigkeitsstärke', a.abilityPower, b?.abilityPower ?? 0, 1, ''),
-      ('Leben', a.maxHp, b?.maxHp ?? 0, 1, ''),
-      ('Abwehr', a.defense, b?.defense ?? 0, 1, ''),
-      ('Mana', a.maxEnergy, b?.maxEnergy ?? 0, 1, ''),
-      ('Manaregeneration', a.manaRegen, b?.manaRegen ?? 0, 10, '/s'),
-      (
-        'kürzere Abklingzeit',
-        a.cooldownReduction,
-        b?.cooldownReduction ?? 0,
-        10,
-        ' %',
-      ),
-    ];
+    final a = _werte(copy.bonus);
+    final b = vergleich == null ? null : _werte(vergleich.bonus);
     return <StatLine>[
-      for (final (label, neu, alt, teiler, einheit) in werte)
-        if (neu != 0 || (vergleich != null && alt != 0))
+      for (final (i, (wert, label, neu, teiler, einheit)) in a.indexed)
+        if (neu != 0 || (b != null && b[i].$3 != 0))
           StatLine(
+            wert: wert,
             label: label,
             value: neu,
-            diff: vergleich == null ? null : neu - alt,
+            diff: b == null ? null : neu - b[i].$3,
             teiler: teiler,
             einheit: einheit,
           ),
     ];
   }
+
+  /// **Was alles Angelegte zusammen bringt** (AktivesBrett, 30.11.2026):
+  /// die vier Kampfwerte immer, die übrigen, sobald einer da ist.
+  static List<StatLine> summe(GearBonus bonus) => <StatLine>[
+    for (final (wert, label, zahl, teiler, einheit) in _werte(bonus))
+      if (zahl != 0 || wert.immer)
+        StatLine(
+          wert: wert,
+          label: label,
+          value: zahl,
+          teiler: teiler,
+          einheit: einheit,
+        ),
+  ];
+
+  /// Die Werte eines Bonus in ihrer Reihenfolge — **eine Tabelle** für
+  /// Exemplar und Summe.
+  static List<(GearWert, String, int, int, String)> _werte(GearBonus b) =>
+      <(GearWert, String, int, int, String)>[
+        (GearWert.angriff, 'Angriffsschaden', b.attack, 1, ''),
+        (GearWert.staerke, 'Fähigkeitsstärke', b.abilityPower, 1, ''),
+        (GearWert.leben, 'Leben', b.maxHp, 1, ''),
+        (GearWert.abwehr, 'Abwehr', b.defense, 1, ''),
+        (GearWert.mana, 'Mana', b.maxEnergy, 1, ''),
+        (GearWert.regeneration, 'Manaregeneration', b.manaRegen, 10, '/s'),
+        (
+          GearWert.abklingzeit,
+          'kürzere Abklingzeit',
+          b.cooldownReduction,
+          10,
+          ' %',
+        ),
+      ];
 
   /// Ob der Wurf über dem Durchschnitt liegt — dann darf er auffallen.
   static bool isGoodRoll(GearCopy copy) => copy.quality >= 1.05;

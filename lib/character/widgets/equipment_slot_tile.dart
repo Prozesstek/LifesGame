@@ -7,17 +7,22 @@ import '../../ui/druck.dart';
 import '../../ui/halten_und_ziehen.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
+import 'faehigkeit_feld.dart';
 
-/// Ein Ausrüstungsplatz als Kachel im 6er-Raster.
+/// Ein Ausrüstungsplatz an der Figur.
+///
+/// **Wie die Stücke im Rucksack** (AktivesBrett, 30.11.2026): im
+/// Holzrahmen (`FaehigkeitFeld`), Innenrahmen und Stein in der Farbe der
+/// Seltenheit, darunter der Name in ihrer Schriftfarbe. Ein leerer Platz
+/// zeigt den Umriss dessen, was hineingehört, auf dunklem Grund.
 ///
 /// Leere Plätze werden angezeigt statt versteckt: Was fehlt, ist eine
 /// Information.
 ///
-/// **Sie wählt nichts aus.** Bis zum 28.09. öffnete ein Tipp ein
-/// Auswahlblatt mit allen Exemplaren des Platzes. Jetzt öffnet ein Tipp
-/// auf einen belegten Platz das Blatt mit den Werten, und gewechselt wird
-/// per Ziehen aus dem Katalog darunter (ADR-0057). Die Kachel meldet nur
-/// den Tipp; was daraus folgt, entscheidet der Bildschirm.
+/// **Sie wählt nichts aus.** Ein Tipp auf einen belegten Platz öffnet das
+/// Blatt mit den Werten, gewechselt wird per Ziehen aus dem Rucksack
+/// darunter (ADR-0057). Die Kachel meldet nur den Tipp; was daraus folgt,
+/// entscheidet der Bildschirm.
 class EquipmentSlotTile extends StatelessWidget {
   const EquipmentSlotTile({
     required this.slot,
@@ -25,10 +30,15 @@ class EquipmentSlotTile extends StatelessWidget {
     required this.hasAny,
     required this.onTap,
     this.dragState = SlotDragState.ruhig,
+    this.name,
     super.key,
   });
 
   final GearSlot slot;
+
+  /// Wie der Platz dem Vorleser heißt — „Ring 2“ beim zweiten Ring.
+  /// Ohne Angabe der Name des Platzes.
+  final String? name;
 
   /// Was gerade auf dem Platz liegt. Null heißt leer.
   final GearCopy? equipped;
@@ -41,77 +51,61 @@ class EquipmentSlotTile extends StatelessWidget {
 
   final SlotDragState dragState;
 
-  /// Kantenlänge von Bild und Zeichen. **Beide gleich groß**, sonst
-  /// wäre eine Kachel mit Bild höher als eine ohne, und die ganze Zeile
-  /// verschöbe sich.
-  static const double _bildSeite = 28;
-
   @override
   Widget build(BuildContext context) {
     final item = equipped?.item;
-    final isEmpty = item == null;
+    final platz = name ?? slot.label;
 
-    // Ein belegter Platz trägt den Rahmen seines Stücks, in der Farbe
-    // der Seltenheit — derselbe wie im Katalog darunter.
-    final rand = dragState.randFarbe(
-      isEmpty ? Palette.surfaceRaised : RarityBadge.rahmenOf(item.rarity),
-    );
-    final randBreite = dragState.randBreite(
-      isEmpty ? 1.0 : RarityBadge.rahmenBreite,
-    );
+    Widget bild(double seite) {
+      final ersatz = SizedBox.square(
+        dimension: seite,
+        child: Center(
+          child: Icon(
+            GearIcons.fallbackFor(slot),
+            size: seite * (item == null ? 0.5 : 0.6),
+            color: item != null
+                ? Palette.accent
+                : (hasAny ? Palette.textDim : Palette.muted),
+          ),
+        ),
+      );
+      final pfad = item == null ? null : GearIcons.forItemId(item.id);
+      if (pfad == null) return ersatz;
+      return PixelArt(assetPath: pfad, side: seite, fallback: ersatz);
+    }
 
     final kachel = Semantics(
       button: true,
-      label: hasAny || !isEmpty
-          ? '${slot.label}: ${item?.name ?? 'leer'}'
-          : '${slot.label}: nichts gekauft',
+      label: hasAny || item != null
+          ? '$platz: ${item?.name ?? 'leer'}'
+          : '$platz: nichts gekauft',
       onTap: onTap,
       excludeSemantics: true,
       child: Druck(
-        child: Material(
-          color: dragState == SlotDragState.darueber
-              ? Palette.surfaceRaised
-              : Palette.surface,
-          borderRadius: BorderRadius.circular(10),
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(10),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 120),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: rand, width: randBreite),
-              ),
-              // **Ohne Beschriftung.** Leer steht der Umriss des Platzes
-              // da, belegt das Bild mit seinem Namen. „Helm“ und „nichts
-              // gekauft“ sagt der Umriss selbst.
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  _Zeichen(
-                    slot: slot,
-                    item: item,
-                    color: isEmpty
-                        ? (hasAny ? Palette.textDim : Palette.muted)
-                        : Palette.accent,
-                    side: isEmpty ? _bildSeite + 8 : _bildSeite + 4,
-                  ),
-                  if (item != null) ...<Widget>[
-                    const SizedBox(height: 6),
-                    Text(
-                      item.name,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        color: RarityBadge.colorOf(item.rarity),
-                      ),
-                    ),
-                  ],
-                ],
+        child: InkWell(
+          onTap: onTap,
+          child: FaehigkeitFeld(
+            bild: bild,
+            farbe: dragState.randFarbe(
+              item == null
+                  ? Palette.background
+                  : RarityBadge.rahmenOf(item.rarity),
+            ),
+            randBreite: dragState.randBreite(FaehigkeitFeld.innenRand),
+            zeichen: item == null ? FeldZeichen.keins : FeldZeichen.stein,
+            innen: item == null ? Palette.surfaceSunken : Palette.surface,
+            unten: Text(
+              item?.name ?? '',
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                height: 1.1,
+                fontWeight: FontWeight.bold,
+                color: item == null
+                    ? Palette.muted
+                    : RarityBadge.colorOf(item.rarity),
               ),
             ),
           ),
@@ -122,35 +116,7 @@ class EquipmentSlotTile extends StatelessWidget {
     // Leer, aber etwas da, das passt: Der Platz leuchtet auf.
     return PlatzBeimZiehen(
       zustand: dragState,
-      child: PlatzLaedtEin(aktiv: isEmpty && hasAny, child: kachel),
+      child: PlatzLaedtEin(aktiv: item == null && hasAny, child: kachel),
     );
-  }
-}
-
-/// Was auf einem Platz steht: das Bild des getragenen Stücks, sonst das
-/// Zeichen des Platzes.
-class _Zeichen extends StatelessWidget {
-  const _Zeichen({
-    required this.slot,
-    required this.item,
-    required this.color,
-    required this.side,
-  });
-
-  final GearSlot slot;
-  final GearItem? item;
-  final Color color;
-  final double side;
-
-  @override
-  Widget build(BuildContext context) {
-    final ersatz = Icon(GearIcons.fallbackFor(slot), size: side, color: color);
-    final bild = switch (item) {
-      final GearItem i => GearIcons.forItemId(i.id),
-      null => null,
-    };
-    if (bild == null) return ersatz;
-
-    return PixelArt(assetPath: bild, side: side, fallback: ersatz);
   }
 }
