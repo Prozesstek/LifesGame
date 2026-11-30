@@ -51,6 +51,9 @@ Siegerblatt nimmt dieselbe Kachel, in fester Größe (84 × 100 statt
 64 × 82), weil ein Dialog vorab misst (`FaehigkeitFeld.groesse`).
 App 1217 grün. **Nicht im Browser angesehen.**
 
+**Klingenwirbel** trägt einen blutroten Strudel mit kreisenden Klingen
+(KI-Vorlage, verpixelt; das Weiß zwischen den Ringen ist durchsichtig).
+
 ---
 
 ## 30.11.2026: Blutsichel und Vampirhelm aus KI-Vorlagen
