@@ -60,13 +60,24 @@ trägt einen Holzstab, dessen Äste einen Bernstein-Kristall halten (auf
 der Figur weiter der Kriegsstab). Die übrigen Stäbe tragen weiter den
 Zauberstab aus `tool/pixel/zauberstab.px.js`.
 
-**Offen: Posen je Waffe** (AktivesBrett, mit drei KI-Bildern): Die Figur
-soll je Waffe anders stehen — Schwert-Pose (Arm gestreckt, der andere
-hängt), Bogen- und Stab-Pose (die andere Hand vor der Brust). Zuordnung:
-Stäbe **und der Langspeer** wie der Stab, Bögen wie der Bogen, alle
-anderen wie das Schwert. Die Posen sind gepixelt (Kopf und Beine aus
-`Charakter.png`), **noch nicht abgenommen und nicht eingebaut**; danach
-müssen die Waffen auf der Figur in die Faust gelegt werden.
+**Die Figur steht je Waffe in einer Pose** (AktivesBrett, mit drei
+KI-Bildern, abgenommen): Schwert-Pose (Arm gestreckt, der andere hängt),
+Bogen- und Stab-Pose (die andere Hand vor der Brust); ohne Waffe wie
+bisher. Zuordnung: Stäbe **und der Langspeer** wie der Stab, Bögen wie
+der Bogen, alle anderen wie das Schwert (`CharacterFigure.poseFor`, nach
+dem Ordner des Ladenbilds; `FigurPose`). Kopf und Beine stammen aus
+`Charakter.png`, damit Helme, Rüstungen und Schuhe weiter passen.
+
+| Was | Wie |
+|---|---|
+| **Waffen auf der Figur** | alle 14 neu aus ihrem Ladenbild: gedreht und verkleinert in die Faust der Pose (`tool/figur_posen.py`); die Stäbe tragen jetzt jeder ihr eigenes Bild statt des Kriegsstabs |
+| **Hände** | je Pose ein Bild, das **über** Waffe und Rüstung liegt (`Charakter_<Pose>_Hand.png`) — die Finger umschließen den Griff, die Hand vor der Brust liegt auf der Rüstung |
+| **Alte Wege** | `figur_ausruestung.py`, `item_icons.py` und `blutsichel.px.js` schreiben keine Waffen auf der Figur mehr |
+
+**Offen:** Die Waffen sind Platzhalter aus den Ladenbildern; der
+Streitkolben wirkt klobig. Die Rüstungen sind für die alte Haltung
+gemacht — der gestreckte Arm steht ohne Ärmel heraus. **Nicht am Handy,
+Frederik hat es nicht gesehen.**
 
 **Versucht: Icons lokal erzeugen** (ComfyUI auf AktivesBretts Rechner,
 nicht im Repo). SDXL mit `pixel-art-xl` blieb weit hinter Gemini; mit

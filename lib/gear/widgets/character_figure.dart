@@ -3,6 +3,29 @@ import 'package:gear/gear.dart';
 
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
+import '../gear_icon.dart';
+
+/// **Wie die Figur steht** (AktivesBrett, 30.11.2026): je nach Waffe eine
+/// andere Pose. Ohne Waffe steht sie wie in `Charakter.png`.
+enum FigurPose {
+  /// Ein Arm gestreckt, die Klinge nach oben, der andere hängt.
+  schwert('assets/character/Charakter_Schwert.png'),
+
+  /// Der Bogen in der einen Hand, die andere vor der Brust.
+  bogen('assets/character/Charakter_Bogen.png'),
+
+  /// Wie der Bogen, der Stab steht fast senkrecht — auch der Speer.
+  stab('assets/character/Charakter_Stab.png');
+
+  const FigurPose(this.figur);
+
+  /// Die Figur in dieser Pose, deckungsgleich mit `Charakter.png`.
+  final String figur;
+
+  /// Die Hände, die über Waffe und Rüstung liegen — die Finger
+  /// umschließen den Griff.
+  String get haende => figur.replaceFirst('.png', '_Hand.png');
+}
 
 /// Die Figur mit allem, was sie trägt — im Ausrüstungs-Bildschirm
 /// zwischen den sechs Plätzen.
@@ -75,40 +98,62 @@ class CharacterFigure extends StatelessWidget {
     'gear-nachtmantel': 'assets/character/Charakter_Nachtmantel.png',
     // Schuhe — gezeichnet, `tool/pixel/schattenstiefel.px.js`
     'gear-schattenstiefel': 'assets/character/Charakter_Schattenstiefel.png',
-    // Waffe — erzeugt
+    // Waffe — erzeugt mit `tool/figur_posen.py`: das Ladenbild in der
+    // Faust seiner Pose (30.11.2026)
     'gear-kurzbogen': 'assets/character/Charakter_Kurzbogen.png',
     'gear-uebungsklinge': 'assets/character/Charakter_Uebungsklinge.png',
     'gear-streitkolben': 'assets/character/Charakter_Streitkolben.png',
     'gear-geschliffene-klinge':
         'assets/character/Charakter_GeschliffeneKlinge.png',
     'gear-kriegsstab': 'assets/character/Charakter_Kriegsstab.png',
-    // Vorerst wie der Kriegsstab (Skalierung, 08.11.2026).
-    'gear-eichenstab': 'assets/character/Charakter_Kriegsstab.png',
-    'gear-wanderstab': 'assets/character/Charakter_Kriegsstab.png',
-    'gear-runenstab': 'assets/character/Charakter_Kriegsstab.png',
-    'gear-sternenstab': 'assets/character/Charakter_Kriegsstab.png',
+    'gear-eichenstab': 'assets/character/Charakter_Eichenstab.png',
+    'gear-wanderstab': 'assets/character/Charakter_Wanderstab.png',
+    'gear-runenstab': 'assets/character/Charakter_Runenstab.png',
+    'gear-sternenstab': 'assets/character/Charakter_Sternenstab.png',
     'gear-zweihaender': 'assets/character/Charakter_Zweihaender.png',
     'gear-langbogen': 'assets/character/Charakter_Langbogen.png',
     'gear-sonnenklinge': 'assets/character/Charakter_Sonnenklinge.png',
-    // Seit ADR-0077 — gezeichnet, `tool/item_icons.py`
     'gear-langspeer': 'assets/character/Charakter_Langspeer.png',
     'gear-blutsichel': 'assets/character/Charakter_Blutsichel.png',
   };
 
-  /// Die Zeichnungen, die über der Figur liegen, von unten nach oben.
+  /// **Welche Pose eine Waffe verlangt** — nach der Art ihres Ladenbilds:
+  /// Bögen wie der Bogen, Stäbe und Speere wie der Stab, alles andere wie
+  /// das Schwert. Ohne Waffe null.
+  static FigurPose? poseFor(Iterable<String> worn) {
+    for (final id in worn) {
+      final item = GearCatalog.byId(id);
+      if (item == null || item.slot != GearSlot.waffe) continue;
+      final pfad = GearIcons.forItemId(id) ?? '';
+      if (pfad.contains('/Boegen/')) return FigurPose.bogen;
+      if (pfad.contains('/Staebe/') || pfad.contains('/Speere/')) {
+        return FigurPose.stab;
+      }
+      return FigurPose.schwert;
+    }
+    return null;
+  }
+
+  /// Die Zeichnungen, die über der Figur liegen, von unten nach oben —
+  /// zuletzt die Hände der Pose.
   static List<String> overlaysFor(Iterable<String> worn) {
     final ids = worn.toSet();
+    final pose = poseFor(ids);
     return <String>[
       for (final slot in layers)
         for (final item in GearCatalog.forSlot(slot))
           if (ids.contains(item.id) && overlays[item.id] != null)
             overlays[item.id]!,
+      ?pose?.haende,
     ];
   }
 
   @override
   Widget build(BuildContext context) {
-    return _Figur(overlays: overlaysFor(worn));
+    return _Figur(
+      figur: poseFor(worn)?.figur ?? assetPath,
+      overlays: overlaysFor(worn),
+    );
   }
 }
 
@@ -120,8 +165,9 @@ class CharacterFigure extends StatelessWidget {
 /// wegen eines fehlenden Bildes gar nicht erscheint, wäre der teuerste
 /// denkbare Preis für eine Zeichnung.
 class _Figur extends StatelessWidget {
-  const _Figur({required this.overlays});
+  const _Figur({required this.figur, required this.overlays});
 
+  final String figur;
   final List<String> overlays;
 
   @override
@@ -136,7 +182,7 @@ class _Figur extends StatelessWidget {
           alignment: Alignment.center,
           children: <Widget>[
             PixelArt(
-              assetPath: CharacterFigure.assetPath,
+              assetPath: figur,
               side: side,
               fallback: const _KeineFigur(),
             ),
