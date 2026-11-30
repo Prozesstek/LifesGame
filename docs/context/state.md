@@ -55,7 +55,18 @@ App 1217 grün. **Nicht im Browser angesehen.**
 (KI-Vorlage, verpixelt; das Weiß zwischen den Ringen ist durchsichtig).
 **Der Kurzbogen** trägt einen schlichten Holzbogen mit Griffwicklung und
 Metallkappen; die Fassung auf der Figur ist daraus neu erzeugt
-(`tool/figur_ausruestung.py`, nur dieses Stück).
+(`tool/figur_ausruestung.py`, nur dieses Stück). **Der Eichenstab**
+trägt einen Holzstab, dessen Äste einen Bernstein-Kristall halten (auf
+der Figur weiter der Kriegsstab). Die übrigen Stäbe tragen weiter den
+Zauberstab aus `tool/pixel/zauberstab.px.js`.
+
+**Offen: Posen je Waffe** (AktivesBrett, mit drei KI-Bildern): Die Figur
+soll je Waffe anders stehen — Schwert-Pose (Arm gestreckt, der andere
+hängt), Bogen- und Stab-Pose (die andere Hand vor der Brust). Zuordnung:
+Stäbe **und der Langspeer** wie der Stab, Bögen wie der Bogen, alle
+anderen wie das Schwert. Die Posen sind gepixelt (Kopf und Beine aus
+`Charakter.png`), **noch nicht abgenommen und nicht eingebaut**; danach
+müssen die Waffen auf der Figur in die Faust gelegt werden.
 
 **Versucht: Icons lokal erzeugen** (ComfyUI auf AktivesBretts Rechner,
 nicht im Repo). SDXL mit `pixel-art-xl` blieb weit hinter Gemini; mit
