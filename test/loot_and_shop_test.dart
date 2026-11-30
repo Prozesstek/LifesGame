@@ -303,17 +303,14 @@ void main() {
       expect(find.byKey(LadenFach.gesammeltKey), findsOneWidget);
     });
 
-    testWidgets('heute: neun Angebote, jeder Platz dabei', (tester) async {
+    testWidgets('heute: neun Angebote', (tester) async {
+      // Seit dem 30.11.2026 auf gewürfelten Plätzen, nicht eins je Platz.
       useTallView(tester);
       await tester.pumpWidget(app(stand()));
       await tester.pumpAndSettle();
 
       final zellen = tester.widgetList<LadenFach>(find.byType(LadenFach));
-      expect(zellen, hasLength(GearSlot.values.length + DailyShop.extras));
-      expect(
-        zellen.map((z) => z.angebot.item!.slot).toSet(),
-        GearSlot.values.toSet(),
-      );
+      expect(zellen, hasLength(DailyShop.anzahl));
     });
 
     testWidgets('jedes Fach trägt Rand und Namen seiner Seltenheit', (
@@ -326,7 +323,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final faecher = find.byType(LadenFach);
-      for (var i = 0; i < GearSlot.values.length; i++) {
+      for (var i = 0; i < DailyShop.anzahl; i++) {
         final fach = faecher.at(i);
         final item = tester.widget<LadenFach>(fach).angebot.item!;
         final name = find.descendant(of: fach, matching: find.text(item.name));

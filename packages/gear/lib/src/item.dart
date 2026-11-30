@@ -8,7 +8,11 @@ enum GearSlot {
   helm('Helm'),
   schuhe('Schuhe'),
   ring('Ring'),
-  talisman('Talisman');
+  talisman('Talisman'),
+
+  /// Seit dem 30.11.2026 (AktivesBrett): ein Platz für Hosen. Bisher führt
+  /// er nur die Vampirhose; offene Hosen kommen später.
+  hose('Hose');
 
   const GearSlot(this.label);
 

@@ -18,11 +18,11 @@ final Level _saal = Level.parse('Saal', const <String>[
 const _stats = ActionStats(attack: 10, maxHp: 400, defense: 20, energy: 40);
 
 ActionWorld _welt() => ActionWorld(
-  level: _saal,
-  heroStats: _stats,
-  stage: PitStage(12),
-  dropsItems: true,
-);
+      level: _saal,
+      heroStats: _stats,
+      stage: PitStage(12),
+      dropsItems: true,
+    );
 
 void main() {
   group('Gegner beschwören', () {
@@ -73,7 +73,8 @@ void main() {
   });
 
   group('Fund legen', () {
-    test('meldet einen Fund mit der nächsten Nummer, und er lässt sich '
+    test(
+        'meldet einen Fund mit der nächsten Nummer, und er lässt sich '
         'einsammeln', () {
       final welt = _welt();
       final nth = welt.devLegeFund();

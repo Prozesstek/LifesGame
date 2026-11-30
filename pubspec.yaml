@@ -108,6 +108,7 @@ flutter:
     # (`assets/RAVEN.md`).
     - assets/Ruestung/
     - assets/Helme/
+    - assets/Hosen/
     - assets/Schuhe/
     - assets/Ringe/
     - assets/Talismane/

@@ -61,7 +61,8 @@ abstract final class GearSets {
         'breitere, langsamere Leiste macht Schutz verlässlich statt stark.',
   );
 
-  /// Der Held selbst: Lebensraub, und mit allen vier ein Pakt (ADR-0077).
+  /// Der Held selbst: Lebensraub, und mit allen fünf ein Pakt (ADR-0077;
+  /// fünf Teile seit dem 30.11.2026, mit der Vampirhose).
   ///
   /// **Das erste verdiente Set**: Seine Teile sind episch, also erst ab
   /// Sprosse zehn zu haben (`GearGates`). Die drei Sets oben sollen in
@@ -73,7 +74,8 @@ abstract final class GearSets {
     target: SetTarget.held,
     twoPiece: SetPerk(powers: <String>['kraft-blutdurst']),
     fourPiece: SetPerk(powers: <String>['kraft-blutpakt']),
-    why: 'Jedes Teil raubt Leben. Mit allen vieren blutet man dauernd, '
+    size: 5,
+    why: 'Jedes Teil raubt Leben. Mit allen fünfen blutet man dauernd, '
         'raubt doppelt — und keine Heilung heilt mehr, sie trifft den '
         'nächsten Gegner. Für alle, die nie aufhören zu schlagen.',
   );

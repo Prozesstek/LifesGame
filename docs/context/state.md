@@ -16,6 +16,29 @@
 
 ---
 
+## 30.11.2026, danach: ein Platz für Hosen, der Laden würfelt
+
+AktivesBrett, mit einer Vorlage für eine Hose: „bei Ausrüstung einen
+neuen Slot ‚Hosen‘ … das soll dann die Vampirhose sein“. Auf Rückfrage:
+nur der Platz, die anderen Sets bleiben, der Laden wird zufällig, das
+Vampirset hat fünf Teile.
+[ADR-0104](../decisions/0104-hosen-und-ein-gewuerfelter-laden.md).
+
+| Was | Wie |
+|---|---|
+| **Hose** | siebter Platz (`GearSlot.hose`), in der Ausrüstung links zwischen Rüstung und Schuhen; bisher nur die **Vampirhose** (episch, Lebensraub 3 %, 820 Gold, `assets/Hosen/Vampirhose.png`) |
+| **Vampirset** | fünf Teile (`GearSet.size`); der Blutpakt erst mit allen fünf |
+| **Laden** | neun Angebote auf gewürfelten Plätzen, nicht mehr eins je Platz (`DailyShop.anzahl`) |
+| **Würfel** | hat ein Platz die Seltenheit nicht, kommt sie von einem anderen Platz (`GearRolls.pick`); die Hose fällt so nie vor Etage zehn |
+
+**Offen:** Wer das Vampirset mit vier voll hatte, verliert den Blutpakt
+bis zur Hose. Die Hose ist auf der Figur nicht zu sehen. `runway_sim` und
+`pit_sim beute` sind nicht neu gelaufen. **Frederik hat es nicht gesehen.**
+
+App, gear 148 und action_combat 415 grün.
+
+---
+
 ## 30.11.2026: Blutsichel und Vampirhelm aus KI-Vorlagen
 
 AktivesBrett, mit zwei Bildern: die **Blutsichel** (rote Klinge mit

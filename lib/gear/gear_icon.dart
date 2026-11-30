@@ -110,6 +110,7 @@ abstract final class GearIcons {
     'gear-fledermaushaube': 'assets/Helme/Fledermaushaube.png',
     'gear-hasenlaeufer': 'assets/Schuhe/Hasenlaeufer.png',
     'gear-schattenstiefel': 'assets/Schuhe/Schattenstiefel.png',
+    'gear-vampirhose': 'assets/Hosen/Vampirhose.png',
     'gear-seelenring': 'assets/Ringe/Seelenring.png',
     'gear-frostreif': 'assets/Ringe/Frostreif.png',
     'gear-echostein': 'assets/Talismane/Echostein.png',
@@ -135,6 +136,7 @@ abstract final class GearIcons {
       GearSlot.schuhe => 'assets/Schuhe/FesteStiefel.png',
       GearSlot.ring => 'assets/Ringe/SchlichterRing.png',
       GearSlot.talisman => 'assets/Talismane/Bernsteinamulett.png',
+      GearSlot.hose => 'assets/Hosen/Vampirhose.png',
     };
   }
 
@@ -147,6 +149,7 @@ abstract final class GearIcons {
       GearSlot.schuhe => Icons.directions_walk,
       GearSlot.ring => Icons.circle_outlined,
       GearSlot.talisman => Icons.auto_awesome_outlined,
+      GearSlot.hose => Icons.straighten,
     };
   }
 

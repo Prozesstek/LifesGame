@@ -78,13 +78,14 @@ void main() {
       expect(loadout.soldCount, 2);
     });
 
-    test('sechs Plätze ergeben Voll ausgerüstet', () {
+    test('jeder Platz zählt einmal', () {
       final loadout = mitBesitz(<String>[
         for (final slot in GearSlot.values) ersterAuf(slot).id,
       ]);
 
-      expect(loadout.slotsEverOwned, 6);
-      expect(loadout.everOwnedCount, 6);
+      // Sieben seit dem Platz der Hosen (30.11.2026).
+      expect(loadout.slotsEverOwned, GearSlot.values.length);
+      expect(loadout.everOwnedCount, GearSlot.values.length);
     });
 
     test('zwei Stücke auf demselben Platz sind ein Platz', () {

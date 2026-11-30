@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -73,10 +75,12 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
 
   /// Welche Plätze links und rechts der Figur stehen, von oben nach
   /// unten. Links, was sie am Leib trägt, rechts, was sie hält und
-  /// umhängt.
+  /// umhängt. Die Hose (30.11.2026) steht links zwischen Rüstung und
+  /// Schuhen; links sind es damit vier.
   static const List<GearSlot> _linkeSeite = <GearSlot>[
     GearSlot.helm,
     GearSlot.ruestung,
+    GearSlot.hose,
     GearSlot.schuhe,
   ];
   static const List<GearSlot> _rechteSeite = <GearSlot>[
@@ -458,8 +462,9 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   }
 }
 
-/// Die Figur in der Mitte, drei Plätze links, drei rechts (Frederik,
-/// 28.09.) — wie in einem Rollenspiel, statt eines Rasters darüber.
+/// Die Figur in der Mitte, Plätze links und rechts (Frederik, 28.09.;
+/// links vier seit der Hose, 30.11.2026) — wie in einem Rollenspiel,
+/// statt eines Rasters darüber.
 ///
 /// **Alle Plätze gleich hoch**, sonst stünde ein Platz mit zweizeiligem
 /// Namen höher als sein Nachbar, und die Seiten liefen auseinander.
@@ -478,6 +483,10 @@ class _Anziehpuppe extends StatelessWidget {
 
   static const double platzHoehe = 112;
   static const double abstand = 8;
+
+  /// Wie hoch eine Seite mit [plaetze] Plätzen ist.
+  static double hoehe(int plaetze) =>
+      plaetze * platzHoehe + (plaetze - 1) * abstand;
 
   Widget _seite(List<GearSlot> slots) {
     return Column(
@@ -501,7 +510,7 @@ class _Anziehpuppe extends StatelessWidget {
         Expanded(
           flex: 4,
           child: SizedBox(
-            height: 3 * platzHoehe + 2 * abstand,
+            height: hoehe(math.max(links.length, rechts.length)),
             child: Center(child: figur),
           ),
         ),

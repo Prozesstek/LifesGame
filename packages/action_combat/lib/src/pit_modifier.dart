@@ -495,7 +495,8 @@ abstract final class PitGearPowers {
     modifiers: <PitModifier>[GrantPassive(Echo(every: 4, power: 0.5))],
   );
 
-  // Das Vampirset: vier Teile mit Lebensraub, zwei Stufen am Set.
+  // Das Vampirset: fünf Teile mit Lebensraub (seit 30.11.2026 mit der
+  // Hose), zwei Stufen am Set.
 
   static const PitGearPower blutsichel = PitGearPower(
     id: 'kraft-lebensraub-sichel',
@@ -520,6 +521,13 @@ abstract final class PitGearPowers {
 
   static const PitGearPower schattenstiefel = PitGearPower(
     id: 'kraft-lebensraub-stiefel',
+    name: 'Lebensraub',
+    description: 'Drei Prozent deines Schadens heilen dich.',
+    modifiers: <PitModifier>[GrantPassive(LifeSteal(share: 0.03))],
+  );
+
+  static const PitGearPower vampirhose = PitGearPower(
+    id: 'kraft-lebensraub-hose',
     name: 'Lebensraub',
     description: 'Drei Prozent deines Schadens heilen dich.',
     modifiers: <PitModifier>[GrantPassive(LifeSteal(share: 0.03))],
@@ -569,6 +577,7 @@ abstract final class PitGearPowers {
     nachtmantel,
     fledermaushaube,
     schattenstiefel,
+    vampirhose,
     blutdurst,
     blutpakt,
   ];

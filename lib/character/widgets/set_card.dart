@@ -65,9 +65,7 @@ class _SetRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final naechste = pieces < GearSet.smallSize
-        ? GearSet.smallSize
-        : GearSet.fullSize;
+    final naechste = pieces < GearSet.smallSize ? GearSet.smallSize : set.size;
     final fehlt = naechste - pieces;
 
     return Column(
@@ -93,7 +91,7 @@ class _SetRow extends StatelessWidget {
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                '$pieces / ${GearSet.fullSize}',
+                '$pieces / ${set.size}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -120,7 +118,7 @@ class _SetRow extends StatelessWidget {
             excludeSemantics: true,
             child: Row(
               children: <Widget>[
-                for (var i = 0; i < GearSet.fullSize; i++) ...<Widget>[
+                for (var i = 0; i < set.size; i++) ...<Widget>[
                   if (i == GearSet.smallSize)
                     Container(
                       width: 2,

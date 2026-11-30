@@ -327,7 +327,9 @@ void main() {
       useTallView(tester);
       await tester.pumpWidget(appMit(const SaveData.empty()));
 
-      expect(tester.getTopLeft(find.byType(CharacterFigure)).dy, lessThan(200));
+      // 260 seit der Hose (30.11.2026): Links stehen vier Plätze, die Figur
+      // steht in deren Mitte und damit 60 Punkte tiefer.
+      expect(tester.getTopLeft(find.byType(CharacterFigure)).dy, lessThan(260));
     });
 
     testWidgets('ein leerer Stand hat einen leeren Rucksack', (tester) async {

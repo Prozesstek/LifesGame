@@ -192,14 +192,14 @@ class GearSheet extends ConsumerWidget {
                   wert: setPerkText(set, set.twoPiece),
                 ),
                 _Zeile(
-                  label: '${GearSet.fullSize} Teile',
+                  label: '${set.size} Teile',
                   wert: setPerkText(set, set.fourPiece),
                 ),
                 _Zeile(
                   label: 'Getragen',
                   wert:
                       '${loadout.equippedPiecesOf(set.id)} von '
-                      '${GearSet.fullSize}',
+                      '${set.size}',
                 ),
               ],
               // Wer es hat, weiss, dass er es hat. Gesagt wird nur, woher
