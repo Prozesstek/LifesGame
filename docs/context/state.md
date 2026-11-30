@@ -80,6 +80,9 @@ mit Parierstange und Goldring): KI-Vorlagen, von Claude auf 64 × 64
 verpixelt, von AktivesBrett danach von Hand nachgebessert. Die Fassungen
 auf der Figur sind daraus neu erzeugt (`tool/figur_posen.py`). Damit ist
 der klobige Streitkolben weg.
+**Der Langspeer** trägt ebenso ein neues Bild (Holzschaft mit
+Lederwicklung, Eisenspitze), verpixelt **ohne eigenen Umriss** —
+AktivesBrett: „mach so wie das bild ist“.
 
 **Hinter der Ausrüstung liegt eine Schmiede bei Nacht** — Esse,
 Amboss, Waffenständer, Kronleuchter (AktivesBretts KI-Bild auf einem
