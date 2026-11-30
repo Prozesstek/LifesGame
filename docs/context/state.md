@@ -102,6 +102,9 @@ der klobige Streitkolben weg.
 **Der Langspeer** trägt ebenso ein neues Bild (Holzschaft mit
 Lederwicklung, Eisenspitze), verpixelt **ohne eigenen Umriss** —
 AktivesBrett: „mach so wie das bild ist“.
+**Der Wanderstab** trägt einen knorrigen Ast, dessen Krone einen blauen
+Kristall hält, mit Wicklung und Eisenring (ebenso ohne Umriss, auf der
+Figur neu erzeugt).
 
 **Hinter der Ausrüstung liegt eine Schmiede bei Nacht** — Esse,
 Amboss, Waffenständer, Kronleuchter (AktivesBretts KI-Bild auf einem
