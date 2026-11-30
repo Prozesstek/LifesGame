@@ -53,6 +53,18 @@ App 1217 grün. **Nicht im Browser angesehen.**
 
 **Klingenwirbel** trägt einen blutroten Strudel mit kreisenden Klingen
 (KI-Vorlage, verpixelt; das Weiß zwischen den Ringen ist durchsichtig).
+**Der Kurzbogen** trägt einen schlichten Holzbogen mit Griffwicklung und
+Metallkappen; die Fassung auf der Figur ist daraus neu erzeugt
+(`tool/figur_ausruestung.py`, nur dieses Stück).
+
+**Versucht: Icons lokal erzeugen** (ComfyUI auf AktivesBretts Rechner,
+nicht im Repo). SDXL mit `pixel-art-xl` blieb weit hinter Gemini; mit
+**FLUX.1 [schnell]** (fp8, Apache 2.0, 17 GB) kamen Stiefel und Schwert
+brauchbar, Bögen schlecht. AktivesBrett bleibt vorerst bei Gemini. Die
+Skripte liegen in `ComfyUI/werkzeug/` (`flux_icon.py`, `icon.py`).
+Alle Stücke stehen jetzt als Liste in
+[`docs/vorlagen/gegenstaende.md`](../vorlagen/gegenstaende.md), erzeugt
+aus dem Katalog.
 
 ---
 
