@@ -179,7 +179,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                     fehlendesGold: gewaehlt.paid - gold,
                     getragen: gewaehlt.item == null
                         ? null
-                        : loadout.equippedCopyIn(gewaehlt.item!.slot),
+                        : loadout.vergleichsStueck(gewaehlt.item!.slot),
                     onKaufen: () => _buy(context, ref, gewaehlt),
                   ),
                 ),

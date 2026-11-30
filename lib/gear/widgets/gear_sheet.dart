@@ -84,7 +84,7 @@ class GearSheet extends ConsumerWidget {
     // **Gegen das Getragene**, je Wert einzeln (AktivesBrett, 13.11.2026)
     // — nur bei einem Exemplar, das nicht selbst angelegt ist.
     final vergleich = dieses != null && !angelegt
-        ? loadout.equippedCopyIn(item.slot)
+        ? loadout.vergleichsStueck(item.slot)
         : null;
 
     return HolzBlatt(
@@ -514,7 +514,7 @@ class _Knoepfe extends ConsumerWidget {
       if (istAngelegt)
         FilledButton(
           style: _planke,
-          onPressed: () => ref.read(loadoutProvider.notifier).unequip(slot),
+          onPressed: () => ref.read(loadoutProvider.notifier).ablegen(copy.uid),
           child: const Text('Ablegen'),
         )
       else

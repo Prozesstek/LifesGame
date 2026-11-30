@@ -315,7 +315,8 @@ void main() {
     test('Episches unter Legendärem ist Ausschuss — außer gesperrt', () {
       // Seit Issue #137 gibt es keine Ausnahmen mehr für Set-Teile,
       // Episches oder fremde Waffen; was bleiben soll, sperrt man.
-      final ringe = GearCatalog.forSlot(GearSlot.ring);
+      // Helme, nicht Ringe: Seit dem 30.11.2026 trägt man zwei Ringe.
+      final ringe = GearCatalog.forSlot(GearSlot.helm);
       final episch = ringe.firstWhere((i) => i.rarity == GearRarity.epic);
       final bester = ringe.firstWhere((i) => i.rarity == GearRarity.legendary);
       final l = const Loadout.empty()

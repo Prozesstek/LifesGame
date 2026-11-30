@@ -66,7 +66,9 @@ class Loadout {
     Map<GearSlot, String> equipped = const <GearSlot, String>{},
     this.keysConsumed = 0,
     Set<String> locked = const <String>{},
-  })  : _acquired = List<GearCopy>.unmodifiable(acquired),
+    String? zweiterRing,
+  })  : _zweiterRing = zweiterRing,
+        _acquired = List<GearCopy>.unmodifiable(acquired),
         _sold = Map<String, int>.unmodifiable(sold),
         _equipped = Map<GearSlot, String>.unmodifiable(equipped),
         _locked = Set<String>.unmodifiable(locked);
@@ -76,7 +78,12 @@ class Loadout {
         _sold = const <String, int>{},
         _equipped = const <GearSlot, String>{},
         keysConsumed = 0,
-        _locked = const <String>{};
+        _locked = const <String>{},
+        _zweiterRing = null;
+
+  /// Unter diesem Namen steht der zweite Ring in `equipped`. Ältere
+  /// Fassungen kennen ihn nicht als Platz und überspringen ihn.
+  static const String zweiterRingSchluessel = 'ring2';
 
   /// Was ein Verkauf **vor** ADR-0048 zurückgab. Nur für die Übernahme
   /// alter Stände: Deren Verkäufe behalten ihre alte Rechnung.
@@ -118,6 +125,7 @@ class Loadout {
     }
 
     final equipped = <GearSlot, String>{};
+    String? zweiterRing;
     final rawEquipped = json['equipped'];
     if (rawEquipped is Map) {
       for (final entry in rawEquipped.entries) {
@@ -127,10 +135,17 @@ class Loadout {
         if (sold.containsKey(uid)) continue;
         final copy = acquired.where((c) => c.uid == uid).firstOrNull;
         final item = copy?.item;
-        if (item == null || item.slot.name != slotName) continue;
+        if (item == null) continue;
+        if (slotName == zweiterRingSchluessel && item.slot == GearSlot.ring) {
+          zweiterRing = uid;
+          continue;
+        }
+        if (item.slot.name != slotName) continue;
         equipped[item.slot] = uid;
       }
     }
+    // Ein Exemplar trägt man nur einmal.
+    if (zweiterRing == equipped[GearSlot.ring]) zweiterRing = null;
 
     // Gesperrt bleibt nur, was es noch gibt.
     final locked = <String>{};
@@ -150,6 +165,7 @@ class Loadout {
       equipped: equipped,
       keysConsumed: keys is int && keys > 0 ? keys : 0,
       locked: locked,
+      zweiterRing: zweiterRing,
     );
   }
 
@@ -211,9 +227,16 @@ class Loadout {
   /// verkaufen, weder einzeln noch mit allem Schlechteren.
   final Set<String> _locked;
 
+  /// **Der zweite Ring** (AktivesBrett, 30.11.2026): ein eigener Platz für
+  /// ein Stück, dessen Platz `ring` ist. Er steht neben [_equipped], weil
+  /// dort jeder Platz genau ein Stück hat.
+  final String? _zweiterRing;
+
   /// Wie viele Schlüssel schon eingesetzt oder verfallen sind
   /// ([GearKeys]). Fällt nie.
   final int keysConsumed;
+
+  static const Object _gleich = Object();
 
   Loadout _copyWith({
     List<GearCopy>? acquired,
@@ -221,6 +244,7 @@ class Loadout {
     Map<GearSlot, String>? equipped,
     int? keysConsumed,
     Set<String>? locked,
+    Object? zweiterRing = _gleich,
   }) {
     return Loadout(
       acquired: acquired ?? _acquired,
@@ -228,6 +252,9 @@ class Loadout {
       equipped: equipped ?? _equipped,
       keysConsumed: keysConsumed ?? this.keysConsumed,
       locked: locked ?? _locked,
+      zweiterRing: identical(zweiterRing, _gleich)
+          ? _zweiterRing
+          : zweiterRing as String?,
     );
   }
 
@@ -237,6 +264,7 @@ class Loadout {
       if (_sold.isNotEmpty) 'sold': _sold,
       'equipped': <String, Object?>{
         for (final entry in _equipped.entries) entry.key.name: entry.value,
+        if (_zweiterRing != null) zweiterRingSchluessel: _zweiterRing,
       },
       if (keysConsumed > 0) 'keys': keysConsumed,
       if (_locked.isNotEmpty) 'locked': _locked.toList()..sort(),
@@ -370,10 +398,16 @@ class Loadout {
     final item = copy.item;
     if (item == null) return this;
     final equipped = <GearSlot, String>{..._equipped};
-    if (!equipped.containsKey(item.slot)) equipped[item.slot] = copy.uid;
+    var zweiterRing = _zweiterRing;
+    if (!equipped.containsKey(item.slot)) {
+      equipped[item.slot] = copy.uid;
+    } else if (item.slot == GearSlot.ring && zweiterRing == null) {
+      zweiterRing = copy.uid;
+    }
     return _copyWith(
       acquired: <GearCopy>[..._acquired, copy],
       equipped: equipped,
+      zweiterRing: zweiterRing,
     );
   }
 
@@ -431,10 +465,31 @@ class Loadout {
   /// Alles Schlechtere, über alle Seltenheiten.
   List<GearCopy> get junk => junkOf();
 
+  /// Woran sich ein Stück dieses Platzes messen muss: was dort getragen
+  /// wird. **Bei Ringen der schwächere der beiden** — ein neuer Ring
+  /// ersetzt ihn —, und null, solange einer der zwei Plätze frei ist.
+  GearCopy? vergleichsStueck(GearSlot slot) {
+    if (slot != GearSlot.ring) return equippedCopyIn(slot);
+    final a = equippedCopyIn(GearSlot.ring);
+    final b = zweiterRing;
+    if (a == null || b == null) return null;
+    return _staerker(b, a) ? a : b;
+  }
+
+  /// Ob [a] besser ist als [b]: erst die Seltenheit, dann die Summe.
+  static bool _staerker(GearCopy a, GearCopy b) {
+    final stufe = (a.item?.rarity.index ?? 0).compareTo(
+      b.item?.rarity.index ?? 0,
+    );
+    if (stufe != 0) return stufe > 0;
+    return a.bonus.total > b.bonus.total;
+  }
+
   /// Wie [copy] gegen das steht, was auf seinem Platz getragen wird.
   GearVergleich vergleiche(GearCopy copy) {
     final item = copy.item;
-    final getragen = item == null ? null : equippedCopyIn(item.slot);
+    if (item != null && isEquipped(copy.uid)) return GearVergleich.gleich;
+    final getragen = item == null ? null : vergleichsStueck(item.slot);
     final getragenItem = getragen?.item;
     if (item == null || getragen == null || getragenItem == null) {
       return GearVergleich.besser;
@@ -488,15 +543,70 @@ class Loadout {
   /// nur fragt, *welches* Stück es ist (Seltenheit, Waffenzug, Bild).
   GearItem? equippedIn(GearSlot slot) => equippedCopyIn(slot)?.item;
 
-  bool isEquipped(String uid) => _equipped.containsValue(uid);
+  /// Der Ring auf dem zweiten Ringplatz, oder null.
+  GearCopy? get zweiterRing {
+    final uid = _zweiterRing;
+    return uid == null ? null : copyByUid(uid);
+  }
+
+  /// Alles, was getragen wird, in der Reihenfolge der Plätze — der zweite
+  /// Ring zuletzt. **Eine Stelle** für Werte, Sets und Kräfte.
+  List<GearCopy> get getragene {
+    final liste = <GearCopy>[];
+    for (final slot in GearSlot.values) {
+      final copy = equippedCopyIn(slot);
+      if (copy != null) liste.add(copy);
+    }
+    final zweiter = zweiterRing;
+    if (zweiter != null) liste.add(zweiter);
+    return List<GearCopy>.unmodifiable(liste);
+  }
+
+  bool isEquipped(String uid) =>
+      _equipped.containsValue(uid) || _zweiterRing == uid;
 
   /// Legt ein Exemplar an. Verdrängt, was auf dem Platz lag.
+  ///
+  /// **Ein Ring nimmt erst einen freien Ringplatz**, sonst den ersten.
+  /// Wer einen bestimmten will, nimmt [equipRing].
   Loadout equip(String uid) {
     final item = copyByUid(uid)?.item;
     if (item == null) return this;
+    if (item.slot == GearSlot.ring) {
+      if (isEquipped(uid)) return this;
+      final zweiter =
+          _equipped.containsKey(GearSlot.ring) && _zweiterRing == null;
+      return equipRing(uid, zweiter: zweiter);
+    }
     return _copyWith(
       equipped: <GearSlot, String>{..._equipped, item.slot: uid},
     );
+  }
+
+  /// Legt einen Ring auf den ersten oder den [zweiter]n Ringplatz. Lag er
+  /// schon auf dem anderen, tauschen die beiden.
+  Loadout equipRing(String uid, {required bool zweiter}) {
+    final item = copyByUid(uid)?.item;
+    if (item == null || item.slot != GearSlot.ring) return this;
+    final erster = _equipped[GearSlot.ring];
+    final equipped = <GearSlot, String>{..._equipped};
+    var zweiterRing = _zweiterRing;
+    if (zweiter) {
+      if (zweiterRing == uid) return this;
+      if (erster == uid) {
+        if (zweiterRing == null) {
+          equipped.remove(GearSlot.ring);
+        } else {
+          equipped[GearSlot.ring] = zweiterRing;
+        }
+      }
+      zweiterRing = uid;
+    } else {
+      if (erster == uid) return this;
+      if (zweiterRing == uid) zweiterRing = erster;
+      equipped[GearSlot.ring] = uid;
+    }
+    return _copyWith(equipped: equipped, zweiterRing: zweiterRing);
   }
 
   Loadout unequip(GearSlot slot) {
@@ -506,15 +616,29 @@ class Loadout {
     );
   }
 
-  int get equippedCount => _equipped.length;
+  /// Nimmt den zweiten Ring ab.
+  Loadout unequipZweitenRing() {
+    if (_zweiterRing == null) return this;
+    return _copyWith(zweiterRing: null);
+  }
+
+  /// Legt genau dieses Exemplar ab, wo es auch liegt.
+  Loadout ablegen(String uid) {
+    if (_zweiterRing == uid) return unequipZweitenRing();
+    for (final entry in _equipped.entries) {
+      if (entry.value == uid) return unequip(entry.key);
+    }
+    return this;
+  }
+
+  int get equippedCount => _equipped.length + (_zweiterRing == null ? 0 : 1);
 
   /// Die Summe aller getragenen Exemplare, im Kampfmassstab. Was nur im
   /// Besitz ist, wirkt nicht.
   GearBonus get bonus {
     var total = const GearBonus();
-    for (final slot in GearSlot.values) {
-      final copy = equippedCopyIn(slot);
-      if (copy != null) total = total + copy.bonus;
+    for (final copy in getragene) {
+      total = total + copy.bonus;
     }
     return total;
   }
@@ -524,14 +648,14 @@ class Loadout {
   /// Wie viele Teile eines Sets **getragen** werden.
   int equippedPiecesOf(String setId) {
     var count = 0;
-    for (final slot in GearSlot.values) {
-      if (equippedIn(slot)?.setId == setId) count++;
+    for (final copy in getragene) {
+      if (copy.item?.setId == setId) count++;
     }
     return count;
   }
 
   bool get wearsAnySetPiece {
-    return GearSlot.values.any((s) => equippedIn(s)?.isSetPiece ?? false);
+    return getragene.any((c) => c.item?.isSetPiece ?? false);
   }
 
   /// Alle Sets, die gerade wirken — abgeleitet, nie gespeichert.

@@ -16,6 +16,25 @@
 
 ---
 
+## 30.11.2026, abends: zwei Ringe, Werte unter der Figur
+
+AktivesBrett, mit zwei Bildern (eine Kachel aus dem Rucksack, eine
+Wertetafel): die Plätze oben „so wie bei den items unten“, „noch einen
+slot für ringe“, und unter dem Angelegten die Werte, darunter das Set.
+[ADR-0105](../decisions/0105-zwei-ringe.md).
+
+| Was | Wie |
+|---|---|
+| **Plätze** | im Holzrahmen wie im Rucksack (`EquipmentSlotTile` über `FaehigkeitFeld`): Innenrahmen und Stein in der Farbe der Seltenheit, Name darunter; leer ein Umriss auf dunklem Grund |
+| **Zweiter Ring** | rechts unter dem ersten, rechts und links je vier Plätze; im Spielstand `equipped.ring2`, kein neuer `GearSlot` |
+| **Werte** | unter der Figur eine Karte mit allem, was das Angelegte bringt: Angriffsschaden, Fähigkeitsstärke, Leben, Abwehr immer, Mana, Regeneration, Abklingzeit, wenn da (`GetrageneWerte`, `CopyText.summe`) |
+| **Set** | darunter, wie bisher (`SetCard`) |
+
+App 1223, gear 156. In 390 Breite gerendert. **Nicht am Handy;
+`pit_sim` mit zwei Ringen nicht gelaufen.**
+
+---
+
 ## 30.11.2026, danach: ein Platz für Hosen, der Laden würfelt
 
 AktivesBrett, mit einer Vorlage für eine Hose: „bei Ausrüstung einen
