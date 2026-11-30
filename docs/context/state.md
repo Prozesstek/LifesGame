@@ -22,7 +22,10 @@ AktivesBrett, mit zwei Bildern: die **Blutsichel** (rote Klinge mit
 Blutspritzern, schwarzer Schaft mit roten Steinen, Fledermausflügel) und
 ein Helm, den er **Vampirhelm** nennt — **die Fledermaushaube heißt jetzt
 so** (Id `gear-fledermaushaube` und Dateiname bleiben). Beide auf 64 × 64
-verpixelt (häufigste Farbe je Block).
+verpixelt (häufigste Farbe je Block). **Danach auch der Nachtmantel: er
+heißt jetzt Vampirharnisch** und trägt einen schwarzen Harnisch mit
+Stacheln und rotem Stein (Id `gear-nachtmantel` und Dateiname bleiben;
+ohne Farbreduktion verpixelt, sonst verblasste der Stein).
 
 **Nur die Ladenbilder sind neu.** Auf der Figur tragen beide weiter die
 gezeichneten Fassungen aus `tool/pixel/` (`Charakter_Blutsichel.png`,

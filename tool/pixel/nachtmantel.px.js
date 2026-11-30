@@ -3,7 +3,8 @@
 // Gezeichnet mit pxl auf 64 × 64, nur die linke Hälfte, `mx` spiegelt sie.
 // Abgelegt in 256 × 256 mit tool/pixel/vergroessern.js:
 //   node <pxl>/bin/pxl.js build tool/pixel/nachtmantel.px.js
-//   node tool/pixel/vergroessern.js tool/pixel/out/sprites/nachtmantel.png assets/Ruestung/Nachtmantel.png
+//   (Das Ladenbild assets/Ruestung/Nachtmantel.png — der Vampirharnisch — kommt seit
+//   dem 30.11.2026 aus AktivesBretts KI-Vorlage; nicht mehr von hier überschreiben.)
 //   node tool/pixel/vergroessern.js tool/pixel/out/sprites/charakter_nachtmantel.png assets/character/Charakter_Nachtmantel.png
 pal({
   k: "#170e1e",                                 // Umriss

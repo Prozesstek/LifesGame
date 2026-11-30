@@ -666,7 +666,7 @@ abstract final class GearCatalog {
     GearItem(
       id: 'gear-nachtmantel',
       setId: 'set-vampir',
-      name: 'Nachtmantel',
+      name: 'Vampirharnisch',
       slot: GearSlot.ruestung,
       rarity: GearRarity.epic,
       power: 'kraft-lebensraub-mantel',
