@@ -4,7 +4,9 @@
 // beide offen von oben. Ein Stiefel, zweimal gestempelt.
 // Gezeichnet mit pxl auf 64 × 64. Abgelegt in 256 × 256:
 //   node <pxl>/bin/pxl.js build tool/pixel/schattenstiefel.px.js
-//   node tool/pixel/vergroessern.js tool/pixel/out/sprites/schattenstiefel.png assets/Schuhe/Schattenstiefel.png
+//   (Das Ladenbild assets/Schuhe/Schattenstiefel.png kommt seit dem 30.11.2026
+//   aus AktivesBretts KI-Vorlage, die Stiefel heißen jetzt Vampirstiefel —
+//   nicht mehr von hier überschreiben.)
 pal({
   k: "#170e1e",                                 // Umriss
   d: "#1f1730", n: "#2e2340", N: "#4f3d6e",     // Nacht

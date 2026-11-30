@@ -82,13 +82,21 @@ abstract final class GearRolls {
 
   /// Ein Katalogstück dieser Seltenheit auf diesem Platz.
   ///
-  /// Gibt es auf dem Platz keines dieser Seltenheit, geht es eine Stufe
-  /// nach unten — der Katalog hat heute auf jedem Platz jede Seltenheit,
-  /// aber ein Würfel soll nicht an einer Lücke scheitern.
+  /// Gibt es auf dem Platz keines dieser Seltenheit, kommt eines dieser
+  /// Seltenheit von einem anderen Platz, und erst dann geht es eine Stufe
+  /// nach unten. Der Platz der Hosen führt seit dem 30.11.2026 nur die
+  /// epische Vampirhose — ein gewöhnlicher Wurf dort darf sie nicht
+  /// verschenken, und ein legendärer nicht zu ihr absinken.
   static GearItem pick(GearSlot slot, GearRarity rarity, GearDice dice) {
     for (var r = rarity.index; r >= 0; r--) {
-      final kandidaten =
-          GearCatalog.forSlotAndRarity(slot, GearRarity.values[r]);
+      final seltenheit = GearRarity.values[r];
+      var kandidaten = GearCatalog.forSlotAndRarity(slot, seltenheit);
+      if (kandidaten.isEmpty) {
+        kandidaten = <GearItem>[
+          for (final i in GearCatalog.all)
+            if (i.rarity == seltenheit) i,
+        ];
+      }
       if (kandidaten.isEmpty) continue;
       final index = (dice.next() * kandidaten.length).floor();
       return kandidaten[index.clamp(0, kandidaten.length - 1)];
@@ -106,9 +114,11 @@ abstract final class GearRolls {
     GearSlot.schuhe: 1,
     GearSlot.ring: 1,
     GearSlot.talisman: 1,
+    GearSlot.hose: 1,
   };
 
-  /// Welcher Platz fällt — gewichtet nach [slotWeights].
+  /// Welcher Platz fällt — gewichtet nach [slotWeights]. Seit dem
+  /// 30.11.2026 würfelt auch der Laden so.
   static GearSlot rollSlot(GearDice dice) {
     final gesamt = slotWeights.values.fold<int>(0, (s, g) => s + g);
     var rest = dice.next() * gesamt;
@@ -148,36 +158,36 @@ abstract final class GearRolls {
   }
 }
 
-/// Die neun Angebote des Tages, aus dem Datum gewürfelt: eins je Platz,
-/// dazu [extras] auf gewürfelten Plätzen (AktivesBrett, 22.11.2026).
+/// Die neun Angebote des Tages, aus dem Datum gewürfelt — **jedes auf
+/// einem gewürfelten Platz** (AktivesBrett, 30.11.2026), gewichtet nach
+/// [GearRolls.slotWeights]. Bis dahin gab es eins je Platz und drei
+/// gewürfelte dazu; mit dem Platz der Hosen wären es zehn feste gewesen.
 ///
 /// **Nichts davon wird gespeichert.** Wer heute ein Angebot kauft, hat
-/// ein Exemplar mit der Uid `laden-<tag>-<platz>` oder
-/// `laden-<tag>-extra<n>`; morgen gibt es neue. Die Seltenheit richtet
-/// sich nach der tiefsten geschafften Stufe, also sehen zwei Spieler
-/// denselben Laden nur, solange sie gleich weit sind.
+/// ein Exemplar mit der Uid `laden-<tag>-<n>`; morgen gibt es neue. Die
+/// Seltenheit richtet sich nach der tiefsten geschafften Stufe, also sehen
+/// zwei Spieler denselben Laden nur, solange sie gleich weit sind.
 abstract final class DailyShop {
-  /// Wie viele Angebote es über eins je Platz hinaus gibt.
-  static const int extras = 3;
+  /// Wie viele Angebote es am Tag gibt.
+  static const int anzahl = 9;
 
-  /// Wie oft ein Extra neu würfelt, wenn sein Stück schon im Laden liegt.
+  /// Wie oft ein Angebot neu würfelt, wenn sein Stück schon im Laden
+  /// liegt.
   static const int _versuche = 8;
 
   /// [dayIndex] zählt die Tage seit dem 1.1.1970 — so rechnet auch die
   /// Tagestruhe. [highestRung] ist die tiefste geschaffte Stufe.
   static List<GearCopy> offersFor(int dayIndex, {required int highestRung}) {
-    final angebote = <GearCopy>[
-      for (final slot in GearSlot.values) _offer(dayIndex, slot, highestRung),
-    ];
-    for (var n = 0; n < extras; n++) {
-      angebote.add(_extra(dayIndex, n, highestRung, angebote));
+    final angebote = <GearCopy>[];
+    for (var n = 0; n < anzahl; n++) {
+      angebote.add(_angebot(dayIndex, n, highestRung, angebote));
     }
     return List<GearCopy>.unmodifiable(angebote);
   }
 
   /// Ein Angebot auf einem gewürfelten Platz — möglichst ein Stück, das
   /// heute noch nicht im Laden liegt.
-  static GearCopy _extra(
+  static GearCopy _angebot(
     int dayIndex,
     int n,
     int highestRung,
@@ -187,15 +197,13 @@ abstract final class DailyShop {
     final belegt = {for (final c in schon) c.itemId};
     late GearItem item;
     for (var i = 0; i < _versuche; i++) {
-      final slot = GearSlot.values[(dice.next() * GearSlot.values.length)
-          .floor()
-          .clamp(0, GearSlot.values.length - 1)];
+      final slot = GearRolls.rollSlot(dice);
       final rarity = GearRolls.rollRarity(highestRung, dice);
       item = GearRolls.pick(slot, rarity, dice);
       if (!belegt.contains(item.id)) break;
     }
     return GearCopy(
-      uid: 'laden-$dayIndex-extra$n',
+      uid: 'laden-$dayIndex-$n',
       itemId: item.id,
       bonus: GearRolls.rollBonus(item, dice),
       paid: item.price,
@@ -205,8 +213,8 @@ abstract final class DailyShop {
   /// **Das Angebot des Mentors** (Frederik, 07.11.2026): Im Rundgang am
   /// Ende des Tutorials soll man sich etwas kaufen können, und mit rund
   /// 70 Gold reicht der gewürfelte Laden oft nicht. Liegt heute nichts zum
-  /// billigsten Preis des Katalogs da, ersetzt das billigste Stück das
-  /// Angebot seines Platzes — mit 100 % und eigener Uid, damit es nach dem
+  /// billigsten Preis des Katalogs da, ersetzt das billigste Stück ein
+  /// Angebot seines Platzes, sonst das letzte — mit 100 % und eigener Uid, damit es nach dem
   /// Rundgang nicht als gekauft im gewürfelten Laden steht.
   static List<GearCopy> mitMentorAngebot(
     List<GearCopy> offers,
@@ -216,9 +224,10 @@ abstract final class DailyShop {
     if (offers.any((o) => o.paid <= billig)) return offers;
     final item = GearCatalog.all.firstWhere((i) => i.price == billig);
     final geschenk = mentorAngebot(dayIndex);
-    // Nur das Angebot je Platz wird ersetzt, kein Extra desselben Platzes —
-    // sonst stünde das Geschenk zweimal mit derselben Uid im Laden.
-    final platz = offers.indexWhere((o) => o.item?.slot == item.slot);
+    // Genau ein Angebot wird ersetzt — sonst stünde das Geschenk zweimal
+    // mit derselben Uid im Laden.
+    final gleich = offers.indexWhere((o) => o.item?.slot == item.slot);
+    final platz = gleich >= 0 ? gleich : offers.length - 1;
     return List<GearCopy>.unmodifiable(<GearCopy>[
       for (var i = 0; i < offers.length; i++) i == platz ? geschenk : offers[i],
     ]);
@@ -233,18 +242,6 @@ abstract final class DailyShop {
       uid: 'laden-$dayIndex-mentor',
       itemId: item.id,
       bonus: item.bonus.scaled,
-      paid: item.price,
-    );
-  }
-
-  static GearCopy _offer(int dayIndex, GearSlot slot, int highestRung) {
-    final dice = GearDice(dayIndex * 31 + slot.index * 7919 + 17);
-    final rarity = GearRolls.rollRarity(highestRung, dice);
-    final item = GearRolls.pick(slot, rarity, dice);
-    return GearCopy(
-      uid: 'laden-$dayIndex-${slot.name}',
-      itemId: item.id,
-      bonus: GearRolls.rollBonus(item, dice),
       paid: item.price,
     );
   }
@@ -263,8 +260,9 @@ abstract final class GearLoot {
     required int nth,
   }) {
     final dice = GearDice(dayIndex * 131 + stage * 7727 + nth * 104729 + 3);
-    final slot = GearSlot
-        .values[(dice.next() * GearSlot.values.length).floor().clamp(0, 5)];
+    final slot = GearSlot.values[(dice.next() * GearSlot.values.length)
+        .floor()
+        .clamp(0, GearSlot.values.length - 1)];
     final rarity = GearRolls.rollRarity(stage, dice);
     final item = GearRolls.pick(slot, rarity, dice);
     return GearCopy(

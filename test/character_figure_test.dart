@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -86,10 +88,11 @@ void main() {
     );
 
     expect(figurenbilder(tester), <String>[
-      CharacterFigure.assetPath,
+      FigurPose.bogen.figur,
       CharacterFigure.overlays['gear-lederwams']!,
       CharacterFigure.overlays['gear-kurzbogen']!,
       CharacterFigure.overlays['gear-drachenhelm']!,
+      FigurPose.bogen.haende,
     ]);
   });
 
@@ -106,10 +109,11 @@ void main() {
     );
 
     expect(figurenbilder(tester), <String>[
-      CharacterFigure.assetPath,
+      FigurPose.bogen.figur,
       CharacterFigure.overlays['gear-lederwams']!,
       CharacterFigure.overlays['gear-schattenstiefel']!,
       CharacterFigure.overlays['gear-kurzbogen']!,
+      FigurPose.bogen.haende,
     ]);
   });
 
@@ -143,5 +147,30 @@ void main() {
     expect(tester.getSize(find.byType(CharacterKopf)), const Size(52, 52));
     final figur = tester.widget<CharacterFigure>(find.byType(CharacterFigure));
     expect(figur.worn, <String>['gear-lederkappe']);
+  });
+
+  testWidgets('mit einer Waffe steht die Figur in ihrer Pose', (tester) async {
+    // AktivesBrett, 30.11.2026: Bögen wie der Bogen, Stäbe und der Speer
+    // wie der Stab, alles andere wie das Schwert.
+    const erwartet = <String, FigurPose>{
+      'gear-kurzbogen': FigurPose.bogen,
+      'gear-langbogen': FigurPose.bogen,
+      'gear-eichenstab': FigurPose.stab,
+      'gear-langspeer': FigurPose.stab,
+      'gear-uebungsklinge': FigurPose.schwert,
+      'gear-streitkolben': FigurPose.schwert,
+      'gear-blutsichel': FigurPose.schwert,
+    };
+    for (final MapEntry(key: id, value: pose) in erwartet.entries) {
+      expect(CharacterFigure.poseFor(<String>[id]), pose, reason: id);
+    }
+    expect(CharacterFigure.poseFor(<String>['gear-lederwams']), isNull);
+  });
+
+  test('jede Pose hat ihre Figur und ihre Hände', () {
+    for (final pose in FigurPose.values) {
+      expect(File(pose.figur).existsSync(), isTrue, reason: pose.figur);
+      expect(File(pose.haende).existsSync(), isTrue, reason: pose.haende);
+    }
   });
 }

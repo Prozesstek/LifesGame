@@ -327,7 +327,9 @@ void main() {
       useTallView(tester);
       await tester.pumpWidget(appMit(const SaveData.empty()));
 
-      expect(tester.getTopLeft(find.byType(CharacterFigure)).dy, lessThan(200));
+      // 260 seit der Hose (30.11.2026): Links stehen vier Plätze, die Figur
+      // steht in deren Mitte und damit 60 Punkte tiefer.
+      expect(tester.getTopLeft(find.byType(CharacterFigure)).dy, lessThan(260));
     });
 
     testWidgets('ein leerer Stand hat einen leeren Rucksack', (tester) async {
@@ -415,11 +417,23 @@ void main() {
     });
 
     /// Die Randfarbe der Kachel, in der [name] steht.
+    // Seit dem 30.11.2026 im Holzrahmen wie eine Fähigkeit: Die Seltenheit
+    // trägt der Innenrahmen (`FaehigkeitFeld`).
     Color randUm(WidgetTester tester, Finder name) {
-      final kachel = tester.widget<Container>(
-        find.ancestor(of: name, matching: find.byType(Container)).first,
+      final rahmen = tester.widget<DecoratedBox>(
+        find
+            .ancestor(
+              of: name,
+              matching: find.byWidgetPredicate(
+                (w) =>
+                    w is DecoratedBox &&
+                    w.decoration is BoxDecoration &&
+                    (w.decoration as BoxDecoration).border != null,
+              ),
+            )
+            .first,
       );
-      return (kachel.decoration! as BoxDecoration).border!.top.color;
+      return ((rahmen.decoration as BoxDecoration).border! as Border).top.color;
     }
 
     testWidgets('ein Stück trägt Rahmen und Namen seiner Stufe', (

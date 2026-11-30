@@ -666,7 +666,7 @@ abstract final class GearCatalog {
     GearItem(
       id: 'gear-nachtmantel',
       setId: 'set-vampir',
-      name: 'Nachtmantel',
+      name: 'Vampirharnisch',
       slot: GearSlot.ruestung,
       rarity: GearRarity.epic,
       power: 'kraft-lebensraub-mantel',
@@ -689,7 +689,7 @@ abstract final class GearCatalog {
     GearItem(
       id: 'gear-fledermaushaube',
       setId: 'set-vampir',
-      name: 'Fledermaushaube',
+      name: 'Vampirhelm',
       slot: GearSlot.helm,
       rarity: GearRarity.epic,
       power: 'kraft-lebensraub-haube',
@@ -712,7 +712,7 @@ abstract final class GearCatalog {
     GearItem(
       id: 'gear-schattenstiefel',
       setId: 'set-vampir',
-      name: 'Schattenstiefel',
+      name: 'Vampirstiefel',
       slot: GearSlot.schuhe,
       rarity: GearRarity.epic,
       power: 'kraft-lebensraub-stiefel',
@@ -720,6 +720,18 @@ abstract final class GearCatalog {
       bonus: GearBonus(maxHp: 16, defense: 4),
       why: 'Die festesten epischen Schuhe, und sie rauben Leben. Teil des '
           'Vampirsets, ab Etage zehn.',
+    ),
+    GearItem(
+      id: 'gear-vampirhose',
+      setId: 'set-vampir',
+      name: 'Vampirhose',
+      slot: GearSlot.hose,
+      rarity: GearRarity.epic,
+      power: 'kraft-lebensraub-hose',
+      price: GearPrices.vampirhose,
+      bonus: GearBonus(maxHp: 24, defense: 3),
+      why: 'Das fünfte Teil des Vampirsets (30.11.2026): gepanzerte Beine, '
+          'die Leben rauben. Ab Etage zehn.',
     ),
     GearItem(
       id: 'gear-seelenring',
@@ -858,11 +870,12 @@ abstract final class GearCatalog {
   }
 
   /// Was ein kompletter Satz der günstigsten Stufe kostet — der Maßstab
-  /// für „nach etwa einem Monat tragbar".
+  /// für „nach etwa einem Monat tragbar". Nur Offenes: Der Platz der
+  /// Hosen führt bisher nur die epische Vampirhose (30.11.2026).
   static int get cheapestFullSetPrice {
     var sum = 0;
     for (final slot in GearSlot.values) {
-      final items = forSlot(slot);
+      final items = forSlot(slot).where((i) => !i.rarity.isGated);
       if (items.isNotEmpty) sum += items.first.price;
     }
     return sum;

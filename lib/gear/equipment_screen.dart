@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,11 +7,14 @@ import 'package:gear/gear.dart';
 
 import '../neu/neu_provider.dart';
 import '../mentor/scheinwerfer.dart';
+import '../character/widgets/ability_slots_row.dart';
 import '../character/widgets/equipment_slot_tile.dart';
+import '../character/widgets/faehigkeit_feld.dart';
 import '../character/widgets/set_card.dart';
 import '../ui/druck.dart';
 import '../ui/halten_und_ziehen.dart';
 import '../ui/palette.dart';
+import '../ui/pixel_hintergrund.dart';
 import '../ui/pixel_art.dart';
 import 'gear_controller.dart';
 import 'gear_grouping.dart';
@@ -73,10 +78,12 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
 
   /// Welche Plätze links und rechts der Figur stehen, von oben nach
   /// unten. Links, was sie am Leib trägt, rechts, was sie hält und
-  /// umhängt.
+  /// umhängt. Die Hose (30.11.2026) steht links zwischen Rüstung und
+  /// Schuhen; links sind es damit vier.
   static const List<GearSlot> _linkeSeite = <GearSlot>[
     GearSlot.helm,
     GearSlot.ruestung,
+    GearSlot.hose,
     GearSlot.schuhe,
   ];
   static const List<GearSlot> _rechteSeite = <GearSlot>[
@@ -85,8 +92,9 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
     GearSlot.talisman,
   ];
 
-  /// Vier Spalten für den Katalog, wie bei den Fähigkeiten.
-  static const int _columns = 4;
+  /// Drei Spalten wie bei den Fähigkeiten (AktivesBrett, 30.11.2026) —
+  /// dieselben Maße, damit die Bilder gleich groß sind.
+  static const int _columns = FaehigkeitRahmen.spalten;
 
   final ScrollController _scroll = ScrollController();
 
@@ -204,140 +212,146 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
     // Was inzwischen verkauft, gesperrt oder angelegt ist, fällt heraus.
     final auswahl = VerkaufAuswahl.bereinigt(loadout, _auswahl);
 
-    return Scaffold(
-      appBar: SchildLeiste(
-        leading: const ZurueckPfeil(schritt: Schritt.geschenk),
-        titel: 'Ausrüstung',
-        actions: const <Widget>[SammlungKnopf(art: SammelArt.ausruestung)],
-      ),
-      body: MentorFlaeche(
-        ort: MentorOrt.ausruestung,
-        child: SafeArea(
-          child: Align(
-            // **Oben, nicht in der Mitte**: Ein kurzer Inhalt — wenige
-            // eigene Fähigkeiten, ein leerer Rucksack — rutschte sonst in
-            // die Mitte des Bildschirms (beim Ansehen gefunden, 20.10.).
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: EquipmentScreen._maxWidth,
-              ),
-              // **Kein ListView.** Eine ListView baut nur, was in der Nähe
-              // des Sichtbaren liegt. Wer ein Stück von unten zieht und die
-              // Fläche nach oben rollt, bekäme seine Kachel dabei verworfen,
-              // und mit ihr das Ende des Ziehens. 48 Kacheln sind wenig genug,
-              // um sie alle gebaut zu halten.
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    _Anziehpuppe(
-                      links: _linkeSeite,
-                      rechts: _rechteSeite,
-                      figur: CharacterFigure(
-                        worn: <String>[
-                          for (final slot in GearSlot.values)
-                            ?loadout.equippedCopyIn(slot)?.itemId,
-                        ],
-                      ),
-                      platz: (slot) => _Ablage(
-                        slot: slot,
-                        gezogen: _gezogen,
-                        onAblegen: _lege,
-                        // Im Rundgang zeigt der Mentor auf das erste
-                        // angelegte Stück: das zum Sperren (07.11.2026).
-                        child: (dragState) => Zeigefinger(
-                          schritt: Schritt.sperren,
-                          aktiv: slot == _erstesAngelegtes(loadout),
-                          radius: 10,
-                          eng: true,
-                          child: EquipmentSlotTile(
-                            slot: slot,
-                            equipped: loadout.equippedCopyIn(slot),
-                            hasAny: loadout.copiesIn(slot).isNotEmpty,
-                            dragState: dragState,
-                            onTap: () => _tippePlatz(slot, loadout),
+    // **Die Schmiede dahinter** (AktivesBrett, 30.11.2026): Das Bild liegt
+    // unter der durchsichtigen Seite, auch hinter dem Schild.
+    return PixelHintergrund(
+      bild: PixelHintergrund.schmiede,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: SchildLeiste(
+          leading: const ZurueckPfeil(schritt: Schritt.geschenk),
+          titel: 'Ausrüstung',
+          actions: const <Widget>[SammlungKnopf(art: SammelArt.ausruestung)],
+        ),
+        body: MentorFlaeche(
+          ort: MentorOrt.ausruestung,
+          child: SafeArea(
+            child: Align(
+              // **Oben, nicht in der Mitte**: Ein kurzer Inhalt — wenige
+              // eigene Fähigkeiten, ein leerer Rucksack — rutschte sonst in
+              // die Mitte des Bildschirms (beim Ansehen gefunden, 20.10.).
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: EquipmentScreen._maxWidth,
+                ),
+                // **Kein ListView.** Eine ListView baut nur, was in der Nähe
+                // des Sichtbaren liegt. Wer ein Stück von unten zieht und die
+                // Fläche nach oben rollt, bekäme seine Kachel dabei verworfen,
+                // und mit ihr das Ende des Ziehens. 48 Kacheln sind wenig genug,
+                // um sie alle gebaut zu halten.
+                child: SingleChildScrollView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      _Anziehpuppe(
+                        links: _linkeSeite,
+                        rechts: _rechteSeite,
+                        figur: CharacterFigure(
+                          worn: <String>[
+                            for (final slot in GearSlot.values)
+                              ?loadout.equippedCopyIn(slot)?.itemId,
+                          ],
+                        ),
+                        platz: (slot) => _Ablage(
+                          slot: slot,
+                          gezogen: _gezogen,
+                          onAblegen: _lege,
+                          // Im Rundgang zeigt der Mentor auf das erste
+                          // angelegte Stück: das zum Sperren (07.11.2026).
+                          child: (dragState) => Zeigefinger(
+                            schritt: Schritt.sperren,
+                            aktiv: slot == _erstesAngelegtes(loadout),
+                            radius: 10,
+                            eng: true,
+                            child: EquipmentSlotTile(
+                              slot: slot,
+                              equipped: loadout.equippedCopyIn(slot),
+                              hasAny: loadout.copiesIn(slot).isNotEmpty,
+                              dragState: dragState,
+                              onTap: () => _tippePlatz(slot, loadout),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    // **Nur sichtbar, wenn etwas anliegt.** Eine Karte, die
-                    // „keine Sets" sagt, ist eine Zeile über nichts.
-                    if (loadout.wearsAnySetPiece) ...<Widget>[
-                      const SizedBox(height: 16),
-                      SetCard(loadout: loadout),
-                    ],
-                    // **Aufräumen je Seltenheit** (Issue #137): ein Knopf für
-                    // jede, in der etwas Schlechteres liegt. Gesperrtes bleibt.
-                    // Nur sichtbar, wenn es etwas zu räumen gibt.
-                    if (loadout.junk.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 16),
-                      _Aufraeumen(loadout: loadout),
-                    ],
-                    // **Mit Häkchen verkaufen** (ADR-0083): wie Aufräumen,
-                    // aber man wählt selbst, was geht.
-                    if (rucksack.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 12),
-                      VerkaufLeiste(
-                        waehlen: _waehlen,
-                        anzahl: auswahl.length,
-                        gold: VerkaufAuswahl.erloes(loadout, auswahl),
-                        onUmschalten: _umschalten,
-                        onVerkaufen: _verkaufeAuswahl,
-                        aufDunkel: true,
-                      ),
-                    ],
-                    const SizedBox(height: 20),
-                    // Wie viel im Rucksack liegt, und wie geordnet wird —
-                    // ohne Worte.
-                    Row(
-                      children: <Widget>[
-                        const Icon(
-                          Icons.backpack_outlined,
-                          size: 20,
-                          color: Palette.textOnDark,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '${rucksack.length}',
-                          semanticsLabel:
-                              '${rucksack.length} Stück im Rucksack',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                            color: Palette.textOnDark,
-                          ),
-                        ),
-                        const Spacer(),
-                        _Gruppenwahl(
-                          aktiv: _gruppierung,
-                          onWaehle: (g) => setState(() => _gruppierung = g),
+                      // **Nur sichtbar, wenn etwas anliegt.** Eine Karte, die
+                      // „keine Sets" sagt, ist eine Zeile über nichts.
+                      if (loadout.wearsAnySetPiece) ...<Widget>[
+                        const SizedBox(height: 16),
+                        SetCard(loadout: loadout),
+                      ],
+                      // **Aufräumen je Seltenheit** (Issue #137): ein Knopf für
+                      // jede, in der etwas Schlechteres liegt. Gesperrtes bleibt.
+                      // Nur sichtbar, wenn es etwas zu räumen gibt.
+                      if (loadout.junk.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 16),
+                        _Aufraeumen(loadout: loadout),
+                      ],
+                      // **Mit Häkchen verkaufen** (ADR-0083): wie Aufräumen,
+                      // aber man wählt selbst, was geht.
+                      if (rucksack.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 12),
+                        VerkaufLeiste(
+                          waehlen: _waehlen,
+                          anzahl: auswahl.length,
+                          gold: VerkaufAuswahl.erloes(loadout, auswahl),
+                          onUmschalten: _umschalten,
+                          onVerkaufen: _verkaufeAuswahl,
+                          aufDunkel: true,
                         ),
                       ],
-                    ),
-                    const SizedBox(height: 12),
-                    for (final gruppe in groupGear(_gruppierung))
-                      ..._gruppe(
-                        gruppe,
-                        loadout: loadout,
-                        rucksack: rucksack,
-                        auswahl: auswahl,
+                      const SizedBox(height: 20),
+                      // Wie viel im Rucksack liegt, und wie geordnet wird —
+                      // ohne Worte.
+                      Row(
+                        children: <Widget>[
+                          const Icon(
+                            Icons.backpack_outlined,
+                            size: 20,
+                            color: Palette.textOnDark,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            '${rucksack.length}',
+                            semanticsLabel:
+                                '${rucksack.length} Stück im Rucksack',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: Palette.textOnDark,
+                            ),
+                          ),
+                          const Spacer(),
+                          _Gruppenwahl(
+                            aktiv: _gruppierung,
+                            onWaehle: (g) => setState(() => _gruppierung = g),
+                          ),
+                        ],
                       ),
-                    const SizedBox(height: 4),
-                    FilledButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const ShopScreen(),
+                      const SizedBox(height: 12),
+                      for (final gruppe in groupGear(_gruppierung))
+                        ..._gruppe(
+                          gruppe,
+                          loadout: loadout,
+                          rucksack: rucksack,
+                          auswahl: auswahl,
+                        ),
+                      const SizedBox(height: 4),
+                      FilledButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const ShopScreen(),
+                          ),
+                        ),
+                        child: const Icon(
+                          Icons.storefront_outlined,
+                          semanticLabel: 'Zum Laden',
                         ),
                       ),
-                      child: const Icon(
-                        Icons.storefront_outlined,
-                        semanticLabel: 'Zum Laden',
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -414,9 +428,9 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         crossAxisCount: _columns,
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
-        childAspectRatio: 0.78,
+        mainAxisSpacing: FaehigkeitRahmen.abstand,
+        crossAxisSpacing: FaehigkeitRahmen.abstand,
+        childAspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
         children: <Widget>[
           for (final copy in drin)
             if (copy.item case final GearItem item)
@@ -458,8 +472,9 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   }
 }
 
-/// Die Figur in der Mitte, drei Plätze links, drei rechts (Frederik,
-/// 28.09.) — wie in einem Rollenspiel, statt eines Rasters darüber.
+/// Die Figur in der Mitte, Plätze links und rechts (Frederik, 28.09.;
+/// links vier seit der Hose, 30.11.2026) — wie in einem Rollenspiel,
+/// statt eines Rasters darüber.
 ///
 /// **Alle Plätze gleich hoch**, sonst stünde ein Platz mit zweizeiligem
 /// Namen höher als sein Nachbar, und die Seiten liefen auseinander.
@@ -478,6 +493,10 @@ class _Anziehpuppe extends StatelessWidget {
 
   static const double platzHoehe = 112;
   static const double abstand = 8;
+
+  /// Wie hoch eine Seite mit [plaetze] Plätzen ist.
+  static double hoehe(int plaetze) =>
+      plaetze * platzHoehe + (plaetze - 1) * abstand;
 
   Widget _seite(List<GearSlot> slots) {
     return Column(
@@ -501,7 +520,7 @@ class _Anziehpuppe extends StatelessWidget {
         Expanded(
           flex: 4,
           child: SizedBox(
-            height: 3 * platzHoehe + 2 * abstand,
+            height: hoehe(math.max(links.length, rechts.length)),
             child: Center(child: figur),
           ),
         ),
@@ -655,6 +674,10 @@ class _Aufraeumen extends ConsumerWidget {
 
 /// Ein Exemplar im Rucksack: Bild im Rahmen seiner Seltenheit, ein Pfeil
 /// gegen das Getragene und, wenn es gesperrt ist, ein Schloss.
+///
+/// **Wie eine Fähigkeit** (AktivesBrett, 30.11.2026): im Holzrahmen
+/// (`FaehigkeitFeld`), der Innenrahmen und der Stein oben rechts in der
+/// Farbe der Seltenheit, das Bild so groß wie dort.
 class ExemplarKachel extends StatelessWidget {
   const ExemplarKachel({
     required this.copy,
@@ -664,10 +687,15 @@ class ExemplarKachel extends StatelessWidget {
     this.ausgeblendet = false,
     this.ausgewaehlt,
     this.neu = false,
+    this.groesse,
     super.key,
   });
 
   final GearCopy copy;
+
+  /// Eine feste Größe, wo vorab gemessen wird (das Siegerblatt liegt in
+  /// einem Dialog). Ohne sie füllt die Kachel ihre Zelle.
+  final Size? groesse;
 
   /// Der gelbe Punkt: Es ist neu und noch nicht angetippt (11.11.2026).
   final bool neu;
@@ -685,8 +713,6 @@ class ExemplarKachel extends StatelessWidget {
   /// Ob das Stück gerade gezogen wird. Dann bleibt an seiner Stelle ein
   /// Schatten, und das Stück selbst hängt unter dem Finger.
   final bool ausgeblendet;
-
-  static const double _bildSeite = 36;
 
   /// Der Pfeil: grün hoch, rot runter, braun gleich — wie in
   /// AktivesBretts Skizze zu #136.
@@ -713,11 +739,20 @@ class ExemplarKachel extends StatelessWidget {
     final item = copy.item;
     if (item == null) return const SizedBox.shrink();
     final pfad = GearIcons.forItemId(item.id);
-    final ersatz = SizedBox.square(
-      dimension: _bildSeite,
-      child: Icon(GearIcons.fallbackFor(item.slot), color: Palette.accent),
-    );
     final (zeichen, farbe, wort) = pfeil(vergleich);
+
+    Widget bild(double seite) {
+      final ersatz = SizedBox.square(
+        dimension: seite,
+        child: Icon(
+          GearIcons.fallbackFor(item.slot),
+          size: seite * 0.6,
+          color: Palette.accent,
+        ),
+      );
+      if (pfad == null) return ersatz;
+      return PixelArt(assetPath: pfad, side: seite, fallback: ersatz);
+    }
 
     return Opacity(
       opacity: ausgeblendet ? 0.3 : 1,
@@ -729,96 +764,66 @@ class ExemplarKachel extends StatelessWidget {
             '${ausgewaehlt == true ? ', ausgewählt' : ''}',
         excludeSemantics: true,
         child: Druck(
-          child: Material(
-            color: Palette.surface,
-            borderRadius: BorderRadius.circular(10),
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 7),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: RarityBadge.rahmenOf(item.rarity),
-                    width: RarityBadge.rahmenBreite,
-                  ),
-                ),
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: <Widget>[
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        const SizedBox(height: 4),
-                        if (pfad == null)
-                          ersatz
-                        else
-                          PixelArt(
-                            assetPath: pfad,
-                            side: _bildSeite,
-                            fallback: ersatz,
-                          ),
-                        const SizedBox(height: 4),
-                        Text(
-                          item.name,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 9,
-                            height: 1.15,
-                            fontWeight: FontWeight.bold,
-                            color: RarityBadge.colorOf(item.rarity),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Positioned(
-                      right: -1,
-                      top: -3,
-                      child: Icon(
-                        zeichen,
-                        key: ValueKey<String>('pfeil-${vergleich.name}'),
-                        size: 16,
-                        color: farbe,
-                      ),
-                    ),
-                    if (neu && !gesperrt)
-                      const Positioned(
-                        left: -5,
-                        top: -6,
-                        child: ZielPunkt(key: neuKey, groesse: 12),
-                      ),
-                    if (gesperrt)
-                      const Positioned(
-                        left: -1,
-                        top: -3,
-                        child: Icon(
-                          Icons.lock,
-                          key: ValueKey<String>('gesperrt'),
-                          size: 13,
-                          color: Palette.gold,
-                        ),
-                      ),
-                    if (ausgewaehlt case final bool an when !gesperrt)
-                      Positioned(
-                        right: -2,
-                        bottom: -4,
-                        child: Icon(
-                          an
-                              ? Icons.check_circle_rounded
-                              : Icons.radio_button_unchecked_rounded,
-                          key: ValueKey<String>(
-                            an ? 'auswahl-an' : 'auswahl-aus',
-                          ),
-                          size: 18,
-                          color: an ? Palette.success : Palette.muted,
-                        ),
-                      ),
-                  ],
+          child: InkWell(
+            onTap: onTap,
+            child: FaehigkeitFeld(
+              bild: bild,
+              groesse: groesse,
+              farbe: RarityBadge.rahmenOf(item.rarity),
+              unten: Text(
+                item.name,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1.1,
+                  fontWeight: FontWeight.bold,
+                  color: RarityBadge.colorOf(item.rarity),
                 ),
               ),
+              ecken: <Widget>[
+                Positioned(
+                  left: 3,
+                  bottom: 3,
+                  child: Icon(
+                    zeichen,
+                    key: ValueKey<String>('pfeil-${vergleich.name}'),
+                    size: 16,
+                    color: farbe,
+                  ),
+                ),
+                if (neu && !gesperrt)
+                  const Positioned(
+                    left: 2,
+                    top: 2,
+                    child: ZielPunkt(key: neuKey, groesse: 12),
+                  ),
+                if (gesperrt)
+                  const Positioned(
+                    left: 3,
+                    top: 3,
+                    child: Icon(
+                      Icons.lock,
+                      key: ValueKey<String>('gesperrt'),
+                      size: 14,
+                      color: Palette.gold,
+                    ),
+                  ),
+                if (ausgewaehlt case final bool an when !gesperrt)
+                  Positioned(
+                    right: 2,
+                    bottom: 2,
+                    child: Icon(
+                      an
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
+                      key: ValueKey<String>(an ? 'auswahl-an' : 'auswahl-aus'),
+                      size: 18,
+                      color: an ? Palette.success : Palette.muted,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),

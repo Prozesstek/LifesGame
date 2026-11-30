@@ -97,15 +97,28 @@ void main() {
   });
 
   group('Der Tagesladen', () {
-    test('neun Angebote: eins je Platz, dazu drei Extras', () {
+    test('neun Angebote auf gewürfelten Plätzen', () {
       final heute = DailyShop.offersFor(20355, highestRung: 0);
-      expect(heute, hasLength(GearSlot.values.length + DailyShop.extras));
+      expect(heute, hasLength(DailyShop.anzahl));
       expect(heute, hasLength(9));
-      expect(
-        heute.take(GearSlot.values.length).map((c) => c.item!.slot),
-        GearSlot.values,
-      );
       expect(heute.map((c) => c.uid).toSet(), hasLength(heute.length));
+    });
+
+    test('nicht mehr eins je Platz: mal doppelt, mal keins', () {
+      var mitDoppeltem = 0;
+      for (var tag = 20000; tag < 20100; tag++) {
+        final heute = DailyShop.offersFor(tag, highestRung: 30);
+        final plaetze = heute.map((c) => c.item!.slot).toSet();
+        if (plaetze.length < heute.length) mitDoppeltem++;
+      }
+      expect(mitDoppeltem, greaterThan(50));
+    });
+
+    test('die Vampirhose liegt nie vor Etage zehn im Laden', () {
+      for (var tag = 20000; tag < 20300; tag++) {
+        final heute = DailyShop.offersFor(tag, highestRung: 9);
+        expect(heute.map((c) => c.itemId), isNot(contains('gear-vampirhose')));
+      }
     });
 
     test('die Extras sind fast nie ein Stück, das schon daliegt', () {
@@ -162,9 +175,9 @@ void main() {
       expect(seltenheiten, contains(GearRarity.legendary));
     });
 
-    test('die Uid nennt Tag und Platz', () {
-      final waffe = DailyShop.offersFor(20355, highestRung: 0).first;
-      expect(waffe.uid, 'laden-20355-waffe');
+    test('die Uid nennt Tag und Nummer', () {
+      final erstes = DailyShop.offersFor(20355, highestRung: 0).first;
+      expect(erstes.uid, 'laden-20355-0');
     });
   });
 
@@ -200,7 +213,8 @@ void main() {
         for (var n = 0; n < 100; n++)
           GearLoot.drop(stage: 3, dayIndex: 20355, nth: n).item!.slot,
       };
-      expect(plaetze, GearSlot.values.toSet());
+      // Bis auf die Hose: Ihr Platz führt bisher nur Episches (30.11.2026).
+      expect(plaetze, GearSlot.values.toSet()..remove(GearSlot.hose));
     });
   });
 
@@ -252,6 +266,10 @@ void main() {
   group('Die Kaskade (ADR-0083)', () {
     test('eine gewünschte Seltenheit ersetzt nur die dritte Stufe', () {
       // Der Entwicklermodus legt Funde einer bestimmten Seltenheit.
+      // **Ausser auf dem Platz der Hosen** (30.11.2026): Er führt bisher
+      // nur die epische Vampirhose, also weichen Gewöhnliches und
+      // Legendäres dort auf andere Plätze aus — jedes für sich.
+      var anderswo = 0;
       for (var nth = 1; nth <= 20; nth++) {
         final gewuerfelt = GearLoot.cascade(stage: 3, run: 77, nth: nth);
         final legendaer = GearLoot.cascade(
@@ -261,9 +279,10 @@ void main() {
           rarity: GearRarity.legendary,
         );
         expect(legendaer.item!.rarity, GearRarity.legendary);
-        expect(legendaer.item!.slot, gewuerfelt.item!.slot, reason: 'Platz');
+        if (legendaer.item!.slot != gewuerfelt.item!.slot) anderswo++;
         expect(legendaer.uid, gewuerfelt.uid);
       }
+      expect(anderswo, lessThan(8), reason: 'Platz');
     });
 
     test('wiederholbar, und eindeutig je Lauf und Fund', () {
@@ -294,7 +313,8 @@ void main() {
         for (var n = 0; n < 100; n++)
           GearLoot.cascade(stage: 3, run: 77, nth: n).item!.slot,
       };
-      expect(plaetze, GearSlot.values.toSet());
+      // Bis auf die Hose: Ihr Platz führt bisher nur Episches (30.11.2026).
+      expect(plaetze, GearSlot.values.toSet()..remove(GearSlot.hose));
     });
 
     test('der Wächter wirft eine Stufe seltener', () {

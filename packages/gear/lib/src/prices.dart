@@ -148,6 +148,7 @@ abstract final class GearPrices {
   static const int fledermaushaube = 770;
   static const int hasenlaeufer = 160;
   static const int schattenstiefel = 740;
+  static const int vampirhose = 820;
   static const int seelenring = 650;
   static const int frostreif = 1250;
   static const int echostein = 620;

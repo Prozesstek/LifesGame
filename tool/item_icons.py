@@ -321,7 +321,9 @@ if __name__ == '__main__':
     for name, zeichne in ZUEGE.items():
         pfad = os.path.join(WURZEL, 'Faehigkeiten', name + '.png')
         print(speichern(zeichne(), pfad))
-    figur = {**_figur_ruestungen(), **_figur_helme(), **_figur_waffen()}
+    # Der Langspeer auf der Figur kommt seit dem 30.11.2026 aus
+    # tool/figur_posen.py (die Waffe in der Faust ihrer Pose).
+    figur = {**_figur_ruestungen(), **_figur_helme()}
     for name, bild in figur.items():
         pfad = os.path.join(WURZEL, 'character', 'Charakter_' + name + '.png')
         print(speichern(bild, pfad))

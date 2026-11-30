@@ -4,7 +4,8 @@
 // sie, die Mitte liegt also genau auf der Kante zwischen x = 30 und 31.
 // Abgelegt in 256 × 256 mit tool/pixel/vergroessern.js:
 //   node <pxl>/bin/pxl.js build tool/pixel/fledermaushaube.px.js
-//   node tool/pixel/vergroessern.js tool/pixel/out/sprites/fledermaushaube.png assets/Helme/Fledermaushaube.png
+//   (Das Ladenbild assets/Helme/Fledermaushaube.png — der Vampirhelm — kommt seit
+//   dem 30.11.2026 aus AktivesBretts KI-Vorlage; nicht mehr von hier überschreiben.)
 //   node tool/pixel/vergroessern.js tool/pixel/out/sprites/charakter_fledermaushaube.png assets/character/Charakter_Fledermaushaube.png
 pal({
   k: "#170e1e",                                 // Umriss

@@ -12,7 +12,108 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 29.11.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 30.11.2026 · AktivesBrett
+
+---
+
+## 30.11.2026, danach: ein Platz für Hosen, der Laden würfelt
+
+AktivesBrett, mit einer Vorlage für eine Hose: „bei Ausrüstung einen
+neuen Slot ‚Hosen‘ … das soll dann die Vampirhose sein“. Auf Rückfrage:
+nur der Platz, die anderen Sets bleiben, der Laden wird zufällig, das
+Vampirset hat fünf Teile.
+[ADR-0104](../decisions/0104-hosen-und-ein-gewuerfelter-laden.md).
+
+| Was | Wie |
+|---|---|
+| **Hose** | siebter Platz (`GearSlot.hose`), in der Ausrüstung links zwischen Rüstung und Schuhen; bisher nur die **Vampirhose** (episch, Lebensraub 3 %, 820 Gold, `assets/Hosen/Vampirhose.png`) |
+| **Vampirset** | fünf Teile (`GearSet.size`); der Blutpakt erst mit allen fünf |
+| **Laden** | neun Angebote auf gewürfelten Plätzen, nicht mehr eins je Platz (`DailyShop.anzahl`) |
+| **Würfel** | hat ein Platz die Seltenheit nicht, kommt sie von einem anderen Platz (`GearRolls.pick`); die Hose fällt so nie vor Etage zehn |
+
+**Offen:** Wer das Vampirset mit vier voll hatte, verliert den Blutpakt
+bis zur Hose. Die Hose ist auf der Figur nicht zu sehen. `runway_sim` und
+`pit_sim beute` sind nicht neu gelaufen. **Frederik hat es nicht gesehen.**
+
+App, gear 148 und action_combat 415 grün.
+
+**Danach:** **Die Schattenstiefel heißen jetzt Vampirstiefel** und tragen
+AktivesBretts KI-Vorlage als Ladenbild: schwarze Stiefel mit Stacheln,
+roten Kanten und rotem Stein (Id `gear-schattenstiefel` und Dateiname
+bleiben). Auf der Figur steht weiter die gezeichnete Fassung.
+
+**Und** (AktivesBrett: „die items wie die Fähigkeiten so groß … nur 3
+nebeneinander … den rahmen und alles“): **Der Rucksack sieht aus wie das
+Raster der Fähigkeiten** — drei nebeneinander, jedes Stück im Holzrahmen
+(`FaehigkeitFeld`), Innenrahmen und Stein in der Farbe der Seltenheit,
+das Bild so groß wie dort; Pfeil unten links, Schloss oben links. Das
+Siegerblatt nimmt dieselbe Kachel, in fester Größe (84 × 100 statt
+64 × 82), weil ein Dialog vorab misst (`FaehigkeitFeld.groesse`).
+App 1217 grün. **Nicht im Browser angesehen.**
+
+**Klingenwirbel** trägt einen blutroten Strudel mit kreisenden Klingen
+(KI-Vorlage, verpixelt; das Weiß zwischen den Ringen ist durchsichtig).
+**Der Kurzbogen** trägt einen schlichten Holzbogen mit Griffwicklung und
+Metallkappen; die Fassung auf der Figur ist daraus neu erzeugt
+(`tool/figur_ausruestung.py`, nur dieses Stück). **Der Eichenstab**
+trägt einen Holzstab, dessen Äste einen Bernstein-Kristall halten (auf
+der Figur weiter der Kriegsstab). Die übrigen Stäbe tragen weiter den
+Zauberstab aus `tool/pixel/zauberstab.px.js`.
+
+**Die Figur steht je Waffe in einer Pose** (AktivesBrett, mit drei
+KI-Bildern, abgenommen): Schwert-Pose (Arm gestreckt, der andere hängt),
+Bogen- und Stab-Pose (die andere Hand vor der Brust); ohne Waffe wie
+bisher. Zuordnung: Stäbe **und der Langspeer** wie der Stab, Bögen wie
+der Bogen, alle anderen wie das Schwert (`CharacterFigure.poseFor`, nach
+dem Ordner des Ladenbilds; `FigurPose`). Kopf und Beine stammen aus
+`Charakter.png`, damit Helme, Rüstungen und Schuhe weiter passen.
+
+| Was | Wie |
+|---|---|
+| **Waffen auf der Figur** | alle 14 neu aus ihrem Ladenbild: gedreht und verkleinert in die Faust der Pose (`tool/figur_posen.py`); die Stäbe tragen jetzt jeder ihr eigenes Bild statt des Kriegsstabs |
+| **Hände** | je Pose ein Bild, das **über** Waffe und Rüstung liegt (`Charakter_<Pose>_Hand.png`) — die Finger umschließen den Griff, die Hand vor der Brust liegt auf der Rüstung |
+| **Alte Wege** | `figur_ausruestung.py`, `item_icons.py` und `blutsichel.px.js` schreiben keine Waffen auf der Figur mehr |
+
+**Hinter der Ausrüstung liegt eine Schmiede bei Nacht** — Esse,
+Amboss, Waffenständer, Kronleuchter (AktivesBretts KI-Bild auf einem
+Raster von 4 Pixeln, 189 × 336, hart vergrößert,
+`assets/UI/Ausruestung_Hintergrund.png`). Eine Stelle für solche Bilder:
+`PixelHintergrund` (`lib/ui/pixel_hintergrund.dart`), auch für die
+Ruinen der Fähigkeiten.
+
+**Offen:** Die Waffen sind Platzhalter aus den Ladenbildern; der
+Streitkolben wirkt klobig. Die Rüstungen sind für die alte Haltung
+gemacht — der gestreckte Arm steht ohne Ärmel heraus. **Nicht am Handy,
+Frederik hat es nicht gesehen.**
+
+**Versucht: Icons lokal erzeugen** (ComfyUI auf AktivesBretts Rechner,
+nicht im Repo). SDXL mit `pixel-art-xl` blieb weit hinter Gemini; mit
+**FLUX.1 [schnell]** (fp8, Apache 2.0, 17 GB) kamen Stiefel und Schwert
+brauchbar, Bögen schlecht. AktivesBrett bleibt vorerst bei Gemini. Die
+Skripte liegen in `ComfyUI/werkzeug/` (`flux_icon.py`, `icon.py`).
+Alle Stücke stehen jetzt als Liste in
+[`docs/vorlagen/gegenstaende.md`](../vorlagen/gegenstaende.md), erzeugt
+aus dem Katalog.
+
+---
+
+## 30.11.2026: Blutsichel und Vampirhelm aus KI-Vorlagen
+
+AktivesBrett, mit zwei Bildern: die **Blutsichel** (rote Klinge mit
+Blutspritzern, schwarzer Schaft mit roten Steinen, Fledermausflügel) und
+ein Helm, den er **Vampirhelm** nennt — **die Fledermaushaube heißt jetzt
+so** (Id `gear-fledermaushaube` und Dateiname bleiben). Beide auf 64 × 64
+verpixelt (häufigste Farbe je Block). **Danach auch der Nachtmantel: er
+heißt jetzt Vampirharnisch** und trägt einen schwarzen Harnisch mit
+Stacheln und rotem Stein (Id `gear-nachtmantel` und Dateiname bleiben;
+ohne Farbreduktion verpixelt, sonst verblasste der Stein).
+
+**Nur die Ladenbilder sind neu.** Auf der Figur tragen beide weiter die
+gezeichneten Fassungen aus `tool/pixel/` (`Charakter_Blutsichel.png`,
+`Charakter_Fledermaushaube.png`, `Charakter_Nachtmantel.png`); in
+`blutsichel.px.js`, `fledermaushaube.px.js` und `nachtmantel.px.js` steht, dass sie die Ladenbilder nicht mehr
+schreiben dürfen. Auf dunklem Grund ist der schwarze Schaft der Sichel
+kaum zu sehen. **Woher die Vorlagen stammen, ist offen.**
 
 ---
 

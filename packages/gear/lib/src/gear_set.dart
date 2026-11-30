@@ -101,7 +101,12 @@ class GearSet {
     required this.twoPiece,
     required this.fourPiece,
     required this.why,
+    this.size = fullSize,
   });
+
+  /// Wie viele Teile **dieses** Set hat — die volle Stufe greift erst bei
+  /// allen. Das Vampirset hat seit dem 30.11.2026 fünf (mit der Hose).
+  final int size;
 
   /// Stabiler Bezeichner. Steht an den Stücken, nicht im Spielstand — was
   /// aktiv ist, folgt aus dem, was getragen wird.
@@ -122,7 +127,7 @@ class GearSet {
   /// `GearItem.why`: Eine Zahl allein erklärt keine Entscheidung.
   final String why;
 
-  /// Wie viele Teile ein volles Set hat.
+  /// Wie viele Teile ein Set gewöhnlich hat.
   static const int fullSize = 4;
 
   /// Ab wie vielen Teilen die kleine Stufe greift.
@@ -130,7 +135,7 @@ class GearSet {
 
   /// Was bei [pieces] getragenen Teilen anliegt. Null heißt: nichts.
   SetPerk? perkFor(int pieces) {
-    if (pieces >= fullSize) return fourPiece;
+    if (pieces >= size) return fourPiece;
     if (pieces >= smallSize) return twoPiece;
     return null;
   }
@@ -152,5 +157,5 @@ class ActiveSet {
   /// Was daraus folgt.
   final SetPerk perk;
 
-  bool get isFull => pieces >= GearSet.fullSize;
+  bool get isFull => pieces >= set.size;
 }

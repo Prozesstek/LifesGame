@@ -73,8 +73,10 @@ class _SiegerblattFundeState extends ConsumerState<SiegerblattFunde>
   bool _waehlen = false;
   Set<String> _auswahl = <String>{};
 
-  static const double _breite = 64;
-  static const double _hoehe = 82;
+  // Im Holzrahmen wie im Rucksack (30.11.2026), deshalb größer als die 64
+  // × 82 von vorher.
+  static const double _breite = 84;
+  static const double _hoehe = 100;
 
   @override
   void initState() {
@@ -220,6 +222,7 @@ class _SiegerblattFundeState extends ConsumerState<SiegerblattFunde>
         ? ExemplarKachel(
             key: ValueKey<String>('fund-${copy.uid}'),
             copy: copy,
+            groesse: const Size(_breite, _hoehe),
             vergleich: loadout.vergleiche(copy),
             gesperrt: loadout.isLocked(copy.uid),
             // Ein Kreis nur, wo ein Häkchen geht: Was gerade angelegt ist,

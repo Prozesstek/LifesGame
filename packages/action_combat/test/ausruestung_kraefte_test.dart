@@ -130,7 +130,8 @@ void main() {
   group('Der Katalog', () {
     test('jede neue Kraft bringt ein Passiv mit', () {
       final neue = PitGearPowers.all.where((k) => k.id.startsWith('kraft-'));
-      expect(neue, hasLength(13));
+      // 14 seit der Vampirhose (30.11.2026).
+      expect(neue, hasLength(14));
       for (final kraft in neue) {
         expect(
           kraft.modifiers.whereType<GrantPassive>(),

@@ -53,16 +53,10 @@ RUESTUNGEN = {
     "Titanenpanzer": RUMPF,
 }
 
-WAFFEN = [
-    "Boegen/Kurzbogen",
-    "Schwerter/Uebungsklinge",
-    "Kolben/Streitkolben",
-    "Schwerter/GeschliffeneKlinge",
-    "Staebe/Kriegsstab",
-    "Schwerter/Zweihaender",
-    "Boegen/Langbogen",
-    "Schwerter/Sonnenklinge",
-]
+# Die Waffen auf der Figur kommen seit dem 30.11.2026 aus
+# tool/figur_posen.py: Jede liegt in der Faust ihrer Pose. Hier stehen
+# keine mehr, sonst überschriebe der nächste Lauf sie.
+WAFFEN: list[str] = []
 
 
 def zeichnung(pfad: Path) -> Image.Image:

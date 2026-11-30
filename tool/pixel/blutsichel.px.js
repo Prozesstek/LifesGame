@@ -3,8 +3,11 @@
 // rechts, wie bisher. Unter der Klinge spannt sich Flügelhaut.
 // Gezeichnet mit pxl auf 64 × 64. Abgelegt in 256 × 256:
 //   node <pxl>/bin/pxl.js build tool/pixel/blutsichel.px.js
-//   node tool/pixel/vergroessern.js tool/pixel/out/sprites/blutsichel.png assets/Waffen/Sicheln/Blutsichel.png
-//   node tool/pixel/vergroessern.js tool/pixel/out/sprites/charakter_blutsichel.png assets/character/Charakter_Blutsichel.png
+//   (Das Ladenbild assets/Waffen/Sicheln/Blutsichel.png kommt seit dem 30.11.2026
+//   aus AktivesBretts KI-Vorlage — nicht mehr von hier überschreiben.)
+//   (Die Sichel auf der Figur kommt seit dem 30.11.2026 aus
+//   tool/figur_posen.py, in der Faust der Schwert-Pose — nicht mehr von
+//   hier überschreiben.)
 pal({
   k: "#170e1e",                                 // Umriss
   d: "#1f1730", n: "#2e2340", N: "#4f3d6e",     // Nacht

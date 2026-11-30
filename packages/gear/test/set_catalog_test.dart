@@ -20,23 +20,24 @@ void main() {
       expect(namen.toSet(), hasLength(namen.length));
     });
 
-    test('jedes Set hat genau vier Stücke', () {
+    test('jedes Set hat so viele Stücke, wie es sagt', () {
+      // Vier, das Vampirset seit dem 30.11.2026 fünf (mit der Hose).
       for (final set in GearSets.all) {
         expect(
           GearCatalog.piecesOf(set.id),
-          hasLength(GearSet.fullSize),
+          hasLength(set.size),
           reason: '${set.name} ist nicht vollständig',
         );
       }
     });
 
-    test('die vier Stücke liegen auf vier verschiedenen Plätzen', () {
+    test('die Stücke eines Sets liegen auf verschiedenen Plätzen', () {
       // Zwei Teile auf demselben Platz hießen: Das Set ist nie voll
       // tragbar. Ein Platz trägt genau ein Stück.
       for (final set in GearSets.all) {
         final plaetze = GearCatalog.piecesOf(set.id).map((i) => i.slot);
 
-        expect(plaetze.toSet(), hasLength(GearSet.fullSize), reason: set.name);
+        expect(plaetze.toSet(), hasLength(set.size), reason: set.name);
       }
     });
 
@@ -162,7 +163,8 @@ void main() {
         expect(set.perkFor(0), isNull, reason: set.name);
         expect(set.perkFor(1), isNull, reason: set.name);
         expect(set.perkFor(2), set.twoPiece, reason: set.name);
-        expect(set.perkFor(4), set.fourPiece, reason: set.name);
+        expect(set.perkFor(set.size - 1), set.twoPiece, reason: set.name);
+        expect(set.perkFor(set.size), set.fourPiece, reason: set.name);
       }
     });
 
