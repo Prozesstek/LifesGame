@@ -106,7 +106,9 @@ AktivesBrett: „mach so wie das bild ist“.
 Kristall hält, mit Wicklung und Eisenring (ebenso ohne Umriss, auf der
 Figur neu erzeugt). **Der Kriegsstab** trägt einen dunklen Stab mit
 Stachelkrone um rote Steine, Spitze, roter Wicklung mit Bändern und
-eisernem Fuß.
+eisernem Fuß. **Der Zweihänder** trägt ein breites Schwert mit goldener
+Parierstange um einen roten Stein; die schwarze Kante der Vorlage ist vor
+dem Verkleinern entfernt.
 
 **Hinter der Ausrüstung liegt eine Schmiede bei Nacht** — Esse,
 Amboss, Waffenständer, Kronleuchter (AktivesBretts KI-Bild auf einem
