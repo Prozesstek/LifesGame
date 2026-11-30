@@ -42,6 +42,15 @@ AktivesBretts KI-Vorlage als Ladenbild: schwarze Stiefel mit Stacheln,
 roten Kanten und rotem Stein (Id `gear-schattenstiefel` und Dateiname
 bleiben). Auf der Figur steht weiter die gezeichnete Fassung.
 
+**Und** (AktivesBrett: „die items wie die Fähigkeiten so groß … nur 3
+nebeneinander … den rahmen und alles“): **Der Rucksack sieht aus wie das
+Raster der Fähigkeiten** — drei nebeneinander, jedes Stück im Holzrahmen
+(`FaehigkeitFeld`), Innenrahmen und Stein in der Farbe der Seltenheit,
+das Bild so groß wie dort; Pfeil unten links, Schloss oben links. Das
+Siegerblatt nimmt dieselbe Kachel, in fester Größe (84 × 100 statt
+64 × 82), weil ein Dialog vorab misst (`FaehigkeitFeld.groesse`).
+App 1217 grün. **Nicht im Browser angesehen.**
+
 ---
 
 ## 30.11.2026: Blutsichel und Vampirhelm aus KI-Vorlagen

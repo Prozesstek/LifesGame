@@ -7,7 +7,9 @@ import 'package:gear/gear.dart';
 
 import '../neu/neu_provider.dart';
 import '../mentor/scheinwerfer.dart';
+import '../character/widgets/ability_slots_row.dart';
 import '../character/widgets/equipment_slot_tile.dart';
+import '../character/widgets/faehigkeit_feld.dart';
 import '../character/widgets/set_card.dart';
 import '../ui/druck.dart';
 import '../ui/halten_und_ziehen.dart';
@@ -89,8 +91,9 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
     GearSlot.talisman,
   ];
 
-  /// Vier Spalten für den Katalog, wie bei den Fähigkeiten.
-  static const int _columns = 4;
+  /// Drei Spalten wie bei den Fähigkeiten (AktivesBrett, 30.11.2026) —
+  /// dieselben Maße, damit die Bilder gleich groß sind.
+  static const int _columns = FaehigkeitRahmen.spalten;
 
   final ScrollController _scroll = ScrollController();
 
@@ -418,9 +421,9 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         crossAxisCount: _columns,
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
-        childAspectRatio: 0.78,
+        mainAxisSpacing: FaehigkeitRahmen.abstand,
+        crossAxisSpacing: FaehigkeitRahmen.abstand,
+        childAspectRatio: FaehigkeitRahmen.seitenverhaeltnis,
         children: <Widget>[
           for (final copy in drin)
             if (copy.item case final GearItem item)
@@ -664,6 +667,10 @@ class _Aufraeumen extends ConsumerWidget {
 
 /// Ein Exemplar im Rucksack: Bild im Rahmen seiner Seltenheit, ein Pfeil
 /// gegen das Getragene und, wenn es gesperrt ist, ein Schloss.
+///
+/// **Wie eine Fähigkeit** (AktivesBrett, 30.11.2026): im Holzrahmen
+/// (`FaehigkeitFeld`), der Innenrahmen und der Stein oben rechts in der
+/// Farbe der Seltenheit, das Bild so groß wie dort.
 class ExemplarKachel extends StatelessWidget {
   const ExemplarKachel({
     required this.copy,
@@ -673,10 +680,15 @@ class ExemplarKachel extends StatelessWidget {
     this.ausgeblendet = false,
     this.ausgewaehlt,
     this.neu = false,
+    this.groesse,
     super.key,
   });
 
   final GearCopy copy;
+
+  /// Eine feste Größe, wo vorab gemessen wird (das Siegerblatt liegt in
+  /// einem Dialog). Ohne sie füllt die Kachel ihre Zelle.
+  final Size? groesse;
 
   /// Der gelbe Punkt: Es ist neu und noch nicht angetippt (11.11.2026).
   final bool neu;
@@ -694,8 +706,6 @@ class ExemplarKachel extends StatelessWidget {
   /// Ob das Stück gerade gezogen wird. Dann bleibt an seiner Stelle ein
   /// Schatten, und das Stück selbst hängt unter dem Finger.
   final bool ausgeblendet;
-
-  static const double _bildSeite = 36;
 
   /// Der Pfeil: grün hoch, rot runter, braun gleich — wie in
   /// AktivesBretts Skizze zu #136.
@@ -722,11 +732,20 @@ class ExemplarKachel extends StatelessWidget {
     final item = copy.item;
     if (item == null) return const SizedBox.shrink();
     final pfad = GearIcons.forItemId(item.id);
-    final ersatz = SizedBox.square(
-      dimension: _bildSeite,
-      child: Icon(GearIcons.fallbackFor(item.slot), color: Palette.accent),
-    );
     final (zeichen, farbe, wort) = pfeil(vergleich);
+
+    Widget bild(double seite) {
+      final ersatz = SizedBox.square(
+        dimension: seite,
+        child: Icon(
+          GearIcons.fallbackFor(item.slot),
+          size: seite * 0.6,
+          color: Palette.accent,
+        ),
+      );
+      if (pfad == null) return ersatz;
+      return PixelArt(assetPath: pfad, side: seite, fallback: ersatz);
+    }
 
     return Opacity(
       opacity: ausgeblendet ? 0.3 : 1,
@@ -738,96 +757,66 @@ class ExemplarKachel extends StatelessWidget {
             '${ausgewaehlt == true ? ', ausgewählt' : ''}',
         excludeSemantics: true,
         child: Druck(
-          child: Material(
-            color: Palette.surface,
-            borderRadius: BorderRadius.circular(10),
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 7),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: RarityBadge.rahmenOf(item.rarity),
-                    width: RarityBadge.rahmenBreite,
-                  ),
-                ),
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: <Widget>[
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        const SizedBox(height: 4),
-                        if (pfad == null)
-                          ersatz
-                        else
-                          PixelArt(
-                            assetPath: pfad,
-                            side: _bildSeite,
-                            fallback: ersatz,
-                          ),
-                        const SizedBox(height: 4),
-                        Text(
-                          item.name,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 9,
-                            height: 1.15,
-                            fontWeight: FontWeight.bold,
-                            color: RarityBadge.colorOf(item.rarity),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Positioned(
-                      right: -1,
-                      top: -3,
-                      child: Icon(
-                        zeichen,
-                        key: ValueKey<String>('pfeil-${vergleich.name}'),
-                        size: 16,
-                        color: farbe,
-                      ),
-                    ),
-                    if (neu && !gesperrt)
-                      const Positioned(
-                        left: -5,
-                        top: -6,
-                        child: ZielPunkt(key: neuKey, groesse: 12),
-                      ),
-                    if (gesperrt)
-                      const Positioned(
-                        left: -1,
-                        top: -3,
-                        child: Icon(
-                          Icons.lock,
-                          key: ValueKey<String>('gesperrt'),
-                          size: 13,
-                          color: Palette.gold,
-                        ),
-                      ),
-                    if (ausgewaehlt case final bool an when !gesperrt)
-                      Positioned(
-                        right: -2,
-                        bottom: -4,
-                        child: Icon(
-                          an
-                              ? Icons.check_circle_rounded
-                              : Icons.radio_button_unchecked_rounded,
-                          key: ValueKey<String>(
-                            an ? 'auswahl-an' : 'auswahl-aus',
-                          ),
-                          size: 18,
-                          color: an ? Palette.success : Palette.muted,
-                        ),
-                      ),
-                  ],
+          child: InkWell(
+            onTap: onTap,
+            child: FaehigkeitFeld(
+              bild: bild,
+              groesse: groesse,
+              farbe: RarityBadge.rahmenOf(item.rarity),
+              unten: Text(
+                item.name,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1.1,
+                  fontWeight: FontWeight.bold,
+                  color: RarityBadge.colorOf(item.rarity),
                 ),
               ),
+              ecken: <Widget>[
+                Positioned(
+                  left: 3,
+                  bottom: 3,
+                  child: Icon(
+                    zeichen,
+                    key: ValueKey<String>('pfeil-${vergleich.name}'),
+                    size: 16,
+                    color: farbe,
+                  ),
+                ),
+                if (neu && !gesperrt)
+                  const Positioned(
+                    left: 2,
+                    top: 2,
+                    child: ZielPunkt(key: neuKey, groesse: 12),
+                  ),
+                if (gesperrt)
+                  const Positioned(
+                    left: 3,
+                    top: 3,
+                    child: Icon(
+                      Icons.lock,
+                      key: ValueKey<String>('gesperrt'),
+                      size: 14,
+                      color: Palette.gold,
+                    ),
+                  ),
+                if (ausgewaehlt case final bool an when !gesperrt)
+                  Positioned(
+                    right: 2,
+                    bottom: 2,
+                    child: Icon(
+                      an
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
+                      key: ValueKey<String>(an ? 'auswahl-an' : 'auswahl-aus'),
+                      size: 18,
+                      color: an ? Palette.success : Palette.muted,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),

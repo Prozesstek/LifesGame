@@ -34,8 +34,14 @@ class FaehigkeitFeld extends StatelessWidget {
     this.innen = Palette.surface,
     this.ecken = const <Widget>[],
     this.golden = false,
+    this.groesse,
     super.key,
   });
+
+  /// Eine feste Größe — für Flächen, die vorab messen (ein `AlertDialog`
+  /// fragt nach seiner Breite, und ein `LayoutBuilder` kann darauf nicht
+  /// antworten). Ohne sie füllt das Feld seinen Platz.
+  final Size? groesse;
 
   /// Das Bild, gebaut für die Kantenlänge, die im Rahmen frei ist.
   final Widget Function(double seite) bild;
@@ -77,86 +83,98 @@ class FaehigkeitFeld extends StatelessWidget {
   /// Pergament.
   @override
   Widget build(BuildContext context) {
+    if (groesse case final Size feste) {
+      final innen = (Offset.zero & feste).deflate(holz);
+      final seite = math.min(
+        innen.width - 2 * randBreite - 6,
+        innen.height - 2 * randBreite - 5 - untenHoehe,
+      );
+      return SizedBox.fromSize(
+        size: feste,
+        child: _feld(feste, Center(child: bild(seite.floorToDouble()))),
+      );
+    }
     return LayoutBuilder(
-      builder: (context, platz) {
-        final innenRect = (Offset.zero & platz.biggest).deflate(holz);
-        return Stack(
-          clipBehavior: Clip.none,
-          children: <Widget>[
-            Positioned.fill(
-              child: CustomPaint(
-                painter: golden
-                    ? _GoldRahmen(breite: holz, mitte: innen)
-                    : GehrungsMaler(
-                        pixel: holz / GehrungsMaler.breite,
-                        mitte: innen,
-                      ),
+      builder: (context, platz) => _feld(
+        platz.biggest,
+        LayoutBuilder(
+          builder: (context, frei) => Center(
+            child: bild(
+              math.min(frei.maxWidth, frei.maxHeight).floorToDouble(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _feld(Size platz, Widget bildFlaeche) {
+    final innenRect = (Offset.zero & platz).deflate(holz);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: <Widget>[
+        Positioned.fill(
+          child: CustomPaint(
+            painter: golden
+                ? _GoldRahmen(breite: holz, mitte: innen)
+                : GehrungsMaler(
+                    pixel: holz / GehrungsMaler.breite,
+                    mitte: innen,
+                  ),
+          ),
+        ),
+        Positioned.fromRect(
+          rect: innenRect,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border.all(color: farbe, width: randBreite),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(3, 3, 3, 2),
+              child: Column(
+                children: <Widget>[
+                  Expanded(child: bildFlaeche),
+                  SizedBox(
+                    height: untenHoehe,
+                    child: Center(child: unten),
+                  ),
+                ],
               ),
             ),
-            Positioned.fromRect(
-              rect: innenRect,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  border: Border.all(color: farbe, width: randBreite),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(3, 3, 3, 2),
-                  child: Column(
-                    children: <Widget>[
-                      Expanded(
-                        child: LayoutBuilder(
-                          builder: (context, frei) => Center(
-                            child: bild(
-                              math
-                                  .min(frei.maxWidth, frei.maxHeight)
-                                  .floorToDouble(),
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: untenHoehe,
-                        child: Center(child: unten),
-                      ),
-                    ],
-                  ),
-                ),
+          ),
+        ),
+        if (zeichen != FeldZeichen.keins)
+          Positioned(
+            // Auf der Ecke des Innenrahmens, halb über dem Holz.
+            left: innenRect.right - 8,
+            top: innenRect.top - 8,
+            child: CustomPaint(
+              size: const Size.square(16),
+              painter: _Stein(
+                farbe: farbe,
+                stern: zeichen == FeldZeichen.stern,
               ),
             ),
-            if (zeichen != FeldZeichen.keins)
-              Positioned(
-                // Auf der Ecke des Innenrahmens, halb über dem Holz.
-                left: innenRect.right - 8,
-                top: innenRect.top - 8,
-                child: CustomPaint(
-                  size: const Size.square(16),
-                  painter: _Stein(
-                    farbe: farbe,
-                    stern: zeichen == FeldZeichen.stern,
-                  ),
-                ),
+          ),
+        if (golden)
+          for (final (l, o) in const <(bool, bool)>[
+            (true, true),
+            (false, true),
+            (true, false),
+            (false, false),
+          ])
+            Positioned(
+              left: l ? -3 : null,
+              right: l ? null : -3,
+              top: o ? -3 : null,
+              bottom: o ? null : -3,
+              child: const CustomPaint(
+                size: Size.square(14),
+                painter: _Stein(farbe: Palette.gold, stern: false),
               ),
-            if (golden)
-              for (final (l, o) in const <(bool, bool)>[
-                (true, true),
-                (false, true),
-                (true, false),
-                (false, false),
-              ])
-                Positioned(
-                  left: l ? -3 : null,
-                  right: l ? null : -3,
-                  top: o ? -3 : null,
-                  bottom: o ? null : -3,
-                  child: const CustomPaint(
-                    size: Size.square(14),
-                    painter: _Stein(farbe: Palette.gold, stern: false),
-                  ),
-                ),
-            ...ecken,
-          ],
-        );
-      },
+            ),
+        ...ecken,
+      ],
     );
   }
 }
