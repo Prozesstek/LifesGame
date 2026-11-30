@@ -29,8 +29,8 @@ ohne Farbreduktion verpixelt, sonst verblasste der Stein).
 
 **Nur die Ladenbilder sind neu.** Auf der Figur tragen beide weiter die
 gezeichneten Fassungen aus `tool/pixel/` (`Charakter_Blutsichel.png`,
-`Charakter_Fledermaushaube.png`); in `blutsichel.px.js` und
-`fledermaushaube.px.js` steht, dass sie die Ladenbilder nicht mehr
+`Charakter_Fledermaushaube.png`, `Charakter_Nachtmantel.png`); in
+`blutsichel.px.js`, `fledermaushaube.px.js` und `nachtmantel.px.js` steht, dass sie die Ladenbilder nicht mehr
 schreiben dürfen. Auf dunklem Grund ist der schwarze Schaft der Sichel
 kaum zu sehen. **Woher die Vorlagen stammen, ist offen.**
 
