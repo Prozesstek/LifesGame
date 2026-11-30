@@ -37,6 +37,11 @@ bis zur Hose. Die Hose ist auf der Figur nicht zu sehen. `runway_sim` und
 
 App, gear 148 und action_combat 415 grün.
 
+**Danach:** **Die Schattenstiefel heißen jetzt Vampirstiefel** und tragen
+AktivesBretts KI-Vorlage als Ladenbild: schwarze Stiefel mit Stacheln,
+roten Kanten und rotem Stein (Id `gear-schattenstiefel` und Dateiname
+bleiben). Auf der Figur steht weiter die gezeichnete Fassung.
+
 ---
 
 ## 30.11.2026: Blutsichel und Vampirhelm aus KI-Vorlagen

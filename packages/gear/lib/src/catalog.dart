@@ -712,7 +712,7 @@ abstract final class GearCatalog {
     GearItem(
       id: 'gear-schattenstiefel',
       setId: 'set-vampir',
-      name: 'Schattenstiefel',
+      name: 'Vampirstiefel',
       slot: GearSlot.schuhe,
       rarity: GearRarity.epic,
       power: 'kraft-lebensraub-stiefel',
