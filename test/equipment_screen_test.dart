@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gear/gear.dart';
 import 'package:habits/habits.dart';
 import 'package:lifes_game/character/widgets/equipment_slot_tile.dart';
+import 'package:lifes_game/character/widgets/faehigkeit_feld.dart';
 import 'package:lifes_game/gear/equipment_screen.dart';
 import 'package:lifes_game/gear/gear_controller.dart';
 import 'package:lifes_game/gear/gear_grouping.dart';
@@ -425,22 +426,13 @@ void main() {
     /// Die Randfarbe der Kachel, in der [name] steht.
     // Seit dem 30.11.2026 im Holzrahmen wie eine Fähigkeit: Die Seltenheit
     // trägt der Innenrahmen (`FaehigkeitFeld`).
-    Color randUm(WidgetTester tester, Finder name) {
-      final rahmen = tester.widget<DecoratedBox>(
-        find
-            .ancestor(
-              of: name,
-              matching: find.byWidgetPredicate(
-                (w) =>
-                    w is DecoratedBox &&
-                    w.decoration is BoxDecoration &&
-                    (w.decoration as BoxDecoration).border != null,
-              ),
-            )
-            .first,
-      );
-      return ((rahmen.decoration as BoxDecoration).border! as Border).top.color;
-    }
+    // Die Farbe des Seltenheitsrahmens — seit dem 01.12.2026 ein Bild
+    // (`FaehigkeitFeld`), kein gemalter Rand mehr.
+    Color randUm(WidgetTester tester, Finder name) => tester
+        .widget<FaehigkeitFeld>(
+          find.ancestor(of: name, matching: find.byType(FaehigkeitFeld)).first,
+        )
+        .farbe;
 
     testWidgets('ein Stück trägt Rahmen und Namen seiner Stufe', (
       tester,
@@ -514,7 +506,10 @@ void main() {
       );
     });
 
-    testWidgets('aufräumen geht je Seltenheit', (tester) async {
+    testWidgets('kein Aufräumen je Seltenheit und kein Weg zum Laden', (
+      tester,
+    ) async {
+      // AktivesBrett, 01.12.2026: beides ist weg.
       final helme = GearCatalog.forSlot(GearSlot.helm);
       final legendaer = helme.firstWhere(
         (i) => i.rarity == GearRarity.legendary,
@@ -522,39 +517,25 @@ void main() {
       final gewoehnlich = helme.firstWhere(
         (i) => i.rarity == GearRarity.common,
       );
-      final selten = helme.firstWhere((i) => i.rarity == GearRarity.rare);
       final stand = SaveData(
         loadout: const Loadout.empty()
             .addFree(angebot(legendaer.id))
-            .addFree(angebot(gewoehnlich.id))
-            .addFree(angebot(selten.id)),
+            .addFree(angebot(gewoehnlich.id)),
       );
       useTallView(tester);
       await tester.pumpWidget(appMit(stand));
 
-      expect(
-        find.byKey(const ValueKey<String>('aufraeumen-common')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey<String>('aufraeumen-rare')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey<String>('aufraeumen-epic')),
-        findsNothing,
-      );
+      expect(find.byIcon(Icons.cleaning_services_outlined), findsNothing);
+      expect(find.byIcon(Icons.storefront_outlined), findsNothing);
+    });
 
-      await tester.tap(find.byKey(const ValueKey<String>('aufraeumen-rare')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Verkaufen'));
-      await tester.pumpAndSettle();
+    testWidgets('die Werte stehen alle da, auch bei null', (tester) async {
+      useTallView(tester);
+      await tester.pumpWidget(appMit(const SaveData()));
 
-      final loadout = ProviderScope.containerOf(
-        tester.element(find.byType(EquipmentScreen)),
-      ).read(loadoutProvider);
-      expect(loadout.owns('test-${selten.id}'), isFalse);
-      expect(loadout.owns('test-${gewoehnlich.id}'), isTrue);
+      for (final name in <String>['Mana', 'Manaregeneration', 'Abklingzeit']) {
+        expect(find.textContaining(name), findsWidgets, reason: name);
+      }
     });
   });
 

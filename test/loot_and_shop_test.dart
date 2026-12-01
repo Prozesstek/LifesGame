@@ -8,7 +8,6 @@ import 'package:lifes_game/gear/widgets/laden_tafel.dart';
 import 'package:lifes_game/action/hero_power.dart';
 import 'package:lifes_game/combat/ladder_controller.dart';
 import 'package:lifes_game/gear/copy_text.dart';
-import 'package:lifes_game/gear/equipment_screen.dart';
 import 'package:lifes_game/gear/gear_controller.dart';
 import 'package:lifes_game/gear/shop_screen.dart';
 import 'package:lifes_game/gear/widgets/rarity_badge.dart';
@@ -450,55 +449,6 @@ void main() {
 
       expect(find.text('Inventar'), findsNothing);
       expect(find.text('Verkaufen'), findsNothing);
-    });
-
-    testWidgets('alles Schlechtere verkaufen räumt den Ausschuss', (
-      tester,
-    ) async {
-      useTallView(tester);
-      const stark = GearCopy(
-        uid: 's',
-        itemId: 'gear-streitkolben',
-        bonus: GearBonus(attack: 40),
-        paid: 0,
-      );
-      const schwach = GearCopy(
-        uid: 'w',
-        itemId: 'gear-streitkolben',
-        bonus: GearBonus(attack: 30),
-        paid: 0,
-      );
-      // In der Ausrüstung, nicht mehr im Laden (Issue #88).
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            savedGameProvider.overrideWithValue(
-              stand(
-                loadout: const Loadout.empty().addFree(stark).addFree(schwach),
-              ),
-            ),
-            todayProvider.overrideWithValue(heute),
-          ],
-          child: const MaterialApp(home: EquipmentScreen()),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      // Seit Issue #137 ein Knopf je Seltenheit.
-      final stufe = GearCatalog.byId('gear-streitkolben')!.rarity;
-      await tester.tap(
-        find.byKey(ValueKey<String>('aufraeumen-${stufe.name}')),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Verkaufen'));
-      await tester.pumpAndSettle();
-
-      final container = ProviderScope.containerOf(
-        tester.element(find.byType(EquipmentScreen)),
-      );
-      expect(container.read(loadoutProvider).owns('w'), isFalse);
-      expect(container.read(loadoutProvider).owns('s'), isTrue);
-      expect(find.byIcon(Icons.cleaning_services_outlined), findsNothing);
     });
   });
 }

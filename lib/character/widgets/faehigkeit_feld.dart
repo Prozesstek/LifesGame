@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -108,8 +109,30 @@ class FaehigkeitFeld extends StatelessWidget {
     );
   }
 
+  /// **Der Seltenheitsrahmen ist ein Bild** (01.12.2026, AktivesBretts
+  /// Vorlage `docs/vorlagen/rahmen/seltenheit_rahmen.png`, geteilt von
+  /// `tool/seltenheit_rahmen.py`): das Graue in der Farbe der Seltenheit,
+  /// das Farbige darüber, wie es ist. Nur wo ein Stein sitzt — ein leerer
+  /// Platz und die Ultimate bleiben gemalt.
+  bool get _alsBild => !golden && zeichen == FeldZeichen.stein;
+
+  /// Wie groß ein Bildpunkt der Vorlage ist — **etwas größer als im Holz**
+  /// (AktivesBrett, 01.12.2026: „nh ticken größer“), damit Rahmen und Stein
+  /// zu sehen sind. Der Rahmen bleibt dabei innen am Holz.
+  static const double rahmenPixel = 1.25;
+
+  /// Wie breit der Rahmen der Vorlage ist — so weit rückt das Bild ein.
+  static const double _vorlageRand = 4 * rahmenPixel;
+
+  /// Der Rand der Vorlage um den Rahmen: so viele Bildpunkte Holz.
+  static const double _vorlageHolz = 12 * rahmenPixel;
+
+  Widget _vorlage(String pfad, {Color? farbe}) =>
+      _Vorlage(pfad: pfad, farbe: farbe, pixel: rahmenPixel);
+
   Widget _feld(Size platz, Widget bildFlaeche) {
     final innenRect = (Offset.zero & platz).deflate(holz);
+    final alsBild = _alsBild;
     return Stack(
       clipBehavior: Clip.none,
       children: <Widget>[
@@ -127,7 +150,10 @@ class FaehigkeitFeld extends StatelessWidget {
           rect: innenRect,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              border: Border.all(color: farbe, width: randBreite),
+              border: Border.all(
+                color: alsBild ? Colors.transparent : farbe,
+                width: alsBild ? _vorlageRand : randBreite,
+              ),
             ),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(3, 3, 3, 2),
@@ -143,7 +169,23 @@ class FaehigkeitFeld extends StatelessWidget {
             ),
           ),
         ),
-        if (zeichen != FeldZeichen.keins)
+        if (alsBild) ...<Widget>[
+          Positioned.fromRect(
+            rect: innenRect.inflate(_vorlageHolz),
+            child: IgnorePointer(
+              child: _vorlage(
+                'assets/UI/Seltenheit_Rahmen_Grau.png',
+                farbe: farbe,
+              ),
+            ),
+          ),
+          Positioned.fromRect(
+            rect: innenRect.inflate(_vorlageHolz),
+            child: IgnorePointer(
+              child: _vorlage('assets/UI/Seltenheit_Rahmen_Fest.png'),
+            ),
+          ),
+        ] else if (zeichen != FeldZeichen.keins)
           Positioned(
             // Auf der Ecke des Innenrahmens, halb über dem Holz.
             left: innenRect.right - 8,
@@ -327,4 +369,105 @@ class _Stein extends CustomPainter {
 
   @override
   bool shouldRepaint(_Stein alt) => alt.farbe != farbe || alt.stern != stern;
+}
+
+/// Ein Bild der Vorlage, **in neun Stücken über das Feld gelegt**: Ecken
+/// und Stein bleiben in ihrer Größe, nur die Leisten dazwischen werden
+/// gedehnt — hart, ohne Glätten. Ein Bildpunkt ist [pixel] Punkte groß.
+class _Vorlage extends StatefulWidget {
+  const _Vorlage({required this.pfad, required this.pixel, this.farbe});
+
+  final String pfad;
+  final double pixel;
+
+  /// Womit das Bild eingefärbt wird (`modulate`); null lässt es, wie es ist.
+  final Color? farbe;
+
+  @override
+  State<_Vorlage> createState() => _VorlageState();
+}
+
+class _VorlageState extends State<_Vorlage> {
+  ImageStream? _strom;
+  late final ImageStreamListener _hoerer = ImageStreamListener((info, _) {
+    if (mounted) setState(() => _bild = info);
+  });
+  ImageInfo? _bild;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _lade();
+  }
+
+  @override
+  void didUpdateWidget(_Vorlage alt) {
+    super.didUpdateWidget(alt);
+    if (alt.pfad != widget.pfad) _lade();
+  }
+
+  void _lade() {
+    final neu = AssetImage(
+      widget.pfad,
+    ).resolve(createLocalImageConfiguration(context));
+    if (neu.key == _strom?.key) return;
+    _strom?.removeListener(_hoerer);
+    _strom = neu..addListener(_hoerer);
+  }
+
+  @override
+  void dispose() {
+    _strom?.removeListener(_hoerer);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bild = _bild;
+    if (bild == null) return const SizedBox.expand();
+    return CustomPaint(
+      size: Size.infinite,
+      painter: _NeunStuecke(
+        bild: bild.image,
+        pixel: widget.pixel,
+        farbe: widget.farbe,
+      ),
+    );
+  }
+}
+
+class _NeunStuecke extends CustomPainter {
+  const _NeunStuecke({required this.bild, required this.pixel, this.farbe});
+
+  final ui.Image bild;
+  final double pixel;
+  final Color? farbe;
+
+  /// Wo die Vorlage gedehnt wird — außerhalb liegen Ecken und Stein.
+  static const Rect mitte = Rect.fromLTRB(20, 20, 44, 56);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final farbe = this.farbe;
+    final paint = Paint()
+      ..filterQuality = FilterQuality.none
+      ..isAntiAlias = false;
+    if (farbe != null) {
+      paint.colorFilter = ColorFilter.mode(farbe, BlendMode.modulate);
+    }
+    canvas
+      ..save()
+      ..scale(pixel)
+      ..drawImageNine(
+        bild,
+        mitte,
+        Rect.fromLTWH(0, 0, size.width / pixel, size.height / pixel),
+        paint,
+      )
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(_NeunStuecke alt) =>
+      alt.bild != bild || alt.pixel != pixel || alt.farbe != farbe;
 }

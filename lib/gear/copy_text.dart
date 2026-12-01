@@ -4,18 +4,13 @@ import 'package:gear/gear.dart';
 /// dem Platz schon etwas liegt — wie viel mehr oder weniger als das.
 /// Welcher Wert eine Zeile ist — für sein Zeichen.
 enum GearWert {
-  angriff(immer: true),
-  staerke(immer: true),
-  leben(immer: true),
-  abwehr(immer: true),
-  mana(),
-  regeneration(),
-  abklingzeit();
-
-  const GearWert({this.immer = false});
-
-  /// Ob er in der Summe auch bei null dasteht.
-  final bool immer;
+  angriff,
+  staerke,
+  leben,
+  abwehr,
+  mana,
+  regeneration,
+  abklingzeit,
 }
 
 class StatLine {
@@ -124,17 +119,16 @@ abstract final class CopyText {
   }
 
   /// **Was alles Angelegte zusammen bringt** (AktivesBrett, 30.11.2026):
-  /// die vier Kampfwerte immer, die übrigen, sobald einer da ist.
+  /// **jeder Wert, auch bei null** (AktivesBrett, 01.12.2026).
   static List<StatLine> summe(GearBonus bonus) => <StatLine>[
     for (final (wert, label, zahl, teiler, einheit) in _werte(bonus))
-      if (zahl != 0 || wert.immer)
-        StatLine(
-          wert: wert,
-          label: label,
-          value: zahl,
-          teiler: teiler,
-          einheit: einheit,
-        ),
+      StatLine(
+        wert: wert,
+        label: label,
+        value: zahl,
+        teiler: teiler,
+        einheit: einheit,
+      ),
   ];
 
   /// Die Werte eines Bonus in ihrer Reihenfolge — **eine Tabelle** für

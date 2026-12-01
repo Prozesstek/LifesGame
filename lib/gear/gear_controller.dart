@@ -125,19 +125,6 @@ class GearController extends Notifier<Loadout> {
     return Loadout.refundFor(item);
   }
 
-  /// Verkauft alles Schlechtere auf einmal (`Loadout.junkOf`), auf
-  /// Wunsch nur einer [rarity]. Gibt den Erlös zurück.
-  int sellJunk([GearRarity? rarity]) {
-    final weg = state.junkOf(rarity);
-    var erloes = 0;
-    for (final copy in weg) {
-      final item = copy.item;
-      if (item != null) erloes += Loadout.refundFor(item);
-    }
-    state = state.sellAll(weg.map((c) => c.uid));
-    return erloes;
-  }
-
   /// Verkauft, was mit Häkchen ausgewählt ist (ADR-0083) — nur, was
   /// [VerkaufAuswahl.waehlbar] ist: Gesperrtes und Getragenes bleiben,
   /// egal wer sie hereinreicht. Gibt den Erlös zurück.

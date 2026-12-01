@@ -19,7 +19,6 @@ import 'gear_controller.dart';
 import 'gear_grouping.dart';
 import 'gear_icon.dart';
 import 'sell_flow.dart';
-import 'shop_screen.dart';
 import 'verkauf_auswahl.dart';
 import 'widgets/character_figure.dart';
 import 'widgets/gear_sheet.dart';
@@ -27,7 +26,6 @@ import 'widgets/getragene_werte.dart';
 import 'widgets/podest_hintergrund.dart';
 import 'widgets/rarity_badge.dart';
 import 'widgets/verkauf_leiste.dart';
-import '../ui/gold_icon.dart';
 import '../sammlung/sammlung.dart';
 import '../sammlung/sammlung_knopf.dart';
 import '../home/erster_start.dart';
@@ -307,15 +305,9 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
                         const SizedBox(height: 16),
                         SetCard(loadout: loadout),
                       ],
-                      // **Aufräumen je Seltenheit** (Issue #137): ein Knopf für
-                      // jede, in der etwas Schlechteres liegt. Gesperrtes bleibt.
-                      // Nur sichtbar, wenn es etwas zu räumen gibt.
-                      if (loadout.junk.isNotEmpty) ...<Widget>[
-                        const SizedBox(height: 16),
-                        _Aufraeumen(loadout: loadout),
-                      ],
-                      // **Mit Häkchen verkaufen** (ADR-0083): wie Aufräumen,
-                      // aber man wählt selbst, was geht.
+                      // **Mit Häkchen verkaufen** (ADR-0083). Das Aufräumen
+                      // je Seltenheit ist seit dem 01.12.2026 weg
+                      // (AktivesBrett).
                       if (rucksack.isNotEmpty) ...<Widget>[
                         const SizedBox(height: 12),
                         VerkaufLeiste(
@@ -363,18 +355,6 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
                           rucksack: rucksack,
                           auswahl: auswahl,
                         ),
-                      const SizedBox(height: 4),
-                      FilledButton(
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const ShopScreen(),
-                          ),
-                        ),
-                        child: const Icon(
-                          Icons.storefront_outlined,
-                          semanticLabel: 'Zum Laden',
-                        ),
-                      ),
                     ],
                   ),
                 ),
@@ -644,61 +624,6 @@ class _Gruppenwahl extends StatelessWidget {
     GearGrouping.seltenheit => Icons.diamond_outlined,
     GearGrouping.set => Icons.link_rounded,
   };
-}
-
-/// Die Knöpfe zum Aufräumen: einer je Seltenheit, in der etwas
-/// Schlechteres liegt (Issue #137) — mit Zahl und Erlös.
-class _Aufraeumen extends ConsumerWidget {
-  const _Aufraeumen({required this.loadout});
-
-  final Loadout loadout;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: <Widget>[
-        const Icon(
-          Icons.cleaning_services_outlined,
-          size: 18,
-          color: Palette.textOnDark,
-          semanticLabel: 'Schlechteres verkaufen',
-        ),
-        for (final stufe in GearRarity.values)
-          if (loadout.junkOf(stufe) case final ausschuss
-              when ausschuss.isNotEmpty)
-            OutlinedButton(
-              key: ValueKey<String>('aufraeumen-${stufe.name}'),
-              onPressed: () => sellJunkWithConfirm(context, ref, stufe),
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                side: BorderSide(color: RarityBadge.rahmenOf(stufe), width: 2),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    '×${ausschuss.length}',
-                    semanticsLabel:
-                        '${stufe.label}: ${ausschuss.length} Stück '
-                        'verkaufen, ${junkRefund(ausschuss)} Gold',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: RarityBadge.colorOf(stufe),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  const GoldIcon(size: 14),
-                  const SizedBox(width: 2),
-                  Text('+${junkRefund(ausschuss)}', semanticsLabel: ''),
-                ],
-              ),
-            ),
-      ],
-    );
-  }
 }
 
 /// Ein Exemplar im Rucksack: Bild im Rahmen seiner Seltenheit, ein Pfeil
