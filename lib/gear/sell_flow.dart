@@ -12,8 +12,10 @@ import 'gear_controller.dart';
 import 'verkauf_auswahl.dart';
 
 /// **Der einzige Weg, etwas zu verkaufen** (ADR-0048, ADR-0057,
-/// Issue #88): ein Exemplar oder alles Schlechtere, jeweils nach
-/// Rückfrage, und danach wird gefeiert, was daraus folgt.
+/// Issue #88): ein Exemplar oder die Auswahl mit Häkchen, jeweils nach
+/// Rückfrage, und danach wird gefeiert, was daraus folgt. Alles
+/// Schlechtere einer Seltenheit auf einmal gibt es seit dem 01.12.2026
+/// nicht mehr (AktivesBrett).
 ///
 /// Bis zum 28.09. hatte der Laden denselben Weg noch einmal
 /// (`ShopScreen._sell`). Seit der Laden nur noch verkauft, was es heute
@@ -55,36 +57,6 @@ Future<bool> sellWithConfirm(
   );
 }
 
-/// Verkauft alles Schlechtere einer [rarity] auf einmal
-/// (`Loadout.junkOf`): was nicht getragen, nicht gesperrt und nicht
-/// besser ist als das Getragene (Issue #137).
-Future<bool> sellJunkWithConfirm(
-  BuildContext context,
-  WidgetRef ref, [
-  GearRarity? rarity,
-]) {
-  final ausschuss = ref.read(loadoutProvider).junkOf(rarity);
-  final anzahl = ausschuss.length;
-  final erloes = junkRefund(ausschuss);
-  final welche = rarity == null ? '' : ' ${rarity.label}';
-
-  return _nachRueckfrage(
-    context,
-    ref,
-    titel: '$anzahl$welche Stück verkaufen?',
-    text:
-        'Alles, was nicht getragen wird und nicht besser ist als das '
-        'Getragene. Gesperrtes bleibt. Das bringt $erloes Gold.',
-    verkaufe: () {
-      final erhalten = ref.read(loadoutProvider.notifier).sellJunk(rarity);
-      return (
-        ok: true,
-        meldung: '$anzahl Stück verkauft — $erhalten Gold zurück.',
-      );
-    },
-  );
-}
-
 /// Verkauft, was mit Häkchen ausgewählt ist (ADR-0083) — im Siegerblatt
 /// und im Rucksack. Gesperrtes und Getragenes bleiben
 /// (`VerkaufAuswahl.waehlbar`).
@@ -112,12 +84,6 @@ Future<bool> sellSelectedWithConfirm(
     },
   );
 }
-
-/// Was der Ausschuss beim Verkauf einbringt.
-int junkRefund(List<GearCopy> ausschuss) => ausschuss.fold<int>(
-  0,
-  (s, c) => s + (c.item == null ? 0 : Loadout.refundFor(c.item!)),
-);
 
 Future<bool> _nachRueckfrage(
   BuildContext context,

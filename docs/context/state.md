@@ -12,7 +12,30 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 30.11.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 01.12.2026 · AktivesBrett
+
+---
+
+## 01.12.2026: der Seltenheitsrahmen ist ein Bild, die Ausrüstung aufgeräumt
+
+AktivesBrett wollte die Umrandung der Stücke selbst malen. Die Vorlagen
+liegen in [`docs/vorlagen/rahmen/`](../vorlagen/rahmen/): der Holzrahmen
+(`item_rahmen.png`) und der Seltenheitsrahmen (`seltenheit_rahmen.png`),
+beide 64 × 76, deckungsgleich.
+
+| Was | Wie |
+|---|---|
+| **Seltenheitsrahmen** | AktivesBretts Fassung mit Holzecken und goldenen Nieten; `tool/seltenheit_rahmen.py` teilt sie in Graues (`assets/UI/Seltenheit_Rahmen_Grau.png`, in der Farbe der Seltenheit eingefärbt) und Festes (`…_Fest.png`, bleibt) |
+| **Wo** | überall, wo ein Stein sitzt (`FaehigkeitFeld`): Rucksack, Plätze, Siegerblatt, Fähigkeiten; leere Plätze und die Ultimate bleiben gemalt |
+| **Größe** | in neun Stücken über das Feld gelegt, Ecken und Stein bleiben; ein Bildpunkt sind 1,25 Punkte („nh ticken größer“), der Rahmen sitzt innen am Holz |
+| **Werte unter der Figur** | alle sieben immer, auch bei null |
+| **Weg** | das Aufräumen je Seltenheit (Besen, `sellJunkWithConfirm`, `GearController.sellJunk`) und der Knopf zum Laden unter dem Rucksack |
+| **Lederwams** | neues Ladenbild (Weste mit Schnürung und zwei Gürteln, KI-Vorlage, ohne Umriss verpixelt); die Fassung auf der Figur ist daraus neu (`figur_ausruestung.py`, nur dieses Stück) — ohne Ärmel. Es ist zugleich das Zeichen eines leeren Rüstungsplatzes |
+
+**Der Holzrahmen ist noch gemalt** — die Vorlage dafür liegt bereit.
+**Der Stein ist kleiner als der gemalte vorher** (etwa 11 statt 16
+Punkte). App-Tests grün. **Nicht am Handy, Frederik hat es nicht
+gesehen.**
 
 ---
 
