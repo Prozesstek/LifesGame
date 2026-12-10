@@ -34,7 +34,8 @@ einer Bronzefassung — **nicht verkleinert**, sondern in der Auflösung der
 Vorlage, die Schnur oben abgeschnitten; verkleinert liefen die Runen zu
 Flecken. Es ist damit größer als die übrigen vier. **Ebenso der
 Echostein**: ein blauer Stein mit Ringen und türkisem Schimmer in einer
-Bronzefassung.
+Bronzefassung. **Und die Phönixfeder**: eine Feder von Rot nach Gold
+unter einer goldenen Fassung mit rotem Stein.
 
 ---
 
