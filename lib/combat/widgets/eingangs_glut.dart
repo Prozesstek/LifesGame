@@ -147,12 +147,6 @@ class _SchlundMaler extends CustomPainter {
     final atem = 0.82 + 0.18 * math.sin(2 * math.pi * zeit / _atem);
     final mitte = Offset(size.width / 2, size.height * 0.72);
     final breite = math.min(size.width * 0.62, 240.0);
-    final loch = Rect.fromCenter(
-      center: mitte,
-      width: breite,
-      height: breite * 0.3,
-    );
-
     // Der Schein über allem, aus dem Loch nach oben.
     canvas.drawCircle(
       Offset(mitte.dx, mitte.dy - breite * 0.25),
@@ -174,54 +168,9 @@ class _SchlundMaler extends CustomPainter {
             ),
     );
 
-    // Das Loch: unten hell, wo das Licht herkommt, oben schwarz.
-    canvas.drawOval(
-      loch,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(0, 0.6),
-          radius: 0.9,
-          colors: <Color>[
-            Color.lerp(farbe, Colors.white, 0.25)!.withValues(alpha: atem),
-            farbe.withValues(alpha: 0.55),
-            const Color(0xFF050302),
-          ],
-          stops: const <double>[0, 0.35, 1],
-        ).createShader(loch),
-    );
-
-    // Der Rand glüht — einmal weich, einmal scharf.
-    canvas.drawOval(
-      loch,
-      Paint()
-        ..color = farbe.withValues(alpha: 0.8 * atem)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 6
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
-    );
-    canvas.drawOval(
-      loch,
-      Paint()
-        ..color = Color.lerp(farbe, Colors.white, 0.35)!
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5,
-    );
-
-    if (stufe == GlutStufe.mythisch) _zweiterRing(canvas, loch, farbe, atem);
+    // **Kein Loch mehr** (10.12.2026, Frederik): Den Schlund malt seit
+    // dem Bild im Hintergrund das Bild. Hier bleiben Schein und Glut.
     _funken(canvas, mitte, breite, farbe);
-  }
-
-  /// Jenseits von Ebene 30 liegt ein zweiter Ring darüber, der sich
-  /// langsam weitet und verblasst — wie Hitze über dem Loch.
-  void _zweiterRing(Canvas canvas, Rect loch, Color farbe, double atem) {
-    final weite = (zeit % 3) / 3;
-    canvas.drawOval(
-      loch.inflate(6 + 22 * weite).translate(0, -10 * weite),
-      Paint()
-        ..color = farbe.withValues(alpha: 0.5 * (1 - weite) * atem)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
-    );
   }
 
   /// Glut steigt aus dem Loch, schwankt und verlischt oben. Jeder Funke
