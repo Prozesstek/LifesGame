@@ -56,6 +56,8 @@ abstract final class GearSets {
       timingWindowFactor: 1.6,
       protectionFactor: 1.6,
     ),
+    // Fünf Teile seit dem 10.12.2026, mit der Wächterhose.
+    size: 5,
     why: 'Steinhaut und Prisma-Barriere leben von ihrer Perfect-Wirkung — '
         'und die verfehlt man ausgerechnet dann, wenn es eng wird. Eine '
         'breitere, langsamere Leiste macht Schutz verlässlich statt stark.',

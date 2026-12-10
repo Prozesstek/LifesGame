@@ -722,6 +722,18 @@ abstract final class GearCatalog {
           'Vampirsets, ab Etage zehn.',
     ),
     GearItem(
+      id: 'gear-waechterhose',
+      setId: 'set-ruhiger-stand',
+      name: 'Wächterhose',
+      slot: GearSlot.hose,
+      rarity: GearRarity.common,
+      price: GearPrices.waechterhose,
+      bonus: GearBonus(maxHp: 8, defense: 1),
+      why: 'Das fünfte Teil des Ruhigen Stands (10.12.2026): geflickte '
+          'Lederhosen, in denen man lange steht. Die erste Hose, die es '
+          'von Anfang an gibt.',
+    ),
+    GearItem(
       id: 'gear-vampirhose',
       setId: 'set-vampir',
       name: 'Vampirhose',
@@ -870,8 +882,8 @@ abstract final class GearCatalog {
   }
 
   /// Was ein kompletter Satz der günstigsten Stufe kostet — der Maßstab
-  /// für „nach etwa einem Monat tragbar". Nur Offenes: Der Platz der
-  /// Hosen führt bisher nur die epische Vampirhose (30.11.2026).
+  /// für „nach etwa einem Monat tragbar". Nur Offenes; seit dem
+  /// 10.12.2026 zählt die Wächterhose mit.
   static int get cheapestFullSetPrice {
     var sum = 0;
     for (final slot in GearSlot.values) {

@@ -64,6 +64,22 @@ und einer Schnalle, ohne Umriss (`assets/Schuhe/FesteStiefel.png`). Sie
 sind zugleich das Zeichen eines leeren Schuhplatzes; auf der Figur stehen
 sie weiter nicht.
 
+**Die Wächterhose, neu im Set „Ruhiger Stand“** (AktivesBrett, mit
+KI-Vorlage): eine geflickte Lederhose mit Gürtel, **gewöhnlich**, 80 Gold,
++8 Leben und +1 Abwehr (`gear-waechterhose`). Sie ist die erste Hose, die es
+von Anfang an gibt, und das Zeichen eines leeren Hosenplatzes. **Das Set hat
+damit fünf Teile**, die volle Stufe braucht alle fünf; wer es mit vier voll
+hatte, verliert sie bis zur Hose. Der Laden und die Beute können jetzt auch
+auf dem Hosenplatz Gewöhnliches würfeln. Auf der Figur ist sie nicht zu
+sehen. **Ohne Rückfrage entschieden:** Seltenheit, Preis und Werte;
+`runway_sim` und `pit_sim` sind nicht neu gelaufen.
+
+**Und der Kettenpanzer**: ein Kettenhemd mit Lederkanten, Schultergurten
+und Gürtel, das Muster auf dem Raster der Vorlage abgenommen. Auf der
+Figur bleibt die gezeichnete Fassung aus `tool/figur_ausruestung.py`. **Und
+der Turnierhelm**: ein Visierhelm mit goldenem Kreuz, Luftlöchern und
+Federbusch; auf der Figur bleibt der gezeichnete.
+
 ---
 
 ## 01.12.2026: der Seltenheitsrahmen ist ein Bild, die Ausrüstung aufgeräumt
