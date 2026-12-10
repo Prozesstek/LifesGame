@@ -44,6 +44,10 @@ das Amulett der Irrlichter**: drei Geisterflammen in Türkis, Grün und
 Violett in einer Silberfassung (Vorlage auf einem Raster von 12,8
 Bildpunkten, eingemaltes Karo entfernt).
 
+**Dazu der Schlichte Ring**: ein grauer Metallreif, schräg von oben, auf
+64 × 64, ohne Umriss (`assets/Ringe/SchlichterRing.png`). Er ist zugleich
+das Zeichen eines leeren Ringplatzes.
+
 ---
 
 ## 01.12.2026: der Seltenheitsrahmen ist ein Bild, die Ausrüstung aufgeräumt
