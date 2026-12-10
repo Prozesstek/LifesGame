@@ -47,7 +47,8 @@ Bildpunkten, eingemaltes Karo entfernt).
 **Dazu der Schlichte Ring**: ein grauer Metallreif, schräg von oben, auf
 64 × 64, ohne Umriss (`assets/Ringe/SchlichterRing.png`). Er ist zugleich
 das Zeichen eines leeren Ringplatzes. **Ebenso der Kupferring**, mit grünen
-Patina-Flecken.
+Patina-Flecken. **Und der Siegelring**: ein goldener Reif mit
+dunklen Platten, blauen Steinen und einer Sonne vorn.
 
 ---
 
