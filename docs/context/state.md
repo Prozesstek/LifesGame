@@ -36,7 +36,10 @@ Flecken. Es ist damit größer als die übrigen vier. **Ebenso der
 Echostein**: ein blauer Stein mit Ringen und türkisem Schimmer in einer
 Bronzefassung. **Und die Phönixfeder**: eine Feder von Rot nach Gold
 unter einer goldenen Fassung mit rotem Stein. **Und der Drachenzahn**:
-ein heller Zahn unter einem Goldring mit rotem Stein.
+ein heller Zahn unter einem Goldring mit rotem Stein. **Zuletzt das Herz
+des Titanen**: ein glühendes Herz in einer Fassung mit goldenen Dornen an
+einer Goldkette — die Vorlage hatte grobe Pixel und ein eingemaltes Karo,
+von AktivesBrett danach nachgebessert; kleiner als die übrigen.
 
 ---
 
