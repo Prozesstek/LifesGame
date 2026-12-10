@@ -17,6 +17,7 @@ import 'beute_regen.dart';
 import 'damage_popup.dart';
 import 'fels_tiefe.dart';
 import 'figure_state.dart';
+import 'grube_licht.dart';
 import 'kampfgefuehl.dart';
 import 'neue_arten_bild.dart';
 import 'lauf_zeichen.dart';
@@ -283,6 +284,10 @@ class ActionGame extends Game {
 
   int _angekuendigt = 0;
 
+  /// Licht und Dunkel, und was an Gefallenen liegen bleibt — nur Bild.
+  late final GrubeLicht _licht = GrubeLicht(sim.level);
+  final Flecken _flecken = Flecken();
+
   /// Nur für Tests: ob das Bild gerade steht, und wie stark es bebt.
   bool get haelt => _stopp.haelt;
   double get bebenStaerke => _beben.staerke;
@@ -323,6 +328,9 @@ class ActionGame extends Game {
             _klaenge.melde(SoundEffect.gefallen);
           }
           _bursts.add(Burst.death(event.at, event.kind));
+          if (event.faction != Faction.held) {
+            _flecken.fallen(event.at, event.kind);
+          }
           _flashes.remove(event.id);
           _leichen.add(
             FallenFigure(
@@ -463,6 +471,7 @@ class ActionGame extends Game {
       leiche.age += dt;
     }
     _leichen.removeWhere((l) => !l.isAlive);
+    _flecken.update(dt);
 
     _flashes.removeWhere((_, rest) => rest - dt <= 0);
     for (final id in _flashes.keys.toList()) {
@@ -528,6 +537,9 @@ class ActionGame extends Game {
 
     final bilder = _bilder;
     _drawFloor(canvas, kamera, bilder);
+    final sichtbar = Rect.fromLTWH(-kamera.x, -kamera.y, size.x, size.y);
+    _flecken.zeichne(canvas, sichtbar);
+    _licht.zeichneFackeln(canvas, sichtbar, sim.elapsed);
     _drawZones(canvas);
     _neueArten.drawBoden(canvas, sim);
     _drawOrbs(canvas);
@@ -542,6 +554,14 @@ class ActionGame extends Game {
       _drawFigures(canvas, bilder);
     }
     _drawStatus(canvas);
+    // Das Dunkel liegt über Boden und Figuren, unter allem, dem man
+    // ausweichen muss: Ankündigungen, Geschosse und Zahlen bleiben hell.
+    _licht.zeichneDunkel(
+      canvas,
+      sichtbar,
+      held: Offset(held.position.x, held.position.y),
+      zeit: sim.elapsed,
+    );
     _neueArten.drawOben(canvas, sim);
     _drawProjectiles(canvas, bilder);
     _drawWard(canvas, held);

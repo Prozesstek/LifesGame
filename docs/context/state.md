@@ -39,6 +39,40 @@ gesehen.**
 
 ---
 
+## 10.12.2026: eine Höhle hinter dem Dungeon
+
+Frederik, mit einem Bild von Gemini (ein Schlund mit Zähnen, roten
+Augen, Fackeln, Knochen am Boden): „als Hintergrund für den Dungeon
+Screen“. Auf ein Raster von 4 Pixeln gelegt (189 × 336,
+`assets/UI/Dungeon_Hintergrund.png`), hart vergrößert über
+`PixelHintergrund`; die Seite ist durchsichtig, das Bild liegt auch
+hinter dem Schild. In 390 × 844 gerendert.
+
+**Danach** (Frederik: „das ovale kann weg“): Der gezeichnete Schlund
+(`EingangsGlut`) malt kein Loch mehr, auch den zweiten Ring ab Etage 31
+nicht; Schein und Glut in der Farbe der Etage bleiben. **Nicht am Handy.**
+
+**Licht und Flecken in der Grube** (Frederik: „mach 1 und 2“): Die Grube
+ist abgedunkelt (72 %), hell nur um den Helden (Radius 200) und unter
+Fackeln an den Wänden (170, jede elfte Wand mit Boden davor); gefallene
+Gegner lassen einen Fleck in der Farbe ihrer Art, der nach 28 s verblasst
+(`lib/action/grube_licht.dart`). Nur Bild; Ankündigungen, Geschosse und
+Beute liegen über dem Dunkel. Frederik: „die farben finde ich richtig
+gut“, die Kreise danach größer.
+
+**Der Eingang lebt** (Frederik: „mach 1 und 3“, aus sechs Vorschlägen):
+
+| Was | Wie |
+|---|---|
+| **Bild** | die zwei gemalten Feuerschalen flackern mit Funken und warmem Schein, die roten Augen glimmen, leuchten alle 8 s auf und blinzeln, Nebel zieht über den Boden (`SchlundLeben`, eigene Ebene, 20 Bilder je Sekunde, Lage im Bild gemessen) |
+| **„Hinab“** | erst der Sprung: das Bild fährt in 0,85 s ins Maul, wird schwarz und bebt, mit Vibration; dann lädt die Grube; zurück öffnet sich das Dunkel (`SchlundSturz`) |
+| **Ohne Bewegung** | in Tests und bei abgeschalteter Bewegung still, „Hinab“ geht sofort |
+
+App 1232. Frederik hat Bild und Sprung lokal im Browser gesehen: „sehr
+geil“. **Nicht am Handy.**
+
+---
+
 ## 30.11.2026, abends: zwei Ringe, Werte unter der Figur
 
 AktivesBrett, mit zwei Bildern (eine Kachel aus dem Rucksack, eine

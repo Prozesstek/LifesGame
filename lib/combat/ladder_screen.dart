@@ -17,9 +17,11 @@ import '../ui/der_reihe_nach.dart';
 import '../ui/gold_icon.dart';
 import '../ui/palette.dart';
 import '../ui/pixel_art.dart';
+import '../ui/pixel_hintergrund.dart';
 import 'ladder_controller.dart';
 import 'widgets/dropchancen.dart';
 import 'widgets/eingangs_glut.dart';
+import 'widgets/schlund_leben.dart';
 import 'widgets/schwerter_zeichen.dart';
 import 'widgets/tagesform_kreis.dart';
 import 'widgets/tagesgrube_karte.dart';
@@ -43,6 +45,11 @@ class LadderScreen extends ConsumerWidget {
 
   static const double _maxWidth = 560;
 
+  /// **Die Höhle dahinter** (10.12.2026, Frederik): ein Schlund mit
+  /// Zähnen, Fackeln, Knochen am Boden. KI-Bild auf ein Raster von 4
+  /// Pixeln gelegt (189 × 336), hart vergrößert (`PixelHintergrund`).
+  static const String hintergrund = 'assets/UI/Dungeon_Hintergrund.png';
+
   /// Woran man „Hinab“ findet — der Knopf trägt nur noch zwei gekreuzte
   /// Schwerter (`SchwerterZeichen`).
   static const Key hinabKey = ValueKey<String>('grube-hinab');
@@ -60,95 +67,122 @@ class LadderScreen extends ConsumerWidget {
 
     return RahmenOrt(
       art: RahmenArt.eisen,
-      child: Scaffold(
-        appBar: SchildLeiste(titel: 'Dungeon'),
-        body: MentorFlaeche(
-          ort: MentorOrt.eingang,
-          child: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: LadderScreen._maxWidth,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-                  child: Column(
-                    children: <Widget>[
-                      const TagesgrubeKarte(),
-                      const Spacer(),
-                      DerReiheNach(
-                        nr: 0,
-                        aktiv: imTutorial,
-                        child: EingangsGlut(
-                          ebene: stufe,
-                          child: _Ebene(stufe: stufe),
+      child: SchlundSturz(
+        child: PixelHintergrund(
+          bild: hintergrund,
+          child: Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              // Feuer, Augen und Nebel im Bild (10.12.2026).
+              const SchlundLeben(),
+              Scaffold(
+                backgroundColor: Colors.transparent,
+                appBar: SchildLeiste(titel: 'Dungeon'),
+                body: MentorFlaeche(
+                  ort: MentorOrt.eingang,
+                  child: SafeArea(
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          maxWidth: LadderScreen._maxWidth,
                         ),
-                      ),
-                      DerReiheNach(
-                        nr: 1,
-                        aktiv: imTutorial,
-                        child: _Belohnung(stand: stand, stufe: stufe),
-                      ),
-                      const Spacer(),
-                      // Der Blitz schrumpft, die Schlüssel nicht: Sein Text
-                      // kann lang werden („Angriff +10 %, Leben +10 %, …“).
-                      if (!imTutorial)
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            const _Schluessel(),
-                            const SizedBox(width: 16),
-                            const Flexible(child: TagesformKreis()),
-                            const SizedBox(width: 16),
-                            // Was unten fällt, je Seltenheit (13.11.2026).
-                            DropchancenKnopf(etage: stufe),
-                          ],
-                        ),
-                      const SizedBox(height: 10),
-                      DerReiheNach(
-                        nr: 2,
-                        aktiv: imTutorial,
-                        child: Zeigefinger(
-                          schritt: Schritt.grube,
-                          radius: 10,
-                          child: SizedBox(
-                            width: double.infinity,
-                            child: FilledButton(
-                              onPressed: () => oeffneGeladen<void>(
-                                context,
-                                laden: grube.loadLibrary,
-                                vorbereiten: () => grube.grubeVorladen(),
-                                fortschritt: () => grube.grubeFortschritt,
-                                bauen: () =>
-                                    grube.PitScreen(stage: PitStage(stufe)),
-                              ),
-                              style: FilledButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 16,
-                                ),
-                                textStyle: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                          child: Column(
+                            children: <Widget>[
+                              const TagesgrubeKarte(),
+                              const Spacer(),
+                              DerReiheNach(
+                                nr: 0,
+                                aktiv: imTutorial,
+                                child: EingangsGlut(
+                                  ebene: stufe,
+                                  child: _Ebene(stufe: stufe),
                                 ),
                               ),
-                              key: LadderScreen.hinabKey,
-                              child: const SchwerterZeichen(
-                                size: 30,
-                                semanticLabel: 'Hinab',
+                              DerReiheNach(
+                                nr: 1,
+                                aktiv: imTutorial,
+                                child: _Belohnung(stand: stand, stufe: stufe),
                               ),
-                            ),
+                              const Spacer(),
+                              // Der Blitz schrumpft, die Schlüssel nicht: Sein Text
+                              // kann lang werden („Angriff +10 %, Leben +10 %, …“).
+                              if (!imTutorial)
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: <Widget>[
+                                    const _Schluessel(),
+                                    const SizedBox(width: 16),
+                                    const Flexible(child: TagesformKreis()),
+                                    const SizedBox(width: 16),
+                                    // Was unten fällt, je Seltenheit (13.11.2026).
+                                    DropchancenKnopf(etage: stufe),
+                                  ],
+                                ),
+                              const SizedBox(height: 10),
+                              DerReiheNach(
+                                nr: 2,
+                                aktiv: imTutorial,
+                                child: Zeigefinger(
+                                  schritt: Schritt.grube,
+                                  radius: 10,
+                                  child: SizedBox(
+                                    width: double.infinity,
+                                    // Der Kontext des Knopfs liegt unter
+                                    // dem Sturz, der des Bildschirms nicht.
+                                    child: Builder(
+                                      builder: (knopf) => FilledButton(
+                                        onPressed: () => _hinab(knopf, stufe),
+                                        style: FilledButton.styleFrom(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 16,
+                                          ),
+                                          textStyle: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        key: LadderScreen.hinabKey,
+                                        child: const SchwerterZeichen(
+                                          size: 30,
+                                          semanticLabel: 'Hinab',
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ),
     );
+  }
+
+  /// Erst der Sprung in den Schlund, dann die Grube (10.12.2026).
+  static void _hinab(BuildContext context, int stufe) {
+    final sturz = SchlundSturz.of(context);
+    Future<void> oeffnen() => oeffneGeladen<void>(
+      context,
+      laden: grube.loadLibrary,
+      vorbereiten: () => grube.grubeVorladen(),
+      fortschritt: () => grube.grubeFortschritt,
+      bauen: () => grube.PitScreen(stage: PitStage(stufe)),
+    );
+    if (sturz == null) {
+      oeffnen();
+    } else {
+      sturz.stuerze(oeffnen);
+    }
   }
 }
 

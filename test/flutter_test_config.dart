@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:lifes_game/combat/widgets/eingangs_glut.dart';
+import 'package:lifes_game/combat/widgets/schlund_leben.dart';
 import 'package:lifes_game/haustier/widgets/haustier_bild.dart';
 import 'package:lifes_game/home/widgets/berg_himmel.dart';
 import 'package:lifes_game/lagerfeuer/widgets/feuer_bild.dart';
@@ -20,6 +21,8 @@ import 'package:lifes_game/ui/tafel_wind.dart';
 /// Ladebildschirms**.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   EingangsGlut.atmet = false;
+  // Feuer, Augen und Nebel im Eingang, und der Sprung in den Schlund.
+  SchlundLeben.lebt = false;
   FeuerBild.flackert = false;
   HaustierBild.lebt = false;
   // Wolken und Schnee hinter der Startseite ziehen ohne Ende.
