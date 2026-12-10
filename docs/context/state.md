@@ -53,7 +53,9 @@ der Seelenring**: ein dunkler Reif mit türkisem Kristall und kleinen
 türkisen Steinen an den Seiten. **Und der Aderring**: ein dunkelroter Reif mit
 rotem Kristall und roten Adern. **Und der Sternenring**: ein dunkelblauer
 Reif, vorn ein goldener Stern um einen blauen Kristall. **Und der Ring der
-Glut**: ein dunkler Reif mit Glutmustern um einen glühenden Kristall.
+Glut**: ein dunkler Reif mit Glutmustern um einen glühenden Kristall. **Und
+der Frostreif**: ein Eisreif mit Schneeflocke um einen Eiskristall;
+`tool/pixel/frostreif.px.js` schreibt ihn nicht mehr.
 
 ---
 

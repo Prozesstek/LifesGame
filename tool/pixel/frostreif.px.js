@@ -1,3 +1,5 @@
+// Abgelöst am 10.12.2026: assets/Ringe/Frostreif.png ist jetzt eine
+// KI-Vorlage von AktivesBrett. Dieses Skript darf es nicht mehr schreiben.
 // Der Frostreif, ein legendärer Ring: ein breiter Reif aus geschliffenem
 // Eis mit sternförmigen Facetten, darauf ein blauer Diamant zwischen
 // silbernen Krallen. Das Innere des Reifs ist zu sehen, oben leuchtet es.
