@@ -25,7 +25,9 @@ Lederschnur, auf 64 × 64 verkleinert, ohne Umriss
 
 **Danach** der **Flusskiesel**: ein grauer Stein im Netz aus
 Lederschnur, darauf eine goldene Spirale (mit 48 Farben verpixelt, sonst
-fiel die Spirale weg; bei 64 bleibt sie ein Glimmen).
+fiel die Spirale weg; bei 64 bleibt sie ein Glimmen). **Und das Bernsteinamulett**: ein
+Bernstein-Tropfen in goldener Fassung mit Ranken — es ist zugleich das
+Zeichen eines leeren Talisman-Platzes.
 
 ---
 
