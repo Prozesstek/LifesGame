@@ -55,7 +55,9 @@ rotem Kristall und roten Adern. **Und der Sternenring**: ein dunkelblauer
 Reif, vorn ein goldener Stern um einen blauen Kristall. **Und der Ring der
 Glut**: ein dunkler Reif mit Glutmustern um einen glühenden Kristall. **Und
 der Frostreif**: ein Eisreif mit Schneeflocke um einen Eiskristall;
-`tool/pixel/frostreif.px.js` schreibt ihn nicht mehr.
+`tool/pixel/frostreif.px.js` schreibt ihn nicht mehr. **Und der Ring des Erzdämons**:
+ein dunkler Dornenreif um einen glühenden Stein, mit roten Augen an den
+Seiten.
 
 ---
 
