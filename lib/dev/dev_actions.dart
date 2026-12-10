@@ -55,10 +55,13 @@ class DevActions {
     _ref.read(loadoutProvider.notifier).grant(itemId);
   }
 
+  /// Jedes Stück des Katalogs — und springt über das Tutorial, sonst
+  /// stünde auf einem frischen Stand kein Kreis zur Ausrüstung da.
   void grantAllItems() {
     for (final item in GearCatalog.all) {
       grantItem(item.id);
     }
+    _grants.skipTutorial();
   }
 
   /// Öffnet alles: jeden Baumknoten, jede Seite bestanden, jedes Stück im

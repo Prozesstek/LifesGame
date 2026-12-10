@@ -138,7 +138,9 @@ class DevScreen extends ConsumerWidget {
                 const _SectionTitle('Ausrüstung'),
                 _ButtonRow(
                   entries: <String, VoidCallback>{
-                    'Alles schenken': actions.grantAllItems,
+                    'Alle Items freischalten (${GearCatalog.all.length})':
+                        actions.grantAllItems,
+                    'Tutorial überspringen': _grants(ref).skipTutorial,
                   },
                 ),
                 _ItemPicker(onPick: actions.grantItem),

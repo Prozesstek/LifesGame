@@ -6,6 +6,7 @@ import '../achievements/achievements_controller.dart';
 import '../character/abilities_controller.dart';
 import '../combat/daily_pit_controller.dart';
 import '../combat/ladder_controller.dart';
+import '../dev/dev_controller.dart';
 import '../gear/gear_controller.dart';
 import '../habits/habits_controller.dart';
 import '../haustier/haustier_controller.dart';
@@ -63,6 +64,10 @@ class Hinweise extends Notifier<Set<Hinweis>> {
 /// schon, was nur wachsen darf. Tests anderer Bereiche überschreiben
 /// diesen Provider mit [ErsterStart.allesOffen].
 final ersterStartProvider = Provider<ErsterStart>((ref) {
+  // Nur im Dev-Stand möglich: Der echte hat keine Zuschläge (ADR-0021).
+  if (ref.watch(devGrantsProvider).tutorialUebersprungen) {
+    return ErsterStart.allesOffen;
+  }
   final zahlen = ref.watch(achievementStatsProvider);
   final habits = ref.watch(habitTrackerProvider);
   final reihe = ref.watch(ladderProvider);
