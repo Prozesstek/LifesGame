@@ -108,7 +108,7 @@ dort gewinnt der Bot inzwischen mit keiner Kraft mehr — nicht umgestellt.
 Im Bild: drei Flammenzungen und ein Glutring. **Nicht gespielt, nicht
 angesehen.** App 1227, action_combat 419, gear 157. **Dazu ein neues Bild für den
 Drachenhelm**: rote Schuppen, goldenes Stirnband mit glühendem Stein,
-Hörner; auf der Figur gibt es ihn weiter nicht.
+Hörner; auf der Figur bleibt der gezeichnete.
 
 ---
 
