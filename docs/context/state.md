@@ -83,6 +83,9 @@ Holzbogen mit Griffwicklung und Metallkappen, die Sehne durchgehend; auf
 der Figur aus dem Ladenbild neu (`tool/figur_posen.py`). Damit trägt das
 ganze Set neue Bilder.
 
+**Und die Lederkappe**: eine genähte Lederkappe mit Ohrenklappen und
+Riemen. Auf der Figur bleibt die gezeichnete Fassung.
+
 ---
 
 ## 01.12.2026: der Seltenheitsrahmen ist ein Bild, die Ausrüstung aufgeräumt
