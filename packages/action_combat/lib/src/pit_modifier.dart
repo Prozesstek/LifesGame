@@ -558,6 +558,40 @@ abstract final class PitGearPowers {
     ],
   );
 
+  // Das Drachenset (10.12.2026): vier epische Teile, zwei Stufen.
+
+  /// Zwei Teile des Drachensets.
+  static const PitGearPower drachenglut = PitGearPower(
+    id: 'kraft-drachenglut',
+    name: 'Drachenglut',
+    description: 'Wen du triffst, der brennt zwei Sekunden lang.',
+    modifiers: <PitModifier>[
+      GrantPassive(DragonEmber(perSecond: 0.15, seconds: 2)),
+    ],
+  );
+
+  /// Alle vier Teile: ersetzt [drachenglut], wie die volle Stufe jedes
+  /// Sets die kleine ersetzt — deshalb steht die Glut hier noch einmal.
+  static const PitGearPower drachenatem = PitGearPower(
+    id: 'kraft-drachenatem',
+    name: 'Drachenatem',
+    description: 'Wen du triffst, der brennt. Alle sechs Sekunden speist '
+        'du Feuer auf den nächsten Gegner, in einem breiten Kegel.',
+    modifiers: <PitModifier>[
+      GrantPassive(DragonEmber(perSecond: 0.15, seconds: 2)),
+      GrantPassive(
+        DragonBreath(
+          interval: 6,
+          range: 120,
+          degrees: 70,
+          power: 2.0,
+          burnPerSecond: 0.3,
+          burnSeconds: 3,
+        ),
+      ),
+    ],
+  );
+
   static const List<PitGearPower> all = <PitGearPower>[
     sonnenglut,
     sternenglanz,
@@ -580,6 +614,8 @@ abstract final class PitGearPowers {
     vampirhose,
     blutdurst,
     blutpakt,
+    drachenglut,
+    drachenatem,
   ];
 
   static PitGearPower? byId(String? id) {

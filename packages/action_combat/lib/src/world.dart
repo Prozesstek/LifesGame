@@ -303,6 +303,9 @@ class ActionWorld {
   /// gerade steht.
   final List<_Wisp> _wisps = <_Wisp>[];
   double _wispTimer = 0;
+
+  /// Wie lange der Drachenatem schon lädt.
+  double _breathTimer = 0;
   double _wispAngle = 0;
 
   /// Frostreif und Blutpakt: der Takt ihres Schadens.

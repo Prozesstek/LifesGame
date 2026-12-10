@@ -84,9 +84,10 @@ abstract final class GearRolls {
   ///
   /// Gibt es auf dem Platz keines dieser Seltenheit, kommt eines dieser
   /// Seltenheit von einem anderen Platz, und erst dann geht es eine Stufe
-  /// nach unten. Der Platz der Hosen führt seit dem 30.11.2026 nur die
-  /// epische Vampirhose — ein gewöhnlicher Wurf dort darf sie nicht
-  /// verschenken, und ein legendärer nicht zu ihr absinken.
+  /// nach unten. Der Platz der Hosen führt nur die gewöhnliche
+  /// Wächterhose und zwei epische, Vampir- und Drachenschuppenhose
+  /// (10.12.2026) — ein seltener Wurf dort darf keine epische
+  /// verschenken, und ein legendärer nicht zu ihnen absinken.
   static GearItem pick(GearSlot slot, GearRarity rarity, GearDice dice) {
     for (var r = rarity.index; r >= 0; r--) {
       final seltenheit = GearRarity.values[r];

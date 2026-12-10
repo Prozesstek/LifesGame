@@ -1,6 +1,7 @@
 import 'gear_set.dart';
 
-/// Die Sets des Spiels: drei offene, seit ADR-0077 ein verdientes.
+/// Die Sets des Spiels: drei offene, seit ADR-0077 ein verdientes,
+/// seit dem 10.12.2026 zwei.
 ///
 /// **Jedes wirkt auf genau eine Art von Fähigkeit.** Ein Set, das jede
 /// Fähigkeit gleich verstärkt, wäre nur ein größerer Bonus — man nimmt das
@@ -56,6 +57,8 @@ abstract final class GearSets {
       timingWindowFactor: 1.6,
       protectionFactor: 1.6,
     ),
+    // Fünf Teile seit dem 10.12.2026, mit der Wächterhose.
+    size: 5,
     why: 'Steinhaut und Prisma-Barriere leben von ihrer Perfect-Wirkung — '
         'und die verfehlt man ausgerechnet dann, wenn es eng wird. Eine '
         'breitere, langsamere Leiste macht Schutz verlässlich statt stark.',
@@ -80,11 +83,26 @@ abstract final class GearSets {
         'nächsten Gegner. Für alle, die nie aufhören zu schlagen.',
   );
 
+  /// Der Held selbst: Feuer (10.12.2026). **Das zweite verdiente Set**,
+  /// vier epische Teile — Panzer, Helm, Stiefel und Hose. Der Drachenzahn
+  /// bleibt frei: Ring und Talisman gehören zu keinem Set.
+  static const GearSet drache = GearSet(
+    id: 'set-drache',
+    name: 'Drache',
+    target: SetTarget.held,
+    twoPiece: SetPerk(powers: <String>['kraft-drachenglut']),
+    fourPiece: SetPerk(powers: <String>['kraft-drachenatem']),
+    why: 'Mit zwei Teilen brennt, wen du triffst. Mit allen vieren speist '
+        'du alle paar Sekunden Feuer in die Menge. Für alle, die mitten '
+        'im Gedränge stehen.',
+  );
+
   static const List<GearSet> all = <GearSet>[
     eisernerWille,
     sturmruf,
     ruhigerStand,
     vampir,
+    drache,
   ];
 
   /// Die drei Sets, die von Anfang an zu haben sind — und deshalb gleich

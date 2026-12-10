@@ -16,6 +16,114 @@
 
 ---
 
+## 10.12.2026: die Glasperle als Anhänger
+
+AktivesBretts KI-Vorlage: eine rote Glaskugel mit Messingkappen an einer
+Lederschnur, auf 64 × 64 verkleinert, ohne Umriss
+(`assets/Talismane/Glasperle.png`). Talismane stehen nicht auf der Figur.
+**Woher die Vorlage stammt, ist offen.**
+
+**Danach** der **Flusskiesel**: ein grauer Stein im Netz aus
+Lederschnur, darauf eine goldene Spirale (mit 48 Farben verpixelt, sonst
+fiel die Spirale weg; bei 64 bleibt sie ein Glimmen). **Und das Bernsteinamulett**: ein
+Bernstein-Tropfen in goldener Fassung mit Ranken — es ist zugleich das
+Zeichen eines leeren Talisman-Platzes. **Zuletzt das Silberamulett**:
+ein blauer Stein in einer gezackten Silberfassung an einer Silberkette.
+**Und das Runenamulett**: türkise und goldene Runen auf dunklem Stein in
+einer Bronzefassung — **nicht verkleinert**, sondern in der Auflösung der
+Vorlage, die Schnur oben abgeschnitten; verkleinert liefen die Runen zu
+Flecken. Es ist damit größer als die übrigen vier. **Ebenso der
+Echostein**: ein blauer Stein mit Ringen und türkisem Schimmer in einer
+Bronzefassung. **Und die Phönixfeder**: eine Feder von Rot nach Gold
+unter einer goldenen Fassung mit rotem Stein. **Und der Drachenzahn**:
+ein heller Zahn unter einem Goldring mit rotem Stein. **Zuletzt das Herz
+des Titanen**: ein glühendes Herz in einer Fassung mit goldenen Dornen an
+einer Goldkette — die Vorlage hatte grobe Pixel und ein eingemaltes Karo,
+von AktivesBrett danach nachgebessert; kleiner als die übrigen. **Und
+das Amulett der Irrlichter**: drei Geisterflammen in Türkis, Grün und
+Violett in einer Silberfassung (Vorlage auf einem Raster von 12,8
+Bildpunkten, eingemaltes Karo entfernt).
+
+**Dazu der Schlichte Ring**: ein grauer Metallreif, schräg von oben, auf
+64 × 64, ohne Umriss (`assets/Ringe/SchlichterRing.png`). Er ist zugleich
+das Zeichen eines leeren Ringplatzes. **Ebenso der Kupferring**, mit grünen
+Patina-Flecken. **Und der Siegelring**: ein goldener Reif mit
+blauer Siegelplatte, darauf ein goldenes Wappen um einen roten Stein. **Und
+der Seelenring**: ein dunkler Reif mit türkisem Kristall und kleinen
+türkisen Steinen an den Seiten. **Und der Aderring**: ein dunkelroter Reif mit
+rotem Kristall und roten Adern. **Und der Sternenring**: ein dunkelblauer
+Reif, vorn ein goldener Stern um einen blauen Kristall. **Und der Ring der
+Glut**: ein dunkler Reif mit Glutmustern um einen glühenden Kristall. **Und
+der Frostreif**: ein Eisreif mit Schneeflocke um einen Eiskristall;
+`tool/pixel/frostreif.px.js` schreibt ihn nicht mehr. **Und der Ring des Erzdämons**:
+ein dunkler Dornenreif um einen glühenden Stein, mit roten Augen an den
+Seiten.
+
+**Dazu die Festen Stiefel**: braune Lederstiefel mit umgeschlagenem Schaft
+und einer Schnalle, ohne Umriss (`assets/Schuhe/FesteStiefel.png`). Sie
+sind zugleich das Zeichen eines leeren Schuhplatzes; auf der Figur stehen
+sie weiter nicht.
+
+**Die Wächterhose, neu im Set „Ruhiger Stand“** (AktivesBrett, mit
+KI-Vorlage): eine geflickte Lederhose mit Gürtel, **gewöhnlich**, 80 Gold,
++8 Leben und +1 Abwehr (`gear-waechterhose`). Sie ist die erste Hose, die es
+von Anfang an gibt, und das Zeichen eines leeren Hosenplatzes. **Das Set hat
+damit fünf Teile**, die volle Stufe braucht alle fünf; wer es mit vier voll
+hatte, verliert sie bis zur Hose. Der Laden und die Beute können jetzt auch
+auf dem Hosenplatz Gewöhnliches würfeln. Auf der Figur ist sie nicht zu
+sehen. **Ohne Rückfrage entschieden:** Seltenheit, Preis und Werte;
+`runway_sim` und `pit_sim` sind nicht neu gelaufen.
+
+**Und der Kettenpanzer**: ein Kettenhemd mit Lederkanten, Schultergurten
+und Gürtel, das Muster auf dem Raster der Vorlage abgenommen. Auf der
+Figur bleibt die gezeichnete Fassung aus `tool/figur_ausruestung.py`. **Und
+der Turnierhelm**: ein Visierhelm mit goldenem Kreuz, Luftlöchern und
+Federbusch; auf der Figur bleibt der gezeichnete. **Und der Kurzbogen**: ein
+Holzbogen mit Griffwicklung und Metallkappen, die Sehne durchgehend; auf
+der Figur aus dem Ladenbild neu (`tool/figur_posen.py`). Damit trägt das
+ganze Set neue Bilder.
+
+**Und die Lederkappe**: eine genähte Lederkappe mit Ohrenklappen und
+Riemen. Auf der Figur bleibt die gezeichnete Fassung. **Und der Visierhelm**:
+ein geschlossener Stahlhelm mit Sehschlitz, Luftlöchern, Niete und
+Lederriemen. **Und die Falkenhaube**: eine Lederhaube mit goldenem Abzeichen
+und Federflügeln; `tool/item_icons.py` schreibt sie nicht mehr.
+
+**Das Drachenset** (AktivesBrett: „die drachen sachen noch zu einem set“,
+in einer Rückfrage gewählt): das zweite verdiente Set, **drei Teile** —
+Drachenschuppenpanzer, Drachenhelm, Drachenschuppenstiefel. Der Drachenzahn
+bleibt frei, Ring und Talisman gehören weiter zu keinem Set.
+
+| Stufe | Kraft |
+|---|---|
+| zwei Teile | **Drachenglut**: wen der Held trifft, brennt 2 s lang (0,15 × Angriff je Sekunde) |
+| drei Teile | **Drachenatem**: dazu alle 6 s Feuer in einen Kegel von 70° auf den nächsten Gegner, 2 × Angriff und 3 s Brand |
+
+Es wirkt wie das Vampirset **auf den Helden**; die Regel „jede Art genau
+einmal“ gilt deshalb nur noch für die drei Arten von Fähigkeiten.
+**Gemessen** (`pit_sim ausruestung` auf Stufe 7 und 9 statt 11 und 13, 12
+Läufe je Feld, Tag 30, Bogen): auf Stufe 9 ohne Kraft 17 %, Glut 25 %,
+Atem 83 %; das volle Vampirset 100 %. **Die Tabelle steht auf 11 und 13**,
+dort gewinnt der Bot inzwischen mit keiner Kraft mehr — nicht umgestellt.
+Im Bild: drei Flammenzungen und ein Glutring. **Nicht gespielt, nicht
+angesehen.** App 1227, action_combat 419, gear 157. **Dazu ein neues Bild für den
+Drachenhelm**: rote Schuppen, goldenes Stirnband mit glühendem Stein,
+Hörner; auf der Figur bleibt der gezeichnete. **Und der
+Drachenschuppenpanzer**: roter Schuppenpanzer mit Hörnern an den
+Schultern, Goldranken und glühendem Stein; auf der Figur bleibt die
+Fassung aus `tool/figur_ausruestung.py`.
+
+**Die Drachenschuppenhose, das vierte Teil des Drachensets** (AktivesBrett,
+mit KI-Vorlage): episch, 880 Gold, +30 Leben und +3 Abwehr
+(`gear-drachenschuppenhose`). Der Drachenatem braucht damit alle vier
+Teile. **Ohne Rückfrage entschieden:** Preis und Werte — über der
+Vampirhose, weil innerhalb einer Seltenheit teurer auch besser sein muss.
+Auf der Figur ist sie nicht zu sehen. **Und die Drachenschuppenstiefel**: rote
+Schuppenstiefel mit goldenen Stulpen, glühenden Steinen und Spornen.
+Damit trägt das ganze Drachenset neue Bilder.
+
+---
+
 ## 10.12.2026: im Dev-Menü alle Items
 
 AktivesBrett: „einen knopf welcher mir alle items frei schaltet, also

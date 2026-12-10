@@ -653,6 +653,40 @@ final class Echo extends PitPassive {
   final double power;
 }
 
+/// **Drachenglut** (das Drachenset, 10.12.2026): Jeder eigene Treffer
+/// des Helden setzt das Ziel [seconds] lang in Brand — [perSecond] mal
+/// den Angriff je Sekunde. Ein neuer Treffer frischt den Brand nur auf,
+/// er stapelt sich nicht.
+final class DragonEmber extends PitPassive {
+  const DragonEmber({required this.perSecond, required this.seconds});
+
+  final double perSecond;
+  final double seconds;
+}
+
+/// **Drachenatem** (das volle Drachenset): Alle [interval] Sekunden
+/// speit der Held Feuer auf den nächsten Gegner, den er im Umkreis
+/// [range] sieht — ein Kegel von [degrees] Grad, [power] mal der Angriff,
+/// danach [burnSeconds] lang [burnPerSecond] je Sekunde. Steht keiner da,
+/// wartet der Atem, bis einer kommt.
+final class DragonBreath extends PitPassive {
+  const DragonBreath({
+    required this.interval,
+    required this.range,
+    required this.degrees,
+    required this.power,
+    required this.burnPerSecond,
+    required this.burnSeconds,
+  });
+
+  final double interval;
+  final double range;
+  final double degrees;
+  final double power;
+  final double burnPerSecond;
+  final double burnSeconds;
+}
+
 /// Wie eine Fähigkeit gezielt wird.
 ///
 /// **Kurz tippen zielt von selbst, halten zielt von Hand** — bei allen

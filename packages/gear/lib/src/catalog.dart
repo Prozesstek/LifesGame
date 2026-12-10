@@ -199,6 +199,7 @@ abstract final class GearCatalog {
 
     GearItem(
       id: 'gear-drachenschuppenpanzer',
+      setId: 'set-drache',
       name: 'Drachenschuppenpanzer',
       slot: GearSlot.ruestung,
       rarity: GearRarity.epic,
@@ -293,6 +294,7 @@ abstract final class GearCatalog {
 
     GearItem(
       id: 'gear-drachenhelm',
+      setId: 'set-drache',
       name: 'Drachenhelm',
       slot: GearSlot.helm,
       rarity: GearRarity.epic,
@@ -401,6 +403,7 @@ abstract final class GearCatalog {
     ),
     GearItem(
       id: 'gear-drachenschuppenstiefel',
+      setId: 'set-drache',
       name: 'Drachenschuppenstiefel',
       slot: GearSlot.schuhe,
       rarity: GearRarity.epic,
@@ -722,6 +725,29 @@ abstract final class GearCatalog {
           'Vampirsets, ab Etage zehn.',
     ),
     GearItem(
+      id: 'gear-waechterhose',
+      setId: 'set-ruhiger-stand',
+      name: 'Wächterhose',
+      slot: GearSlot.hose,
+      rarity: GearRarity.common,
+      price: GearPrices.waechterhose,
+      bonus: GearBonus(maxHp: 8, defense: 1),
+      why: 'Das fünfte Teil des Ruhigen Stands (10.12.2026): geflickte '
+          'Lederhosen, in denen man lange steht. Die erste Hose, die es '
+          'von Anfang an gibt.',
+    ),
+    GearItem(
+      id: 'gear-drachenschuppenhose',
+      setId: 'set-drache',
+      name: 'Drachenschuppenhose',
+      slot: GearSlot.hose,
+      rarity: GearRarity.epic,
+      price: GearPrices.drachenschuppenhose,
+      bonus: GearBonus(maxHp: 30, defense: 3),
+      why: 'Das vierte Teil des Drachensets (10.12.2026): Schuppen bis zum '
+          'Knie. Erst mit ihr speit der Held Feuer. Ab Etage zehn.',
+    ),
+    GearItem(
       id: 'gear-vampirhose',
       setId: 'set-vampir',
       name: 'Vampirhose',
@@ -870,8 +896,8 @@ abstract final class GearCatalog {
   }
 
   /// Was ein kompletter Satz der günstigsten Stufe kostet — der Maßstab
-  /// für „nach etwa einem Monat tragbar". Nur Offenes: Der Platz der
-  /// Hosen führt bisher nur die epische Vampirhose (30.11.2026).
+  /// für „nach etwa einem Monat tragbar". Nur Offenes; seit dem
+  /// 10.12.2026 zählt die Wächterhose mit.
   static int get cheapestFullSetPrice {
     var sum = 0;
     for (final slot in GearSlot.values) {

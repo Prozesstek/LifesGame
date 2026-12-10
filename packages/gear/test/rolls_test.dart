@@ -213,8 +213,8 @@ void main() {
         for (var n = 0; n < 100; n++)
           GearLoot.drop(stage: 3, dayIndex: 20355, nth: n).item!.slot,
       };
-      // Bis auf die Hose: Ihr Platz führt bisher nur Episches (30.11.2026).
-      expect(plaetze, GearSlot.values.toSet()..remove(GearSlot.hose));
+      // Seit der Wächterhose (10.12.2026) auch die Hose.
+      expect(plaetze, GearSlot.values.toSet());
     });
   });
 
@@ -266,9 +266,9 @@ void main() {
   group('Die Kaskade (ADR-0083)', () {
     test('eine gewünschte Seltenheit ersetzt nur die dritte Stufe', () {
       // Der Entwicklermodus legt Funde einer bestimmten Seltenheit.
-      // **Ausser auf dem Platz der Hosen** (30.11.2026): Er führt bisher
-      // nur die epische Vampirhose, also weichen Gewöhnliches und
-      // Legendäres dort auf andere Plätze aus — jedes für sich.
+      // **Ausser auf dem Platz der Hosen**: Er führt nur Gewöhnliches und
+      // Episches (10.12.2026), also weicht etwa Legendäres dort auf
+      // andere Plätze aus — jedes für sich.
       var anderswo = 0;
       for (var nth = 1; nth <= 20; nth++) {
         final gewuerfelt = GearLoot.cascade(stage: 3, run: 77, nth: nth);
@@ -313,8 +313,8 @@ void main() {
         for (var n = 0; n < 100; n++)
           GearLoot.cascade(stage: 3, run: 77, nth: n).item!.slot,
       };
-      // Bis auf die Hose: Ihr Platz führt bisher nur Episches (30.11.2026).
-      expect(plaetze, GearSlot.values.toSet()..remove(GearSlot.hose));
+      // Seit der Wächterhose (10.12.2026) auch die Hose.
+      expect(plaetze, GearSlot.values.toSet());
     });
 
     test('der Wächter wirft eine Stufe seltener', () {
@@ -362,12 +362,14 @@ void main() {
 
   group('das Angebot des Mentors (07.11.2026)', () {
     test('liegt nichts zum billigsten Preis da, kommt es dazu', () {
-      // Ein Tag, an dem der gewürfelte Laden nichts für 70 Gold hat.
-      final tag = List<int>.generate(400, (i) => i).firstWhere(
-        (t) => DailyShop.offersFor(t, highestRung: 0).every(
-          (o) => o.paid > GearCatalog.cheapestPrice,
-        ),
-      );
+      // Ein Tag, an dem der gewürfelte Laden nichts für 70 Gold hat, aber
+      // ein Angebot auf dem Platz des Geschenks.
+      final platz = DailyShop.mentorAngebot(0).item!.slot;
+      final tag = List<int>.generate(400, (i) => i).firstWhere((t) {
+        final angebote = DailyShop.offersFor(t, highestRung: 0);
+        return angebote.every((o) => o.paid > GearCatalog.cheapestPrice) &&
+            angebote.any((o) => o.item?.slot == platz);
+      });
       final vorher = DailyShop.offersFor(tag, highestRung: 0);
       final nachher = DailyShop.mitMentorAngebot(vorher, tag);
 

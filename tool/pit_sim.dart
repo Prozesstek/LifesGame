@@ -488,6 +488,11 @@ void _jeKraft(int laeufe) {
   zeile('ein Teil (die Sichel)', 'sickle_reap', teile(1));
   zeile('zwei Teile', 'sickle_reap', teile(2));
   zeile('vier Teile: Blutpakt', 'sickle_reap', teile(4));
+
+  // Das Drachenset (10.12.2026): nur die Kräfte des Sets, ohne Werte.
+  print('\n  Das Drachenset, mit dem Bogen');
+  zeile('zwei Teile: Drachenglut', bogen, PitGearPowers.drachenglut.modifiers);
+  zeile('vier Teile: Drachenatem', bogen, PitGearPowers.drachenatem.modifiers);
   print('');
 }
 

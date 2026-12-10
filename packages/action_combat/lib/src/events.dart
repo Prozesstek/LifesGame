@@ -335,6 +335,20 @@ class WispBurst extends ActionEvent {
   final double radius;
 }
 
+/// Der Held hat Drachenfeuer gespien (das volle Drachenset): ein Kegel
+/// von [from] in Richtung [to], [degrees] Grad breit.
+class DragonBreathed extends ActionEvent {
+  const DragonBreathed({
+    required this.from,
+    required this.to,
+    required this.degrees,
+  });
+
+  final Vec2 from;
+  final Vec2 to;
+  final double degrees;
+}
+
 /// Das Flickwerk hat einen Schild um den Helden gelegt.
 class ShieldRaised extends ActionEvent {
   const ShieldRaised({required this.at});
