@@ -39,7 +39,10 @@ unter einer goldenen Fassung mit rotem Stein. **Und der Drachenzahn**:
 ein heller Zahn unter einem Goldring mit rotem Stein. **Zuletzt das Herz
 des Titanen**: ein glühendes Herz in einer Fassung mit goldenen Dornen an
 einer Goldkette — die Vorlage hatte grobe Pixel und ein eingemaltes Karo,
-von AktivesBrett danach nachgebessert; kleiner als die übrigen.
+von AktivesBrett danach nachgebessert; kleiner als die übrigen. **Und
+das Amulett der Irrlichter**: drei Geisterflammen in Türkis, Grün und
+Violett in einer Silberfassung (Vorlage auf einem Raster von 12,8
+Bildpunkten, eingemaltes Karo entfernt).
 
 ---
 
