@@ -27,7 +27,8 @@ Lederschnur, auf 64 × 64 verkleinert, ohne Umriss
 Lederschnur, darauf eine goldene Spirale (mit 48 Farben verpixelt, sonst
 fiel die Spirale weg; bei 64 bleibt sie ein Glimmen). **Und das Bernsteinamulett**: ein
 Bernstein-Tropfen in goldener Fassung mit Ranken — es ist zugleich das
-Zeichen eines leeren Talisman-Platzes.
+Zeichen eines leeren Talisman-Platzes. **Zuletzt das Silberamulett**:
+ein blauer Stein in einer gezackten Silberfassung an einer Silberkette.
 
 ---
 
