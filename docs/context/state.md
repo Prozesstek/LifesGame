@@ -113,6 +113,13 @@ Drachenschuppenpanzer**: roter Schuppenpanzer mit Hörnern an den
 Schultern, Goldranken und glühendem Stein; auf der Figur bleibt die
 Fassung aus `tool/figur_ausruestung.py`.
 
+**Die Drachenschuppenhose, das vierte Teil des Drachensets** (AktivesBrett,
+mit KI-Vorlage): episch, 880 Gold, +30 Leben und +3 Abwehr
+(`gear-drachenschuppenhose`). Der Drachenatem braucht damit alle vier
+Teile. **Ohne Rückfrage entschieden:** Preis und Werte — über der
+Vampirhose, weil innerhalb einer Seltenheit teurer auch besser sein muss.
+Auf der Figur ist sie nicht zu sehen.
+
 ---
 
 ## 01.12.2026: der Seltenheitsrahmen ist ein Bild, die Ausrüstung aufgeräumt
