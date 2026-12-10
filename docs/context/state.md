@@ -84,7 +84,9 @@ der Figur aus dem Ladenbild neu (`tool/figur_posen.py`). Damit trägt das
 ganze Set neue Bilder.
 
 **Und die Lederkappe**: eine genähte Lederkappe mit Ohrenklappen und
-Riemen. Auf der Figur bleibt die gezeichnete Fassung.
+Riemen. Auf der Figur bleibt die gezeichnete Fassung. **Und der Visierhelm**:
+ein geschlossener Stahlhelm mit Sehschlitz, Luftlöchern, Niete und
+Lederriemen.
 
 ---
 
