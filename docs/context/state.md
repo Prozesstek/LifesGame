@@ -35,7 +35,8 @@ Vorlage, die Schnur oben abgeschnitten; verkleinert liefen die Runen zu
 Flecken. Es ist damit größer als die übrigen vier. **Ebenso der
 Echostein**: ein blauer Stein mit Ringen und türkisem Schimmer in einer
 Bronzefassung. **Und die Phönixfeder**: eine Feder von Rot nach Gold
-unter einer goldenen Fassung mit rotem Stein.
+unter einer goldenen Fassung mit rotem Stein. **Und der Drachenzahn**:
+ein heller Zahn unter einem Goldring mit rotem Stein.
 
 ---
 
