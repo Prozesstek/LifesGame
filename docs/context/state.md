@@ -78,7 +78,10 @@ sehen. **Ohne Rückfrage entschieden:** Seltenheit, Preis und Werte;
 und Gürtel, das Muster auf dem Raster der Vorlage abgenommen. Auf der
 Figur bleibt die gezeichnete Fassung aus `tool/figur_ausruestung.py`. **Und
 der Turnierhelm**: ein Visierhelm mit goldenem Kreuz, Luftlöchern und
-Federbusch; auf der Figur bleibt der gezeichnete.
+Federbusch; auf der Figur bleibt der gezeichnete. **Und der Kurzbogen**: ein
+Holzbogen mit Griffwicklung und Metallkappen, die Sehne durchgehend; auf
+der Figur aus dem Ladenbild neu (`tool/figur_posen.py`). Damit trägt das
+ganze Set neue Bilder.
 
 ---
 
