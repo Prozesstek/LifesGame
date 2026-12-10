@@ -301,7 +301,8 @@ def _figur_waffen():
 LADEN = {
     'Waffen/Speere/Langspeer': langspeer,
     'Ruestung/Flickenmantel': flickenmantel,
-    'Helme/Falkenhaube': falkenhaube,
+    # Die Falkenhaube ist seit dem 10.12.2026 eine KI-Vorlage von
+    # AktivesBrett; dieses Skript darf ihr Ladenbild nicht mehr schreiben.
     'Schuhe/Hasenlaeufer': hasenlaeufer,
     'Ringe/Seelenring': seelenring,
     'Talismane/Echostein': echostein,

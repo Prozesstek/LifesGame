@@ -86,7 +86,8 @@ ganze Set neue Bilder.
 **Und die Lederkappe**: eine genähte Lederkappe mit Ohrenklappen und
 Riemen. Auf der Figur bleibt die gezeichnete Fassung. **Und der Visierhelm**:
 ein geschlossener Stahlhelm mit Sehschlitz, Luftlöchern, Niete und
-Lederriemen.
+Lederriemen. **Und die Falkenhaube**: eine Lederhaube mit goldenem Abzeichen
+und Federflügeln; `tool/item_icons.py` schreibt sie nicht mehr.
 
 ---
 
