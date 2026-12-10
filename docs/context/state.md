@@ -32,7 +32,9 @@ ein blauer Stein in einer gezackten Silberfassung an einer Silberkette.
 **Und das Runenamulett**: türkise und goldene Runen auf dunklem Stein in
 einer Bronzefassung — **nicht verkleinert**, sondern in der Auflösung der
 Vorlage, die Schnur oben abgeschnitten; verkleinert liefen die Runen zu
-Flecken. Es ist damit größer als die übrigen vier.
+Flecken. Es ist damit größer als die übrigen vier. **Ebenso der
+Echostein**: ein blauer Stein mit Ringen und türkisem Schimmer in einer
+Bronzefassung.
 
 ---
 
