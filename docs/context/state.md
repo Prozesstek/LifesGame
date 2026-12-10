@@ -118,7 +118,9 @@ mit KI-Vorlage): episch, 880 Gold, +30 Leben und +3 Abwehr
 (`gear-drachenschuppenhose`). Der Drachenatem braucht damit alle vier
 Teile. **Ohne Rückfrage entschieden:** Preis und Werte — über der
 Vampirhose, weil innerhalb einer Seltenheit teurer auch besser sein muss.
-Auf der Figur ist sie nicht zu sehen.
+Auf der Figur ist sie nicht zu sehen. **Und die Drachenschuppenstiefel**: rote
+Schuppenstiefel mit goldenen Stulpen, glühenden Steinen und Spornen.
+Damit trägt das ganze Drachenset neue Bilder.
 
 ---
 
