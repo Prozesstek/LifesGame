@@ -65,16 +65,18 @@ class GearController extends Notifier<Loadout> {
   /// **Nur für den Entwicklermodus** (ADR-0021). Ein Exemplar mit genau
   /// 100 % und ohne Preis — seit ADR-0048 kostet ein Geschenk nichts, also
   /// braucht es auch keinen Gold-Zuschlag mehr, der den Preis ausgleicht.
+  ///
+  /// Die Uid ist frei gewählt: Wer ein Geschenk verkauft hat, bekommt das
+  /// Stück wieder — `dev-<id>` bleibt nach dem Verkauf belegt.
   void grant(String itemId) {
     final item = GearCatalog.byId(itemId);
     if (item == null || state.ownsItem(itemId)) return;
+    var uid = 'dev-$itemId';
+    for (var n = 2; state.hasAcquired(uid); n++) {
+      uid = 'dev-$itemId-$n';
+    }
     state = state.addFree(
-      GearCopy(
-        uid: 'dev-$itemId',
-        itemId: itemId,
-        bonus: item.bonus.scaled,
-        paid: 0,
-      ),
+      GearCopy(uid: uid, itemId: itemId, bonus: item.bonus.scaled, paid: 0),
     );
   }
 
