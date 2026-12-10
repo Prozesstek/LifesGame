@@ -12,7 +12,16 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 01.12.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 10.12.2026 · AktivesBrett
+
+---
+
+## 10.12.2026: die Glasperle als Anhänger
+
+AktivesBretts KI-Vorlage: eine rote Glaskugel mit Messingkappen an einer
+Lederschnur, auf 64 × 64 verkleinert, ohne Umriss
+(`assets/Talismane/Glasperle.png`). Talismane stehen nicht auf der Figur.
+**Woher die Vorlage stammt, ist offen.**
 
 ---
 
