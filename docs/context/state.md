@@ -48,7 +48,7 @@ Bildpunkten, eingemaltes Karo entfernt).
 64 × 64, ohne Umriss (`assets/Ringe/SchlichterRing.png`). Er ist zugleich
 das Zeichen eines leeren Ringplatzes. **Ebenso der Kupferring**, mit grünen
 Patina-Flecken. **Und der Siegelring**: ein goldener Reif mit
-dunklen Platten, blauen Steinen und einer Sonne vorn.
+blauer Siegelplatte, darauf ein goldenes Wappen um einen roten Stein.
 
 ---
 
