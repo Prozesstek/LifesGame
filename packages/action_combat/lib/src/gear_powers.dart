@@ -68,6 +68,44 @@ extension _GearPowers on ActionWorld {
     _tickShield(dt);
     _tickFrostAura(dt);
     _tickWisps(dt);
+    _tickBreath(dt);
+  }
+
+  // --- Drachenatem ---
+
+  /// Speit alle [DragonBreath.interval] Sekunden Feuer in einen Kegel auf
+  /// den nächsten Gegner, den der Held sieht. **Wie die Irrlichter zählt
+  /// es nicht als eigene Hand**: kein Lebensraub, keine Glut darauf, und
+  /// seine Kills laden die Ultimate nicht.
+  void _tickBreath(double dt) {
+    final atem = _gear<DragonBreath>();
+    if (atem == null || !_hero.isAlive) return;
+    _breathTimer = math.min(atem.interval, _breathTimer + dt);
+    if (_breathTimer < atem.interval) return;
+
+    final ziel = _nearestEnemyWithin(atem.range, needsSight: true);
+    if (ziel == null) return;
+    _breathTimer = 0;
+
+    final richtung = (ziel.position - _hero.position).normalized;
+    _events.add(
+      DragonBreathed(
+        from: _hero.position,
+        to: _hero.position + richtung * atem.range,
+        degrees: atem.degrees,
+      ),
+    );
+    for (final getroffen in _enemiesInArc(richtung, atem.range, atem.degrees)) {
+      if (!_canSee(_hero.position, getroffen.position)) continue;
+      _hit(_hero, getroffen, powerFactor: atem.power, byCompanion: true);
+      if (getroffen.isAlive) {
+        _applyDot(
+          getroffen,
+          _heroPower * atem.burnPerSecond,
+          atem.burnSeconds,
+        );
+      }
+    }
   }
 
   // --- Der Blutpakt ---
@@ -136,6 +174,10 @@ extension _GearPowers on ActionWorld {
   void _afterHeroHit(ActionEntity ziel, int wirklich, bool kritisch) {
     final falke = _gear<CritEdge>();
     if (kritisch && falke != null) _gainMana(falke.manaOnCrit.toDouble());
+    final glut = _gear<DragonEmber>();
+    if (glut != null && wirklich > 0 && ziel.isAlive) {
+      _applyDot(ziel, _heroPower * glut.perSecond, glut.seconds);
+    }
 
     final raub = _lifeSteal;
     if (raub <= 0 || wirklich <= 0) return;

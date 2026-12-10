@@ -199,6 +199,7 @@ abstract final class GearCatalog {
 
     GearItem(
       id: 'gear-drachenschuppenpanzer',
+      setId: 'set-drache',
       name: 'Drachenschuppenpanzer',
       slot: GearSlot.ruestung,
       rarity: GearRarity.epic,
@@ -293,6 +294,7 @@ abstract final class GearCatalog {
 
     GearItem(
       id: 'gear-drachenhelm',
+      setId: 'set-drache',
       name: 'Drachenhelm',
       slot: GearSlot.helm,
       rarity: GearRarity.epic,
@@ -401,6 +403,7 @@ abstract final class GearCatalog {
     ),
     GearItem(
       id: 'gear-drachenschuppenstiefel',
+      setId: 'set-drache',
       name: 'Drachenschuppenstiefel',
       slot: GearSlot.schuhe,
       rarity: GearRarity.epic,

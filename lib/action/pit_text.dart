@@ -561,6 +561,34 @@ void _wirkung(PitEffect effect, int? attack, List<PitStat> stats) {
             '${seekRange.round()}',
       ));
       stats.add((label: 'Schaden', value: _schaden(power, attack)));
+    case DragonEmber(:final perSecond, :final seconds):
+      stats.add((
+        label: 'Brand',
+        value:
+            '${_schaden(perSecond, attack)} je Sekunde, '
+            '${pitNumber(seconds)} s',
+      ));
+    case DragonBreath(
+      :final interval,
+      :final range,
+      :final degrees,
+      :final power,
+      :final burnPerSecond,
+      :final burnSeconds,
+    ):
+      stats.add((
+        label: 'Drachenatem',
+        value:
+            'alle ${pitNumber(interval)} s, Kegel ${degrees.round()}°, '
+            'Reichweite ${range.round()}',
+      ));
+      stats.add((label: 'Schaden', value: _schaden(power, attack)));
+      stats.add((
+        label: 'Brand',
+        value:
+            '${_schaden(burnPerSecond, attack)} je Sekunde, '
+            '${pitNumber(burnSeconds)} s',
+      ));
     case KillRush(:final seconds, :final speed):
       stats.add((
         label: 'Je Kill',

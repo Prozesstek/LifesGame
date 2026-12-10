@@ -89,6 +89,25 @@ ein geschlossener Stahlhelm mit Sehschlitz, Luftlöchern, Niete und
 Lederriemen. **Und die Falkenhaube**: eine Lederhaube mit goldenem Abzeichen
 und Federflügeln; `tool/item_icons.py` schreibt sie nicht mehr.
 
+**Das Drachenset** (AktivesBrett: „die drachen sachen noch zu einem set“,
+in einer Rückfrage gewählt): das zweite verdiente Set, **drei Teile** —
+Drachenschuppenpanzer, Drachenhelm, Drachenschuppenstiefel. Der Drachenzahn
+bleibt frei, Ring und Talisman gehören weiter zu keinem Set.
+
+| Stufe | Kraft |
+|---|---|
+| zwei Teile | **Drachenglut**: wen der Held trifft, brennt 2 s lang (0,15 × Angriff je Sekunde) |
+| drei Teile | **Drachenatem**: dazu alle 6 s Feuer in einen Kegel von 70° auf den nächsten Gegner, 2 × Angriff und 3 s Brand |
+
+Es wirkt wie das Vampirset **auf den Helden**; die Regel „jede Art genau
+einmal“ gilt deshalb nur noch für die drei Arten von Fähigkeiten.
+**Gemessen** (`pit_sim ausruestung` auf Stufe 7 und 9 statt 11 und 13, 12
+Läufe je Feld, Tag 30, Bogen): auf Stufe 9 ohne Kraft 17 %, Glut 25 %,
+Atem 83 %; das volle Vampirset 100 %. **Die Tabelle steht auf 11 und 13**,
+dort gewinnt der Bot inzwischen mit keiner Kraft mehr — nicht umgestellt.
+Im Bild: drei Flammenzungen und ein Glutring. **Nicht gespielt, nicht
+angesehen.** App 1227, action_combat 419, gear 157.
+
 ---
 
 ## 01.12.2026: der Seltenheitsrahmen ist ein Bild, die Ausrüstung aufgeräumt

@@ -130,8 +130,8 @@ void main() {
   group('Der Katalog', () {
     test('jede neue Kraft bringt ein Passiv mit', () {
       final neue = PitGearPowers.all.where((k) => k.id.startsWith('kraft-'));
-      // 14 seit der Vampirhose (30.11.2026).
-      expect(neue, hasLength(14));
+      // 16 seit dem Drachenset (10.12.2026).
+      expect(neue, hasLength(16));
       for (final kraft in neue) {
         expect(
           kraft.modifiers.whereType<GrantPassive>(),
@@ -360,6 +360,47 @@ void main() {
       final gegner = welt.views.firstWhere((v) => v.kind == EnemyKind.fussvolk);
       expect(gegner.isSlowed, isFalse);
       expect(welt.frostAuraRadius, 60);
+    });
+  });
+
+  group('Drachenset', () {
+    test('die Glut setzt in Brand, wen der Held trifft', () {
+      final welt = _welt(
+        modifiers: PitGearPowers.drachenglut.modifiers,
+        level: _dicht,
+        stats: _sanft,
+      );
+      _laufe(welt, _schritte(0.6));
+      final gegner = welt.views.firstWhere((v) => v.kind == EnemyKind.fussvolk);
+      expect(gegner.isBurning, isTrue);
+    });
+
+    test('ohne Glut brennt nichts', () {
+      final welt = _welt(level: _dicht, stats: _sanft);
+      _laufe(welt, _schritte(0.6));
+      final gegner = welt.views.firstWhere((v) => v.kind == EnemyKind.fussvolk);
+      expect(gegner.isBurning, isFalse);
+    });
+
+    test('der Atem speit Feuer, sobald er voll ist und jemand da ist', () {
+      final welt = _welt(
+        modifiers: PitGearPowers.drachenatem.modifiers,
+        level: _nah,
+        stats: _sanft,
+      );
+      final vorher = _laufe(welt, _schritte(5.9));
+      expect(vorher.whereType<DragonBreathed>(), isEmpty);
+      final danach = _laufe(welt, _schritte(0.2));
+      expect(danach.whereType<DragonBreathed>(), hasLength(1));
+    });
+
+    test('ohne Gegner in Sicht wartet der Atem', () {
+      final welt = _welt(
+        modifiers: PitGearPowers.drachenatem.modifiers,
+        level: _mauer,
+      );
+      final ereignisse = _laufe(welt, _schritte(13));
+      expect(ereignisse.whereType<DragonBreathed>(), isEmpty);
     });
   });
 

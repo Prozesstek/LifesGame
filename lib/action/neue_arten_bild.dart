@@ -55,6 +55,20 @@ class NeueArtenBild {
         _blitze.add(_Blitz.ring(to, Palette.tintBlut, 16));
       case WispBurst(:final at, :final radius):
         _blitze.add(_Blitz.ring(at, Palette.tintIrrlicht, radius));
+      case DragonBreathed(:final from, :final to, :final degrees):
+        // Drei Flammenzungen im Kegel und ein Glutring am Ende.
+        final weg = to - from;
+        for (final grad in <double>[-degrees / 2, 0, degrees / 2]) {
+          final w = grad * math.pi / 180;
+          final spitze =
+              from +
+              Vec2(
+                weg.x * math.cos(w) - weg.y * math.sin(w),
+                weg.x * math.sin(w) + weg.y * math.cos(w),
+              );
+          _blitze.add(_Blitz.faden(from, spitze, farbe: Palette.tintLava));
+        }
+        _blitze.add(_Blitz.ring(to, Palette.tintLava, 36));
       case ShieldRaised(:final at):
         _blitze.add(_Blitz.ring(at, Palette.tintSchutz, 30));
       case AbilityEchoed(:final at):

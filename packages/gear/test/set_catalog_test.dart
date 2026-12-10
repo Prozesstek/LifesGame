@@ -106,13 +106,30 @@ void main() {
       }
     });
 
-    test('jede Art kommt genau einmal vor', () {
+    test('jede Art von Fähigkeit kommt genau einmal vor', () {
       // Zwei Sets auf dieselbe Art wären austauschbar; man nähme das
-      // stärkere. Drei Arten, drei Sets.
-      final arten = GearSets.all.map((s) => s.target).toList();
+      // stärkere. Drei Arten, drei Sets. **Der Held ist keine Art**: Die
+      // Sets auf ihn (Vampir, Drache) wirken über eigene Kräfte, die sich
+      // nicht gegenseitig ersetzen (10.12.2026).
+      final arten = <SetTarget>[
+        for (final set in GearSets.all)
+          if (set.target != SetTarget.held) set.target,
+      ];
 
       expect(arten.toSet(), hasLength(arten.length));
-      expect(arten.toSet(), hasLength(SetTarget.values.length));
+      expect(arten.toSet(), hasLength(SetTarget.values.length - 1));
+    });
+
+    test('jedes Set auf den Helden bringt eigene Kräfte', () {
+      final kraefte = <String>[
+        for (final set in GearSets.all)
+          if (set.target == SetTarget.held) ...<String>[
+            ...set.twoPiece.powers,
+            ...set.fourPiece.powers,
+          ],
+      ];
+      expect(kraefte, isNotEmpty);
+      expect(kraefte.toSet(), hasLength(kraefte.length));
     });
 
     test('jedes Set begründet sich', () {

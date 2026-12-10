@@ -415,6 +415,7 @@ class ActionGame extends Game {
             LastStandTriggered() ||
             BloodLashed() ||
             WispBurst() ||
+            DragonBreathed() ||
             ShieldRaised() ||
             AbilityEchoed():
           if (event is CompanionStruck) _abbildSchlaegt(event);

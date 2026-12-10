@@ -1,6 +1,7 @@
 import 'gear_set.dart';
 
-/// Die Sets des Spiels: drei offene, seit ADR-0077 ein verdientes.
+/// Die Sets des Spiels: drei offene, seit ADR-0077 ein verdientes,
+/// seit dem 10.12.2026 zwei.
 ///
 /// **Jedes wirkt auf genau eine Art von Fähigkeit.** Ein Set, das jede
 /// Fähigkeit gleich verstärkt, wäre nur ein größerer Bonus — man nimmt das
@@ -82,11 +83,27 @@ abstract final class GearSets {
         'nächsten Gegner. Für alle, die nie aufhören zu schlagen.',
   );
 
+  /// Der Held selbst: Feuer (10.12.2026). **Das zweite verdiente Set**,
+  /// drei epische Teile — Panzer, Helm und Stiefel. Der Drachenzahn
+  /// bleibt frei: Ring und Talisman gehören zu keinem Set.
+  static const GearSet drache = GearSet(
+    id: 'set-drache',
+    name: 'Drache',
+    target: SetTarget.held,
+    twoPiece: SetPerk(powers: <String>['kraft-drachenglut']),
+    fourPiece: SetPerk(powers: <String>['kraft-drachenatem']),
+    size: 3,
+    why: 'Mit zwei Teilen brennt, wen du triffst. Mit allen dreien speist '
+        'du alle paar Sekunden Feuer in die Menge. Für alle, die mitten '
+        'im Gedränge stehen.',
+  );
+
   static const List<GearSet> all = <GearSet>[
     eisernerWille,
     sturmruf,
     ruhigerStand,
     vampir,
+    drache,
   ];
 
   /// Die drei Sets, die von Anfang an zu haben sind — und deshalb gleich
