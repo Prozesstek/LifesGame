@@ -23,6 +23,10 @@ Lederschnur, auf 64 × 64 verkleinert, ohne Umriss
 (`assets/Talismane/Glasperle.png`). Talismane stehen nicht auf der Figur.
 **Woher die Vorlage stammt, ist offen.**
 
+**Danach** der **Flusskiesel**: ein grauer Stein im Netz aus
+Lederschnur, darauf eine goldene Spirale (mit 48 Farben verpixelt, sonst
+fiel die Spirale weg; bei 64 bleibt sie ein Glimmen).
+
 ---
 
 ## 01.12.2026: der Seltenheitsrahmen ist ein Bild, die Ausrüstung aufgeräumt
