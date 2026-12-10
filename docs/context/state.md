@@ -50,7 +50,8 @@ das Zeichen eines leeren Ringplatzes. **Ebenso der Kupferring**, mit grünen
 Patina-Flecken. **Und der Siegelring**: ein goldener Reif mit
 blauer Siegelplatte, darauf ein goldenes Wappen um einen roten Stein. **Und
 der Seelenring**: ein dunkler Reif mit türkisem Kristall und kleinen
-türkisen Steinen an den Seiten.
+türkisen Steinen an den Seiten. **Und der Aderring**: ein dunkelroter Reif mit
+rotem Kristall und roten Adern.
 
 ---
 
