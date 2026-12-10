@@ -84,7 +84,7 @@ abstract final class GearSets {
   );
 
   /// Der Held selbst: Feuer (10.12.2026). **Das zweite verdiente Set**,
-  /// drei epische Teile — Panzer, Helm und Stiefel. Der Drachenzahn
+  /// vier epische Teile — Panzer, Helm, Stiefel und Hose. Der Drachenzahn
   /// bleibt frei: Ring und Talisman gehören zu keinem Set.
   static const GearSet drache = GearSet(
     id: 'set-drache',
@@ -92,8 +92,7 @@ abstract final class GearSets {
     target: SetTarget.held,
     twoPiece: SetPerk(powers: <String>['kraft-drachenglut']),
     fourPiece: SetPerk(powers: <String>['kraft-drachenatem']),
-    size: 3,
-    why: 'Mit zwei Teilen brennt, wen du triffst. Mit allen dreien speist '
+    why: 'Mit zwei Teilen brennt, wen du triffst. Mit allen vieren speist '
         'du alle paar Sekunden Feuer in die Menge. Für alle, die mitten '
         'im Gedränge stehen.',
   );

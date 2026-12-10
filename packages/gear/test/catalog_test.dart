@@ -2,7 +2,8 @@ import 'package:gear/gear.dart';
 import 'package:test/test.dart';
 
 /// Die Plätze mit vollem Sortiment. **Die Hose fehlt**: Ihr Platz führt
-/// bisher nur die Wächterhose und die Vampirhose (10.12.2026).
+/// bisher nur die Wächterhose, die Vampir- und die Drachenschuppenhose
+/// (10.12.2026).
 final List<GearSlot> _volleRaeume = <GearSlot>[
   for (final slot in GearSlot.values)
     if (slot != GearSlot.hose) slot,

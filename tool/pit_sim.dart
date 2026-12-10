@@ -492,7 +492,7 @@ void _jeKraft(int laeufe) {
   // Das Drachenset (10.12.2026): nur die Kräfte des Sets, ohne Werte.
   print('\n  Das Drachenset, mit dem Bogen');
   zeile('zwei Teile: Drachenglut', bogen, PitGearPowers.drachenglut.modifiers);
-  zeile('drei Teile: Drachenatem', bogen, PitGearPowers.drachenatem.modifiers);
+  zeile('vier Teile: Drachenatem', bogen, PitGearPowers.drachenatem.modifiers);
   print('');
 }
 

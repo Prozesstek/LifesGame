@@ -558,7 +558,7 @@ abstract final class PitGearPowers {
     ],
   );
 
-  // Das Drachenset (10.12.2026): drei epische Teile, zwei Stufen.
+  // Das Drachenset (10.12.2026): vier epische Teile, zwei Stufen.
 
   /// Zwei Teile des Drachensets.
   static const PitGearPower drachenglut = PitGearPower(
@@ -570,7 +570,7 @@ abstract final class PitGearPowers {
     ],
   );
 
-  /// Alle drei Teile: ersetzt [drachenglut], wie die volle Stufe jedes
+  /// Alle vier Teile: ersetzt [drachenglut], wie die volle Stufe jedes
   /// Sets die kleine ersetzt — deshalb steht die Glut hier noch einmal.
   static const PitGearPower drachenatem = PitGearPower(
     id: 'kraft-drachenatem',

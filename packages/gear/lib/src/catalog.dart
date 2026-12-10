@@ -737,6 +737,17 @@ abstract final class GearCatalog {
           'von Anfang an gibt.',
     ),
     GearItem(
+      id: 'gear-drachenschuppenhose',
+      setId: 'set-drache',
+      name: 'Drachenschuppenhose',
+      slot: GearSlot.hose,
+      rarity: GearRarity.epic,
+      price: GearPrices.drachenschuppenhose,
+      bonus: GearBonus(maxHp: 30, defense: 3),
+      why: 'Das vierte Teil des Drachensets (10.12.2026): Schuppen bis zum '
+          'Knie. Erst mit ihr speit der Held Feuer. Ab Etage zehn.',
+    ),
+    GearItem(
       id: 'gear-vampirhose',
       setId: 'set-vampir',
       name: 'Vampirhose',
