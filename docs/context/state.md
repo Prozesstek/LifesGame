@@ -29,6 +29,10 @@ fiel die Spirale weg; bei 64 bleibt sie ein Glimmen). **Und das Bernsteinamulett
 Bernstein-Tropfen in goldener Fassung mit Ranken — es ist zugleich das
 Zeichen eines leeren Talisman-Platzes. **Zuletzt das Silberamulett**:
 ein blauer Stein in einer gezackten Silberfassung an einer Silberkette.
+**Und das Runenamulett**: türkise und goldene Runen auf dunklem Stein in
+einer Bronzefassung — **nicht verkleinert**, sondern in der Auflösung der
+Vorlage, die Schnur oben abgeschnitten; verkleinert liefen die Runen zu
+Flecken. Es ist damit größer als die übrigen vier.
 
 ---
 
