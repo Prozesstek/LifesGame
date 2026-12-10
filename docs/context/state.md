@@ -108,7 +108,10 @@ dort gewinnt der Bot inzwischen mit keiner Kraft mehr — nicht umgestellt.
 Im Bild: drei Flammenzungen und ein Glutring. **Nicht gespielt, nicht
 angesehen.** App 1227, action_combat 419, gear 157. **Dazu ein neues Bild für den
 Drachenhelm**: rote Schuppen, goldenes Stirnband mit glühendem Stein,
-Hörner; auf der Figur bleibt der gezeichnete.
+Hörner; auf der Figur bleibt der gezeichnete. **Und der
+Drachenschuppenpanzer**: roter Schuppenpanzer mit Hörnern an den
+Schultern, Goldranken und glühendem Stein; auf der Figur bleibt die
+Fassung aus `tool/figur_ausruestung.py`.
 
 ---
 
