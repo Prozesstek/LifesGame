@@ -45,7 +45,7 @@ void main() {
     await tester.dragUntilVisible(
       find.text(knopf),
       find.byType(ListView),
-      const Offset(0, -120),
+      const Offset(0, -300),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text(knopf));

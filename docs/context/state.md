@@ -25,7 +25,14 @@ Ausrüstung) — er heißt jetzt **„Alle Items freischalten (65)“**.
 **Gefunden dabei:** Ein Geschenk bekam immer die Uid `dev-<id>`. Wurde es
 verkauft, blieb die Uid belegt, und das Stück kam nie wieder. Jetzt nimmt
 `GearController.grant` die nächste freie (`dev-<id>-2` …).
-`test/dev_alle_items_test.dart`. App 1225.
+`test/dev_alle_items_test.dart`.
+
+**Danach** (AktivesBrett: „das hat nich funktioniert“): Die Stücke kamen
+an, aber ein frischer Stand steckt im Tutorial, und dort steht der Kreis
+zur Ausrüstung erst im Rundgang. **Neu: „Tutorial überspringen“** — ein
+Zuschlag im Dev-Stand (`DebugGrants.tutorialUebersprungen`), dann gilt
+`ErsterStart.allesOffen`. „Alle Items freischalten“ springt gleich mit.
+App 1227.
 
 ---
 

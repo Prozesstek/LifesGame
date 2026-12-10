@@ -1,7 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gear/gear.dart';
+import 'package:lifes_game/dev/debug_grants.dart';
+import 'package:lifes_game/dev/dev_controller.dart';
 import 'package:lifes_game/gear/gear_controller.dart';
+import 'package:lifes_game/home/erster_start.dart';
+import 'package:lifes_game/home/erster_start_provider.dart';
 
 /// „Alle Items freischalten“ im Entwicklermodus: jedes Stück des
 /// Katalogs, auch wenn ein Geschenk vorher verkauft wurde.
@@ -46,5 +50,23 @@ void main() {
       container.read(loadoutProvider).ownedCopies.length,
       GearCatalog.all.length,
     );
+  });
+
+  test('Tutorial überspringen öffnet jeden Kreis', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    expect(container.read(ersterStartProvider), isNot(ErsterStart.allesOffen));
+
+    container.read(devGrantsProvider.notifier).skipTutorial();
+
+    expect(container.read(ersterStartProvider), ErsterStart.allesOffen);
+  });
+
+  test('der Sprung übersteht Speichern und Laden', () {
+    const grants = DebugGrants(tutorialUebersprungen: true);
+    final zurueck = DebugGrants.fromJson(grants.toJson());
+    expect(zurueck.tutorialUebersprungen, isTrue);
+    expect(const DebugGrants.none().isEmpty, isTrue);
+    expect(grants.isEmpty, isFalse);
   });
 }

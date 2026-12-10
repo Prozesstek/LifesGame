@@ -140,6 +140,7 @@ class DevScreen extends ConsumerWidget {
                   entries: <String, VoidCallback>{
                     'Alle Items freischalten (${GearCatalog.all.length})':
                         actions.grantAllItems,
+                    'Tutorial überspringen': _grants(ref).skipTutorial,
                   },
                 ),
                 _ItemPicker(onPick: actions.grantItem),
