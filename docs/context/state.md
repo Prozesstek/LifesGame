@@ -106,7 +106,9 @@ Läufe je Feld, Tag 30, Bogen): auf Stufe 9 ohne Kraft 17 %, Glut 25 %,
 Atem 83 %; das volle Vampirset 100 %. **Die Tabelle steht auf 11 und 13**,
 dort gewinnt der Bot inzwischen mit keiner Kraft mehr — nicht umgestellt.
 Im Bild: drei Flammenzungen und ein Glutring. **Nicht gespielt, nicht
-angesehen.** App 1227, action_combat 419, gear 157.
+angesehen.** App 1227, action_combat 419, gear 157. **Dazu ein neues Bild für den
+Drachenhelm**: rote Schuppen, goldenes Stirnband mit glühendem Stein,
+Hörner; auf der Figur gibt es ihn weiter nicht.
 
 ---
 
