@@ -59,6 +59,11 @@ der Frostreif**: ein Eisreif mit Schneeflocke um einen Eiskristall;
 ein dunkler Dornenreif um einen glühenden Stein, mit roten Augen an den
 Seiten.
 
+**Dazu die Festen Stiefel**: braune Lederstiefel mit umgeschlagenem Schaft
+und einer Schnalle, ohne Umriss (`assets/Schuhe/FesteStiefel.png`). Sie
+sind zugleich das Zeichen eines leeren Schuhplatzes; auf der Figur stehen
+sie weiter nicht.
+
 ---
 
 ## 01.12.2026: der Seltenheitsrahmen ist ein Bild, die Ausrüstung aufgeräumt
