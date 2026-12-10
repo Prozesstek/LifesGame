@@ -25,6 +25,7 @@ class DebugGrants {
     this.bonusMaxHp = 0,
     this.bonusDefense = 0,
     this.bonusMana = 0,
+    this.tutorialUebersprungen = false,
   });
 
   const DebugGrants.none() : this();
@@ -60,6 +61,12 @@ class DebugGrants {
   final int bonusDefense;
   final int bonusMana;
 
+  /// Ob der erste Start übersprungen ist: Dann gilt
+  /// [ErsterStart.allesOffen] — jeder Kreis steht da, der Mentor schweigt.
+  /// Sonst sähe ein frischer Dev-Stand geschenkte Ausrüstung nicht, weil
+  /// ihr Kreis erst im Rundgang kommt.
+  final bool tutorialUebersprungen;
+
   bool get isEmpty {
     return bonusXp == 0 &&
         bonusGold == 0 &&
@@ -69,7 +76,8 @@ class DebugGrants {
         bonusAttack == 0 &&
         bonusMaxHp == 0 &&
         bonusDefense == 0 &&
-        bonusMana == 0;
+        bonusMana == 0 &&
+        !tutorialUebersprungen;
   }
 
   bool get isNotEmpty => !isEmpty;
@@ -84,6 +92,7 @@ class DebugGrants {
     int? bonusMaxHp,
     int? bonusDefense,
     int? bonusMana,
+    bool? tutorialUebersprungen,
   }) {
     return DebugGrants(
       bonusXp: bonusXp ?? this.bonusXp,
@@ -95,6 +104,8 @@ class DebugGrants {
       bonusMaxHp: bonusMaxHp ?? this.bonusMaxHp,
       bonusDefense: bonusDefense ?? this.bonusDefense,
       bonusMana: bonusMana ?? this.bonusMana,
+      tutorialUebersprungen:
+          tutorialUebersprungen ?? this.tutorialUebersprungen,
     );
   }
 
@@ -143,6 +154,7 @@ class DebugGrants {
       'maxHp': bonusMaxHp,
       'defense': bonusDefense,
       'mana': bonusMana,
+      'tutorialSkipped': tutorialUebersprungen,
     };
   }
 
@@ -165,6 +177,7 @@ class DebugGrants {
       bonusMaxHp: number(json['maxHp']),
       bonusDefense: number(json['defense']),
       bonusMana: number(json['mana']),
+      tutorialUebersprungen: json['tutorialSkipped'] == true,
     );
   }
 }

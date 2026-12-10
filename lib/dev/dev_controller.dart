@@ -80,6 +80,9 @@ class DevController extends Notifier<DebugGrants> {
   }
 
   /// Setzt nur die Zuschläge zurück, nicht den Spielstand.
+  /// Springt über den ersten Start hinweg (`ErsterStart.allesOffen`).
+  void skipTutorial() => state = state.copyWith(tutorialUebersprungen: true);
+
   void resetGrants() => state = const DebugGrants.none();
 }
 
