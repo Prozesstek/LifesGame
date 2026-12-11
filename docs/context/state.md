@@ -120,7 +120,48 @@ Teile. **Ohne Rückfrage entschieden:** Preis und Werte — über der
 Vampirhose, weil innerhalb einer Seltenheit teurer auch besser sein muss.
 Auf der Figur ist sie nicht zu sehen. **Und die Drachenschuppenstiefel**: rote
 Schuppenstiefel mit goldenen Stulpen, glühenden Steinen und Spornen.
-Damit trägt das ganze Drachenset neue Bilder.
+Damit trägt das ganze Drachenset neue Bilder. **Und die Übungsklinge**: ein
+schlichtes Stahlschwert mit Parierstange, Lederwicklung und rundem Knauf;
+die Fassung auf der Figur ist daraus neu (`tool/figur_posen.py`). **Und die Eisenhaube**: ein Spangenhelm mit
+Nietenband, Nasenschutz, Wangenklappe und Lederfutter — zugleich das Zeichen
+eines leeren Helmplatzes; auf der Figur bleibt die gezeichnete Fassung. **Und der Plattenharnisch**: Stahlplatten mit
+großen Schulterstücken, blauem Stein, Lederriemen und Gürtel; auf der Figur
+bleibt die Fassung aus `tool/figur_ausruestung.py`. **Und der Schienbeinschutz**: Stiefel mit
+Stahlschienen bis zum Knie, Lederschnürung und Fußplatten; auf der Figur
+stehen sie nicht.
+
+**Die Plattenhose, neu im Set „Eiserner Wille“** (AktivesBrett, mit
+KI-Vorlage): Stahlplatten über Leder, Gürtel mit Schnalle,
+**gewöhnlich**, 150 Gold, +12 Leben und +2 Abwehr (`gear-plattenhose`).
+**Das Set hat damit fünf Teile**; wer es mit vier voll hatte, verliert die
+volle Stufe bis zur Hose. Gewöhnlich, obwohl sie nach mehr aussieht: Die
+drei offenen Sets dürfen sich im Preis um höchstens 15 % unterscheiden
+(`set_catalog_test.dart`), mehr als etwa 180 Gold ging nicht. Auf der
+Figur ist sie nicht zu sehen. **Ohne Rückfrage entschieden:** Seltenheit,
+Preis und Werte; `runway_sim` und `pit_sim` sind nicht neu gelaufen. **Und die
+Schuppenhaube**: eine Haube aus Schuppengeflecht mit goldenem Stirnband
+und blauem Stein; auf der Figur bleibt die gezeichnete Fassung. **Und das
+Gesteppte Wams**: dunkelblauer Steppstoff mit Schulterplatten, Schnürung
+und Gürtel; auf der Figur bleibt die Fassung aus `tool/figur_ausruestung.py`.
+
+**Die Gesteppte Hose, neu im Set „Sturmruf“** (AktivesBrett, mit
+KI-Vorlage): Steppstoff mit Lederflicken und Gürtel, passend zum
+Gesteppten Wams, **gewöhnlich**, 120 Gold, +10 Leben und +1 Abwehr
+(`gear-gesteppte-hose`). Damit hat jedes offene Set eine Hose und fünf
+Teile; wer den Sturmruf mit vier voll hatte, verliert die volle Stufe bis
+zur Hose. **Ohne Rückfrage entschieden:** Preis und Werte zwischen
+Wächterhose und Plattenhose; `runway_sim` und `pit_sim` sind nicht neu
+gelaufen. **Und die Genagelten Stiefel**: Stiefel aus
+Steppstoff mit Lederriemen, Schnallen und genieteten Kappen; auf der Figur
+stehen sie nicht.
+
+**Und der Sternenstab**: ein dunkler Stab mit goldener Wicklung, oben eine
+goldene Sonne um einen glühenden roten Kern, Funken daneben, unten ein
+Sternknauf (von AktivesBrett nachgebessert); die Fassung auf der Figur ist
+daraus neu (`tool/figur_posen.py`). **Und der Titanenpanzer**: dunkle
+Stahlplatten mit Bronzekanten, ein Gesicht auf der Brust, große
+Schulterstücke und ein Ledergürtel; auf der Figur bleibt die Fassung aus
+`tool/figur_ausruestung.py`.
 
 ---
 

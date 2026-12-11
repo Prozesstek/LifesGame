@@ -737,6 +737,29 @@ abstract final class GearCatalog {
           'von Anfang an gibt.',
     ),
     GearItem(
+      id: 'gear-gesteppte-hose',
+      setId: 'set-sturmruf',
+      name: 'Gesteppte Hose',
+      slot: GearSlot.hose,
+      rarity: GearRarity.common,
+      price: GearPrices.gesteppteHose,
+      bonus: GearBonus(maxHp: 10, defense: 1),
+      why: 'Das fünfte Teil des Sturmrufs (11.12.2026): Steppstoff mit '
+          'Lederflicken, passend zum Gesteppten Wams.',
+    ),
+    GearItem(
+      id: 'gear-plattenhose',
+      setId: 'set-eiserner-wille',
+      name: 'Plattenhose',
+      slot: GearSlot.hose,
+      rarity: GearRarity.common,
+      price: GearPrices.plattenhose,
+      bonus: GearBonus(maxHp: 12, defense: 2),
+      why: 'Das fünfte Teil des Eisernen Willens (11.12.2026): '
+          'Stahlplatten über Leder. Gewöhnlich, damit die drei offenen '
+          'Sets gleich viel kosten.',
+    ),
+    GearItem(
       id: 'gear-drachenschuppenhose',
       setId: 'set-drache',
       name: 'Drachenschuppenhose',

@@ -25,6 +25,8 @@ abstract final class GearSets {
     target: SetTarget.angriff,
     twoPiece: SetPerk(damageFactor: 1.10),
     fourPiece: SetPerk(damageFactor: 1.25),
+    // Fünf Teile seit dem 11.12.2026, mit der Plattenhose.
+    size: 5,
     why: 'Für alle, die ihre freien Plätze mit Donnerkeil, Seelenraub und '
         'Sternenfall belegen. Auf den Waffenzug wirkt es bewusst nicht — '
         'den drückt man ohnehin jede Runde.',
@@ -37,6 +39,8 @@ abstract final class GearSets {
     target: SetTarget.umgebung,
     twoPiece: SetPerk(energyDiscount: 1),
     fourPiece: SetPerk(energyDiscount: 2),
+    // Fünf Teile seit dem 11.12.2026, mit der Gesteppten Hose.
+    size: 5,
     why: 'Umgebungen kosten sechs bis acht Energie und sind damit die '
         'teuerste Art im Spiel. Zwei Punkte Rabatt heißen: eine Runde '
         'früher, jedes Mal.',

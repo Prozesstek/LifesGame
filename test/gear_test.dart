@@ -328,7 +328,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(SetCard), findsOneWidget);
-      expect(find.text('1 / ${GearSet.fullSize}'), findsOneWidget);
+      expect(find.text('1 / ${GearSets.sturmruf.size}'), findsOneWidget);
       expect(
         find.bySemanticsLabel('Noch 1 bis zur nächsten Stufe'),
         findsOneWidget,
@@ -350,7 +350,7 @@ void main() {
           '${GearSets.sturmruf.twoPiece.labels.join(' · ')} auf '
           '${GearSets.sturmruf.target.label}';
 
-      expect(find.text('2 / ${GearSet.fullSize}'), findsOneWidget);
+      expect(find.text('2 / ${GearSets.sturmruf.size}'), findsOneWidget);
       expect(find.text(erwartet), findsOneWidget);
     });
   });
