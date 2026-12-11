@@ -138,7 +138,9 @@ volle Stufe bis zur Hose. Gewöhnlich, obwohl sie nach mehr aussieht: Die
 drei offenen Sets dürfen sich im Preis um höchstens 15 % unterscheiden
 (`set_catalog_test.dart`), mehr als etwa 180 Gold ging nicht. Auf der
 Figur ist sie nicht zu sehen. **Ohne Rückfrage entschieden:** Seltenheit,
-Preis und Werte; `runway_sim` und `pit_sim` sind nicht neu gelaufen.
+Preis und Werte; `runway_sim` und `pit_sim` sind nicht neu gelaufen. **Und die
+Schuppenhaube**: eine Haube aus Schuppengeflecht mit goldenem Stirnband
+und blauem Stein; auf der Figur bleibt die gezeichnete Fassung.
 
 ---
 
