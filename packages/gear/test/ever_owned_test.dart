@@ -112,18 +112,19 @@ void main() {
       return GearCatalog.all.where((i) => i.setId == setId).toList();
     }
 
-    test('drei von vier Teilen reichen nicht', () {
-      final teile = teileVon(GearSets.all.first.id);
-      expect(teile, hasLength(4));
+    test('ein Teil weniger reicht nicht', () {
+      final set = GearSets.all.first;
+      final teile = teileVon(set.id);
+      expect(teile, hasLength(set.size));
 
       final loadout = mitBesitz(<String>[
-        for (final item in teile.take(3)) item.id,
+        for (final item in teile.take(set.size - 1)) item.id,
       ]);
 
       expect(loadout.completeSetsEverOwned, 0);
     });
 
-    test('vier von vier Teilen zählen', () {
+    test('alle Teile zählen', () {
       final teile = teileVon(GearSets.all.first.id);
       final loadout = mitBesitz(<String>[for (final item in teile) item.id]);
 

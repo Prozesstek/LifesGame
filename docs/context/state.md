@@ -130,6 +130,16 @@ bleibt die Fassung aus `tool/figur_ausruestung.py`. **Und der Schienbeinschutz**
 Stahlschienen bis zum Knie, Lederschnürung und Fußplatten; auf der Figur
 stehen sie nicht.
 
+**Die Plattenhose, neu im Set „Eiserner Wille“** (AktivesBrett, mit
+KI-Vorlage): Stahlplatten über Leder, Gürtel mit Schnalle,
+**gewöhnlich**, 150 Gold, +12 Leben und +2 Abwehr (`gear-plattenhose`).
+**Das Set hat damit fünf Teile**; wer es mit vier voll hatte, verliert die
+volle Stufe bis zur Hose. Gewöhnlich, obwohl sie nach mehr aussieht: Die
+drei offenen Sets dürfen sich im Preis um höchstens 15 % unterscheiden
+(`set_catalog_test.dart`), mehr als etwa 180 Gold ging nicht. Auf der
+Figur ist sie nicht zu sehen. **Ohne Rückfrage entschieden:** Seltenheit,
+Preis und Werte; `runway_sim` und `pit_sim` sind nicht neu gelaufen.
+
 ---
 
 ## 10.12.2026: im Dev-Menü alle Items
