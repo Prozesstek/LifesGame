@@ -151,7 +151,9 @@ Gesteppten Wams, **gewöhnlich**, 120 Gold, +10 Leben und +1 Abwehr
 Teile; wer den Sturmruf mit vier voll hatte, verliert die volle Stufe bis
 zur Hose. **Ohne Rückfrage entschieden:** Preis und Werte zwischen
 Wächterhose und Plattenhose; `runway_sim` und `pit_sim` sind nicht neu
-gelaufen.
+gelaufen. **Und die Genagelten Stiefel**: Stiefel aus
+Steppstoff mit Lederriemen, Schnallen und genieteten Kappen; auf der Figur
+stehen sie nicht.
 
 ---
 
