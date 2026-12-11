@@ -113,6 +113,7 @@ abstract final class GearIcons {
     'gear-vampirhose': 'assets/Hosen/Vampirhose.png',
     'gear-waechterhose': 'assets/Hosen/Waechterhose.png',
     'gear-plattenhose': 'assets/Hosen/Plattenhose.png',
+    'gear-gesteppte-hose': 'assets/Hosen/GesteppteHose.png',
     'gear-drachenschuppenhose': 'assets/Hosen/Drachenschuppenhose.png',
     'gear-seelenring': 'assets/Ringe/Seelenring.png',
     'gear-frostreif': 'assets/Ringe/Frostreif.png',

@@ -144,6 +144,15 @@ und blauem Stein; auf der Figur bleibt die gezeichnete Fassung. **Und das
 Gesteppte Wams**: dunkelblauer Steppstoff mit Schulterplatten, Schnürung
 und Gürtel; auf der Figur bleibt die Fassung aus `tool/figur_ausruestung.py`.
 
+**Die Gesteppte Hose, neu im Set „Sturmruf“** (AktivesBrett, mit
+KI-Vorlage): Steppstoff mit Lederflicken und Gürtel, passend zum
+Gesteppten Wams, **gewöhnlich**, 120 Gold, +10 Leben und +1 Abwehr
+(`gear-gesteppte-hose`). Damit hat jedes offene Set eine Hose und fünf
+Teile; wer den Sturmruf mit vier voll hatte, verliert die volle Stufe bis
+zur Hose. **Ohne Rückfrage entschieden:** Preis und Werte zwischen
+Wächterhose und Plattenhose; `runway_sim` und `pit_sim` sind nicht neu
+gelaufen.
+
 ---
 
 ## 10.12.2026: im Dev-Menü alle Items
