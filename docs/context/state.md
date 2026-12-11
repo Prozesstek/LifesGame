@@ -158,7 +158,10 @@ stehen sie nicht.
 **Und der Sternenstab**: ein dunkler Stab mit goldener Wicklung, oben eine
 goldene Sonne um einen glühenden roten Kern, Funken daneben, unten ein
 Sternknauf (von AktivesBrett nachgebessert); die Fassung auf der Figur ist
-daraus neu (`tool/figur_posen.py`).
+daraus neu (`tool/figur_posen.py`). **Und der Titanenpanzer**: dunkle
+Stahlplatten mit Bronzekanten, ein Gesicht auf der Brust, große
+Schulterstücke und ein Ledergürtel; auf der Figur bleibt die Fassung aus
+`tool/figur_ausruestung.py`.
 
 ---
 
