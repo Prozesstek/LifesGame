@@ -122,7 +122,9 @@ Auf der Figur ist sie nicht zu sehen. **Und die Drachenschuppenstiefel**: rote
 Schuppenstiefel mit goldenen Stulpen, glühenden Steinen und Spornen.
 Damit trägt das ganze Drachenset neue Bilder. **Und die Übungsklinge**: ein
 schlichtes Stahlschwert mit Parierstange, Lederwicklung und rundem Knauf;
-die Fassung auf der Figur ist daraus neu (`tool/figur_posen.py`).
+die Fassung auf der Figur ist daraus neu (`tool/figur_posen.py`). **Und die Eisenhaube**: ein Spangenhelm mit
+Nietenband, Nasenschutz, Wangenklappe und Lederfutter — zugleich das Zeichen
+eines leeren Helmplatzes; auf der Figur bleibt die gezeichnete Fassung.
 
 ---
 
