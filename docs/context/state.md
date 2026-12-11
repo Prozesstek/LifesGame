@@ -124,7 +124,9 @@ Damit trägt das ganze Drachenset neue Bilder. **Und die Übungsklinge**: ein
 schlichtes Stahlschwert mit Parierstange, Lederwicklung und rundem Knauf;
 die Fassung auf der Figur ist daraus neu (`tool/figur_posen.py`). **Und die Eisenhaube**: ein Spangenhelm mit
 Nietenband, Nasenschutz, Wangenklappe und Lederfutter — zugleich das Zeichen
-eines leeren Helmplatzes; auf der Figur bleibt die gezeichnete Fassung.
+eines leeren Helmplatzes; auf der Figur bleibt die gezeichnete Fassung. **Und der Plattenharnisch**: Stahlplatten mit
+großen Schulterstücken, blauem Stein, Lederriemen und Gürtel; auf der Figur
+bleibt die Fassung aus `tool/figur_ausruestung.py`.
 
 ---
 
