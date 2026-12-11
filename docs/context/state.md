@@ -140,7 +140,9 @@ drei offenen Sets dürfen sich im Preis um höchstens 15 % unterscheiden
 Figur ist sie nicht zu sehen. **Ohne Rückfrage entschieden:** Seltenheit,
 Preis und Werte; `runway_sim` und `pit_sim` sind nicht neu gelaufen. **Und die
 Schuppenhaube**: eine Haube aus Schuppengeflecht mit goldenem Stirnband
-und blauem Stein; auf der Figur bleibt die gezeichnete Fassung.
+und blauem Stein; auf der Figur bleibt die gezeichnete Fassung. **Und das
+Gesteppte Wams**: dunkelblauer Steppstoff mit Schulterplatten, Schnürung
+und Gürtel; auf der Figur bleibt die Fassung aus `tool/figur_ausruestung.py`.
 
 ---
 
