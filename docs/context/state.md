@@ -155,6 +155,11 @@ gelaufen. **Und die Genagelten Stiefel**: Stiefel aus
 Steppstoff mit Lederriemen, Schnallen und genieteten Kappen; auf der Figur
 stehen sie nicht.
 
+**Und der Sternenstab**: ein dunkler Stab mit goldener Wicklung, oben eine
+goldene Sonne um einen glühenden roten Kern, Funken daneben, unten ein
+Sternknauf (von AktivesBrett nachgebessert); die Fassung auf der Figur ist
+daraus neu (`tool/figur_posen.py`).
+
 ---
 
 ## 10.12.2026: im Dev-Menü alle Items
