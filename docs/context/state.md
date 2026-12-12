@@ -163,6 +163,26 @@ Stahlplatten mit Bronzekanten, ein Gesicht auf der Brust, große
 Schulterstücke und ein Ledergürtel; auf der Figur bleibt die Fassung aus
 `tool/figur_ausruestung.py`.
 
+**Und der Taktring** — das erste Bild aus der **eigenen KI**: ComfyUI mit
+SDXL und `pixel-art-xl`, die neun fertigen Ringe gleichzeitig als
+Stilvorlage über IP-Adapter, die Form des Seelenrings als Vorlage (img2img,
+sonst lag der Ring falsch herum); ein Silberreif mit Bronze-Einlagen und
+blauem Stein, auf 64 × 64 mit 20 Farben, ohne Umriss. Das Werkzeug dafür
+liegt bei AktivesBrett (`ComfyUI/werkzeug/erzeugen_stil.py`), nicht im
+Repo. Damit trägt jeder Ring ein neues Bild. **Und der Flickenmantel**: ein
+Mantel aus grünen und braunen Flicken mit sichtbaren Nähten,
+Lederschultern, Gürtel und grünem Stein am Kragen; auf der Figur bleibt die
+Fassung aus `tool/figur_ausruestung.py`. **Und der Runenstab**: ein dunkler
+Schaft mit blauen und orangen Runen, violetter Wicklung und goldenem Knauf,
+oben eine goldene Krone um Eiskristall und Feuer (die Funken der Vorlage
+weggelassen, sonst passte er nicht 1:1); die Fassung auf der Figur ist
+daraus neu (`tool/figur_posen.py`). **Und die Runenkrone**: eine goldene
+Krone mit Zacken und violetten Steinen über einem dunklen Stirnband mit
+violetten Runen; auf der Figur bleibt die gezeichnete Fassung. **Und die
+Krone des Hochwächters**: ein Diadem mit silbernen Flügeln und blauen
+Tropfen um einen großen blauen Stein in goldener Fassung; auf der Figur
+bleibt die gezeichnete Fassung. Damit trägt jeder Helm ein neues Bild.
+
 ---
 
 ## 10.12.2026: im Dev-Menü alle Items
