@@ -178,7 +178,10 @@ oben eine goldene Krone um Eiskristall und Feuer (die Funken der Vorlage
 weggelassen, sonst passte er nicht 1:1); die Fassung auf der Figur ist
 daraus neu (`tool/figur_posen.py`). **Und die Runenkrone**: eine goldene
 Krone mit Zacken und violetten Steinen über einem dunklen Stirnband mit
-violetten Runen; auf der Figur bleibt die gezeichnete Fassung.
+violetten Runen; auf der Figur bleibt die gezeichnete Fassung. **Und die
+Krone des Hochwächters**: ein Diadem mit silbernen Flügeln und blauen
+Tropfen um einen großen blauen Stein in goldener Fassung; auf der Figur
+bleibt die gezeichnete Fassung. Damit trägt jeder Helm ein neues Bild.
 
 ---
 
