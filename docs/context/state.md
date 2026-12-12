@@ -169,7 +169,10 @@ Stilvorlage über IP-Adapter, die Form des Seelenrings als Vorlage (img2img,
 sonst lag der Ring falsch herum); ein Silberreif mit Bronze-Einlagen und
 blauem Stein, auf 64 × 64 mit 20 Farben, ohne Umriss. Das Werkzeug dafür
 liegt bei AktivesBrett (`ComfyUI/werkzeug/erzeugen_stil.py`), nicht im
-Repo. Damit trägt jeder Ring ein neues Bild.
+Repo. Damit trägt jeder Ring ein neues Bild. **Und der Flickenmantel**: ein
+Mantel aus grünen und braunen Flicken mit sichtbaren Nähten,
+Lederschultern, Gürtel und grünem Stein am Kragen; auf der Figur bleibt die
+Fassung aus `tool/figur_ausruestung.py`.
 
 ---
 
