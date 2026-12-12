@@ -172,7 +172,11 @@ liegt bei AktivesBrett (`ComfyUI/werkzeug/erzeugen_stil.py`), nicht im
 Repo. Damit trägt jeder Ring ein neues Bild. **Und der Flickenmantel**: ein
 Mantel aus grünen und braunen Flicken mit sichtbaren Nähten,
 Lederschultern, Gürtel und grünem Stein am Kragen; auf der Figur bleibt die
-Fassung aus `tool/figur_ausruestung.py`.
+Fassung aus `tool/figur_ausruestung.py`. **Und der Runenstab**: ein dunkler
+Schaft mit blauen und orangen Runen, violetter Wicklung und goldenem Knauf,
+oben eine goldene Krone um Eiskristall und Feuer (die Funken der Vorlage
+weggelassen, sonst passte er nicht 1:1); die Fassung auf der Figur ist
+daraus neu (`tool/figur_posen.py`).
 
 ---
 
