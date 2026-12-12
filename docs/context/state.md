@@ -176,7 +176,9 @@ Fassung aus `tool/figur_ausruestung.py`. **Und der Runenstab**: ein dunkler
 Schaft mit blauen und orangen Runen, violetter Wicklung und goldenem Knauf,
 oben eine goldene Krone um Eiskristall und Feuer (die Funken der Vorlage
 weggelassen, sonst passte er nicht 1:1); die Fassung auf der Figur ist
-daraus neu (`tool/figur_posen.py`).
+daraus neu (`tool/figur_posen.py`). **Und die Runenkrone**: eine goldene
+Krone mit Zacken und violetten Steinen über einem dunklen Stirnband mit
+violetten Runen; auf der Figur bleibt die gezeichnete Fassung.
 
 ---
 
