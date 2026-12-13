@@ -54,7 +54,14 @@ Schwert durchzieht; fiel das Ziel inzwischen, trifft er den Nächsten in
 Reichweite. Bögen bleiben, wie sie waren. Der Schaden je Sekunde ändert
 sich nicht, aber das Spiel würfelt danach in anderer Reihenfolge; vier
 Tests waren darauf gebaut und sind angepasst. **`pit_sim` nicht neu
-gelaufen.** action_combat 419. **Woher die Vorlage stammt, ist offen.**
+gelaufen.** action_combat 419.
+
+**Und mit Bogen schiesst er** (`Ritter_Bogen.png`, 8 Bilder aus einem
+dritten GIF von Gemini: Pfeil greifen, spannen, loslassen, der Umhang weht
+nach; der fliegende Pfeil ist herausgeschnitten). Wer Kurz- oder Langbogen
+trägt, bekommt diese Figur (`GrubeFiguren.heldMit`); Stehen und Laufen sind
+noch die mit Schwert. Auch der Pfeil fliegt erst nach `heroSwingDelay` los,
+nicht beim Spannen — zwei Tests darauf angepasst. **Woher die Vorlage stammt, ist offen.**
 
 ---
 

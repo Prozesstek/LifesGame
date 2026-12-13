@@ -798,6 +798,7 @@ class ActionGame extends Game {
   /// Das Bild zu einer Art — beim Wächter das des Wächters, der in
   /// dieser Grube wartet (ADR-0062).
   Figure _figurFuer(EnemyKind kind) {
+    if (kind == EnemyKind.keiner) return GrubeFiguren.heldMit(sim.weapon);
     return kind == EnemyKind.endgegner
         ? GrubeFiguren.forBoss(sim.bossKind)
         : GrubeFiguren.forKind(kind);

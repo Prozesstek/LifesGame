@@ -344,8 +344,9 @@ class ActionWorld {
 
   late final ActionEntity _hero;
 
-  /// Ein Schlag aus der Nähe, der ausgeholt, aber noch nicht getroffen
-  /// hat ([ActionBalance.heroSwingDelay]) — und auf wen er zielt.
+  /// Ein Schlag oder Schuss, der ausgeholt, aber noch nicht getroffen
+  /// oder losgelassen hat ([ActionBalance.heroSwingDelay]) — und auf wen
+  /// er zielt.
   double _swingLeft = 0;
   ActionEntity? _swingTarget;
   int _nextId = 1;
@@ -1071,16 +1072,6 @@ class ActionWorld {
       ),
     );
 
-    if (weapon.ranged) {
-      // Mehrere Pfeile fächern leicht auf, damit sie nicht als einer
-      // aussehen.
-      for (var i = 0; i < weapon.hits; i++) {
-        final versatz = (i - (weapon.hits - 1) / 2) * 0.12;
-        _shoot(ziel, power: weapon.power, fromWeapon: true, angle: versatz);
-      }
-      return;
-    }
-
     _swingTarget = ziel;
     _swingLeft = ActionBalance.heroSwingDelay;
     if (_swingLeft <= 0) _landSwing(0);
@@ -1097,8 +1088,23 @@ class ActionWorld {
     _swingTarget = null;
     if (!_hero.isAlive) return;
 
-    final ziel = gezielt.isAlive ? gezielt : _nearestEnemyInRange(_hero);
+    final ziel = gezielt.isAlive
+        ? gezielt
+        : weapon.ranged
+            ? _nearestEnemyWithin(weapon.range, needsSight: true)
+            : _nearestEnemyInRange(_hero);
     if (ziel == null) return;
+
+    if (weapon.ranged) {
+      // Der Pfeil fliegt, wenn er losgelassen wird. Mehrere fächern
+      // leicht auf, damit sie nicht als einer aussehen.
+      _hero.facing = (ziel.position - _hero.position).normalized;
+      for (var i = 0; i < weapon.hits; i++) {
+        final versatz = (i - (weapon.hits - 1) / 2) * 0.12;
+        _shoot(ziel, power: weapon.power, fromWeapon: true, angle: versatz);
+      }
+      return;
+    }
     for (final getroffen in _weaponTargets(ziel)) {
       for (var i = 0; i < weapon.hits && getroffen.isAlive; i++) {
         _weaponLanded(getroffen);

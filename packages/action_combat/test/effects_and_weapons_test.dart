@@ -182,7 +182,7 @@ void main() {
 
     test('der Bogen schiesst', () {
       final welt = _weit(weapon: 'basic_attack');
-      welt.step(Vec2.zero);
+      _schlage(welt);
 
       expect(welt.projectiles, isNotEmpty);
       expect(welt.projectiles.first.faction, Faction.held);
@@ -190,7 +190,7 @@ void main() {
 
     test('der Doppelschuss schiesst zwei Pfeile', () {
       final welt = _weit(weapon: 'longbow_volley');
-      welt.step(Vec2.zero);
+      _schlage(welt);
 
       expect(welt.projectiles, hasLength(2));
     });

@@ -115,6 +115,36 @@ abstract final class GrubeFiguren {
     smooth: true,
   );
 
+  /// Der Ritter mit Bogen (13.12.2026): derselbe, aber der Schuss ist ein
+  /// eigener Streifen (`Ritter_Bogen.png`, 8 Bilder aus Geminis GIF: Pfeil
+  /// greifen, spannen, loslassen, der Umhang weht nach — der fliegende
+  /// Pfeil ist herausgeschnitten, den zeichnet die Grube). Stehen und
+  /// Laufen sind noch die mit Schwert. Welche Figur gilt, sagt [heldMit].
+  static const Figure heldBogen = Figure(
+    strips: <Pose, SpriteStrip>{
+      Pose.idle: SpriteStrip('Ritter_Idle.png', 6, fps: 7),
+      Pose.walk: SpriteStrip('Ritter_Lauf.png', 14, fps: 14),
+      Pose.attack: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
+      Pose.attack2: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
+    },
+    frameSize: 128,
+    footX: 50,
+    footY: 115,
+    topY: 20,
+    scale: 0.6,
+    smooth: true,
+  );
+
+  /// Die Bögen — mit ihnen schiesst der Ritter, statt zu hauen.
+  static const Set<String> bogenZuege = <String>{
+    'basic_attack',
+    'longbow_volley',
+  };
+
+  /// Wie der Held aussieht, wenn er [waffe] trägt.
+  static Figure heldMit(PitWeapon waffe) =>
+      bogenZuege.contains(waffe.moveId) ? heldBogen : held;
+
   /// Der Ork — breiter als der Held, steht bei (55, 57).
   static const Figure fussvolk = Figure(
     strips: <Pose, SpriteStrip>{
@@ -398,6 +428,7 @@ abstract final class GrubeFiguren {
 
   static const List<Figure> all = <Figure>[
     held,
+    heldBogen,
     fussvolk,
     schuetze,
     endgegner,
