@@ -50,4 +50,4 @@ Dazu der Ritter (13.12.2026, AktivesBrett):
 
 | Datei | Wofür |
 |---|---|
-| `Ritter_Idle.png` | der Held, sechs Bilder Stehen — aus einer KI-Vorlage gepixelt; **welche KI, ist offen**, vor dem Store klären |
+| `Ritter_Idle.png`, `Ritter_Lauf.png` | der Held, sechs Bilder Stehen und 14 Bilder Laufen — mit Gemini erzeugt und gepixelt; **ob Geminis Bedingungen das erlauben, ist offen**, vor dem Store klären |

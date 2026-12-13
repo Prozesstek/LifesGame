@@ -27,10 +27,17 @@ Umriss dazu; abgelegt als Streifen `assets/Grube/Ritter_Idle.png` (6 ×
 auch im Dorf, mit 7 Bildern je Sekunde, verkleinert auf die Hälfte und
 weich.
 
-**Es gibt nur das Stehen**: Laufen, Schlagen, Zucken und Fallen spielen
-denselben Streifen, er kippt beim Tod nicht um. Die Streifen des Soldaten
+**Danach das Laufen** (`Ritter_Lauf.png`, 14 Bilder, 11 je Sekunde). Fünf
+Sheets aus Gemini taugten nicht: Die Arme hingen starr, und jedes Mal stand
+dasselbe Bein vorn. Gemini lieferte dann ein GIF (30 Bilder, weich wie ein
+Video, ohne Pixelraster); Bild 0 bis 13 sind ein ganzer Schritt, verkleinert
+mit Lanczos auf 98 hoch, alle 14 mit einer Palette aus 32 Farben. **Es ist
+weicher als das Stehen** — schärfer ging nicht, nachschärfen machte es
+fleckig. Beide Streifen liegen in Rahmen von 112 × 112, am Rumpf
+ausgerichtet, Füsse bei (50, 107). Schlagen, Zucken und Fallen spielen das
+Stehen, er kippt beim Tod nicht um. Die Streifen des Soldaten
 liegen weiter in `assets/Grube/`. Die Ausrüstung zeigt sich auf ihm nicht.
-Im Browser auf Etage 20 angesehen. **Woher die Vorlage stammt, ist offen.**
+Das Stehen im Browser auf Etage 20 angesehen, das Laufen nicht im Dungeon. **Woher die Vorlage stammt, ist offen.**
 
 ---
 
