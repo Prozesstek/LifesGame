@@ -45,7 +45,16 @@ Laufen** (14 statt 11 Bilder je Sekunde), dazu ein **Hieb**
 Gemini (30 Bilder, genommen 4 bis 17: Ausholen, Schlag mit blauem Wirbel,
 Ausfallschritt) — beim Grundangriff und beim Wirken einer Fähigkeit. Weil
 der Ausfallschritt breiter ist, liegen alle drei Streifen jetzt in Rahmen
-von 128 × 128, Füsse bei (50, 115). **Woher die Vorlage stammt, ist offen.**
+von 128 × 128, Füsse bei (50, 115).
+
+**Und der Treffer kommt später** (AktivesBrett: „sonst kommt der schaden
+quasi bevor man geschlagen hat“): Ein Schlag der Waffe aus der Nähe trifft
+0,2 s nach dem Ausholen (`ActionBalance.heroSwingDelay`), wenn im Bild das
+Schwert durchzieht; fiel das Ziel inzwischen, trifft er den Nächsten in
+Reichweite. Bögen bleiben, wie sie waren. Der Schaden je Sekunde ändert
+sich nicht, aber das Spiel würfelt danach in anderer Reihenfolge; vier
+Tests waren darauf gebaut und sind angepasst. **`pit_sim` nicht neu
+gelaufen.** action_combat 419. **Woher die Vorlage stammt, ist offen.**
 
 ---
 
