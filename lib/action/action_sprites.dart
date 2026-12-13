@@ -118,11 +118,12 @@ abstract final class GrubeFiguren {
   /// Der Ritter mit Bogen (13.12.2026): derselbe, aber der Schuss ist ein
   /// eigener Streifen (`Ritter_Bogen.png`, 8 Bilder aus Geminis GIF: Pfeil
   /// greifen, spannen, loslassen, der Umhang weht nach — der fliegende
-  /// Pfeil ist herausgeschnitten, den zeichnet die Grube). Stehen und
-  /// Laufen sind noch die mit Schwert. Welche Figur gilt, sagt [heldMit].
+  /// Pfeil ist herausgeschnitten, den zeichnet die Grube). Das Stehen hält
+  /// den Bogen (`Ritter_Bogen_Idle.png`, 12 Bilder aus einem vierten GIF),
+  /// das Laufen ist noch das mit Schwert. Welche Figur gilt, sagt [heldMit].
   static const Figure heldBogen = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Ritter_Idle.png', 6, fps: 7),
+      Pose.idle: SpriteStrip('Ritter_Bogen_Idle.png', 12, fps: 6),
       Pose.walk: SpriteStrip('Ritter_Lauf.png', 14, fps: 14),
       Pose.attack: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
       Pose.attack2: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),

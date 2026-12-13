@@ -61,7 +61,9 @@ dritten GIF von Gemini: Pfeil greifen, spannen, loslassen, der Umhang weht
 nach; der fliegende Pfeil ist herausgeschnitten). Wer Kurz- oder Langbogen
 trägt, bekommt diese Figur (`GrubeFiguren.heldMit`); Stehen und Laufen sind
 noch die mit Schwert. Auch der Pfeil fliegt erst nach `heroSwingDelay` los,
-nicht beim Spannen — zwei Tests darauf angepasst. **Woher die Vorlage stammt, ist offen.**
+nicht beim Spannen — zwei Tests darauf angepasst. Dazu steht er mit dem Bogen
+(`Ritter_Bogen_Idle.png`, 12 Bilder, jedes zweite aus Bild 0 bis 22 eines
+vierten GIFs, 6 je Sekunde); das Laufen hat noch Schwert und Schild. **Woher die Vorlage stammt, ist offen.**
 
 ---
 
