@@ -120,11 +120,12 @@ abstract final class GrubeFiguren {
   /// greifen, spannen, loslassen, der Umhang weht nach — der fliegende
   /// Pfeil ist herausgeschnitten, den zeichnet die Grube). Das Stehen hält
   /// den Bogen (`Ritter_Bogen_Idle.png`, 12 Bilder aus einem vierten GIF),
-  /// das Laufen ist noch das mit Schwert. Welche Figur gilt, sagt [heldMit].
+  /// das Laufen auch (`Ritter_Bogen_Lauf.png`, 13 Bilder, ein Schritt mit
+  /// beiden Beinen aus einem fünften). Welche Figur gilt, sagt [heldMit].
   static const Figure heldBogen = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Ritter_Bogen_Idle.png', 12, fps: 6),
-      Pose.walk: SpriteStrip('Ritter_Lauf.png', 14, fps: 14),
+      Pose.walk: SpriteStrip('Ritter_Bogen_Lauf.png', 13, fps: 13),
       Pose.attack: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
       Pose.attack2: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
     },
