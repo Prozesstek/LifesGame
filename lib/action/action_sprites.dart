@@ -92,22 +92,26 @@ abstract final class GrubeFiguren {
   static const String folder = 'assets/Grube';
 
   /// Der Ritter (13.12.2026, AktivesBrett): KI-Vorlagen von Gemini,
-  /// gepixelt ohne Umriss dazu. Rahmen 112 × 112, am Rumpf ausgerichtet,
-  /// die Füsse bei (50, 107). Das Stehen liegt auf einem Raster von 4
-  /// Pixeln; das Laufen kam als weiches GIF ohne Raster und ist verkleinert
-  /// (14 Bilder, ein Schritt mit beiden Beinen). Schlagen, Zucken und
-  /// Fallen spielen das Stehen ([Figure.stripFor]). Grösser gezeichnet als
-  /// der Soldat davor, deshalb verkleinert und weich ([smooth]).
+  /// gepixelt ohne Umriss dazu. Rahmen 128 × 128, am Rumpf ausgerichtet,
+  /// die Füsse bei (50, 115) — so breit, weil der Hieb einen Ausfallschritt
+  /// macht. Das Stehen liegt auf einem Raster von 4 Pixeln; Laufen und Hieb
+  /// kamen als weiche GIFs ohne Raster und sind verkleinert (14 Bilder, ein
+  /// Schritt mit beiden Beinen; 8 Bilder vom Ausholen bis zum Stoss). Der
+  /// Hieb spielt beim Grundangriff und beim Wirken; Zucken und Fallen
+  /// spielen das Stehen ([Figure.stripFor]). Grösser gezeichnet als der
+  /// Soldat davor, deshalb auf 0,6 verkleinert und weich ([smooth]).
   static const Figure held = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Ritter_Idle.png', 6, fps: 7),
-      Pose.walk: SpriteStrip('Ritter_Lauf.png', 14, fps: 11),
+      Pose.walk: SpriteStrip('Ritter_Lauf.png', 14, fps: 14),
+      Pose.attack: SpriteStrip('Ritter_Hieb.png', 8, fps: 18),
+      Pose.attack2: SpriteStrip('Ritter_Hieb.png', 8, fps: 18),
     },
-    frameSize: 112,
+    frameSize: 128,
     footX: 50,
-    footY: 107,
-    topY: 12,
-    scale: 0.5,
+    footY: 115,
+    topY: 20,
+    scale: 0.6,
     smooth: true,
   );
 
