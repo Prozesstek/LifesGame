@@ -115,6 +115,38 @@ abstract final class GrubeFiguren {
     smooth: true,
   );
 
+  /// Der Ritter mit Bogen (13.12.2026): derselbe, aber der Schuss ist ein
+  /// eigener Streifen (`Ritter_Bogen.png`, 8 Bilder aus Geminis GIF: Pfeil
+  /// greifen, spannen, loslassen, der Umhang weht nach — der fliegende
+  /// Pfeil ist herausgeschnitten, den zeichnet die Grube). Das Stehen hält
+  /// den Bogen (`Ritter_Bogen_Idle.png`, 12 Bilder aus einem vierten GIF),
+  /// das Laufen auch (`Ritter_Bogen_Lauf.png`, 13 Bilder, ein Schritt mit
+  /// beiden Beinen aus einem fünften). Welche Figur gilt, sagt [heldMit].
+  static const Figure heldBogen = Figure(
+    strips: <Pose, SpriteStrip>{
+      Pose.idle: SpriteStrip('Ritter_Bogen_Idle.png', 12, fps: 6),
+      Pose.walk: SpriteStrip('Ritter_Bogen_Lauf.png', 13, fps: 13),
+      Pose.attack: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
+      Pose.attack2: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
+    },
+    frameSize: 128,
+    footX: 50,
+    footY: 115,
+    topY: 20,
+    scale: 0.6,
+    smooth: true,
+  );
+
+  /// Die Bögen — mit ihnen schiesst der Ritter, statt zu hauen.
+  static const Set<String> bogenZuege = <String>{
+    'basic_attack',
+    'longbow_volley',
+  };
+
+  /// Wie der Held aussieht, wenn er [waffe] trägt.
+  static Figure heldMit(PitWeapon waffe) =>
+      bogenZuege.contains(waffe.moveId) ? heldBogen : held;
+
   /// Der Ork — breiter als der Held, steht bei (55, 57).
   static const Figure fussvolk = Figure(
     strips: <Pose, SpriteStrip>{
@@ -322,6 +354,17 @@ abstract final class GrubeFiguren {
   /// der Grube gebaut, und der Wächter wirft ihn.
   static const String stein = 'Stein.png';
 
+  /// Der Pfeil des Bogens (13.12.2026, AktivesBrett): KI-Vorlage auf
+  /// ihrem Raster gepixelt, 80 × 14, Spitze nach rechts.
+  static const String pfeil = 'Pfeil.png';
+
+  /// So lang steht ein Pfeil in der Grube, in Punkten.
+  static const double pfeilLaenge = 30;
+
+  /// So weit über der Mitte des Schützen fliegt er — auf Höhe des Bogens,
+  /// nicht am Boden.
+  static const double pfeilHoehe = 18;
+
   /// Der Boden — Frederiks Ziegel, 256 × 256, nahtlos. Eine Kachel liegt
   /// über [bodenFelder] × [bodenFelder] Feldern; auf ein einziges Feld
   /// gelegt, wären die Ziegel zwei Punkte hoch und nur noch Rauschen.
@@ -398,6 +441,7 @@ abstract final class GrubeFiguren {
 
   static const List<Figure> all = <Figure>[
     held,
+    heldBogen,
     fussvolk,
     schuetze,
     endgegner,
@@ -420,6 +464,7 @@ abstract final class GrubeFiguren {
     for (final figure in all)
       for (final strip in figure.strips.values) strip.file,
     stein,
+    pfeil,
     boden,
     ...bodenFlecken,
   };
@@ -545,6 +590,26 @@ class GrubeBilder {
       }
     }
     canvas.restore();
+  }
+
+  /// Zeichnet einen Pfeil mit der Mitte bei [mitte], gedreht in
+  /// [richtung] (im Bild zeigt er nach rechts). Ohne Bild nichts.
+  bool drawArrow(Canvas canvas, Offset mitte, Offset richtung) {
+    final image = _images[GrubeFiguren.pfeil];
+    if (image == null) return false;
+    const laenge = GrubeFiguren.pfeilLaenge;
+    final hoehe = laenge * image.height / image.width;
+    canvas.save();
+    canvas.translate(mitte.dx, mitte.dy);
+    canvas.rotate(math.atan2(richtung.dy, richtung.dx));
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Rect.fromCenter(center: Offset.zero, width: laenge, height: hoehe),
+      _weich,
+    );
+    canvas.restore();
+    return true;
   }
 
   /// Zeichnet den Stein in [dst] — als Wandblock oder als Wurf.

@@ -101,6 +101,7 @@ class ProjectileView {
     this.isBoomerang = false,
     this.isFreezing = false,
     this.isChain = false,
+    this.isWeaponShot = false,
   });
 
   factory ProjectileView.of(Projectile p) {
@@ -114,6 +115,7 @@ class ProjectileView {
       isBoomerang: p.boomerang,
       isFreezing: p.freezeSeconds > 0,
       isChain: p.chainJumps > 0 || p.chainRange > 0,
+      isWeaponShot: p.fromWeapon,
     );
   }
 
@@ -123,6 +125,9 @@ class ProjectileView {
   final Vec2 direction;
   final double radius;
   final bool isBoulder;
+
+  /// Ob die Waffe ihn abgeschossen hat — beim Bogen ein Pfeil im Bild.
+  final bool isWeaponShot;
 
   /// Die Kugel der Wiederkehr, die zurückkommt.
   final bool isBoomerang;

@@ -798,6 +798,7 @@ class ActionGame extends Game {
   /// Das Bild zu einer Art — beim Wächter das des Wächters, der in
   /// dieser Grube wartet (ADR-0062).
   Figure _figurFuer(EnemyKind kind) {
+    if (kind == EnemyKind.keiner) return GrubeFiguren.heldMit(sim.weapon);
     return kind == EnemyKind.endgegner
         ? GrubeFiguren.forBoss(sim.bossKind)
         : GrubeFiguren.forKind(kind);
@@ -1303,6 +1304,18 @@ class ActionGame extends Game {
           ),
           rotation: weg / shot.radius,
         );
+        continue;
+      }
+      // Der Bogen schiesst Pfeile, auf Höhe des Bogens (13.12.2026).
+      if (shot.isWeaponShot &&
+          shot.faction == Faction.held &&
+          bilder != null &&
+          GrubeFiguren.bogenZuege.contains(sim.weapon.moveId) &&
+          bilder.drawArrow(
+            canvas,
+            Offset(shot.position.x, shot.position.y - GrubeFiguren.pfeilHoehe),
+            Offset(shot.direction.x, shot.direction.y),
+          )) {
         continue;
       }
       // Die eigenen Funken golden, die fremden Pfeile rot: Wer ausweichen

@@ -211,6 +211,10 @@ abstract final class PitBot {
       return _hinaus(welt, held, flaeche.center, flaeche.radius);
     }
 
+    // Mit Bogen wird nur im Stehen geschossen: Ist ein Gegner in
+    // Schussweite, bleibt der Bot stehen.
+    if (welt.weapon.nurImStehen && welt.hasShotTarget) return Vec2.zero;
+
     Vec2? ziel;
     var beste = 1 << 29;
 

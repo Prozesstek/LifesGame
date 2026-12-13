@@ -54,7 +54,31 @@ Schwert durchzieht; fiel das Ziel inzwischen, trifft er den Nächsten in
 Reichweite. Bögen bleiben, wie sie waren. Der Schaden je Sekunde ändert
 sich nicht, aber das Spiel würfelt danach in anderer Reihenfolge; vier
 Tests waren darauf gebaut und sind angepasst. **`pit_sim` nicht neu
-gelaufen.** action_combat 419. **Woher die Vorlage stammt, ist offen.**
+gelaufen.** action_combat 419.
+
+**Und mit Bogen schiesst er** (`Ritter_Bogen.png`, 8 Bilder aus einem
+dritten GIF von Gemini: Pfeil greifen, spannen, loslassen, der Umhang weht
+nach; der fliegende Pfeil ist herausgeschnitten). Wer Kurz- oder Langbogen
+trägt, bekommt diese Figur (`GrubeFiguren.heldMit`); Stehen und Laufen sind
+noch die mit Schwert. Auch der Pfeil fliegt erst nach `heroSwingDelay` los,
+nicht beim Spannen — zwei Tests darauf angepasst. Dazu steht er mit dem Bogen
+(`Ritter_Bogen_Idle.png`, 12 Bilder, jedes zweite aus Bild 0 bis 22 eines
+vierten GIFs, 6 je Sekunde) und läuft mit ihm (`Ritter_Bogen_Lauf.png`,
+13 Bilder, ein Schritt aus einem fünften GIF, 13 je Sekunde). Seine Pfeile
+sind ein Bild (`Pfeil.png`, KI-Vorlage auf ihrem Raster gepixelt, 80 × 14),
+in Flugrichtung gedreht und auf Höhe des Bogens statt der gelben Kugel; die
+Stäbe schiessen weiter Funken.
+
+**Mit Bogen wird nur im Stehen geschossen** (AktivesBrett: „ich finde das
+glaube besser“; `PitWeapon.nurImStehen`, Kurz- und Langbogen): Wer läuft,
+spannt nicht, ein angefangener Schuss fällt beim ersten Schritt weg und
+kostet nichts. Der Bot bleibt dafür stehen, wenn sein Pfeil träfe
+(`ActionWorld.hasShotTarget`). **Gemessen** (`pit_sim`, mit Kurzbogen):
+Tag 14 Stufe 1 von 100 % auf 25 %, Stufe 4 von 100 % auf 42 %; Tag 30
+Stufe 7 von 92 % auf 50 %; ab Tag 60 mit anderer Waffe unverändert. Der Bot
+lässt die Gegner herankommen, statt zurückzuweichen — die Zahlen sind
+**sehr** vorsichtig. **Jeder Neue trägt im ersten Lauf den Kurzbogen**: ob
+Stufe 1 für Menschen so gut geht, ist nicht gespielt; nicht ausgeglichen. **Woher die Vorlage stammt, ist offen.**
 
 ---
 

@@ -707,6 +707,7 @@ abstract final class ActionBalance {
 
   /// So lange nach dem Ausholen trifft ein Schlag der Waffe aus der Nähe
   /// (13.12.2026, AktivesBrett) — wenn im Bild das Schwert durchzieht.
+  /// Ein Bogen lässt nach derselben Zeit den Pfeil los.
   /// Vorher fiel der Schaden, bevor der Ritter geschlagen hatte. Ändert
   /// nur den Zeitpunkt, nicht wie viel je Sekunde fällt.
   static const double heroSwingDelay = 0.2;

@@ -344,10 +344,15 @@ class ActionWorld {
 
   late final ActionEntity _hero;
 
-  /// Ein Schlag aus der Nähe, der ausgeholt, aber noch nicht getroffen
-  /// hat ([ActionBalance.heroSwingDelay]) — und auf wen er zielt.
+  /// Ein Schlag oder Schuss, der ausgeholt, aber noch nicht getroffen
+  /// oder losgelassen hat ([ActionBalance.heroSwingDelay]) — und auf wen
+  /// er zielt.
   double _swingLeft = 0;
   ActionEntity? _swingTarget;
+
+  /// Ob der Held in diesem Schritt gelaufen ist — mit Bogen schiesst er
+  /// nur im Stehen ([PitWeapon.nurImStehen]).
+  bool _heroMoved = false;
   int _nextId = 1;
   int _totalEnemies = 0;
   int _kills = 0;
@@ -773,6 +778,26 @@ class ActionWorld {
   /// hinter der Wand bleibt an der Wand hängen und kostet trotzdem
   /// Mana — bis zu diesem Schritt stand das als offener Fehler in
   /// `state.md`.
+  /// Ob ein Pfeil der Waffe jetzt einen Gegner träfe — für den Bot, der
+  /// mit Bogen dafür stehen bleiben muss. Strenger als das Zielen der
+  /// Waffe: Der Pfeil fliegt nur seine Reichweite und bleibt mit seiner
+  /// Breite an Ecken hängen, an denen der Blick vorbeikommt. Wer dort
+  /// stehen bliebe, schösse ewig in die Wand.
+  bool get hasShotTarget {
+    // Dasselbe Ziel, das der Held wählt — sonst bliebe der Bot für einen
+    // freien Gegner stehen, während der Pfeil auf einen anderen geht.
+    final ziel = _nearestEnemyWithin(weapon.range, needsSight: true);
+    if (ziel == null) return false;
+    final weg = ziel.position - _hero.position;
+    if (weg.length > weapon.range * 0.8) return false;
+    final schritte = (weg.length / (ActionBalance.tileSize / 4)).ceil();
+    for (var i = 1; i < schritte; i++) {
+      final punkt = _hero.position + weg * (i / schritte);
+      if (_hitsWall(punkt, ActionBalance.projectileRadius)) return false;
+    }
+    return true;
+  }
+
   ActionEntity? _nearestEnemyWithin(double range, {bool needsSight = false}) {
     ActionEntity? bester;
     var besteDistanz = double.infinity;
@@ -988,6 +1013,7 @@ class ActionWorld {
       return;
     }
     final richtung = input.clampLength(1);
+    _heroMoved = !richtung.isZero;
     if (richtung.isZero) return;
 
     _hero.facing = richtung.normalized;
@@ -1051,6 +1077,16 @@ class ActionWorld {
 
   /// Der Grundangriff — wie er fällt, bestimmt die [weapon].
   void _heroAttack(double dt) {
+    if (weapon.nurImStehen && (_heroMoved || _isDashing)) {
+      // Wer läuft, spannt nicht: Ein angefangener Schuss fällt weg und
+      // kostet nichts, im Stehen geht es sofort weiter.
+      if (_swingTarget != null) {
+        _swingTarget = null;
+        _hero.cooldownLeft = 0;
+      }
+      _hero.cooldownLeft = math.max(0, _hero.cooldownLeft - dt);
+      return;
+    }
     _landSwing(dt);
     _hero.cooldownLeft -= dt;
     if (_hero.cooldownLeft > 0) return;
@@ -1071,16 +1107,6 @@ class ActionWorld {
       ),
     );
 
-    if (weapon.ranged) {
-      // Mehrere Pfeile fächern leicht auf, damit sie nicht als einer
-      // aussehen.
-      for (var i = 0; i < weapon.hits; i++) {
-        final versatz = (i - (weapon.hits - 1) / 2) * 0.12;
-        _shoot(ziel, power: weapon.power, fromWeapon: true, angle: versatz);
-      }
-      return;
-    }
-
     _swingTarget = ziel;
     _swingLeft = ActionBalance.heroSwingDelay;
     if (_swingLeft <= 0) _landSwing(0);
@@ -1097,8 +1123,23 @@ class ActionWorld {
     _swingTarget = null;
     if (!_hero.isAlive) return;
 
-    final ziel = gezielt.isAlive ? gezielt : _nearestEnemyInRange(_hero);
+    final ziel = gezielt.isAlive
+        ? gezielt
+        : weapon.ranged
+            ? _nearestEnemyWithin(weapon.range, needsSight: true)
+            : _nearestEnemyInRange(_hero);
     if (ziel == null) return;
+
+    if (weapon.ranged) {
+      // Der Pfeil fliegt, wenn er losgelassen wird. Mehrere fächern
+      // leicht auf, damit sie nicht als einer aussehen.
+      _hero.facing = (ziel.position - _hero.position).normalized;
+      for (var i = 0; i < weapon.hits; i++) {
+        final versatz = (i - (weapon.hits - 1) / 2) * 0.12;
+        _shoot(ziel, power: weapon.power, fromWeapon: true, angle: versatz);
+      }
+      return;
+    }
     for (final getroffen in _weaponTargets(ziel)) {
       for (var i = 0; i < weapon.hits && getroffen.isAlive; i++) {
         _weaponLanded(getroffen);
