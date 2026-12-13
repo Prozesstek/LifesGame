@@ -705,6 +705,12 @@ abstract final class ActionBalance {
   /// den Kampf allein (ADR-0009, ADR-0073). Fähigkeiten trifft sie nicht.
   static const double weaponBuffCap = 1.25;
 
+  /// So lange nach dem Ausholen trifft ein Schlag der Waffe aus der Nähe
+  /// (13.12.2026, AktivesBrett) — wenn im Bild das Schwert durchzieht.
+  /// Vorher fiel der Schaden, bevor der Ritter geschlagen hatte. Ändert
+  /// nur den Zeitpunkt, nicht wie viel je Sekunde fällt.
+  static const double heroSwingDelay = 0.2;
+
   /// Wie weit ein Blink vor einem Gegner, auf den er zielt, stehen
   /// bleibt — er landet daneben, nicht in ihm.
   static const double blinkGap = 6;

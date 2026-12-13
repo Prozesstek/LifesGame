@@ -343,6 +343,11 @@ class ActionWorld {
   final List<ActionEvent> _events = <ActionEvent>[];
 
   late final ActionEntity _hero;
+
+  /// Ein Schlag aus der Nähe, der ausgeholt, aber noch nicht getroffen
+  /// hat ([ActionBalance.heroSwingDelay]) — und auf wen er zielt.
+  double _swingLeft = 0;
+  ActionEntity? _swingTarget;
   int _nextId = 1;
   int _totalEnemies = 0;
   int _kills = 0;
@@ -1046,6 +1051,7 @@ class ActionWorld {
 
   /// Der Grundangriff — wie er fällt, bestimmt die [weapon].
   void _heroAttack(double dt) {
+    _landSwing(dt);
     _hero.cooldownLeft -= dt;
     if (_hero.cooldownLeft > 0) return;
 
@@ -1075,6 +1081,24 @@ class ActionWorld {
       return;
     }
 
+    _swingTarget = ziel;
+    _swingLeft = ActionBalance.heroSwingDelay;
+    if (_swingLeft <= 0) _landSwing(0);
+  }
+
+  /// Der Schlag trifft, wenn er durchgezogen ist. Fiel das Ziel
+  /// inzwischen, trifft er den Nächsten in Reichweite — oder niemanden.
+  void _landSwing(double dt) {
+    final gezielt = _swingTarget;
+    if (gezielt == null) return;
+    _swingLeft -= dt;
+    // Ein Hauch Spiel: zwölf Schritte zu 1/60 ergeben nicht genau 0,2.
+    if (_swingLeft > 1e-9) return;
+    _swingTarget = null;
+    if (!_hero.isAlive) return;
+
+    final ziel = gezielt.isAlive ? gezielt : _nearestEnemyInRange(_hero);
+    if (ziel == null) return;
     for (final getroffen in _weaponTargets(ziel)) {
       for (var i = 0; i < weapon.hits && getroffen.isAlive; i++) {
         _weaponLanded(getroffen);

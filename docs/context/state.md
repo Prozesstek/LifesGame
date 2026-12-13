@@ -37,7 +37,24 @@ fleckig. Beide Streifen liegen in Rahmen von 112 × 112, am Rumpf
 ausgerichtet, Füsse bei (50, 107). Schlagen, Zucken und Fallen spielen das
 Stehen, er kippt beim Tod nicht um. Die Streifen des Soldaten
 liegen weiter in `assets/Grube/`. Die Ausrüstung zeigt sich auf ihm nicht.
-Das Stehen im Browser auf Etage 20 angesehen, das Laufen nicht im Dungeon. **Woher die Vorlage stammt, ist offen.**
+Das Stehen im Browser auf Etage 20 angesehen, das Laufen nicht im Dungeon.
+
+**Danach** (AktivesBrett): **größer** (0,6 statt 0,5) und **schneller im
+Laufen** (14 statt 11 Bilder je Sekunde), dazu ein **Hieb**
+(`Ritter_Hieb.png`, 8 Bilder, 18 je Sekunde) aus einem zweiten GIF von
+Gemini (30 Bilder, genommen 4 bis 17: Ausholen, Schlag mit blauem Wirbel,
+Ausfallschritt) — beim Grundangriff und beim Wirken einer Fähigkeit. Weil
+der Ausfallschritt breiter ist, liegen alle drei Streifen jetzt in Rahmen
+von 128 × 128, Füsse bei (50, 115).
+
+**Und der Treffer kommt später** (AktivesBrett: „sonst kommt der schaden
+quasi bevor man geschlagen hat“): Ein Schlag der Waffe aus der Nähe trifft
+0,2 s nach dem Ausholen (`ActionBalance.heroSwingDelay`), wenn im Bild das
+Schwert durchzieht; fiel das Ziel inzwischen, trifft er den Nächsten in
+Reichweite. Bögen bleiben, wie sie waren. Der Schaden je Sekunde ändert
+sich nicht, aber das Spiel würfelt danach in anderer Reihenfolge; vier
+Tests waren darauf gebaut und sind angepasst. **`pit_sim` nicht neu
+gelaufen.** action_combat 419. **Woher die Vorlage stammt, ist offen.**
 
 ---
 

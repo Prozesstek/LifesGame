@@ -156,6 +156,9 @@ void main() {
       final welt = _welt(
         modifiers: PitGearPowers.nachtmantel.modifiers,
         level: _dicht,
+        // Mittel, damit der Schlag nicht tötet: Ein tödlicher zieht nur
+        // den Rest ab, der Raub rechnet am ganzen Schlag.
+        stats: _mittel,
       );
       welt.debugWound(welt.heroView.id, 0.5);
       for (var i = 0; i < _schritte(5); i++) {
@@ -575,8 +578,10 @@ void main() {
       );
       for (var i = 0; i < _schritte(2); i++) {
         welt.step(Vec2.zero);
-        final jetzt = welt.drainEvents();
+        final jetzt = [...welt.drainEvents()];
         if (jetzt.whereType<AttackSwung>().isEmpty) continue;
+        // Getroffen wird erst nach dem Ausholen.
+        jetzt.addAll(_laufe(welt, _schritte(ActionBalance.heroSwingDelay)));
         final ziele = _treffer(jetzt).map((e) => e.targetId).toSet();
         expect(ziele, hasLength(2));
         return;
@@ -591,8 +596,10 @@ void main() {
           .reduce((a, b) => a.position.x < b.position.x ? a : b);
       for (var i = 0; i < _schritte(2); i++) {
         welt.step(Vec2.zero);
-        final jetzt = welt.drainEvents();
+        final jetzt = [...welt.drainEvents()];
         if (jetzt.whereType<AttackSwung>().isEmpty) continue;
+        // Getroffen wird erst nach dem Ausholen.
+        jetzt.addAll(_laufe(welt, _schritte(ActionBalance.heroSwingDelay)));
         final ziele = _treffer(jetzt).map((e) => e.targetId).toSet();
         expect(ziele, hasLength(2));
         expect(ziele, isNot(contains(hinten.id)));

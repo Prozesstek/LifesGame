@@ -1,6 +1,16 @@
 import 'package:action_combat/action_combat.dart';
 import 'package:test/test.dart';
 
+/// Ein Schlag der Waffe trifft erst nach dem Ausholen
+/// ([ActionBalance.heroSwingDelay]) — so lange laufen lassen.
+void _schlage(ActionWorld welt) {
+  final schritte =
+      (ActionBalance.heroSwingDelay / ActionBalance.stepSeconds).ceil() + 1;
+  for (var i = 0; i < schritte; i++) {
+    welt.step(Vec2.zero);
+  }
+}
+
 /// Ein Held, zwei Fussvolk dicht daneben, der Wächter weit weg.
 ActionWorld _eng({
   List<String> abilities = const <String>[],
@@ -188,10 +198,13 @@ void main() {
     test('der Spalter trifft beide Nachbarn mit einem Schlag', () {
       final welt = _eng(weapon: 'greatsword_cleave');
       welt.drainEvents();
-      welt.step(Vec2.zero);
+      final ereignisse = <ActionEvent>[];
+      for (var i = 0; i < 20; i++) {
+        welt.step(Vec2.zero);
+        ereignisse.addAll(welt.drainEvents());
+      }
 
-      final getroffen = welt
-          .drainEvents()
+      final getroffen = ereignisse
           .whereType<HitLanded>()
           .where((e) => e.targetFaction == Faction.gegner)
           .map((e) => e.targetId)
@@ -200,9 +213,9 @@ void main() {
     });
 
     test('der Doppelstich trifft zweimal', () {
-      final welt = _eng(weapon: 'dagger_double');
+      final welt = _eng(weapon: 'dagger_double', stats: ActionStats.frisch);
       welt.drainEvents();
-      welt.step(Vec2.zero);
+      _schlage(welt);
 
       final treffer = welt
           .drainEvents()
@@ -220,18 +233,21 @@ void main() {
       welt.cast('giftmoor');
       final vorher = welt.mana;
 
-      welt.step(Vec2.zero);
+      _schlage(welt);
 
       // Ein Schritt Regeneration allein brächte keinen ganzen Punkt.
       expect(welt.mana, greaterThanOrEqualTo(vorher + 3));
     });
 
     test('die Sonnenklinge lässt brennen', () {
-      // Ein frischer Held: Ein toter Gegner brennt nicht mehr.
+      // Ein frischer Held: Ein toter Gegner brennt nicht mehr. Ein
+      // kritischer Schlag kann trotzdem töten — dann brennt der nächste.
       final welt = _eng(weapon: 'sunblade_flare', stats: ActionStats.frisch);
-      welt.step(Vec2.zero);
-
-      expect(welt.views.where((v) => v.isBurning), isNotEmpty);
+      for (var i = 0; i < 120; i++) {
+        welt.step(Vec2.zero);
+        if (welt.views.any((v) => v.isBurning)) return;
+      }
+      fail('niemand brennt nach zwei Sekunden');
     });
 
     test('jede Waffe hat eine eigene Id und wirkt', () {
