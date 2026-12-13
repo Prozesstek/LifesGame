@@ -354,6 +354,17 @@ abstract final class GrubeFiguren {
   /// der Grube gebaut, und der Wächter wirft ihn.
   static const String stein = 'Stein.png';
 
+  /// Der Pfeil des Bogens (13.12.2026, AktivesBrett): KI-Vorlage auf
+  /// ihrem Raster gepixelt, 80 × 14, Spitze nach rechts.
+  static const String pfeil = 'Pfeil.png';
+
+  /// So lang steht ein Pfeil in der Grube, in Punkten.
+  static const double pfeilLaenge = 30;
+
+  /// So weit über der Mitte des Schützen fliegt er — auf Höhe des Bogens,
+  /// nicht am Boden.
+  static const double pfeilHoehe = 18;
+
   /// Der Boden — Frederiks Ziegel, 256 × 256, nahtlos. Eine Kachel liegt
   /// über [bodenFelder] × [bodenFelder] Feldern; auf ein einziges Feld
   /// gelegt, wären die Ziegel zwei Punkte hoch und nur noch Rauschen.
@@ -453,6 +464,7 @@ abstract final class GrubeFiguren {
     for (final figure in all)
       for (final strip in figure.strips.values) strip.file,
     stein,
+    pfeil,
     boden,
     ...bodenFlecken,
   };
@@ -578,6 +590,26 @@ class GrubeBilder {
       }
     }
     canvas.restore();
+  }
+
+  /// Zeichnet einen Pfeil mit der Mitte bei [mitte], gedreht in
+  /// [richtung] (im Bild zeigt er nach rechts). Ohne Bild nichts.
+  bool drawArrow(Canvas canvas, Offset mitte, Offset richtung) {
+    final image = _images[GrubeFiguren.pfeil];
+    if (image == null) return false;
+    const laenge = GrubeFiguren.pfeilLaenge;
+    final hoehe = laenge * image.height / image.width;
+    canvas.save();
+    canvas.translate(mitte.dx, mitte.dy);
+    canvas.rotate(math.atan2(richtung.dy, richtung.dx));
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Rect.fromCenter(center: Offset.zero, width: laenge, height: hoehe),
+      _weich,
+    );
+    canvas.restore();
+    return true;
   }
 
   /// Zeichnet den Stein in [dst] — als Wandblock oder als Wurf.

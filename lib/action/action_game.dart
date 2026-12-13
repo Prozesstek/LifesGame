@@ -1306,6 +1306,18 @@ class ActionGame extends Game {
         );
         continue;
       }
+      // Der Bogen schiesst Pfeile, auf Höhe des Bogens (13.12.2026).
+      if (shot.isWeaponShot &&
+          shot.faction == Faction.held &&
+          bilder != null &&
+          GrubeFiguren.bogenZuege.contains(sim.weapon.moveId) &&
+          bilder.drawArrow(
+            canvas,
+            Offset(shot.position.x, shot.position.y - GrubeFiguren.pfeilHoehe),
+            Offset(shot.direction.x, shot.direction.y),
+          )) {
+        continue;
+      }
       // Die eigenen Funken golden, die fremden Pfeile rot: Wer ausweichen
       // will, muss auf einen Blick sehen, was ihm gilt.
       // Ein Kettenblitz trägt die Farbe des Blitzes (ADR-0074).

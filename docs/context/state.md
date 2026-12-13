@@ -64,7 +64,10 @@ noch die mit Schwert. Auch der Pfeil fliegt erst nach `heroSwingDelay` los,
 nicht beim Spannen — zwei Tests darauf angepasst. Dazu steht er mit dem Bogen
 (`Ritter_Bogen_Idle.png`, 12 Bilder, jedes zweite aus Bild 0 bis 22 eines
 vierten GIFs, 6 je Sekunde) und läuft mit ihm (`Ritter_Bogen_Lauf.png`,
-13 Bilder, ein Schritt aus einem fünften GIF, 13 je Sekunde). **Woher die Vorlage stammt, ist offen.**
+13 Bilder, ein Schritt aus einem fünften GIF, 13 je Sekunde). Seine Pfeile
+sind ein Bild (`Pfeil.png`, KI-Vorlage auf ihrem Raster gepixelt, 80 × 14),
+in Flugrichtung gedreht und auf Höhe des Bogens statt der gelben Kugel; die
+Stäbe schiessen weiter Funken. **Woher die Vorlage stammt, ist offen.**
 
 ---
 
