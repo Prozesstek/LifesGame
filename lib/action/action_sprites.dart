@@ -91,22 +91,22 @@ class Figure {
 abstract final class GrubeFiguren {
   static const String folder = 'assets/Grube';
 
-  /// Der Soldat: sechs Streifen, Rahmen 100 × 100, die Figur selbst ist
-  /// rund 17 × 21 Punkte gross und steht bei (50, 60).
+  /// Der Ritter (13.12.2026, AktivesBrett): eine KI-Vorlage, auf ihrem
+  /// Raster von 4 Pixeln gepixelt — sechs Bilder Stehen, Rahmen
+  /// 100 × 100, die Figur rund 73 × 98 gross, die Füsse bei (49, 97).
+  /// **Nur der Streifen fürs Stehen**: Laufen, Schlagen, Zucken und Fallen
+  /// spielen ihn ebenfalls ([Figure.stripFor]). Grösser gezeichnet als der
+  /// Soldat davor, deshalb verkleinert und weich ([smooth]).
   static const Figure held = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Soldier_Idle.png', 6, fps: 8),
-      Pose.walk: SpriteStrip('Soldier_Walk.png', 8, fps: 12),
-      Pose.attack: SpriteStrip('Soldier_Attack01.png', 6, fps: 16),
-      Pose.attack2: SpriteStrip('Soldier_Attack02.png', 6, fps: 16),
-      Pose.hurt: SpriteStrip('Soldier_Hurt.png', 4, fps: 16),
-      Pose.death: SpriteStrip('Soldier_Death.png', 4, fps: 8),
+      Pose.idle: SpriteStrip('Ritter_Idle.png', 6, fps: 7),
     },
     frameSize: 100,
-    footX: 50,
-    footY: 60,
-    topY: 39,
-    scale: 2,
+    footX: 49,
+    footY: 97,
+    topY: 4,
+    scale: 0.5,
+    smooth: true,
   );
 
   /// Der Ork — breiter als der Held, steht bei (55, 57).

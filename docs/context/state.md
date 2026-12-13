@@ -12,7 +12,25 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 10.12.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 13.12.2026 · AktivesBrett
+
+---
+
+## 13.12.2026: ein Ritter als Held im Dungeon
+
+AktivesBrett, mit einem Sprite-Sheet aus der KI (sechs Bilder eines
+Ritters mit Schild, Schwert, rotem Umhang): „als charakter im dungeon …
+mit dieser animation als idle“. Gepixelt auf dem Raster der Vorlage (4
+Pixel, jedes Bild mit eigenem Versatz), am Schatten ausgerichtet, ohne
+Umriss dazu; abgelegt als Streifen `assets/Grube/Ritter_Idle.png` (6 ×
+100 × 100, Figur 73 × 98). **Er ersetzt den Soldaten** (`GrubeFiguren.held`),
+auch im Dorf, mit 7 Bildern je Sekunde, verkleinert auf die Hälfte und
+weich.
+
+**Es gibt nur das Stehen**: Laufen, Schlagen, Zucken und Fallen spielen
+denselben Streifen, er kippt beim Tod nicht um. Die Streifen des Soldaten
+liegen weiter in `assets/Grube/`. Die Ausrüstung zeigt sich auf ihm nicht.
+Im Browser auf Etage 20 angesehen. **Woher die Vorlage stammt, ist offen.**
 
 ---
 

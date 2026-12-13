@@ -45,3 +45,9 @@ Welche Datei wem gehört und wie viele Bilder ein Streifen hat, steht in
 `lib/action/action_sprites.dart` (`GrubeFiguren`) — nicht in den
 Dateinamen. `test/action_sprites_test.dart` liest die Dateien und prüft
 die Zahlen nach.
+
+Dazu der Ritter (13.12.2026, AktivesBrett):
+
+| Datei | Wofür |
+|---|---|
+| `Ritter_Idle.png` | der Held, sechs Bilder Stehen — aus einer KI-Vorlage gepixelt; **welche KI, ist offen**, vor dem Store klären |
