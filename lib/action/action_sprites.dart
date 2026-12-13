@@ -91,21 +91,20 @@ class Figure {
 abstract final class GrubeFiguren {
   static const String folder = 'assets/Grube';
 
-  /// Der Ritter (13.12.2026, AktivesBrett): KI-Vorlagen, auf ihrem
-  /// Raster von 4 Pixeln gepixelt, ohne Umriss dazu. Rahmen 112 × 112,
-  /// beide Streifen am Rumpf ausgerichtet, die Füsse bei (50, 107).
-  /// **Stehen und Laufen**; Schlagen, Zucken und Fallen spielen das Stehen
-  /// ([Figure.stripFor]). Grösser gezeichnet als der Soldat davor, deshalb
-  /// verkleinert und weich ([smooth]).
+  /// Der Ritter (13.12.2026, AktivesBrett): eine KI-Vorlage, auf ihrem
+  /// Raster von 4 Pixeln gepixelt — sechs Bilder Stehen, Rahmen
+  /// 100 × 100, die Figur rund 73 × 98 gross, die Füsse bei (49, 97).
+  /// **Nur der Streifen fürs Stehen**: Laufen, Schlagen, Zucken und Fallen
+  /// spielen ihn ebenfalls ([Figure.stripFor]). Grösser gezeichnet als der
+  /// Soldat davor, deshalb verkleinert und weich ([smooth]).
   static const Figure held = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Ritter_Idle.png', 6, fps: 7),
-      Pose.walk: SpriteStrip('Ritter_Lauf.png', 3, fps: 8),
     },
-    frameSize: 112,
-    footX: 50,
-    footY: 107,
-    topY: 10,
+    frameSize: 100,
+    footX: 49,
+    footY: 97,
+    topY: 4,
     scale: 0.5,
     smooth: true,
   );
