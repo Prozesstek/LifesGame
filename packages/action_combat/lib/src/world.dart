@@ -349,6 +349,10 @@ class ActionWorld {
   /// er zielt.
   double _swingLeft = 0;
   ActionEntity? _swingTarget;
+
+  /// Ob der Held in diesem Schritt gelaufen ist — mit Bogen schiesst er
+  /// nur im Stehen ([PitWeapon.nurImStehen]).
+  bool _heroMoved = false;
   int _nextId = 1;
   int _totalEnemies = 0;
   int _kills = 0;
@@ -774,6 +778,26 @@ class ActionWorld {
   /// hinter der Wand bleibt an der Wand hängen und kostet trotzdem
   /// Mana — bis zu diesem Schritt stand das als offener Fehler in
   /// `state.md`.
+  /// Ob ein Pfeil der Waffe jetzt einen Gegner träfe — für den Bot, der
+  /// mit Bogen dafür stehen bleiben muss. Strenger als das Zielen der
+  /// Waffe: Der Pfeil fliegt nur seine Reichweite und bleibt mit seiner
+  /// Breite an Ecken hängen, an denen der Blick vorbeikommt. Wer dort
+  /// stehen bliebe, schösse ewig in die Wand.
+  bool get hasShotTarget {
+    // Dasselbe Ziel, das der Held wählt — sonst bliebe der Bot für einen
+    // freien Gegner stehen, während der Pfeil auf einen anderen geht.
+    final ziel = _nearestEnemyWithin(weapon.range, needsSight: true);
+    if (ziel == null) return false;
+    final weg = ziel.position - _hero.position;
+    if (weg.length > weapon.range * 0.8) return false;
+    final schritte = (weg.length / (ActionBalance.tileSize / 4)).ceil();
+    for (var i = 1; i < schritte; i++) {
+      final punkt = _hero.position + weg * (i / schritte);
+      if (_hitsWall(punkt, ActionBalance.projectileRadius)) return false;
+    }
+    return true;
+  }
+
   ActionEntity? _nearestEnemyWithin(double range, {bool needsSight = false}) {
     ActionEntity? bester;
     var besteDistanz = double.infinity;
@@ -989,6 +1013,7 @@ class ActionWorld {
       return;
     }
     final richtung = input.clampLength(1);
+    _heroMoved = !richtung.isZero;
     if (richtung.isZero) return;
 
     _hero.facing = richtung.normalized;
@@ -1052,6 +1077,16 @@ class ActionWorld {
 
   /// Der Grundangriff — wie er fällt, bestimmt die [weapon].
   void _heroAttack(double dt) {
+    if (weapon.nurImStehen && (_heroMoved || _isDashing)) {
+      // Wer läuft, spannt nicht: Ein angefangener Schuss fällt weg und
+      // kostet nichts, im Stehen geht es sofort weiter.
+      if (_swingTarget != null) {
+        _swingTarget = null;
+        _hero.cooldownLeft = 0;
+      }
+      _hero.cooldownLeft = math.max(0, _hero.cooldownLeft - dt);
+      return;
+    }
     _landSwing(dt);
     _hero.cooldownLeft -= dt;
     if (_hero.cooldownLeft > 0) return;

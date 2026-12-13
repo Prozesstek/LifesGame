@@ -28,6 +28,7 @@ class PitWeapon {
     this.pierce = false,
     this.arcDegrees = 0,
     this.fs = 0,
+    this.nurImStehen = false,
   });
 
   /// **Zauberwaffe** (Skalierung, 08.11.2026): der Anteil der
@@ -88,6 +89,11 @@ class PitWeapon {
   /// Ein Bogen vor dem Helden, so viele Grad weit: Alle darin werden
   /// getroffen — die Blutsichel (ADR-0077). Null heisst: nur der eine.
   final double arcDegrees;
+
+  /// Ob nur geschossen wird, wenn der Held **steht** — die Bögen
+  /// (13.12.2026, AktivesBrett). Wer läuft, spannt nicht; ein Schuss,
+  /// der gerade gespannt wird, fällt beim ersten Schritt weg.
+  final bool nurImStehen;
 }
 
 /// Die zehn Waffen und der leere Platz.
@@ -114,6 +120,7 @@ abstract final class PitWeapons {
     power: 0.8,
     range: 190,
     ranged: true,
+    nurImStehen: true,
   );
 
   static const PitWeapon hieb = PitWeapon(
@@ -213,6 +220,7 @@ abstract final class PitWeapons {
     power: 0.55,
     range: 230,
     ranged: true,
+    nurImStehen: true,
     hits: 2,
   );
 
