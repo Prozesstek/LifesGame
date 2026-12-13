@@ -27,10 +27,15 @@ Umriss dazu; abgelegt als Streifen `assets/Grube/Ritter_Idle.png` (6 ×
 auch im Dorf, mit 7 Bildern je Sekunde, verkleinert auf die Hälfte und
 weich.
 
-**Es gibt nur das Stehen**: Laufen, Schlagen, Zucken und Fallen spielen
-denselben Streifen, er kippt beim Tod nicht um. Die Streifen des Soldaten
+**Danach das Laufen** (`Ritter_Lauf.png`, drei Bilder, 8 je Sekunde): aus
+vier Versuchen mit Gemini; Gemini malte jedes Mal dasselbe Bein vorn, deshalb
+drei Posen — Schritt, Durchgang, Sprung —, die sich wie abwechselnde Beine
+lesen, weil beide Beine gleich aussehen. Den Schritt in Bild 1 hat Claude von
+Hand verbreitert (Beine geschert, Schatten gestreckt). Beide Streifen liegen
+jetzt in Rahmen von 112 × 112, am Rumpf ausgerichtet, Füsse bei (50, 107).
+Schlagen, Zucken und Fallen spielen das Stehen, er kippt beim Tod nicht um. Die Streifen des Soldaten
 liegen weiter in `assets/Grube/`. Die Ausrüstung zeigt sich auf ihm nicht.
-Im Browser auf Etage 20 angesehen. **Woher die Vorlage stammt, ist offen.**
+Im Browser auf Etage 20 angesehen, das Laufen nur kurz und klein. **Woher die Vorlage stammt, ist offen.**
 
 ---
 
