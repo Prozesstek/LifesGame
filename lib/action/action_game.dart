@@ -845,6 +845,9 @@ class ActionGame extends Game {
         loop: !zustand.pose.playsOnce,
         flash: blitz > 0 ? (blitz / Burst.flashTime) * 0.8 : 0,
         opacity: unsichtbar ? 0.3 : 1,
+        waffe: view.faction == Faction.held
+            ? bilder.waffe(sim.weapon.moveId)
+            : null,
       );
 
       if (view.faction == Faction.gegner && view.hpRatio < 1) {
@@ -912,6 +915,7 @@ class ActionGame extends Game {
       faceLeft: zustand.facesLeft,
       loop: !zustand.pose.playsOnce,
       opacity: 0.45 * ausblenden,
+      waffe: bilder.waffe(sim.weapon.moveId),
     );
   }
 

@@ -1,0 +1,79 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:abilities/abilities.dart';
+import 'package:flutter/painting.dart';
+
+import '../gear/gear_icon.dart';
+
+/// **Die Waffe in der Hand** (14.12.2026): Der Ritter steht ohne Waffe
+/// da, und die Grube legt ihm das Ladenbild der getragenen Waffe in die
+/// Faust. Damit sieht jede Waffe im Dungeon so aus wie im Laden, ohne
+/// dass es je Waffe einen eigenen Streifen braucht.
+///
+/// Das Ladenbild liegt schräg (Griff unten links, Spitze oben rechts).
+/// In der Hand wird es um genau 90° gedreht — die Spitze zeigt nach vorn
+/// unten —, dabei geht kein Bildpunkt verloren. Ein schiefer Winkel
+/// machte die Klinge zur Linie (Probe vom 14.12.).
+///
+/// Griff und Knauf liegen **hinter** der Figur, Parierstange und Klinge
+/// **davor**: So steckt der Griff in der Faust. Die Grenze ist eine
+/// Gerade quer zur Klinge ([grenze]).
+abstract final class WaffeInDerHand {
+  /// Wo im Ladenbild (256 × 256) der Griff in der Faust sitzt — etwas
+  /// zur Parierstange hin, sonst hängt das Schwert unter der Hand.
+  static const Offset griff = Offset(68, 192);
+
+  /// Wie gross das Ladenbild im Bild der Figur ist: 256 Punkte werden
+  /// 38, also 60 % der gezeichneten 64.
+  static const double massstab = 0.15;
+
+  /// Was hinter der Hand liegt: alles mit `x − y` unter diesem Wert —
+  /// Griff und Knauf, quer zur Klinge abgeschnitten.
+  static const double grenze = -96;
+
+  /// Welche Bilder es braucht: je Waffenzug das Ladenbild seiner Waffe.
+  static Map<String, String> get dateien => <String, String>{
+    for (final MapEntry(key: itemId, value: zug)
+        in AbilityCatalog.weaponMoves.entries)
+      zug: ?GearIcons.forItemId(itemId),
+  };
+
+  static final Path _hinten = Path()
+    ..moveTo(0, -grenze)
+    ..lineTo(0, 256)
+    ..lineTo(256 + grenze, 256)
+    ..close();
+
+  static final Path _vorn = Path()
+    ..moveTo(0, 0)
+    ..lineTo(256, 0)
+    ..lineTo(256, 256)
+    ..lineTo(256 + grenze, 256)
+    ..lineTo(0, -grenze)
+    ..close();
+
+  /// Zeichnet die Hälfte der Waffe, deren Griff bei [hand] liegt — in den
+  /// Koordinaten, in denen gerade die Figur gezeichnet wird. [faktor] ist
+  /// der Massstab der Figur.
+  static void zeichne(
+    Canvas canvas,
+    ui.Image bild, {
+    required Offset hand,
+    required double faktor,
+    required bool vorn,
+    required Paint paint,
+  }) {
+    final seite = bild.width.toDouble();
+    canvas.save();
+    canvas.translate(hand.dx, hand.dy);
+    canvas.scale(faktor * massstab * 256 / seite);
+    canvas.rotate(math.pi / 2);
+    canvas.translate(-griff.dx * seite / 256, -griff.dy * seite / 256);
+    canvas.scale(seite / 256);
+    canvas.clipPath(vorn ? _vorn : _hinten);
+    canvas.scale(256 / seite);
+    canvas.drawImage(bild, Offset.zero, paint);
+    canvas.restore();
+  }
+}

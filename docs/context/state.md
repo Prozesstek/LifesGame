@@ -12,7 +12,25 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 13.12.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 14.12.2026 · AktivesBrett
+
+---
+
+## 14.12.2026: die Waffe aus dem Laden liegt in der Hand
+
+AktivesBrett: Ausrüstung soll im Dungeon zu sehen sein. Erster Schritt,
+die Waffe: Der Ritter steht jetzt **ohne Waffe** da
+(`Ritter_Idle_Ohne.png`, 28 Bilder, 15 aus Geminis GIF hin und zurück —
+der Umhang weht am Ende anders als am Anfang), und die Grube legt ihm das
+**Ladenbild der getragenen Waffe** in die Faust (`WaffeInDerHand`,
+`lib/action/waffe_in_der_hand.dart`). Die Faust ist je Bild gemessen
+(`Figure.hand`), das Bild um genau 90° gedreht (Spitze nach vorn unten,
+schief gedreht wurde die Klinge zur Linie) und auf 60 % verkleinert;
+Griff und Knauf liegen hinter der Figur, Parierstange und Klinge davor.
+Gilt für alle Waffen ausser den Bögen, auch für Stäbe und Speer — **die
+sind nicht angesehen**. **Nur im Stehen**: Laufen und Hieb tragen weiter
+das gemalte Schwert, bis es sie ohne Waffe gibt. Das alte Stehen
+(`Ritter_Idle.png`) ist gelöscht.
 
 ---
 

@@ -6,6 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
+import 'waffe_in_der_hand.dart';
+
 /// Was eine Figur gerade tut — und damit, welcher Streifen läuft.
 enum Pose { idle, walk, attack, attack2, hurt, death }
 
@@ -44,6 +46,7 @@ class Figure {
     required this.scale,
     this.smooth = false,
     this.hover = 0,
+    this.hand,
   });
 
   /// Fehlt eine Pose, läuft [Pose.idle] — die kleinen Monster haben nur
@@ -73,6 +76,11 @@ class Figure {
   /// Bild hat, flattert so wenigstens.
   final double hover;
 
+  /// Wo im Stehen die Faust ist, je Bild des Streifens — dort legt die
+  /// Grube die Waffe hinein (`WaffeInDerHand`). Ohne Tabelle trägt die
+  /// Figur, was in ihre Bilder gemalt ist.
+  final List<Offset>? hand;
+
   SpriteStrip stripFor(Pose pose) => strips[pose] ?? strips[Pose.idle]!;
 
   bool has(Pose pose) => strips.containsKey(pose);
@@ -92,6 +100,10 @@ abstract final class GrubeFiguren {
   static const String folder = 'assets/Grube';
 
   /// Der Ritter (13.12.2026, AktivesBrett): KI-Vorlagen von Gemini,
+  /// **im Stehen ohne Waffe** (14.12.2026): Die Grube legt ihm das
+  /// Ladenbild der getragenen Waffe in die Faust ([Figure.hand]); 28
+  /// Bilder, 15 aus Geminis GIF hin und zurück, weil der Umhang am Ende
+  /// anders weht als am Anfang.
   /// gepixelt ohne Umriss dazu. Rahmen 128 × 128, am Rumpf ausgerichtet,
   /// die Füsse bei (50, 115) — so breit, weil der Hieb einen Ausfallschritt
   /// macht. Das Stehen liegt auf einem Raster von 4 Pixeln; Laufen und Hieb
@@ -102,7 +114,7 @@ abstract final class GrubeFiguren {
   /// Soldat davor, deshalb auf 0,6 verkleinert und weich ([smooth]).
   static const Figure held = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Ritter_Idle.png', 6, fps: 7),
+      Pose.idle: SpriteStrip('Ritter_Idle_Ohne.png', 28, fps: 7),
       Pose.walk: SpriteStrip('Ritter_Lauf.png', 14, fps: 14),
       Pose.attack: SpriteStrip('Ritter_Hieb.png', 8, fps: 18),
       Pose.attack2: SpriteStrip('Ritter_Hieb.png', 8, fps: 18),
@@ -113,7 +125,41 @@ abstract final class GrubeFiguren {
     topY: 20,
     scale: 0.6,
     smooth: true,
+    hand: _ritterFaust,
   );
+
+  /// Die Faust des Ritters ohne Waffe, je Bild — gemessen am Ausschnitt
+  /// der Faust gegen das erste Bild, dann im Rahmen 128 × 128.
+  static const List<Offset> _ritterFaust = <Offset>[
+    Offset(37.5, 77.5),
+    Offset(37.5, 77.5),
+    Offset(36.5, 76.5),
+    Offset(35.5, 75.5),
+    Offset(35.5, 75.5),
+    Offset(35.5, 75.5),
+    Offset(36.5, 76.5),
+    Offset(37.5, 77.5),
+    Offset(38.5, 78.5),
+    Offset(38.5, 78.5),
+    Offset(38.5, 78.5),
+    Offset(38.5, 77.5),
+    Offset(37.5, 76.5),
+    Offset(36.5, 76.5),
+    Offset(35.5, 75.5),
+    Offset(36.5, 76.5),
+    Offset(37.5, 76.5),
+    Offset(38.5, 77.5),
+    Offset(38.5, 78.5),
+    Offset(38.5, 78.5),
+    Offset(38.5, 78.5),
+    Offset(37.5, 77.5),
+    Offset(36.5, 76.5),
+    Offset(35.5, 75.5),
+    Offset(35.5, 75.5),
+    Offset(35.5, 75.5),
+    Offset(36.5, 76.5),
+    Offset(37.5, 77.5),
+  ];
 
   /// Der Ritter mit Bogen (13.12.2026): derselbe, aber der Schuss ist ein
   /// eigener Streifen (`Ritter_Bogen.png`, 8 Bilder aus Geminis GIF: Pfeil
@@ -495,9 +541,15 @@ Pose poseFor({
 
 /// Die geladenen Bilder der Grube.
 class GrubeBilder {
-  GrubeBilder._(this._images);
+  GrubeBilder._(this._images, this._waffen);
 
   final Map<String, ui.Image> _images;
+
+  /// Das Ladenbild jeder Waffe, nach ihrem Zug — für die Hand.
+  final Map<String, ui.Image> _waffen;
+
+  /// Das Bild der Waffe mit dem Zug [zug], wenn es geladen ist.
+  ui.Image? waffe(String zug) => _waffen[zug];
 
   static Future<GrubeBilder>? _laden;
 
@@ -521,20 +573,28 @@ class GrubeBilder {
   /// der Schlange, und der Lauf zeigte so lange Würfel (07.11.2026).
   static Future<GrubeBilder> _loadAll() async {
     final files = GrubeFiguren.files.toList();
+    final waffen = WaffeInDerHand.dateien;
+    final alle = files.length + waffen.length;
     var fertig = 0;
     final images = <String, ui.Image>{};
+    final waffenBilder = <String, ui.Image>{};
     await Future.wait(<Future<void>>[
       for (final file in files)
-        _ladeEins(file).then((bild) {
+        _ladeEins('${GrubeFiguren.folder}/$file').then((bild) {
           images[file] = bild;
-          fortschritt.value = ++fertig / files.length;
+          fortschritt.value = ++fertig / alle;
+        }),
+      for (final MapEntry(key: zug, value: pfad) in waffen.entries)
+        _ladeEins(pfad).then((bild) {
+          waffenBilder[zug] = bild;
+          fortschritt.value = ++fertig / alle;
         }),
     ]);
-    return GrubeBilder._(images);
+    return GrubeBilder._(images, waffenBilder);
   }
 
-  static Future<ui.Image> _ladeEins(String file) async {
-    final data = await rootBundle.load('${GrubeFiguren.folder}/$file');
+  static Future<ui.Image> _ladeEins(String pfad) async {
+    final data = await rootBundle.load(pfad);
     final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
     return (await codec.getNextFrame()).image;
   }
@@ -651,6 +711,7 @@ class GrubeBilder {
     double opacity = 1,
     double sizeFactor = 1,
     double flash = 0,
+    ui.Image? waffe,
   }) {
     final strip = figure.stripFor(pose);
     final image = _images[strip.file];
@@ -681,7 +742,32 @@ class GrubeBilder {
         : (Paint()
             ..filterQuality = guete
             ..color = Color.fromRGBO(255, 255, 255, opacity));
+    // Die Waffe in der Faust: Griff hinter der Figur, Klinge davor.
+    final hand = figure.hand;
+    final halten =
+        waffe != null &&
+        hand != null &&
+        strip == figure.stripFor(Pose.idle) &&
+        frame < hand.length;
+    void zeichneWaffe({required bool vorn}) {
+      if (!halten) return;
+      final faust = hand[frame];
+      WaffeInDerHand.zeichne(
+        canvas,
+        waffe,
+        hand: Offset(
+          (faust.dx - figure.footX) * scale,
+          (faust.dy - figure.footY) * scale,
+        ),
+        faktor: scale,
+        vorn: vorn,
+        paint: paint,
+      );
+    }
+
+    zeichneWaffe(vorn: false);
     canvas.drawImageRect(image, src, dst, paint);
+    zeichneWaffe(vorn: true);
 
     // Ein Treffer blitzt weiss auf — nur die Figur, nicht ihr Rahmen.
     if (flash > 0) {
