@@ -169,22 +169,22 @@ abstract final class GrubeFiguren {
   /// Die Faust im Laufen (14.12.2026): Die rechte Hand des Ritters
   /// schwingt von hinten neben dem Umhang nach vorn vor den Bauch, je Bild
   /// am Lichtpunkt des Handschuhs abgelesen. Die Klinge steht quer zum
-  /// Arm aus der Faust, ihr Winkel ist auf den des gemalten Laufs
-  /// zusammengedrückt: hinten 48° nach vorn unten, vorn waagerecht.
+  /// Arm aus der Faust, aber flach getragen (AktivesBrett: tiefer sah es
+  /// unnatürlich aus): hinten 18° nach vorn unten, vorn 9° nach oben.
   static const List<Faust> _faustLaufen = <Faust>[
-    Faust(33.5, 69.5, 46),
-    Faust(32.5, 69.5, 48),
-    Faust(32.5, 69.5, 48),
-    Faust(34.5, 72.5, 42),
-    Faust(38.5, 74.5, 35),
-    Faust(43.5, 75.5, 27),
-    Faust(51.5, 69.5, 11),
-    Faust(56.5, 66.5, 2),
-    Faust(57.5, 64.5, -2),
-    Faust(53.5, 65.5, 3),
-    Faust(52.5, 69.5, 10),
-    Faust(47.5, 73.5, 20),
-    Faust(37.5, 73.5, 37),
+    Faust(33.5, 69.5, 17),
+    Faust(32.5, 69.5, 18),
+    Faust(32.5, 69.5, 18),
+    Faust(34.5, 72.5, 15),
+    Faust(38.5, 74.5, 11),
+    Faust(43.5, 75.5, 7),
+    Faust(51.5, 69.5, -2),
+    Faust(56.5, 66.5, -7),
+    Faust(57.5, 64.5, -9),
+    Faust(53.5, 65.5, -6),
+    Faust(52.5, 69.5, -2),
+    Faust(47.5, 73.5, 3),
+    Faust(37.5, 73.5, 12),
   ];
 
   /// Der Ritter mit Bogen (13.12.2026): derselbe, aber der Schuss ist ein

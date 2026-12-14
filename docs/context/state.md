@@ -32,7 +32,8 @@ sind nicht angesehen**. **Nur im Stehen**: Laufen und Hieb tragen weiter
 das gemalte Schwert, bis es sie ohne Waffe gibt. **Danach auch das Laufen**
 (`Ritter_Lauf_Ohne.png`, 13 Bilder): Die Waffe liegt in der rechten Hand, die
 von hinten nach vorn vor den Bauch schwingt, und dreht sich mit — quer zum Arm,
-die Winkel wie im gemalten Lauf (48° nach vorn unten bis waagerecht, `Faust`).
+flach getragen (18° nach vorn unten bis 9° nach oben, `Faust`; tiefer sah es
+unnatürlich aus).
 Der Hieb trägt weiter das gemalte Schwert; der alte Lauf ist gelöscht. Das alte Stehen
 (`Ritter_Idle.png`) ist gelöscht. **Danach ist der Ritter 25 % grösser**
 (0,75 statt 0,6), mit und ohne Bogen, damit man die Waffe erkennt, und die
