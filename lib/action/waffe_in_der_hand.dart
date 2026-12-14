@@ -11,11 +11,18 @@ import '../gear/gear_icon.dart';
 /// welchem Winkel die Klinge aus ihr zeigt — in Grad, 0 waagerecht nach
 /// vorn, 45 schräg nach vorn unten wie im Stehen, positiv nach unten.
 class Faust {
-  const Faust(this.x, this.y, [this.winkel = 45]);
+  const Faust(this.x, this.y, [this.winkel = 45, this.finger]);
 
   final double x;
   final double y;
   final double winkel;
+
+  /// Liegt die Hand vor dem Körper, liegt auch der Griff davor — nur wo
+  /// die Finger ihn umschließen, in diesem Umkreis (Bildpunkte der Figur),
+  /// dahinter. Dann sitzt die Faust weiter vorn am Griff
+  /// ([WaffeInDerHand.griffVorn]). Ohne Angabe liegt der Griff hinter der
+  /// Figur.
+  final double? finger;
 }
 
 /// **Die Waffe in der Hand** (14.12.2026): Der Ritter steht ohne Waffe
@@ -35,6 +42,10 @@ abstract final class WaffeInDerHand {
   /// Wo im Ladenbild (256 × 256) der Griff in der Faust sitzt — etwas
   /// zur Parierstange hin, sonst hängt das Schwert unter der Hand.
   static const Offset griff = Offset(68, 192);
+
+  /// Wo der Griff in der Faust sitzt, wenn er vor der Figur liegt: näher
+  /// an der Parierstange, damit die Finger ihn umschließen.
+  static const Offset griffVorn = Offset(78.4, 177.6);
 
   /// Wie gross das Ladenbild im Bild der Figur ist: 256 Punkte werden
   /// 46, also 72 % der gezeichneten 64 (erst 60 %, AktivesBrett: „noch
@@ -72,6 +83,25 @@ abstract final class WaffeInDerHand {
     ..lineTo(0, -grenze)
     ..close();
 
+  static final Map<double, (Path, Path)> _umFinger = <double, (Path, Path)>{};
+
+  /// Was hinter und was vor der Figur liegt. Mit [finger] liegt nur der
+  /// Griff unter den Fingern dahinter — ein Kreis um [griffVorn], im
+  /// Ladenbild gemessen (ein Bildpunkt der Figur sind 1 / [massstab]).
+  static Path _haelfte({required bool vorn, double? finger}) {
+    if (finger == null) return vorn ? _vorn : _hinten;
+    final (hinten, davor) = _umFinger.putIfAbsent(finger, () {
+      final kreis = Path()
+        ..addOval(
+          Rect.fromCircle(center: griffVorn, radius: finger / massstab),
+        );
+      final hinten = Path.combine(PathOperation.intersect, _hinten, kreis);
+      final ganz = Path()..addRect(const Rect.fromLTWH(0, 0, 256, 256));
+      return (hinten, Path.combine(PathOperation.difference, ganz, hinten));
+    });
+    return vorn ? davor : hinten;
+  }
+
   /// Zeichnet die Hälfte der Waffe, deren Griff bei [hand] liegt — in den
   /// Koordinaten, in denen gerade die Figur gezeichnet wird. [faktor] ist
   /// der Massstab der Figur.
@@ -82,9 +112,11 @@ abstract final class WaffeInDerHand {
     required double faktor,
     required bool vorn,
     double winkel = 45,
+    double? finger,
     required Paint paint,
     bool spiegeln = false,
   }) {
+    final halt = finger == null ? griff : griffVorn;
     final seite = bild.width.toDouble();
     canvas.save();
     canvas.translate(hand.dx, hand.dy);
@@ -92,8 +124,10 @@ abstract final class WaffeInDerHand {
     // Im Ladenbild zeigt die Klinge nach rechts oben (−45°); um 90° gedreht
     // zeigt sie nach vorn unten (45°), jeder andere Winkel dreht weiter.
     canvas.rotate(math.pi / 2 + (winkel - 45) * math.pi / 180);
-    canvas.translate(-griff.dx * seite / 256, -griff.dy * seite / 256);
+    canvas.translate(-halt.dx * seite / 256, -halt.dy * seite / 256);
     canvas.scale(seite / 256);
+    // Die Hälften sind unter dem Spiegeln gleich (x − y bleibt), also vorher.
+    canvas.clipPath(_haelfte(vorn: vorn, finger: finger));
     if (spiegeln) {
       // An der Längsachse spiegeln: (x, y) wird (256 − y, 256 − x).
       canvas.transform(
@@ -105,7 +139,6 @@ abstract final class WaffeInDerHand {
         ]),
       );
     }
-    canvas.clipPath(vorn ? _vorn : _hinten);
     canvas.scale(256 / seite);
     canvas.drawImage(bild, Offset.zero, paint);
     canvas.restore();

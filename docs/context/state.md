@@ -41,6 +41,14 @@ Waffe in der Hand auf 72 % statt 60 % des Ladenbilds. Die Blutsichel
 zeigte mit dem Kopf nach oben und wird an ihrer Längsachse gespiegelt
 (`WaffeInDerHand.gespiegelt`).
 
+**Zuletzt ein neues Laufen** (`Ritter_Lauf_Ohne.png`, jetzt 14 Bilder, 14 je
+Sekunde): Gemini hat den alten Lauf mit Schwert und Schild noch einmal ohne
+beides gemalt, Bild für Bild derselbe Schritt. Das Schwert ist je Bild mit
+AktivesBrett gestellt: hinten schräg nach unten, ab Bild 3 hoch bis 28° über
+die Waagerechte und zurück. Wo die Hand vor dem Bauch ist, liegt der Griff
+vor der Figur und nur unter den Fingern dahinter (`Faust.finger`). Das erste
+Laufen ohne Waffe ist ersetzt.
+
 ---
 
 ## 13.12.2026: ein Ritter als Held im Dungeon

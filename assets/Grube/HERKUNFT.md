@@ -50,4 +50,4 @@ Dazu der Ritter (13.12.2026, AktivesBrett):
 
 | Datei | Wofür |
 |---|---|
-| `Ritter_Idle_Ohne.png`, `Ritter_Lauf_Ohne.png`, `Ritter_Hieb.png`, `Ritter_Bogen.png`, `Ritter_Bogen_Idle.png`, `Ritter_Bogen_Lauf.png`, `Pfeil.png` | der Held, 28 Bilder Stehen ohne Waffe (die Waffe kommt aus dem Laden) und 13 Bilder Laufen, ebenso ohne Waffe — mit Gemini erzeugt und gepixelt; **ob Geminis Bedingungen das erlauben, ist offen**, vor dem Store klären |
+| `Ritter_Idle_Ohne.png`, `Ritter_Lauf_Ohne.png`, `Ritter_Hieb.png`, `Ritter_Bogen.png`, `Ritter_Bogen_Idle.png`, `Ritter_Bogen_Lauf.png`, `Pfeil.png` | der Held, 28 Bilder Stehen ohne Waffe (die Waffe kommt aus dem Laden) und 14 Bilder Laufen, ebenso ohne Waffe (derselbe Schritt wie der alte Lauf mit Schwert) — mit Gemini erzeugt und gepixelt; **ob Geminis Bedingungen das erlauben, ist offen**, vor dem Store klären |

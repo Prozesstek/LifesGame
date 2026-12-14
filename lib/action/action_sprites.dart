@@ -117,7 +117,7 @@ abstract final class GrubeFiguren {
   static const Figure held = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Ritter_Idle_Ohne.png', 28, fps: 7),
-      Pose.walk: SpriteStrip('Ritter_Lauf_Ohne.png', 13, fps: 13),
+      Pose.walk: SpriteStrip('Ritter_Lauf_Ohne.png', 14, fps: 14),
       Pose.attack: SpriteStrip('Ritter_Hieb.png', 8, fps: 18),
       Pose.attack2: SpriteStrip('Ritter_Hieb.png', 8, fps: 18),
     },
@@ -166,25 +166,27 @@ abstract final class GrubeFiguren {
     Faust(37.5, 77.5),
   ];
 
-  /// Die Faust im Laufen (14.12.2026): Die rechte Hand des Ritters
-  /// schwingt von hinten neben dem Umhang nach vorn vor den Bauch, je Bild
-  /// am Lichtpunkt des Handschuhs abgelesen. Die Klinge steht quer zum
-  /// Arm aus der Faust, aber flach getragen (AktivesBrett: tiefer sah es
-  /// unnatürlich aus): hinten 18° nach vorn unten, vorn 9° nach oben.
+  /// Die Faust im Laufen (14.12.2026): derselbe Schritt wie der alte
+  /// Lauf mit gemaltem Schwert — Gemini hat ihn ohne Schwert neu gemalt.
+  /// Die Klinge schwingt hinten schräg nach unten, ab Bild 3 hoch bis 28°
+  /// über die Waagerechte und wieder zurück, je Bild mit AktivesBrett
+  /// gestellt. Wo die Hand vor dem Bauch ist, liegt der Griff vor der
+  /// Figur ([Faust.finger]).
   static const List<Faust> _faustLaufen = <Faust>[
-    Faust(33.5, 69.5, 17),
-    Faust(32.5, 69.5, 18),
-    Faust(32.5, 69.5, 18),
-    Faust(34.5, 72.5, 15),
-    Faust(38.5, 74.5, 11),
-    Faust(43.5, 75.5, 7),
-    Faust(51.5, 69.5, -2),
-    Faust(56.5, 66.5, -7),
-    Faust(57.5, 64.5, -9),
-    Faust(53.5, 65.5, -6),
-    Faust(52.5, 69.5, -2),
-    Faust(47.5, 73.5, 3),
-    Faust(37.5, 73.5, 12),
+    Faust(23.3, 67, 45),
+    Faust(23.3, 66.9, 51),
+    Faust(23.3, 68.1, 36),
+    Faust(30, 75, 18, 3.5),
+    Faust(36, 77, 12, 3.5),
+    Faust(46, 78, 0, 3.5),
+    Faust(55, 71, -11, 4.5),
+    Faust(58, 67, -21, 3.5),
+    Faust(60, 67, -28, 3.5),
+    Faust(60, 70, -25, 5),
+    Faust(48, 74, -20, 3.5),
+    Faust(38, 77, 18, 2.5),
+    Faust(30.3, 73.2, 25),
+    Faust(26.3, 67.1, 39),
   ];
 
   /// Der Ritter mit Bogen (13.12.2026): derselbe, aber der Schuss ist ein
@@ -783,6 +785,7 @@ class GrubeBilder {
           (faust.y - figure.footY) * scale,
         ),
         winkel: faust.winkel,
+        finger: faust.finger,
         faktor: scale,
         vorn: vorn,
         paint: paint,
