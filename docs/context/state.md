@@ -31,7 +31,8 @@ Gilt für alle Waffen ausser den Bögen, auch für Stäbe und Speer — **die
 sind nicht angesehen**. **Nur im Stehen**: Laufen und Hieb tragen weiter
 das gemalte Schwert, bis es sie ohne Waffe gibt. Das alte Stehen
 (`Ritter_Idle.png`) ist gelöscht. **Danach ist der Ritter 25 % grösser**
-(0,75 statt 0,6), mit und ohne Bogen, damit man die Waffe erkennt.
+(0,75 statt 0,6), mit und ohne Bogen, damit man die Waffe erkennt, und die
+Waffe in der Hand auf 72 % statt 60 % des Ladenbilds.
 
 ---
 

@@ -25,8 +25,9 @@ abstract final class WaffeInDerHand {
   static const Offset griff = Offset(68, 192);
 
   /// Wie gross das Ladenbild im Bild der Figur ist: 256 Punkte werden
-  /// 38, also 60 % der gezeichneten 64.
-  static const double massstab = 0.15;
+  /// 46, also 72 % der gezeichneten 64 (erst 60 %, AktivesBrett: „noch
+  /// etwas größer“).
+  static const double massstab = 0.18;
 
   /// Was hinter der Hand liegt: alles mit `x − y` unter diesem Wert —
   /// Griff und Knauf, quer zur Klinge abgeschnitten.
