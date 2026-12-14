@@ -12,7 +12,49 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 13.12.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 14.12.2026 · AktivesBrett
+
+---
+
+## 14.12.2026: die Waffe aus dem Laden liegt in der Hand
+
+AktivesBrett: Ausrüstung soll im Dungeon zu sehen sein. Erster Schritt,
+die Waffe: Der Ritter steht jetzt **ohne Waffe** da
+(`Ritter_Idle_Ohne.png`, 28 Bilder, 15 aus Geminis GIF hin und zurück —
+der Umhang weht am Ende anders als am Anfang), und die Grube legt ihm das
+**Ladenbild der getragenen Waffe** in die Faust (`WaffeInDerHand`,
+`lib/action/waffe_in_der_hand.dart`). Die Faust ist je Bild gemessen
+(`Figure.hand`), das Bild um genau 90° gedreht (Spitze nach vorn unten,
+schief gedreht wurde die Klinge zur Linie) und auf 60 % verkleinert;
+Griff und Knauf liegen hinter der Figur, Parierstange und Klinge davor.
+Gilt für alle Waffen ausser den Bögen, auch für Stäbe und Speer — **die
+sind nicht angesehen**. **Nur im Stehen**: Laufen und Hieb tragen weiter
+das gemalte Schwert, bis es sie ohne Waffe gibt. **Danach auch das Laufen**
+(`Ritter_Lauf_Ohne.png`, 13 Bilder): Die Waffe liegt in der rechten Hand, die
+von hinten nach vorn vor den Bauch schwingt, und dreht sich mit — quer zum Arm,
+flach getragen (18° nach vorn unten bis 9° nach oben, `Faust`; tiefer sah es
+unnatürlich aus).
+Der Hieb trägt weiter das gemalte Schwert; der alte Lauf ist gelöscht. Das alte Stehen
+(`Ritter_Idle.png`) ist gelöscht. **Danach ist der Ritter 25 % grösser**
+(0,75 statt 0,6), mit und ohne Bogen, damit man die Waffe erkennt, und die
+Waffe in der Hand auf 72 % statt 60 % des Ladenbilds. Die Blutsichel
+zeigte mit dem Kopf nach oben und wird an ihrer Längsachse gespiegelt
+(`WaffeInDerHand.gespiegelt`).
+
+**Zuletzt ein neues Laufen** (`Ritter_Lauf_Ohne.png`, jetzt 14 Bilder, 14 je
+Sekunde): Gemini hat den alten Lauf mit Schwert und Schild noch einmal ohne
+beides gemalt, Bild für Bild derselbe Schritt. Das Schwert ist je Bild mit
+AktivesBrett gestellt: hinten schräg nach unten, ab Bild 3 hoch bis 28° über
+die Waagerechte und zurück. Wo die Hand vor dem Bauch ist, liegt der Griff
+vor der Figur und nur unter den Fingern dahinter (`Faust.finger`). Das erste
+Laufen ohne Waffe ist ersetzt.
+
+**Und der Hieb** (`Ritter_Hieb_Ohne.png`, 8 Bilder aus einem neuen GIF von
+Gemini: der alte Hieb ohne Schwert und Schild, der blaue Wirbel bleibt).
+Das Schwert liegt je Bild in der Faust, die Winkel am alten Hieb abgemessen;
+beim Ausholen liegt die ganze Waffe hinter dem Kopf (`Faust.hinten`). Der
+alte Hieb mit gemaltem Schwert ist gelöscht. **Noch nicht Bild für Bild
+abgestimmt.**
 
 ---
 
