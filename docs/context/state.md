@@ -49,6 +49,13 @@ die Waagerechte und zurück. Wo die Hand vor dem Bauch ist, liegt der Griff
 vor der Figur und nur unter den Fingern dahinter (`Faust.finger`). Das erste
 Laufen ohne Waffe ist ersetzt.
 
+**Und der Hieb** (`Ritter_Hieb_Ohne.png`, 8 Bilder aus einem neuen GIF von
+Gemini: der alte Hieb ohne Schwert und Schild, der blaue Wirbel bleibt).
+Das Schwert liegt je Bild in der Faust, die Winkel am alten Hieb abgemessen;
+beim Ausholen liegt die ganze Waffe hinter dem Kopf (`Faust.hinten`). Der
+alte Hieb mit gemaltem Schwert ist gelöscht. **Noch nicht Bild für Bild
+abgestimmt.**
+
 ---
 
 ## 13.12.2026: ein Ritter als Held im Dungeon

@@ -118,8 +118,8 @@ abstract final class GrubeFiguren {
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Ritter_Idle_Ohne.png', 28, fps: 7),
       Pose.walk: SpriteStrip('Ritter_Lauf_Ohne.png', 14, fps: 14),
-      Pose.attack: SpriteStrip('Ritter_Hieb.png', 8, fps: 18),
-      Pose.attack2: SpriteStrip('Ritter_Hieb.png', 8, fps: 18),
+      Pose.attack: SpriteStrip('Ritter_Hieb_Ohne.png', 8, fps: 18),
+      Pose.attack2: SpriteStrip('Ritter_Hieb_Ohne.png', 8, fps: 18),
     },
     frameSize: 128,
     footX: 50,
@@ -130,6 +130,7 @@ abstract final class GrubeFiguren {
     haende: <String, List<Faust>>{
       'Ritter_Idle_Ohne.png': _faustStehen,
       'Ritter_Lauf_Ohne.png': _faustLaufen,
+      'Ritter_Hieb_Ohne.png': _faustHieb,
     },
   );
 
@@ -187,6 +188,22 @@ abstract final class GrubeFiguren {
     Faust(38, 77, 18, 2.5),
     Faust(30.3, 73.2, 25),
     Faust(26.3, 67.1, 39),
+  ];
+
+  /// Die Faust im Hieb (14.12.2026): Gemini hat den alten Hieb ohne
+  /// Schwert und Schild neu gemalt, 8 Bilder aus dem GIF (4, 9, 11, 12,
+  /// 13, 15, 16, 18). Die Winkel sind am alten, gemalten Schwert
+  /// abgemessen: vor der Brust, hoch über dem Kopf, beim Ausholen hinter
+  /// dem Kopf, dann der Schlag schräg nach vorn unten.
+  static const List<Faust> _faustHieb = <Faust>[
+    Faust(18.8, 58.7, -28),
+    Faust(24, 39.7, -42),
+    Faust(29, 42.7, -45),
+    Faust.hinten(86.7, 51.9, -140),
+    Faust(79.3, 75.2, 30),
+    Faust(87.3, 79.2, 30),
+    Faust(88.3, 83.2, 31),
+    Faust(88.3, 83.2, 32),
   ];
 
   /// Der Ritter mit Bogen (13.12.2026): derselbe, aber der Schuss ist ein
@@ -786,6 +803,7 @@ class GrubeBilder {
         ),
         winkel: faust.winkel,
         finger: faust.finger,
+        ganzHinten: faust.ganzHinten,
         faktor: scale,
         vorn: vorn,
         paint: paint,

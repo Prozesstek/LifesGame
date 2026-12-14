@@ -11,7 +11,14 @@ import '../gear/gear_icon.dart';
 /// welchem Winkel die Klinge aus ihr zeigt — in Grad, 0 waagerecht nach
 /// vorn, 45 schräg nach vorn unten wie im Stehen, positiv nach unten.
 class Faust {
-  const Faust(this.x, this.y, [this.winkel = 45, this.finger]);
+  const Faust(this.x, this.y, [this.winkel = 45, this.finger])
+    : ganzHinten = false;
+
+  /// Die ganze Waffe liegt hinter der Figur — beim Ausholen, wenn die
+  /// Klinge hinter dem Kopf ist.
+  const Faust.hinten(this.x, this.y, [this.winkel = 45])
+    : finger = null,
+      ganzHinten = true;
 
   final double x;
   final double y;
@@ -23,6 +30,9 @@ class Faust {
   /// ([WaffeInDerHand.griffVorn]). Ohne Angabe liegt der Griff hinter der
   /// Figur.
   final double? finger;
+
+  /// Siehe [Faust.hinten].
+  final bool ganzHinten;
 }
 
 /// **Die Waffe in der Hand** (14.12.2026): Der Ritter steht ohne Waffe
@@ -113,9 +123,11 @@ abstract final class WaffeInDerHand {
     required bool vorn,
     double winkel = 45,
     double? finger,
+    bool ganzHinten = false,
     required Paint paint,
     bool spiegeln = false,
   }) {
+    if (ganzHinten && vorn) return;
     final halt = finger == null ? griff : griffVorn;
     final seite = bild.width.toDouble();
     canvas.save();
@@ -127,7 +139,7 @@ abstract final class WaffeInDerHand {
     canvas.translate(-halt.dx * seite / 256, -halt.dy * seite / 256);
     canvas.scale(seite / 256);
     // Die Hälften sind unter dem Spiegeln gleich (x − y bleibt), also vorher.
-    canvas.clipPath(_haelfte(vorn: vorn, finger: finger));
+    if (!ganzHinten) canvas.clipPath(_haelfte(vorn: vorn, finger: finger));
     if (spiegeln) {
       // An der Längsachse spiegeln: (x, y) wird (256 − y, 256 − x).
       canvas.transform(
