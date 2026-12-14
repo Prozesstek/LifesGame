@@ -111,7 +111,8 @@ abstract final class GrubeFiguren {
   /// Schritt mit beiden Beinen; 8 Bilder vom Ausholen bis zum Stoss). Der
   /// Hieb spielt beim Grundangriff und beim Wirken; Zucken und Fallen
   /// spielen das Stehen ([Figure.stripFor]). Grösser gezeichnet als der
-  /// Soldat davor, deshalb auf 0,6 verkleinert und weich ([smooth]).
+  /// Soldat davor, deshalb verkleinert (0,75, vorher 0,6) und weich
+  /// ([smooth]).
   static const Figure held = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Ritter_Idle_Ohne.png', 28, fps: 7),
@@ -123,7 +124,7 @@ abstract final class GrubeFiguren {
     footX: 50,
     footY: 115,
     topY: 20,
-    scale: 0.6,
+    scale: 0.75,
     smooth: true,
     hand: _ritterFaust,
   );
@@ -179,7 +180,7 @@ abstract final class GrubeFiguren {
     footX: 50,
     footY: 115,
     topY: 20,
-    scale: 0.6,
+    scale: 0.75,
     smooth: true,
   );
 
