@@ -7,6 +7,17 @@ import 'package:flutter/painting.dart';
 
 import '../gear/gear_icon.dart';
 
+/// Wo in einem Bild der Figur die Faust ist (im Rahmen der Figur) und in
+/// welchem Winkel die Klinge aus ihr zeigt — in Grad, 0 waagerecht nach
+/// vorn, 45 schräg nach vorn unten wie im Stehen, positiv nach unten.
+class Faust {
+  const Faust(this.x, this.y, [this.winkel = 45]);
+
+  final double x;
+  final double y;
+  final double winkel;
+}
+
 /// **Die Waffe in der Hand** (14.12.2026): Der Ritter steht ohne Waffe
 /// da, und die Grube legt ihm das Ladenbild der getragenen Waffe in die
 /// Faust. Damit sieht jede Waffe im Dungeon so aus wie im Laden, ohne
@@ -70,6 +81,7 @@ abstract final class WaffeInDerHand {
     required Offset hand,
     required double faktor,
     required bool vorn,
+    double winkel = 45,
     required Paint paint,
     bool spiegeln = false,
   }) {
@@ -77,7 +89,9 @@ abstract final class WaffeInDerHand {
     canvas.save();
     canvas.translate(hand.dx, hand.dy);
     canvas.scale(faktor * massstab * 256 / seite);
-    canvas.rotate(math.pi / 2);
+    // Im Ladenbild zeigt die Klinge nach rechts oben (−45°); um 90° gedreht
+    // zeigt sie nach vorn unten (45°), jeder andere Winkel dreht weiter.
+    canvas.rotate(math.pi / 2 + (winkel - 45) * math.pi / 180);
     canvas.translate(-griff.dx * seite / 256, -griff.dy * seite / 256);
     canvas.scale(seite / 256);
     if (spiegeln) {

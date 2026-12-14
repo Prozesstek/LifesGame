@@ -46,7 +46,7 @@ class Figure {
     required this.scale,
     this.smooth = false,
     this.hover = 0,
-    this.hand,
+    this.haende = const <String, List<Faust>>{},
   });
 
   /// Fehlt eine Pose, läuft [Pose.idle] — die kleinen Monster haben nur
@@ -76,10 +76,11 @@ class Figure {
   /// Bild hat, flattert so wenigstens.
   final double hover;
 
-  /// Wo im Stehen die Faust ist, je Bild des Streifens — dort legt die
-  /// Grube die Waffe hinein (`WaffeInDerHand`). Ohne Tabelle trägt die
-  /// Figur, was in ihre Bilder gemalt ist.
-  final List<Offset>? hand;
+  /// Wo die Faust ist und wie die Waffe darin liegt, je Streifen (nach
+  /// Dateiname) und je Bild — dort legt die Grube die Waffe hinein
+  /// (`WaffeInDerHand`). Ein Streifen ohne Tabelle trägt, was in seine
+  /// Bilder gemalt ist.
+  final Map<String, List<Faust>> haende;
 
   SpriteStrip stripFor(Pose pose) => strips[pose] ?? strips[Pose.idle]!;
 
@@ -101,7 +102,7 @@ abstract final class GrubeFiguren {
 
   /// Der Ritter (13.12.2026, AktivesBrett): KI-Vorlagen von Gemini,
   /// **im Stehen ohne Waffe** (14.12.2026): Die Grube legt ihm das
-  /// Ladenbild der getragenen Waffe in die Faust ([Figure.hand]); 28
+  /// Ladenbild der getragenen Waffe in die Faust ([Figure.haende]); 28
   /// Bilder, 15 aus Geminis GIF hin und zurück, weil der Umhang am Ende
   /// anders weht als am Anfang.
   /// gepixelt ohne Umriss dazu. Rahmen 128 × 128, am Rumpf ausgerichtet,
@@ -116,7 +117,7 @@ abstract final class GrubeFiguren {
   static const Figure held = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Ritter_Idle_Ohne.png', 28, fps: 7),
-      Pose.walk: SpriteStrip('Ritter_Lauf.png', 14, fps: 14),
+      Pose.walk: SpriteStrip('Ritter_Lauf_Ohne.png', 13, fps: 13),
       Pose.attack: SpriteStrip('Ritter_Hieb.png', 8, fps: 18),
       Pose.attack2: SpriteStrip('Ritter_Hieb.png', 8, fps: 18),
     },
@@ -126,40 +127,64 @@ abstract final class GrubeFiguren {
     topY: 20,
     scale: 0.75,
     smooth: true,
-    hand: _ritterFaust,
+    haende: <String, List<Faust>>{
+      'Ritter_Idle_Ohne.png': _faustStehen,
+      'Ritter_Lauf_Ohne.png': _faustLaufen,
+    },
   );
 
-  /// Die Faust des Ritters ohne Waffe, je Bild — gemessen am Ausschnitt
+  /// Die Faust des Ritters im Stehen, je Bild — gemessen am Ausschnitt
   /// der Faust gegen das erste Bild, dann im Rahmen 128 × 128.
-  static const List<Offset> _ritterFaust = <Offset>[
-    Offset(37.5, 77.5),
-    Offset(37.5, 77.5),
-    Offset(36.5, 76.5),
-    Offset(35.5, 75.5),
-    Offset(35.5, 75.5),
-    Offset(35.5, 75.5),
-    Offset(36.5, 76.5),
-    Offset(37.5, 77.5),
-    Offset(38.5, 78.5),
-    Offset(38.5, 78.5),
-    Offset(38.5, 78.5),
-    Offset(38.5, 77.5),
-    Offset(37.5, 76.5),
-    Offset(36.5, 76.5),
-    Offset(35.5, 75.5),
-    Offset(36.5, 76.5),
-    Offset(37.5, 76.5),
-    Offset(38.5, 77.5),
-    Offset(38.5, 78.5),
-    Offset(38.5, 78.5),
-    Offset(38.5, 78.5),
-    Offset(37.5, 77.5),
-    Offset(36.5, 76.5),
-    Offset(35.5, 75.5),
-    Offset(35.5, 75.5),
-    Offset(35.5, 75.5),
-    Offset(36.5, 76.5),
-    Offset(37.5, 77.5),
+  static const List<Faust> _faustStehen = <Faust>[
+    Faust(37.5, 77.5),
+    Faust(37.5, 77.5),
+    Faust(36.5, 76.5),
+    Faust(35.5, 75.5),
+    Faust(35.5, 75.5),
+    Faust(35.5, 75.5),
+    Faust(36.5, 76.5),
+    Faust(37.5, 77.5),
+    Faust(38.5, 78.5),
+    Faust(38.5, 78.5),
+    Faust(38.5, 78.5),
+    Faust(38.5, 77.5),
+    Faust(37.5, 76.5),
+    Faust(36.5, 76.5),
+    Faust(35.5, 75.5),
+    Faust(36.5, 76.5),
+    Faust(37.5, 76.5),
+    Faust(38.5, 77.5),
+    Faust(38.5, 78.5),
+    Faust(38.5, 78.5),
+    Faust(38.5, 78.5),
+    Faust(37.5, 77.5),
+    Faust(36.5, 76.5),
+    Faust(35.5, 75.5),
+    Faust(35.5, 75.5),
+    Faust(35.5, 75.5),
+    Faust(36.5, 76.5),
+    Faust(37.5, 77.5),
+  ];
+
+  /// Die Faust im Laufen (14.12.2026): Die rechte Hand des Ritters
+  /// schwingt von hinten neben dem Umhang nach vorn vor den Bauch, je Bild
+  /// am Lichtpunkt des Handschuhs abgelesen. Die Klinge steht quer zum
+  /// Arm aus der Faust, ihr Winkel ist auf den des gemalten Laufs
+  /// zusammengedrückt: hinten 48° nach vorn unten, vorn waagerecht.
+  static const List<Faust> _faustLaufen = <Faust>[
+    Faust(33.5, 69.5, 46),
+    Faust(32.5, 69.5, 48),
+    Faust(32.5, 69.5, 48),
+    Faust(34.5, 72.5, 42),
+    Faust(38.5, 74.5, 35),
+    Faust(43.5, 75.5, 27),
+    Faust(51.5, 69.5, 11),
+    Faust(56.5, 66.5, 2),
+    Faust(57.5, 64.5, -2),
+    Faust(53.5, 65.5, 3),
+    Faust(52.5, 69.5, 10),
+    Faust(47.5, 73.5, 20),
+    Faust(37.5, 73.5, 37),
   ];
 
   /// Der Ritter mit Bogen (13.12.2026): derselbe, aber der Schuss ist ein
@@ -745,12 +770,8 @@ class GrubeBilder {
             ..filterQuality = guete
             ..color = Color.fromRGBO(255, 255, 255, opacity));
     // Die Waffe in der Faust: Griff hinter der Figur, Klinge davor.
-    final hand = figure.hand;
-    final halten =
-        waffe != null &&
-        hand != null &&
-        strip == figure.stripFor(Pose.idle) &&
-        frame < hand.length;
+    final hand = figure.haende[strip.file];
+    final halten = waffe != null && hand != null && frame < hand.length;
     void zeichneWaffe({required bool vorn}) {
       if (!halten) return;
       final faust = hand[frame];
@@ -758,9 +779,10 @@ class GrubeBilder {
         canvas,
         waffe,
         hand: Offset(
-          (faust.dx - figure.footX) * scale,
-          (faust.dy - figure.footY) * scale,
+          (faust.x - figure.footX) * scale,
+          (faust.y - figure.footY) * scale,
         ),
+        winkel: faust.winkel,
         faktor: scale,
         vorn: vorn,
         paint: paint,
