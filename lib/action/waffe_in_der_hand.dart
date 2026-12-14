@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:abilities/abilities.dart';
@@ -40,6 +41,12 @@ abstract final class WaffeInDerHand {
       zug: ?GearIcons.forItemId(itemId),
   };
 
+  /// Waffen, deren Kopf im Ladenbild nach oben weist und in der Hand
+  /// deshalb nach oben zeigte: Sie werden an ihrer Längsachse gespiegelt,
+  /// damit die Klinge nach unten hängt (AktivesBrett, 14.12.: die
+  /// Blutsichel „zeigt nach oben und sollte eher nach unten zeigen“).
+  static const Set<String> gespiegelt = <String>{'sickle_reap'};
+
   static final Path _hinten = Path()
     ..moveTo(0, -grenze)
     ..lineTo(0, 256)
@@ -64,6 +71,7 @@ abstract final class WaffeInDerHand {
     required double faktor,
     required bool vorn,
     required Paint paint,
+    bool spiegeln = false,
   }) {
     final seite = bild.width.toDouble();
     canvas.save();
@@ -72,6 +80,17 @@ abstract final class WaffeInDerHand {
     canvas.rotate(math.pi / 2);
     canvas.translate(-griff.dx * seite / 256, -griff.dy * seite / 256);
     canvas.scale(seite / 256);
+    if (spiegeln) {
+      // An der Längsachse spiegeln: (x, y) wird (256 − y, 256 − x).
+      canvas.transform(
+        Float64List.fromList(<double>[
+          0, -1, 0, 0, //
+          -1, 0, 0, 0,
+          0, 0, 1, 0,
+          256, 256, 0, 1,
+        ]),
+      );
+    }
     canvas.clipPath(vorn ? _vorn : _hinten);
     canvas.scale(256 / seite);
     canvas.drawImage(bild, Offset.zero, paint);

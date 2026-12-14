@@ -848,6 +848,7 @@ class ActionGame extends Game {
         waffe: view.faction == Faction.held
             ? bilder.waffe(sim.weapon.moveId)
             : null,
+        waffenZug: sim.weapon.moveId,
       );
 
       if (view.faction == Faction.gegner && view.hpRatio < 1) {
@@ -916,6 +917,7 @@ class ActionGame extends Game {
       loop: !zustand.pose.playsOnce,
       opacity: 0.45 * ausblenden,
       waffe: bilder.waffe(sim.weapon.moveId),
+      waffenZug: sim.weapon.moveId,
     );
   }
 

@@ -713,6 +713,7 @@ class GrubeBilder {
     double sizeFactor = 1,
     double flash = 0,
     ui.Image? waffe,
+    String? waffenZug,
   }) {
     final strip = figure.stripFor(pose);
     final image = _images[strip.file];
@@ -763,6 +764,8 @@ class GrubeBilder {
         faktor: scale,
         vorn: vorn,
         paint: paint,
+        spiegeln:
+            waffenZug != null && WaffeInDerHand.gespiegelt.contains(waffenZug),
       );
     }
 
