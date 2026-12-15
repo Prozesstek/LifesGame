@@ -71,46 +71,6 @@ def speichern(bild, pfad):
 
 # --- Die Ladenbilder, 32 × 32 ---
 
-def langspeer():
-    b = Bild()
-    b.strich(4, 28, 23, 9, 1.8, BRAUN)
-    b.vieleck(((21, 11), (24, 4), (29, 3), (28, 8), (21, 13)), SILBER)
-    b.linie(21, 9, 25, 13, 2.2, STAHL)
-    b.linie(9, 24, 6, 27, 2.4, LEDER_HELL)
-    return b.fertig()
-
-
-def _mantel(b, aussen, innen=None):
-    b.vieleck(((9, 4), (23, 4), (27, 28), (16, 30), (5, 28)), aussen)
-    b.vieleck(((12, 4), (20, 4), (16, 9)), innen or dunkler(aussen, 0.4))
-
-
-def flickenmantel():
-    b = Bild()
-    _mantel(b, HANF)
-    for x0, y0, x1, y1, c in ((8, 10, 14, 16, MOOS), (17, 9, 23, 15, ROST),
-                              (10, 18, 16, 25, SCHIEFER),
-                              (18, 19, 24, 26, MOOS)):
-        b.rechteck(x0, y0, x1, y1, c)
-    for x, y in ((14, 12), (16, 12), (16, 22), (17, 17), (11, 17)):
-        b.setze(x, y, KONTUR)
-    return b.fertig()
-
-
-def _haube(b, c):
-    b.kreis(16, 16, 10, c)
-    b.rechteck(6, 16, 27, 22, c)
-
-
-def falkenhaube():
-    b = Bild()
-    _haube(b, LEDER)
-    b.vieleck(((13, 20), (19, 20), (16, 27)), GOLD)
-    b.linie(9, 19, 23, 19, 1.4, LEDER_HELL)
-    b.strich(22, 9, 29, 2, 2.2, FEDER)
-    return b.fertig()
-
-
 def _stiefel(b, c):
     b.vieleck(((10, 4), (19, 4), (19, 22), (28, 24), (28, 29), (8, 29)), c)
 
@@ -126,45 +86,6 @@ def hasenlaeufer():
     b.linie(8, 26, 28, 26, 1.2, BRAUN)
     return b.fertig()
 
-
-def _ring(b, c):
-    b.ring(16, 19, 8.5, 3.4, c)
-
-
-def seelenring():
-    b = Bild()
-    _ring(b, SILBER)
-    b.kreis(16, 10, 4.6, VIOLETT)
-    b.kreis(15, 9, 1.6, VIOLETT_HELL)
-    for x, y in ((8, 5), (24, 4), (27, 11)):
-        b.kreis(x, y, 1.2, VIOLETT_HELL)
-    return b.fertig()
-
-
-def echostein():
-    b = Bild()
-    b.kreis(16, 17, 8, SCHIEFER)
-    b.kreis(14, 15, 2.6, heller(SCHIEFER, 0.4))
-    b.ring(16, 17, 11, 1.2, VIOLETT_HELL, 300, 60)
-    b.ring(16, 17, 14, 1.2, VIOLETT_HELL, 310, 50)
-    b.ring(16, 17, 11, 1.2, VIOLETT_HELL, 120, 240)
-    b.ring(16, 17, 14, 1.2, VIOLETT_HELL, 130, 230)
-    return b.fertig()
-
-
-def irrlichtamulett():
-    b = Bild()
-    b.ring(16, 6, 9, 1.2, GOLD, 20, 160)
-    b.kreis(16, 20, 6.5, GOLD)
-    b.kreis(16, 20, 4.2, dunkler(IRRLICHT, 0.5))
-    for x, y in ((14, 18), (18, 19), (16, 22)):
-        b.kreis(x, y, 1.3, IRRLICHT)
-    for x, y in ((6, 26), (27, 14), (25, 28)):
-        b.kreis(x, y, 1.5, IRRLICHT)
-    return b.fertig()
-
-
-# --- Die zwei Grundangriffe, 32 × 32 ---
 
 # --- Die Figur, 64 × 64 ---
 
@@ -259,28 +180,11 @@ def _figur_helme():
     return {'Falkenhaube': falke}
 
 
-def _figur_waffen():
-    alt = fi.RASTER
-    fi.RASTER = 64
-    try:
-        speer = Bild()
-        speer.linie(41, 52, 54, 16, 2.0, BRAUN)
-        speer.vieleck(((52, 18), (55, 9), (58, 16)), SILBER)
-        speer.fertig(licht=False)
-    finally:
-        fi.RASTER = alt
-    return {'Langspeer': speer}
-
-
 LADEN = {
-    'Waffen/Speere/Langspeer': langspeer,
-    'Ruestung/Flickenmantel': flickenmantel,
-    # Die Falkenhaube ist seit dem 10.12.2026 eine KI-Vorlage von
-    # AktivesBrett; dieses Skript darf ihr Ladenbild nicht mehr schreiben.
+    # Langspeer, Flickenmantel, Falkenhaube, Seelenring, Echostein und
+    # Irrlichtamulett sind KI-Vorlagen von AktivesBrett; dieses Skript darf
+    # ihre Ladenbilder nicht mehr schreiben.
     'Schuhe/Hasenlaeufer': hasenlaeufer,
-    'Ringe/Seelenring': seelenring,
-    'Talismane/Echostein': echostein,
-    'Talismane/Irrlichtamulett': irrlichtamulett,
 }
 
 # Die Grundangriffe Speerstich und Sichelhieb sind seit dem 15.12.2026
