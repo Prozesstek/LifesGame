@@ -73,7 +73,8 @@ Eichenstabs den Stab mit Funken, der **Sternsplitter** des Wanderstabs
 Kristallsplitter aus einem Stern. Alt sind noch zwei, beides Platzhalter:
 Runenblitz und Kometenschauer.
 
-**Dazu zündet der Sammelschlag jetzt an** (AktivesBrett): Jeder Treffer des
+**Dazu zündet der Sammelschlag jetzt an und heißt Glutschlag** (AktivesBrett;
+Id `staff_gather` und Bildname bleiben): Jeder Treffer des
 Kriegsstabs brennt nach (0,25 × Angriff je Sekunde, wie die Sonnenklinge),
 die 3 Mana je Treffer sind weg; Mana gibt nur noch der Wanderstab. Der
 Donnerstag der Tagesgrube trägt den Stab und ist leichter geworden: ohne Form

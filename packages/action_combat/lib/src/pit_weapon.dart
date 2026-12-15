@@ -150,7 +150,7 @@ abstract final class PitWeapons {
   /// (15.12.2026, AktivesBrett; bis dahin gab jeder Treffer 3 Mana).
   static const PitWeapon sammelschlag = PitWeapon(
     moveId: 'staff_gather',
-    name: 'Sammelschlag',
+    name: 'Glutschlag',
     power: 0.8,
     range: 48,
     burnPerSecond: 0.25,
