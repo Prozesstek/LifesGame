@@ -63,8 +63,9 @@ Schwert mit weißem Schwung (Vorlage schon auf 64), der **Wuchtstoss** des
 Streitkolbens einen Kolben, der einschlägt, der **Doppelstich** der
 Geschliffenen Klinge eine Klinge mit zwei Lichtstichen, der
 **Speerstich** des Langspeers einen Speer im weißen Stoß (Schaft von Hand
-gerade gezogen; `tool/item_icons.py` zeichnet ihn nicht mehr). Alt sind noch
-acht, vier davon
+gerade gezogen; `tool/item_icons.py` zeichnet ihn nicht mehr), der
+**Spalter** des Zweihänders ein großes Schwert mit Einschlag. Alt sind noch
+sieben, vier davon
 umgefärbte Platzhalter der Stäbe.
 
 ---
