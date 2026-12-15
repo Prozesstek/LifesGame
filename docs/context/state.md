@@ -64,8 +64,9 @@ Streitkolbens einen Kolben, der einschlägt, der **Doppelstich** der
 Geschliffenen Klinge eine Klinge mit zwei Lichtstichen, der
 **Speerstich** des Langspeers einen Speer im weißen Stoß (Schaft von Hand
 gerade gezogen; `tool/item_icons.py` zeichnet ihn nicht mehr), der
-**Spalter** des Zweihänders ein großes Schwert mit Einschlag. Alt sind noch
-sieben, vier davon
+**Spalter** des Zweihänders ein großes Schwert mit Einschlag, der
+**Sichelhieb** der Blutsichel die Sichel mit rotem Schwung (Vorlage schon auf
+64; `tool/item_icons.py` zeichnet ihn nicht mehr). Alt sind noch sechs, vier davon
 umgefärbte Platzhalter der Stäbe.
 
 ---

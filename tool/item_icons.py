@@ -11,8 +11,6 @@ hart vergrössert auf 256 × 256.
 
 Dazu kommen:
 
-* ein Bild für den Grundangriff Sichelhieb unter
-  `assets/Faehigkeiten/`,
 * drei Bilder für die Figur (`assets/character/Charakter_<Name>.png`):
   Rüstungen und Helme nehmen den **Umriss** von Lederwams und Lederkappe
   und färben ihn neu ein — so sitzen sie genau, ohne Pillow. Die zwei
@@ -168,16 +166,8 @@ def irrlichtamulett():
 
 # --- Die zwei Grundangriffe, 32 × 32 ---
 
-def sichelhieb():
-    b = Bild()
-    b.ring(16, 18, 12, 2.6, WEISS, 190, 350)
-    b.ring(16, 18, 9, 1.4, BLUT_HELL, 200, 340)
-    b.vieleck(((25, 7), (30, 11), (24, 13)), SILBER)
-    b.strich(22, 14, 26, 24, 2.2, NACHT_HELL)
-    return b.fertig()
-
-
 # --- Die Figur, 64 × 64 ---
+
 
 def _lies(pfad):
     """Ein PNG als 64 × 64 Pixel (jeder vierte), RGBA oder None."""
@@ -293,17 +283,13 @@ LADEN = {
     'Talismane/Irrlichtamulett': irrlichtamulett,
 }
 
-ZUEGE = {
-    'Sichelhieb': sichelhieb,
-}
+# Die Grundangriffe Speerstich und Sichelhieb sind seit dem 15.12.2026
+# KI-Vorlagen von AktivesBrett und stehen nicht mehr hier.
 
 if __name__ == '__main__':
     for name, zeichne in LADEN.items():
         pfad = os.path.join(WURZEL, *name.split('/')) + '.png'
         os.makedirs(os.path.dirname(pfad), exist_ok=True)
-        print(speichern(zeichne(), pfad))
-    for name, zeichne in ZUEGE.items():
-        pfad = os.path.join(WURZEL, 'Faehigkeiten', name + '.png')
         print(speichern(zeichne(), pfad))
     # Der Langspeer auf der Figur kommt seit dem 30.11.2026 aus
     # tool/figur_posen.py (die Waffe in der Faust ihrer Pose).
