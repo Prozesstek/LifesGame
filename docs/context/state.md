@@ -56,6 +56,11 @@ beim Ausholen liegt die ganze Waffe hinter dem Kopf (`Faust.hinten`). Der
 alte Hieb mit gemaltem Schwert ist gelöscht. **Noch nicht Bild für Bild
 abgestimmt.**
 
+**15.12.: die Icons der Waffenfähigkeiten** (AktivesBrett, KI-Vorlagen): der
+**Bogenschuss** des Kurzbogens trägt einen gespannten Bogen mit Pfeil, auf
+64 × 64 verkleinert, ohne Umriss dazu. Alt sind noch zwölf, vier davon
+umgefärbte Platzhalter der Stäbe.
+
 ---
 
 ## 13.12.2026: ein Ritter als Held im Dungeon
