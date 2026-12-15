@@ -59,7 +59,8 @@ abgestimmt.**
 **15.12.: die Icons der Waffenfähigkeiten** (AktivesBrett, KI-Vorlagen): der
 **Bogenschuss** des Kurzbogens trägt einen gespannten Bogen mit Pfeil, auf
 64 × 64 verkleinert, ohne Umriss dazu. Der **Hieb** der Übungsklinge trägt ein
-Schwert mit weißem Schwung (Vorlage schon auf 64). Alt sind noch elf, vier davon
+Schwert mit weißem Schwung (Vorlage schon auf 64), der **Wuchtstoss** des
+Streitkolbens einen Kolben, der einschlägt. Alt sind noch zehn, vier davon
 umgefärbte Platzhalter der Stäbe.
 
 ---
