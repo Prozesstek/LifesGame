@@ -18,11 +18,13 @@
 /// Änderung sofort darin, ohne es schließen zu müssen.
 library;
 
+import 'package:abilities/abilities.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gear/gear.dart';
 
 import '../../combat/ladder_controller.dart';
+import '../../combat/move_icon.dart';
 import '../../ui/holz.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
@@ -32,6 +34,7 @@ import '../sell_flow.dart';
 import '../weapon_ability_line.dart';
 import '../copy_text.dart';
 import 'rarity_badge.dart';
+import 'text_um_bild.dart';
 import '../../home/erster_start.dart';
 import '../../mentor/zeigefinger.dart';
 
@@ -183,7 +186,7 @@ class GearSheet extends ConsumerWidget {
                   worn: vergleich,
                 ),
               ),
-              if (kampf != null) _Kampf(text: kampf),
+              if (kampf != null) _Kampf(item: item, text: kampf),
               if (set != null) ...<Widget>[
                 const SizedBox(height: 6),
                 _Zeile(label: 'Set', wert: '„${set.name}"'),
@@ -281,35 +284,56 @@ class _Qualitaet extends StatelessWidget {
 
 /// Was das Stück im Kampf tut, in ganzen Sätzen — Grundangriff, Kraft und
 /// was die Seltenheit vervielfacht (`itemAbilityText`).
+///
+/// **Eine Waffe zeigt das Bild ihrer Fähigkeit**, der Text läuft darum
+/// herum (AktivesBrett, 15.12.2026). „Kampf“ heißt es nur noch, wo ein
+/// Stück keine Fähigkeit hat, sondern bloß mehr Leben bringt.
 class _Kampf extends StatelessWidget {
-  const _Kampf({required this.text});
+  const _Kampf({required this.item, required this.text});
 
+  final GearItem item;
   final String text;
+
+  static const double _bildSeite = 52;
+
+  static const TextStyle _stil = TextStyle(
+    fontSize: 13,
+    height: 1.35,
+    fontWeight: FontWeight.w600,
+    color: Palette.text,
+  );
 
   @override
   Widget build(BuildContext context) {
+    final hatFaehigkeit =
+        weaponAbilityLine(item) != null || gearPowerLine(item) != null;
+    final zug = item.slot == GearSlot.waffe
+        ? AbilityCatalog.weaponMoveFor(item.id)
+        : null;
+    final bild = zug == null ? null : MoveIcons.forMoveId(zug);
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Text(
-            'Kampf',
-            style: TextStyle(fontSize: 13, color: Palette.textDim),
+          Text(
+            hatFaehigkeit ? 'Fähigkeit' : 'Kampf',
+            style: const TextStyle(fontSize: 13, color: Palette.textDim),
           ),
-          for (final zeile in text.split('\n'))
-            Padding(
-              padding: const EdgeInsets.only(top: 3),
-              child: Text(
-                zeile,
-                style: const TextStyle(
-                  fontSize: 13,
-                  height: 1.35,
-                  fontWeight: FontWeight.w600,
-                  color: Palette.text,
-                ),
+          const SizedBox(height: 4),
+          if (bild != null)
+            TextUmBild(
+              seite: _bildSeite,
+              bild: PixelArt(
+                assetPath: bild,
+                side: _bildSeite,
+                fallback: const SizedBox.shrink(),
               ),
-            ),
+              text: text,
+              style: _stil,
+            )
+          else
+            Text(text, style: _stil),
         ],
       ),
     );

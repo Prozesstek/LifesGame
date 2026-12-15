@@ -1,3 +1,4 @@
+import 'package:abilities/abilities.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +7,7 @@ import 'package:gear/gear.dart';
 import 'package:habits/habits.dart';
 import 'package:lifes_game/character/widgets/equipment_slot_tile.dart';
 import 'package:lifes_game/character/widgets/faehigkeit_feld.dart';
+import 'package:lifes_game/combat/move_icon.dart';
 import 'package:lifes_game/gear/equipment_screen.dart';
 import 'package:lifes_game/gear/gear_controller.dart';
 import 'package:lifes_game/gear/gear_grouping.dart';
@@ -13,6 +15,8 @@ import 'package:lifes_game/gear/gear_icon.dart';
 import 'package:lifes_game/gear/widgets/character_figure.dart';
 import 'package:lifes_game/gear/widgets/gear_sheet.dart';
 import 'package:lifes_game/gear/widgets/rarity_badge.dart';
+import 'package:lifes_game/gear/widgets/text_um_bild.dart';
+import 'package:lifes_game/gear/weapon_ability_line.dart';
 import 'package:lifes_game/habits/habits_controller.dart';
 import 'package:lifes_game/ui/palette.dart';
 import 'package:lifes_game/save/save_data.dart';
@@ -569,11 +573,38 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(GearSheet),
-          matching: find.byType(PixelArt),
+          matching: find.byWidgetPredicate(
+            (w) => w is PixelArt && w.assetPath == GearIcons.forItemId(teil.id),
+          ),
         ),
         findsOneWidget,
       );
       expect(find.text('„${GearSets.byId(teil.setId)!.name}"'), findsOneWidget);
+    });
+
+    testWidgets('eine Waffe zeigt das Bild ihrer Fähigkeit, und der Text '
+        'bleibt ganz', (tester) async {
+      final waffe = GearCatalog.forSlot(GearSlot.waffe).first;
+      await blattVon(tester, waffe);
+
+      expect(find.text('Fähigkeit'), findsOneWidget);
+      final umBild = find.byType(TextUmBild);
+      final bild = tester.widget<PixelArt>(
+        find.descendant(of: umBild, matching: find.byType(PixelArt)),
+      );
+      expect(
+        bild.assetPath,
+        MoveIcons.forMoveId(AbilityCatalog.weaponMoveFor(waffe.id)),
+      );
+      // Neben und unter dem Bild zusammen steht jedes Wort genau einmal.
+      final gezeigt = tester
+          .widgetList<Text>(
+            find.descendant(of: umBild, matching: find.byType(Text)),
+          )
+          .map((t) => t.data)
+          .join(' ');
+      String glatt(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
+      expect(glatt(gezeigt), glatt(itemAbilityText(waffe)!));
     });
 
     testWidgets('ein legendäres nennt die Stufe, ab der es geht', (

@@ -87,6 +87,11 @@ Donnerstag der Tagesgrube trägt den Stab und ist leichter geworden: ohne Form
 gewinnt der Bot dort auf Stufe 12 zu 83 % statt 67 %, auf 13 wären es 38 %
 (24 Läufe je Feld). **Nicht nachgestellt.**
 
+**Und das Blatt einer Waffe zeigt das Bild ihrer Fähigkeit** (AktivesBrett):
+„Kampf“ heißt dort „Fähigkeit“, darunter steht das Bild, der Text beginnt
+rechts daneben und läuft unter dem Bild weiter (`TextUmBild`). „Kampf“ bleibt
+nur, wo ein Stück keine Fähigkeit hat, sondern bloß mehr Leben bringt.
+
 ---
 
 ## 13.12.2026: ein Ritter als Held im Dungeon
