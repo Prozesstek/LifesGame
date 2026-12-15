@@ -56,6 +56,32 @@ beim Ausholen liegt die ganze Waffe hinter dem Kopf (`Faust.hinten`). Der
 alte Hieb mit gemaltem Schwert ist gelöscht. **Noch nicht Bild für Bild
 abgestimmt.**
 
+**15.12.: die Icons der Waffenfähigkeiten** (AktivesBrett, KI-Vorlagen): der
+**Bogenschuss** des Kurzbogens trägt einen gespannten Bogen mit Pfeil, auf
+64 × 64 verkleinert, ohne Umriss dazu. Der **Hieb** der Übungsklinge trägt ein
+Schwert mit weißem Schwung (Vorlage schon auf 64), der **Wuchtstoss** des
+Streitkolbens einen Kolben, der einschlägt, der **Doppelstich** der
+Geschliffenen Klinge eine Klinge mit zwei Lichtstichen, der
+**Speerstich** des Langspeers einen Speer im weißen Stoß (Schaft von Hand
+gerade gezogen; `tool/item_icons.py` zeichnet ihn nicht mehr), der
+**Spalter** des Zweihänders ein großes Schwert mit Einschlag, der
+**Sichelhieb** der Blutsichel die Sichel mit rotem Schwung (Vorlage schon auf
+64; `tool/item_icons.py` zeichnet ihn nicht mehr), der
+**Sonnenhieb** der Sonnenklinge ein Sonnenschwert im Feuer, der
+**Sammelschlag** des Kriegsstabs einen Feuereinschlag, der **Funkenwurf** des
+Eichenstabs den Stab mit Funken, der **Sternsplitter** des Wanderstabs
+Kristallsplitter aus einem Stern, der **Runenblitz** des Runenstabs einen
+Blitz aus einer Runenscheibe, der **Kometenschauer** des Sternenstabs fünf
+Kometen. **Damit tragen alle vierzehn Waffenfähigkeiten ein neues Bild.**
+
+**Dazu zündet der Sammelschlag jetzt an und heißt Glutschlag** (AktivesBrett;
+Id `staff_gather` und Bildname bleiben): Jeder Treffer des
+Kriegsstabs brennt nach (0,25 × Angriff je Sekunde, wie die Sonnenklinge),
+die 3 Mana je Treffer sind weg; Mana gibt nur noch der Wanderstab. Der
+Donnerstag der Tagesgrube trägt den Stab und ist leichter geworden: ohne Form
+gewinnt der Bot dort auf Stufe 12 zu 83 % statt 67 %, auf 13 wären es 38 %
+(24 Läufe je Feld). **Nicht nachgestellt.**
+
 ---
 
 ## 13.12.2026: ein Ritter als Held im Dungeon

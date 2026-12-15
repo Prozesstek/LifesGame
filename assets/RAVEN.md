@@ -38,14 +38,6 @@ sucht die Nummer im Paket und legt `fcN.png` vergrößert an dieselbe Stelle.
 | `Faehigkeiten/Zehrung.png` | fc1063 |
 | `Faehigkeiten/Sammeln.png` | fc1042 |
 | `Faehigkeiten/Atemzug.png` | fc1040 |
-| `Faehigkeiten/Bogenschuss.png` | fc2155 |
-| `Faehigkeiten/Hieb.png` | fc727 |
-| `Faehigkeiten/Wuchtstoss.png` | fc1044 |
-| `Faehigkeiten/Doppelstich.png` | fc721 |
-| `Faehigkeiten/Sammelschlag.png` | fc985 |
-| `Faehigkeiten/Spalter.png` | fc1022 |
-| `Faehigkeiten/Doppelschuss.png` | fc1011 |
-| `Faehigkeiten/Sonnenhieb.png` | fc1038 |
 | `Faehigkeiten/Glutspur.png` | fc1000 |
 | `Faehigkeiten/Fanghaken.png` | fc393 |
 | `Faehigkeiten/Glueckstrank.png` | fc960 |
@@ -123,8 +115,7 @@ lieber hat, legt es an dieselbe Stelle.
 **Ebenfalls nicht aus dem Paket** sind die zwölf Stücke aus ADR-0077 —
 Langspeer, Blutsichel, Flickenmantel, Nachtmantel, Falkenhaube,
 Fledermaushaube, Hasenlaeufer, Schattenstiefel, Seelenring, Frostreif,
-Echostein, Irrlichtamulett —, die Grundangriffe Speerstich und
-Sichelhieb und ihre sechs Bilder auf der Figur
+Echostein, Irrlichtamulett — und ihre sechs Bilder auf der Figur
 (`character/Charakter_<Name>.png`). Gezeichnet von `tool/item_icons.py`,
 die Rüstungen und Helme auf der Figur als umgefärbter Umriss von
 Lederwams und Lederkappe. Das Vampirset (Haube, Mantel, Stiefel, Sichel)
