@@ -38,7 +38,6 @@ sucht die Nummer im Paket und legt `fcN.png` vergrößert an dieselbe Stelle.
 | `Faehigkeiten/Zehrung.png` | fc1063 |
 | `Faehigkeiten/Sammeln.png` | fc1042 |
 | `Faehigkeiten/Atemzug.png` | fc1040 |
-| `Faehigkeiten/Hieb.png` | fc727 |
 | `Faehigkeiten/Wuchtstoss.png` | fc1044 |
 | `Faehigkeiten/Doppelstich.png` | fc721 |
 | `Faehigkeiten/Sammelschlag.png` | fc985 |
