@@ -71,7 +71,8 @@ gerade gezogen; `tool/item_icons.py` zeichnet ihn nicht mehr), der
 **Sammelschlag** des Kriegsstabs einen Feuereinschlag, der **Funkenwurf** des
 Eichenstabs den Stab mit Funken, der **Sternsplitter** des Wanderstabs
 Kristallsplitter aus einem Stern, der **Runenblitz** des Runenstabs einen
-Blitz aus einer Runenscheibe. Alt ist nur noch der Kometenschauer.
+Blitz aus einer Runenscheibe, der **Kometenschauer** des Sternenstabs fünf
+Kometen. **Damit tragen alle vierzehn Waffenfähigkeiten ein neues Bild.**
 
 **Dazu zündet der Sammelschlag jetzt an und heißt Glutschlag** (AktivesBrett;
 Id `staff_gather` und Bildname bleiben): Jeder Treffer des
