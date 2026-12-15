@@ -11,7 +11,7 @@ hart vergrössert auf 256 × 256.
 
 Dazu kommen:
 
-* zwei Bilder für die neuen Grundangriffe (Speerstich, Sichelhieb) unter
+* ein Bild für den Grundangriff Sichelhieb unter
   `assets/Faehigkeiten/`,
 * drei Bilder für die Figur (`assets/character/Charakter_<Name>.png`):
   Rüstungen und Helme nehmen den **Umriss** von Lederwams und Lederkappe
@@ -168,22 +168,6 @@ def irrlichtamulett():
 
 # --- Die zwei Grundangriffe, 32 × 32 ---
 
-def speerstich():
-    b = Bild()
-    # Schräg nach vorn gestossen, die Spitze trifft in einen Stern.
-    for x0, y0, x1, y1 in ((2, 20, 9, 13), (5, 26, 13, 18), (11, 29, 17, 23)):
-        b.linie(x0, y0, x1, y1, 1.2, WEISS)
-    b.strich(4, 28, 21, 11, 1.8, BRAUN)
-    for t in (0.35, 0.45):
-        x, y = 4 + 17 * t, 28 - 17 * t
-        b.linie(x - 1.2, y - 1.2, x + 1.2, y + 1.2, 1.4, LEDER_HELL)
-    b.vieleck(((19, 10), (25, 3), (29, 3), (28, 7), (21, 13)), SILBER)
-    for i in range(4):
-        w = math.radians(45 + i * 90)
-        b.linie(28, 4, 28 + math.cos(w) * 4, 4 + math.sin(w) * 4, 1, GOLD)
-    return b.fertig()
-
-
 def sichelhieb():
     b = Bild()
     b.ring(16, 18, 12, 2.6, WEISS, 190, 350)
@@ -310,7 +294,6 @@ LADEN = {
 }
 
 ZUEGE = {
-    'Speerstich': speerstich,
     'Sichelhieb': sichelhieb,
 }
 

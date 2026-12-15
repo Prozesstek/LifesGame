@@ -61,7 +61,10 @@ abgestimmt.**
 64 × 64 verkleinert, ohne Umriss dazu. Der **Hieb** der Übungsklinge trägt ein
 Schwert mit weißem Schwung (Vorlage schon auf 64), der **Wuchtstoss** des
 Streitkolbens einen Kolben, der einschlägt, der **Doppelstich** der
-Geschliffenen Klinge eine Klinge mit zwei Lichtstichen. Alt sind noch neun, vier davon
+Geschliffenen Klinge eine Klinge mit zwei Lichtstichen, der
+**Speerstich** des Langspeers einen Speer im weißen Stoß (Schaft von Hand
+gerade gezogen; `tool/item_icons.py` zeichnet ihn nicht mehr). Alt sind noch
+acht, vier davon
 umgefärbte Platzhalter der Stäbe.
 
 ---
