@@ -146,13 +146,14 @@ abstract final class PitWeapons {
     hits: 2,
   );
 
-  /// Etwas mehr Reichweite, schwach — dafür Mana mit jedem Treffer.
+  /// Etwas mehr Reichweite, schwach — dafür brennt der Getroffene nach
+  /// (15.12.2026, AktivesBrett; bis dahin gab jeder Treffer 3 Mana).
   static const PitWeapon sammelschlag = PitWeapon(
     moveId: 'staff_gather',
     name: 'Sammelschlag',
     power: 0.8,
     range: 48,
-    manaOnHit: 3,
+    burnPerSecond: 0.25,
     fs: 1,
   );
 

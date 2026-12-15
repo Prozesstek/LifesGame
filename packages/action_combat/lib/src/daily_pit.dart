@@ -80,7 +80,7 @@ abstract final class DailyPit {
       abilityIds: <String>['donnerkeil', 'frostnebel', 'aurastrom'],
       stage: 12,
     ),
-    // Donnerstag: zehren — Gift am Boden, Leben aus dem Treffer.
+    // Donnerstag: zehren — Brand, Gift am Boden, Leben aus dem Treffer.
     DailyLoadout(
       weaponMoveId: 'staff_gather',
       abilityIds: <String>['seelenraub', 'giftmoor', 'breath'],

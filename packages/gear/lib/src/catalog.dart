@@ -96,9 +96,9 @@ abstract final class GearCatalog {
       rarity: GearRarity.rare,
       price: GearPrices.waffeRare,
       bonus: GearBonus(attack: 2, abilityPower: 4, maxEnergy: 1),
-      why: 'Fünf Energie je Runde, dazu ein Punkt mehr Vorrat. Damit wird '
-          'Sternenfall (kostet zehn) überhaupt spielbar. Wer nur zuschlagen '
-          'will, ist mit der halb so teuren Übungsklinge besser bedient.',
+      why: 'Jeder Treffer setzt den Gegner in Brand, und er schlägt mit dem '
+          'Geist. Wer sein Mana lieber auffüllt, ist mit dem Wanderstab '
+          'besser bedient.',
     ),
 
     // Hinter der Gegnerreihe (ADR-0034): keine Set-Marke, dafür je ein

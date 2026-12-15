@@ -66,8 +66,19 @@ Geschliffenen Klinge eine Klinge mit zwei Lichtstichen, der
 gerade gezogen; `tool/item_icons.py` zeichnet ihn nicht mehr), der
 **Spalter** des Zweihänders ein großes Schwert mit Einschlag, der
 **Sichelhieb** der Blutsichel die Sichel mit rotem Schwung (Vorlage schon auf
-64; `tool/item_icons.py` zeichnet ihn nicht mehr). Alt sind noch sechs, vier davon
-umgefärbte Platzhalter der Stäbe.
+64; `tool/item_icons.py` zeichnet ihn nicht mehr), der
+**Sonnenhieb** der Sonnenklinge ein Sonnenschwert im Feuer, der
+**Sammelschlag** des Kriegsstabs einen Feuereinschlag, der **Funkenwurf** des
+Eichenstabs den Stab mit Funken, der **Sternsplitter** des Wanderstabs
+Kristallsplitter aus einem Stern. Alt sind noch zwei, beides Platzhalter:
+Runenblitz und Kometenschauer.
+
+**Dazu zündet der Sammelschlag jetzt an** (AktivesBrett): Jeder Treffer des
+Kriegsstabs brennt nach (0,25 × Angriff je Sekunde, wie die Sonnenklinge),
+die 3 Mana je Treffer sind weg; Mana gibt nur noch der Wanderstab. Der
+Donnerstag der Tagesgrube trägt den Stab und ist leichter geworden: ohne Form
+gewinnt der Bot dort auf Stufe 12 zu 83 % statt 67 %, auf 13 wären es 38 %
+(24 Läufe je Feld). **Nicht nachgestellt.**
 
 ---
 

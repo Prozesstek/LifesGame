@@ -91,8 +91,8 @@ abstract final class MoveIcons {
     'mace_bash': 'assets/Faehigkeiten/Wuchtstoss.png',
     'dagger_double': 'assets/Faehigkeiten/Doppelstich.png',
     'staff_gather': 'assets/Faehigkeiten/Sammelschlag.png',
-    // Die Stäbe der Skalierung (08.11.2026) — vorerst der umgefärbte
-    // Sammelschlag, bis eigene gezeichnet sind.
+    // Die Stäbe der Skalierung (08.11.2026) — Runenblitz und
+    // Kometenschauer sind noch der umgefärbte alte Sammelschlag.
     'staff_spark': 'assets/Faehigkeiten/Funkenwurf.png',
     'staff_star': 'assets/Faehigkeiten/Sternsplitter.png',
     'staff_rune': 'assets/Faehigkeiten/Runenblitz.png',

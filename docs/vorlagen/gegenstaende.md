@@ -16,7 +16,7 @@
 | Geschliffene Klinge | Ungewöhnlich | – | 510 | – | Dünn und scharf: zwei schnelle Stiche statt eines schweren Hiebs. Je Treffer richtet sie weniger an als die Übungsklinge — sie lohnt sich erst, wenn auf den freien Plätzen etwas liegt, das Energie kostet. |
 | Langspeer | Ungewöhnlich | – | 580 | – | Reicht doppelt so weit wie eine Klinge, und wer hintereinander steht, wird zusammen getroffen. Wer Gegner in Reihen kommen lässt, trifft mit einem Stich zwei. |
 | Wanderstab | Ungewöhnlich | – | 620 | – | Jeder Splitter bringt Mana zurück — die Waffe für den, der lieber zaubert als schlägt. |
-| Kriegsstab | Selten | Sturmruf | 650 | – | Fünf Energie je Runde, dazu ein Punkt mehr Vorrat. Damit wird Sternenfall (kostet zehn) überhaupt spielbar. Wer nur zuschlagen will, ist mit der halb so teuren Übungsklinge besser bedient. |
+| Kriegsstab | Selten | Sturmruf | 650 | – | Jeder Treffer setzt den Gegner in Brand, und er schlägt mit dem Geist. Wer sein Mana lieber auffüllt, ist mit dem Wanderstab besser bedient. |
 | Zweihänder | Episch | – | 770 | – | Der härteste Einzelschlag im Spiel — und der langsamste Weg zu Energie. Wer ihn trägt, spielt fast nur diesen einen Zug. Ab Etage zehn im Dungeon. |
 | Langbogen | Episch | – | 900 | – | Zwei Pfeile, zwei Tipps. Jeder für sich schwach, beide zusammen etwa ein Bogenschuss — aber mit zwei Chancen auf Perfect und deutlich mehr Energie je Runde. |
 | Blutsichel | Episch | Vampir | 960 | kraft-lebensraub-sichel | Schnelle Hiebe im Bogen, jeder schwach, aber jeder raubt Leben — und wer viele auf einmal trifft, raubt viel. Teil des Vampirsets, ab Etage zehn. |

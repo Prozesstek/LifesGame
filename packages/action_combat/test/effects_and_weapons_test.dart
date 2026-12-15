@@ -224,19 +224,32 @@ void main() {
       expect(treffer, hasLength(2));
     });
 
-    test('der Stab sammelt Mana mit jedem Treffer', () {
+    test('der Wanderstab sammelt Mana mit jedem Treffer', () {
       // Giftmoor leert das Mana, ohne die Nachbarn sofort zu töten.
       final welt = _eng(
-        weapon: 'staff_gather',
+        weapon: 'staff_star',
         abilities: const <String>['giftmoor'],
       );
       welt.cast('giftmoor');
       final vorher = welt.mana;
 
-      _schlage(welt);
+      // Der Splitter fliegt erst noch; die Regeneration allein brächte in
+      // der Zeit höchstens einen Punkt.
+      for (var i = 0; i < 40 && welt.mana < vorher + 2; i++) {
+        welt.step(Vec2.zero);
+      }
 
-      // Ein Schritt Regeneration allein brächte keinen ganzen Punkt.
-      expect(welt.mana, greaterThanOrEqualTo(vorher + 3));
+      expect(welt.mana, greaterThanOrEqualTo(vorher + 2));
+    });
+
+    test('der Kriegsstab lässt brennen und gibt kein Mana', () {
+      expect(PitWeapons.sammelschlag.manaOnHit, 0);
+      final welt = _eng(weapon: 'staff_gather', stats: ActionStats.frisch);
+      for (var i = 0; i < 120; i++) {
+        welt.step(Vec2.zero);
+        if (welt.views.any((v) => v.isBurning)) return;
+      }
+      fail('niemand brennt nach zwei Sekunden');
     });
 
     test('die Sonnenklinge lässt brennen', () {
