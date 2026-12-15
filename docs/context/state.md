@@ -74,6 +74,11 @@ Kristallsplitter aus einem Stern, der **Runenblitz** des Runenstabs einen
 Blitz aus einer Runenscheibe, der **Kometenschauer** des Sternenstabs fünf
 Kometen. **Damit tragen alle vierzehn Waffenfähigkeiten ein neues Bild.**
 
+**Danach neue Ladenbilder für Schuhe** (AktivesBrett, KI-Vorlagen, ohne
+Umriss dazu; auf der Figur stehen sie nicht): die **Stahlbeinlinge** als hohe
+Stahlstiefel mit Kniekappen und Lederriemen, die **Schweren Schienen** als
+dunkle Plattenstiefel mit Goldkanten.
+
 **Dazu zündet der Sammelschlag jetzt an und heißt Glutschlag** (AktivesBrett;
 Id `staff_gather` und Bildname bleiben): Jeder Treffer des
 Kriegsstabs brennt nach (0,25 × Angriff je Sekunde, wie die Sonnenklinge),
