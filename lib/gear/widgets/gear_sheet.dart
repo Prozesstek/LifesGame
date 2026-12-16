@@ -33,8 +33,8 @@ import '../gear_icon.dart';
 import '../sell_flow.dart';
 import '../weapon_ability_line.dart';
 import '../copy_text.dart';
+import 'blatt_klappe.dart';
 import 'rarity_badge.dart';
-import 'set_klappe.dart';
 import '../../home/erster_start.dart';
 import '../../mentor/zeigefinger.dart';
 
@@ -267,8 +267,8 @@ class _Qualitaet extends StatelessWidget {
 }
 
 /// Was das Stück im Kampf tut, in ganzen Sätzen — Grundangriff, Kraft und
-/// was die Seltenheit vervielfacht (`itemKampf`). Der Name der
-/// Fähigkeit steht fett neben der Überschrift (16.12.2026).
+/// was die Seltenheit vervielfacht (`itemKampf`). Eine
+/// Fähigkeit lässt sich zuklappen wie das Set, steht aber offen da.
 ///
 /// **Eine Waffe zeigt das Bild ihrer Fähigkeit**, rechts daneben
 /// jeder Satz in seiner Zeile, nie darunter (AktivesBrett, 16.12.2026). „Kampf“ heißt es nur noch, wo ein
@@ -294,63 +294,53 @@ class _Kampf extends StatelessWidget {
         ? AbilityCatalog.weaponMoveFor(item.id)
         : null;
     final bild = zug == null ? null : MoveIcons.forMoveId(zug);
+    final inhalt = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        if (bild != null) ...<Widget>[
+          PixelArt(
+            assetPath: bild,
+            side: _bildSeite,
+            fallback: const SizedBox.square(dimension: _bildSeite),
+          ),
+          const SizedBox(width: 10),
+        ],
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              for (final zeile in kampf.zeilen)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 3),
+                  child: Text(zeile, style: _stil),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+
     final name = kampf.name;
+    if (name != null) {
+      return BlattKlappe(
+        label: 'Fähigkeit',
+        name: name,
+        knopfKey: BlattKlappe.faehigkeitKey,
+        anfangsOffen: true,
+        child: inhalt,
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: <Widget>[
-              Text(
-                name != null ? 'Fähigkeit' : 'Kampf',
-                style: const TextStyle(fontSize: 13, color: Palette.textDim),
-              ),
-              if (name != null) ...<Widget>[
-                const SizedBox(width: 10),
-                Flexible(
-                  child: Text(
-                    name,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: Palette.text,
-                      decoration: TextDecoration.underline,
-                    ),
-                  ),
-                ),
-              ],
-            ],
+          const Text(
+            'Kampf',
+            style: TextStyle(fontSize: 13, color: Palette.textDim),
           ),
           const SizedBox(height: 4),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              if (bild != null) ...<Widget>[
-                PixelArt(
-                  assetPath: bild,
-                  side: _bildSeite,
-                  fallback: const SizedBox.square(dimension: _bildSeite),
-                ),
-                const SizedBox(width: 10),
-              ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    for (final zeile in kampf.zeilen)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 3),
-                        child: Text(zeile, style: _stil),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          inhalt,
         ],
       ),
     );

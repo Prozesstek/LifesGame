@@ -15,7 +15,7 @@ import 'package:lifes_game/gear/gear_icon.dart';
 import 'package:lifes_game/gear/widgets/character_figure.dart';
 import 'package:lifes_game/gear/widgets/gear_sheet.dart';
 import 'package:lifes_game/gear/widgets/rarity_badge.dart';
-import 'package:lifes_game/gear/widgets/set_klappe.dart';
+import 'package:lifes_game/gear/widgets/blatt_klappe.dart';
 import 'package:lifes_game/gear/weapon_ability_line.dart';
 import 'package:lifes_game/habits/habits_controller.dart';
 import 'package:lifes_game/ui/palette.dart';
@@ -616,6 +616,10 @@ void main() {
           greaterThan(tester.getTopRight(bild).dx),
         );
       }
+      // Sie steht offen da und lässt sich zuklappen wie das Set.
+      await tester.tap(find.byKey(BlattKlappe.faehigkeitKey));
+      await tester.pumpAndSettle();
+      expect(bild, findsNothing);
     });
 
     testWidgets('ein legendäres nennt die Stufe, ab der es geht', (

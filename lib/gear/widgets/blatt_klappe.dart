@@ -5,31 +5,49 @@ import '../../ui/druck.dart';
 import '../../ui/palette.dart';
 import '../weapon_ability_line.dart';
 
-/// Das Set eines Stücks im Blatt: **nur sein Name, unterstrichen und mit
-/// Pfeil** — ein Tipp klappt auf, was es bringt (AktivesBrett,
-/// 16.12.2026). Bis dahin stand alles immer da und machte das Blatt lang.
-class SetKlappe extends StatefulWidget {
-  const SetKlappe({required this.set, required this.getragen, super.key});
+/// Ein Punkt im Blatt eines Stücks, der sich auf- und zuklappen lässt:
+/// Bezeichnung, **Name unterstrichen und mit Pfeil**, darunter der Kasten
+/// mit dem, was er bedeutet. Eine Stelle für Fähigkeit und Set
+/// (AktivesBrett, 16.12.2026).
+class BlattKlappe extends StatefulWidget {
+  const BlattKlappe({
+    required this.label,
+    required this.name,
+    required this.child,
+    required this.knopfKey,
+    this.anfangsOffen = false,
+    super.key,
+  });
 
-  final GearSet set;
+  final String label;
+  final String name;
+  final Widget child;
 
-  /// Wie viele Teile davon gerade angelegt sind.
-  final int getragen;
+  /// Der Schlüssel der Tippfläche.
+  final Key knopfKey;
 
-  static const Key knopfKey = ValueKey<String>('set-klappe');
+  /// Ob der Kasten schon offen ist, wenn das Blatt aufgeht.
+  final bool anfangsOffen;
+
+  static const Key faehigkeitKey = ValueKey<String>('faehigkeit-klappe');
 
   @override
-  State<SetKlappe> createState() => _SetKlappeState();
+  State<BlattKlappe> createState() => _BlattKlappeState();
 }
 
-class _SetKlappeState extends State<SetKlappe> {
+class _BlattKlappeState extends State<BlattKlappe> {
   static const Duration _dauer = Duration(milliseconds: 180);
 
-  bool _offen = false;
+  late bool _offen;
+
+  @override
+  void initState() {
+    super.initState();
+    _offen = widget.anfangsOffen;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final set = widget.set;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -38,7 +56,7 @@ class _SetKlappeState extends State<SetKlappe> {
           expanded: _offen,
           child: Druck(
             child: GestureDetector(
-              key: SetKlappe.knopfKey,
+              key: widget.knopfKey,
               behavior: HitTestBehavior.opaque,
               onTap: () => setState(() => _offen = !_offen),
               child: Padding(
@@ -47,14 +65,17 @@ class _SetKlappeState extends State<SetKlappe> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    const Text(
-                      'Set',
-                      style: TextStyle(fontSize: 13, color: Palette.textDim),
+                    Text(
+                      widget.label,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Palette.textDim,
+                      ),
                     ),
                     const SizedBox(width: 10),
                     Flexible(
                       child: Text(
-                        set.name,
+                        widget.name,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 15,
@@ -84,13 +105,13 @@ class _SetKlappeState extends State<SetKlappe> {
           duration: _dauer,
           curve: Curves.easeOut,
           alignment: Alignment.topLeft,
-          child: _offen ? _inhalt(set) : const SizedBox(width: double.infinity),
+          child: _offen ? _kasten() : const SizedBox(width: double.infinity),
         ),
       ],
     );
   }
 
-  Widget _inhalt(GearSet set) {
+  Widget _kasten() {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -99,9 +120,31 @@ class _SetKlappeState extends State<SetKlappe> {
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Palette.accent.withValues(alpha: 0.4)),
       ),
+      child: widget.child,
+    );
+  }
+}
+
+/// Das Set eines Stücks: zu, bis jemand auf seinen Namen tippt.
+class SetKlappe extends StatelessWidget {
+  const SetKlappe({required this.set, required this.getragen, super.key});
+
+  final GearSet set;
+
+  /// Wie viele Teile davon gerade angelegt sind.
+  final int getragen;
+
+  static const Key knopfKey = ValueKey<String>('set-klappe');
+
+  @override
+  Widget build(BuildContext context) {
+    return BlattKlappe(
+      label: 'Set',
+      name: set.name,
+      knopfKey: knopfKey,
       child: Column(
         children: <Widget>[
-          _zeile('Getragen', '${widget.getragen} von ${set.size}'),
+          _zeile('Getragen', '$getragen von ${set.size}'),
           _zeile('${GearSet.smallSize} Teile', setPerkText(set, set.twoPiece)),
           _zeile('${set.size} Teile', setPerkText(set, set.fourPiece)),
         ],
