@@ -79,6 +79,12 @@ Umriss dazu; auf der Figur stehen sie nicht): die **Stahlbeinlinge** als hohe
 Stahlstiefel mit Kniekappen und Lederriemen, die **Schweren Schienen** als
 dunkle Plattenstiefel mit Goldkanten.
 
+**16.12.: die Sonnenklinge** (AktivesBrett, KI-Vorlage, ohne Umriss dazu): ein
+silbernes Schwert mit goldenen Sonnen auf der Klinge, Sonnengriff mit rotem
+Stein und Radknauf. Auf 64 × 64 nimmt je Bildpunkt die **häufigste** Farbe der
+Vorlage statt des Mittels, sonst verwischte das Gold. Die Fassung auf der Figur
+ist daraus neu (`tool/figur_posen.py`).
+
 **Dazu zündet der Sammelschlag jetzt an und heißt Glutschlag** (AktivesBrett;
 Id `staff_gather` und Bildname bleiben): Jeder Treffer des
 Kriegsstabs brennt nach (0,25 × Angriff je Sekunde, wie die Sonnenklinge),
