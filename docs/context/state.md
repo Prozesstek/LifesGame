@@ -87,7 +87,11 @@ ist daraus neu (`tool/figur_posen.py`). **Und die Hasenläufer**: braune
 Schnürstiefel mit umgeschlagenem Schaft, ebenso mit der häufigsten Farbe; der
 Hase auf dem Umschlag ist von Hand nachgezeichnet, sonst blieb ein Fleck. **Und die
 Windläufer**: hellblaue Stiefel mit Goldranken und vier weißen Flügeln; der
-Wind daneben ist weggelassen, er zerfiel zu Krümeln.
+Wind daneben ist weggelassen, er zerfiel zu Krümeln. **Und die Stiefel des
+Titanen**: dunkle Stahlstiefel mit goldenen Gesichtern, Lavarissen und Krallen,
+**nicht verkleinert** (wie das Runenamulett), sonst gingen die Gesichter
+verloren; die Funken daneben sind weg. **Damit tragen alle Schuhe ein neues
+Bild.**
 `tool/item_icons.py` zeichnet die Hasenläufer nicht mehr.
 
 **Dazu zündet der Sammelschlag jetzt an und heißt Glutschlag** (AktivesBrett;

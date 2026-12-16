@@ -77,7 +77,6 @@ sucht die Nummer im Paket und legt `fcN.png` vergrößert an dieselbe Stelle.
 | `Schuhe/GenagelteStiefel.png` | fc1985 |
 | `Schuhe/Schienbeinschutz.png` | fc1937 |
 | `Schuhe/Drachenschuppenstiefel.png` | fc1941 |
-| `Schuhe/StiefelDesTitanen.png` | fc1950 |
 | `Ringe/SchlichterRing.png` | fc1843 |
 | `Ringe/Kupferring.png` | fc1844 |
 | `Ringe/Taktring.png` | fc1847 |
