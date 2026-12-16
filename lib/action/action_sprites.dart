@@ -456,6 +456,13 @@ abstract final class GrubeFiguren {
   /// nicht am Boden.
   static const double pfeilHoehe = 18;
 
+  /// Der Stern „CRIT!“ über einem kritischen Treffer (16.12.2026,
+  /// AktivesBrett): sein Bild, freigestellt — **nicht gepixelt**.
+  static const String crit = 'Crit.png';
+
+  /// So breit steht er bei Grösse 1, in Punkten; er wächst mit der Zahl.
+  static const double critBreite = 40;
+
   /// Der Boden — Frederiks Ziegel, 256 × 256, nahtlos. Eine Kachel liegt
   /// über [bodenFelder] × [bodenFelder] Feldern; auf ein einziges Feld
   /// gelegt, wären die Ziegel zwei Punkte hoch und nur noch Rauschen.
@@ -556,6 +563,7 @@ abstract final class GrubeFiguren {
       for (final strip in figure.strips.values) strip.file,
     stein,
     pfeil,
+    crit,
     boden,
     ...bodenFlecken,
   };
@@ -715,6 +723,27 @@ class GrubeBilder {
     );
     canvas.restore();
     return true;
+  }
+
+  /// Zeichnet den Stern „CRIT!“, unten mittig bei [unten]. Ohne Bild
+  /// nichts, dann bleibt die goldene Zahl allein.
+  void drawCrit(
+    Canvas canvas,
+    Offset unten, {
+    required double breite,
+    required double deckkraft,
+  }) {
+    final image = _images[GrubeFiguren.crit];
+    if (image == null) return;
+    final hoehe = breite * image.height / image.width;
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Rect.fromLTWH(unten.dx - breite / 2, unten.dy - hoehe, breite, hoehe),
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..color = Color.fromRGBO(255, 255, 255, deckkraft),
+    );
   }
 
   /// Zeichnet den Stein in [dst] — als Wandblock oder als Wurf.

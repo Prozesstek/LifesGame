@@ -28,11 +28,14 @@ String? weaponAbilityLine(GearItem item) {
 /// Treffer mit 60 % deines Angriffsschadens. Rund 2 Schläge pro
 /// Sekunde.“ Bis dahin stand „2 Treffer à ×0,6, schnell“, und niemand
 /// wusste, was ×0,6 wovon ist.
-String weaponKampfText(PitWeapon waffe) {
+String weaponKampfText(PitWeapon waffe) => weaponKampfSaetze(waffe).join(' ');
+
+/// Dieselben Sätze einzeln — im Blatt steht jeder in seiner Zeile.
+List<String> weaponKampfSaetze(PitWeapon waffe) {
   final wert = _deinWert(waffe.fs);
   final prozent = _prozent(waffe.power);
   final schlag = waffe.ranged ? 'Schuss' : 'Schlag';
-  final saetze = <String>[
+  return <String>[
     if (waffe.hits > 1)
       '${waffe.ranged ? 'Schießt' : 'Trifft'} ${waffe.hits}-mal pro '
           '$schlag, jeder Treffer mit $prozent $wert.'
@@ -52,7 +55,6 @@ String weaponKampfText(PitWeapon waffe) {
     'Rund ${_tempo(waffe)} ${waffe.ranged ? 'Schüsse' : 'Schläge'} '
         'pro Sekunde.',
   ];
-  return saetze.join(' ');
 }
 
 String _prozent(double faktor) => '${(faktor * 100).round()} %';
@@ -118,4 +120,27 @@ String? itemAbilityText(GearItem item) {
     ?rarityKampfText(item),
   ];
   return zeilen.isEmpty ? null : zeilen.join('\n');
+}
+
+/// Was im Blatt eines Stücks unter „Fähigkeit“ steht: ihr Name für die
+/// Überschrift und die Sätze darunter, jeder in seiner Zeile.
+typedef ItemKampf = ({String? name, List<String> zeilen});
+
+/// Dasselbe wie [itemAbilityText], nur steht der Name der Fähigkeit für
+/// sich — und damit ohne „Grundangriff:“ oder „Kraft:“ davor
+/// (AktivesBrett, 16.12.2026). Ohne Namen bringt das Stück bloss mehr
+/// Leben. `null`, wenn es nichts davon gibt.
+ItemKampf? itemKampf(GearItem item) {
+  final waffe = item.slot == GearSlot.waffe
+      ? PitWeapons.byMoveId(AbilityCatalog.weaponMoveFor(item.id))
+      : null;
+  final kraft = PitGearPowers.byId(item.power);
+  final zeilen = <String>[
+    if (waffe != null) ...weaponKampfSaetze(waffe),
+    // An einer Waffe ist die Kraft das Zweite und nennt ihren Namen selbst.
+    if (waffe != null) ?gearPowerLine(item) else ?kraft?.description,
+    ?rarityKampfText(item),
+  ];
+  if (zeilen.isEmpty) return null;
+  return (name: waffe?.name ?? kraft?.name, zeilen: zeilen);
 }

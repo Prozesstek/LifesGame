@@ -87,6 +87,24 @@ Donnerstag der Tagesgrube trägt den Stab und ist leichter geworden: ohne Form
 gewinnt der Bot dort auf Stufe 12 zu 83 % statt 67 %, auf 13 wären es 38 %
 (24 Läufe je Feld). **Nicht nachgestellt.**
 
+**Und das Blatt einer Waffe zeigt das Bild ihrer Fähigkeit** (AktivesBrett):
+„Kampf“ heißt dort „Fähigkeit“, darunter steht das Bild, rechts daneben
+jeder Satz in seiner Zeile, nie unter dem Bild. „Kampf“ bleibt
+nur, wo ein Stück keine Fähigkeit hat, sondern bloß mehr Leben bringt.
+
+**16.12.: ein kritischer Treffer zeigt „CRIT!“** (AktivesBrett, mit eigenem
+Bild): ein Comic-Stern über der goldenen Zahl (`assets/Grube/Crit.png`,
+freigestellt, nicht gepixelt; `GrubeBilder.drawCrit`), so groß wie der
+Treffer, mit ihr verblasst. Ändert keine Zahl des Kampfes.
+**Woher die Vorlage stammt, ist offen.**
+
+**Dazu im Blatt eines Stücks** (AktivesBrett, mit Skizze): „Grundangriff“
+ist weg, der Name der Fähigkeit steht neben „Fähigkeit“ (`itemKampf`),
+auch bei einer Kraft, und lässt sich auf- und zuklappen wie das Set
+(`BlattKlappe`) — **offen, sobald das Blatt aufgeht**. Vom **Set** steht nur noch der Name da, ohne
+Anführungszeichen, unterstrichen mit Pfeil; ein Tipp klappt auf, was es
+bringt (`SetKlappe`). Die Tafel im Laden ist unverändert.
+
 ---
 
 ## 13.12.2026: ein Ritter als Held im Dungeon

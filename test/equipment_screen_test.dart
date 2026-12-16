@@ -1,3 +1,4 @@
+import 'package:abilities/abilities.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +7,7 @@ import 'package:gear/gear.dart';
 import 'package:habits/habits.dart';
 import 'package:lifes_game/character/widgets/equipment_slot_tile.dart';
 import 'package:lifes_game/character/widgets/faehigkeit_feld.dart';
+import 'package:lifes_game/combat/move_icon.dart';
 import 'package:lifes_game/gear/equipment_screen.dart';
 import 'package:lifes_game/gear/gear_controller.dart';
 import 'package:lifes_game/gear/gear_grouping.dart';
@@ -13,6 +15,8 @@ import 'package:lifes_game/gear/gear_icon.dart';
 import 'package:lifes_game/gear/widgets/character_figure.dart';
 import 'package:lifes_game/gear/widgets/gear_sheet.dart';
 import 'package:lifes_game/gear/widgets/rarity_badge.dart';
+import 'package:lifes_game/gear/widgets/blatt_klappe.dart';
+import 'package:lifes_game/gear/weapon_ability_line.dart';
 import 'package:lifes_game/habits/habits_controller.dart';
 import 'package:lifes_game/ui/palette.dart';
 import 'package:lifes_game/save/save_data.dart';
@@ -172,7 +176,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(GearSheet), findsOneWidget);
-      expect(find.textContaining('Grundangriff'), findsOneWidget);
+      expect(find.text('Fähigkeit'), findsOneWidget);
       expect(find.text('Angelegt'), findsOneWidget);
       // Angelegtes lässt sich nicht verkaufen (13.11.2026).
       expect(find.widgetWithText(FilledButton, 'Verkaufen'), findsNothing);
@@ -569,11 +573,53 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(GearSheet),
-          matching: find.byType(PixelArt),
+          matching: find.byWidgetPredicate(
+            (w) => w is PixelArt && w.assetPath == GearIcons.forItemId(teil.id),
+          ),
         ),
         findsOneWidget,
       );
-      expect(find.text('„${GearSets.byId(teil.setId)!.name}"'), findsOneWidget);
+      // Der Name steht da, was das Set bringt, erst nach einem Tipp.
+      final set = GearSets.byId(teil.setId)!;
+      expect(find.text(set.name), findsOneWidget);
+      expect(find.text(setPerkText(set, set.twoPiece)), findsNothing);
+
+      await tester.tap(find.byKey(SetKlappe.knopfKey));
+      await tester.pumpAndSettle();
+      expect(find.text(setPerkText(set, set.twoPiece)), findsOneWidget);
+      expect(find.text(setPerkText(set, set.fourPiece)), findsOneWidget);
+
+      await tester.tap(find.byKey(SetKlappe.knopfKey));
+      await tester.pumpAndSettle();
+      expect(find.text(setPerkText(set, set.twoPiece)), findsNothing);
+    });
+
+    testWidgets('eine Waffe zeigt das Bild ihrer Fähigkeit, und der Text '
+        'steht daneben', (tester) async {
+      final waffe = GearCatalog.forSlot(GearSlot.waffe).first;
+      await blattVon(tester, waffe);
+
+      expect(find.text('Fähigkeit'), findsOneWidget);
+      expect(find.text(itemKampf(waffe)!.name!), findsOneWidget);
+      expect(find.textContaining('Grundangriff'), findsNothing);
+      final bild = find.byWidgetPredicate(
+        (w) =>
+            w is PixelArt &&
+            w.assetPath ==
+                MoveIcons.forMoveId(AbilityCatalog.weaponMoveFor(waffe.id)),
+      );
+      expect(bild, findsOneWidget);
+      // Jeder Satz steht für sich rechts neben dem Bild, keiner darunter.
+      for (final zeile in itemKampf(waffe)!.zeilen) {
+        expect(
+          tester.getTopLeft(find.text(zeile)).dx,
+          greaterThan(tester.getTopRight(bild).dx),
+        );
+      }
+      // Sie steht offen da und lässt sich zuklappen wie das Set.
+      await tester.tap(find.byKey(BlattKlappe.faehigkeitKey));
+      await tester.pumpAndSettle();
+      expect(bild, findsNothing);
     });
 
     testWidgets('ein legendäres nennt die Stufe, ab der es geht', (

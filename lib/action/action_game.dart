@@ -1502,6 +1502,16 @@ class ActionGame extends Game {
       )..layout();
 
       final ort = popup.position;
+      // Ein kritischer Treffer trägt den Stern, die Zahl liegt unten auf
+      // seinem Rand. Er dreht sich nicht mit: Das Bild ist schon schräg.
+      if (popup.isCrit) {
+        _bilder?.drawCrit(
+          canvas,
+          Offset(ort.x, ort.y - painter.height * 0.6),
+          breite: GrubeFiguren.critBreite * popup.size,
+          deckkraft: popup.opacity,
+        );
+      }
       canvas
         ..save()
         ..translate(ort.x, ort.y)
