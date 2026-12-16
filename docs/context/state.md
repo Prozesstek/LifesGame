@@ -88,9 +88,9 @@ Schnürstiefel mit umgeschlagenem Schaft, ebenso mit der häufigsten Farbe; der
 Hase auf dem Umschlag ist von Hand nachgezeichnet, sonst blieb ein Fleck. **Und die
 Windläufer**: hellblaue Stiefel mit Goldranken und vier weißen Flügeln; der
 Wind daneben ist weggelassen, er zerfiel zu Krümeln. **Und die Stiefel des
-Titanen**: dunkle Stahlstiefel mit goldenen Gesichtern, Lavarissen und Krallen,
-**nicht verkleinert** (wie das Runenamulett), sonst gingen die Gesichter
-verloren; die Funken daneben sind weg. **Damit tragen alle Schuhe ein neues
+Titanen**: dunkle Stahlstiefel mit goldenen Platten, Lavarissen und Krallen, auf
+64 × 64 wie die übrigen Schuhe (AktivesBrett; die Gesichter auf den Platten
+sind dabei kaum noch zu erkennen); die Funken daneben sind weg. **Damit tragen alle Schuhe ein neues
 Bild.**
 `tool/item_icons.py` zeichnet die Hasenläufer nicht mehr.
 
