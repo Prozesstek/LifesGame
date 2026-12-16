@@ -92,6 +92,12 @@ gewinnt der Bot dort auf Stufe 12 zu 83 % statt 67 %, auf 13 wären es 38 %
 rechts daneben und läuft unter dem Bild weiter (`TextUmBild`). „Kampf“ bleibt
 nur, wo ein Stück keine Fähigkeit hat, sondern bloß mehr Leben bringt.
 
+**16.12.: ein kritischer Treffer zeigt „CRIT!“** (AktivesBrett, mit eigenem
+Bild): ein Comic-Stern über der goldenen Zahl (`assets/Grube/Crit.png`,
+freigestellt, nicht gepixelt; `GrubeBilder.drawCrit`), so groß wie der
+Treffer, mit ihr verblasst. Ändert keine Zahl des Kampfes.
+**Woher die Vorlage stammt, ist offen.**
+
 ---
 
 ## 13.12.2026: ein Ritter als Held im Dungeon

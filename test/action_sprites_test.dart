@@ -59,6 +59,7 @@ void main() {
     ) async {
       // Fehlt er, liegt still das Schachbrett da — niemand merkt es.
       expect(GrubeFiguren.files, contains(GrubeFiguren.boden));
+      expect(GrubeFiguren.files, contains(GrubeFiguren.crit));
       await tester.runAsync(() async {
         final data = await rootBundle.load(
           '${GrubeFiguren.folder}/${GrubeFiguren.boden}',
