@@ -15,6 +15,7 @@ import 'package:lifes_game/gear/gear_icon.dart';
 import 'package:lifes_game/gear/widgets/character_figure.dart';
 import 'package:lifes_game/gear/widgets/gear_sheet.dart';
 import 'package:lifes_game/gear/widgets/rarity_badge.dart';
+import 'package:lifes_game/gear/widgets/set_klappe.dart';
 import 'package:lifes_game/gear/widgets/text_um_bild.dart';
 import 'package:lifes_game/gear/weapon_ability_line.dart';
 import 'package:lifes_game/habits/habits_controller.dart';
@@ -176,7 +177,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(GearSheet), findsOneWidget);
-      expect(find.textContaining('Grundangriff'), findsOneWidget);
+      expect(find.text('Fähigkeit'), findsOneWidget);
       expect(find.text('Angelegt'), findsOneWidget);
       // Angelegtes lässt sich nicht verkaufen (13.11.2026).
       expect(find.widgetWithText(FilledButton, 'Verkaufen'), findsNothing);
@@ -579,7 +580,19 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('„${GearSets.byId(teil.setId)!.name}"'), findsOneWidget);
+      // Der Name steht da, was das Set bringt, erst nach einem Tipp.
+      final set = GearSets.byId(teil.setId)!;
+      expect(find.text(set.name), findsOneWidget);
+      expect(find.text(setPerkText(set, set.twoPiece)), findsNothing);
+
+      await tester.tap(find.byKey(SetKlappe.knopfKey));
+      await tester.pumpAndSettle();
+      expect(find.text(setPerkText(set, set.twoPiece)), findsOneWidget);
+      expect(find.text(setPerkText(set, set.fourPiece)), findsOneWidget);
+
+      await tester.tap(find.byKey(SetKlappe.knopfKey));
+      await tester.pumpAndSettle();
+      expect(find.text(setPerkText(set, set.twoPiece)), findsNothing);
     });
 
     testWidgets('eine Waffe zeigt das Bild ihrer Fähigkeit, und der Text '
@@ -588,6 +601,8 @@ void main() {
       await blattVon(tester, waffe);
 
       expect(find.text('Fähigkeit'), findsOneWidget);
+      expect(find.text(itemKampf(waffe)!.name!), findsOneWidget);
+      expect(find.textContaining('Grundangriff'), findsNothing);
       final umBild = find.byType(TextUmBild);
       final bild = tester.widget<PixelArt>(
         find.descendant(of: umBild, matching: find.byType(PixelArt)),
@@ -604,7 +619,7 @@ void main() {
           .map((t) => t.data)
           .join(' ');
       String glatt(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
-      expect(glatt(gezeigt), glatt(itemAbilityText(waffe)!));
+      expect(glatt(gezeigt), glatt(itemKampf(waffe)!.text));
     });
 
     testWidgets('ein legendäres nennt die Stufe, ab der es geht', (

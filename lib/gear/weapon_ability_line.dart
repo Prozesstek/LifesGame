@@ -119,3 +119,26 @@ String? itemAbilityText(GearItem item) {
   ];
   return zeilen.isEmpty ? null : zeilen.join('\n');
 }
+
+/// Was im Blatt eines Stücks unter „Fähigkeit“ steht: ihr Name für die
+/// Überschrift und der Text darunter.
+typedef ItemKampf = ({String? name, String text});
+
+/// Dasselbe wie [itemAbilityText], nur steht der Name der Fähigkeit für
+/// sich — und damit ohne „Grundangriff:“ oder „Kraft:“ davor
+/// (AktivesBrett, 16.12.2026). Ohne Namen bringt das Stück bloss mehr
+/// Leben. `null`, wenn es nichts davon gibt.
+ItemKampf? itemKampf(GearItem item) {
+  final waffe = item.slot == GearSlot.waffe
+      ? PitWeapons.byMoveId(AbilityCatalog.weaponMoveFor(item.id))
+      : null;
+  final kraft = PitGearPowers.byId(item.power);
+  final zeilen = <String>[
+    if (waffe != null) weaponKampfText(waffe),
+    // An einer Waffe ist die Kraft das Zweite und nennt ihren Namen selbst.
+    if (waffe != null) ?gearPowerLine(item) else ?kraft?.description,
+    ?rarityKampfText(item),
+  ];
+  if (zeilen.isEmpty) return null;
+  return (name: waffe?.name ?? kraft?.name, text: zeilen.join('\n'));
+}

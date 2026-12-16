@@ -98,6 +98,12 @@ freigestellt, nicht gepixelt; `GrubeBilder.drawCrit`), so groß wie der
 Treffer, mit ihr verblasst. Ändert keine Zahl des Kampfes.
 **Woher die Vorlage stammt, ist offen.**
 
+**Dazu im Blatt eines Stücks** (AktivesBrett, mit Skizze): „Grundangriff“
+ist weg, der Name der Fähigkeit steht fett neben „Fähigkeit“ (`itemKampf`),
+auch bei einer Kraft. Vom **Set** steht nur noch der Name da, ohne
+Anführungszeichen, unterstrichen mit Pfeil; ein Tipp klappt auf, was es
+bringt (`SetKlappe`). Die Tafel im Laden ist unverändert.
+
 ---
 
 ## 13.12.2026: ein Ritter als Held im Dungeon

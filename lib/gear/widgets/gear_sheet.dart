@@ -34,6 +34,7 @@ import '../sell_flow.dart';
 import '../weapon_ability_line.dart';
 import '../copy_text.dart';
 import 'rarity_badge.dart';
+import 'set_klappe.dart';
 import 'text_um_bild.dart';
 import '../../home/erster_start.dart';
 import '../../mentor/zeigefinger.dart';
@@ -81,7 +82,7 @@ class GearSheet extends ConsumerWidget {
     final offen = GearGates.isOpen(item.rarity, highestRung: rung);
     final imLaden = heute.any((c) => c.itemId == item.id);
     final set = GearSets.byId(item.setId);
-    final kampf = itemAbilityText(item);
+    final kampf = itemKampf(item);
     final pfad = GearIcons.forItemId(item.id);
     final angelegt = dieses != null && loadout.isEquipped(dieses.uid);
     // **Gegen das Getragene**, je Wert einzeln (AktivesBrett, 13.11.2026)
@@ -186,25 +187,9 @@ class GearSheet extends ConsumerWidget {
                   worn: vergleich,
                 ),
               ),
-              if (kampf != null) _Kampf(item: item, text: kampf),
-              if (set != null) ...<Widget>[
-                const SizedBox(height: 6),
-                _Zeile(label: 'Set', wert: '„${set.name}"'),
-                _Zeile(
-                  label: '${GearSet.smallSize} Teile',
-                  wert: setPerkText(set, set.twoPiece),
-                ),
-                _Zeile(
-                  label: '${set.size} Teile',
-                  wert: setPerkText(set, set.fourPiece),
-                ),
-                _Zeile(
-                  label: 'Getragen',
-                  wert:
-                      '${loadout.equippedPiecesOf(set.id)} von '
-                      '${set.size}',
-                ),
-              ],
+              if (kampf != null) _Kampf(item: item, kampf: kampf),
+              if (set != null)
+                SetKlappe(set: set, getragen: loadout.equippedPiecesOf(set.id)),
               // Wer es hat, weiss, dass er es hat. Gesagt wird nur, woher
               // ein Stück kommt, das man nicht hat.
               if (eigene.isEmpty) ...<Widget>[
@@ -283,16 +268,17 @@ class _Qualitaet extends StatelessWidget {
 }
 
 /// Was das Stück im Kampf tut, in ganzen Sätzen — Grundangriff, Kraft und
-/// was die Seltenheit vervielfacht (`itemAbilityText`).
+/// was die Seltenheit vervielfacht (`itemKampf`). Der Name der
+/// Fähigkeit steht fett neben der Überschrift (16.12.2026).
 ///
 /// **Eine Waffe zeigt das Bild ihrer Fähigkeit**, der Text läuft darum
 /// herum (AktivesBrett, 15.12.2026). „Kampf“ heißt es nur noch, wo ein
 /// Stück keine Fähigkeit hat, sondern bloß mehr Leben bringt.
 class _Kampf extends StatelessWidget {
-  const _Kampf({required this.item, required this.text});
+  const _Kampf({required this.item, required this.kampf});
 
   final GearItem item;
-  final String text;
+  final ItemKampf kampf;
 
   static const double _bildSeite = 52;
 
@@ -305,20 +291,39 @@ class _Kampf extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hatFaehigkeit =
-        weaponAbilityLine(item) != null || gearPowerLine(item) != null;
     final zug = item.slot == GearSlot.waffe
         ? AbilityCatalog.weaponMoveFor(item.id)
         : null;
     final bild = zug == null ? null : MoveIcons.forMoveId(zug);
+    final name = kampf.name;
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            hatFaehigkeit ? 'Fähigkeit' : 'Kampf',
-            style: const TextStyle(fontSize: 13, color: Palette.textDim),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: <Widget>[
+              Text(
+                name != null ? 'Fähigkeit' : 'Kampf',
+                style: const TextStyle(fontSize: 13, color: Palette.textDim),
+              ),
+              if (name != null) ...<Widget>[
+                const SizedBox(width: 10),
+                Flexible(
+                  child: Text(
+                    name,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Palette.text,
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
           const SizedBox(height: 4),
           if (bild != null)
@@ -329,11 +334,11 @@ class _Kampf extends StatelessWidget {
                 side: _bildSeite,
                 fallback: const SizedBox.shrink(),
               ),
-              text: text,
+              text: kampf.text,
               style: _stil,
             )
           else
-            Text(text, style: _stil),
+            Text(kampf.text, style: _stil),
         ],
       ),
     );
