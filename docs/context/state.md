@@ -99,6 +99,13 @@ Schulterriemen und Gürtel, von 75 auf 64 Bildpunkte verkleinert (mit dem
 Mittel, so bleibt das Schuppenmuster ruhiger). Auf der Figur bleibt die
 Fassung aus `tool/figur_ausruestung.py`.
 
+**Und der Runenharnisch**: eine blaue Plattenrüstung mit Goldranken, türkisem
+Stein und leuchtenden Runen, ohne die Funken daneben. Beim Verkleinern gewinnt
+je Bildpunkt Blau, Gold, Silber oder Schwarz ganz, statt sich zu mischen;
+Runen am Bauch und Stein sind von Hand nachgezeichnet. Auf der Figur bleibt
+die bisherige Fassung. **Damit trägt jedes Stück der Ausrüstung ein neues
+Bild.**
+
 **Dazu zündet der Sammelschlag jetzt an und heißt Glutschlag** (AktivesBrett;
 Id `staff_gather` und Bildname bleiben): Jeder Treffer des
 Kriegsstabs brennt nach (0,25 × Angriff je Sekunde, wie die Sonnenklinge),
