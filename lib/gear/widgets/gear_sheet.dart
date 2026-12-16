@@ -35,7 +35,6 @@ import '../weapon_ability_line.dart';
 import '../copy_text.dart';
 import 'rarity_badge.dart';
 import 'set_klappe.dart';
-import 'text_um_bild.dart';
 import '../../home/erster_start.dart';
 import '../../mentor/zeigefinger.dart';
 
@@ -271,8 +270,8 @@ class _Qualitaet extends StatelessWidget {
 /// was die Seltenheit vervielfacht (`itemKampf`). Der Name der
 /// Fähigkeit steht fett neben der Überschrift (16.12.2026).
 ///
-/// **Eine Waffe zeigt das Bild ihrer Fähigkeit**, der Text läuft darum
-/// herum (AktivesBrett, 15.12.2026). „Kampf“ heißt es nur noch, wo ein
+/// **Eine Waffe zeigt das Bild ihrer Fähigkeit**, rechts daneben
+/// jeder Satz in seiner Zeile, nie darunter (AktivesBrett, 16.12.2026). „Kampf“ heißt es nur noch, wo ein
 /// Stück keine Fähigkeit hat, sondern bloß mehr Leben bringt.
 class _Kampf extends StatelessWidget {
   const _Kampf({required this.item, required this.kampf});
@@ -316,9 +315,10 @@ class _Kampf extends StatelessWidget {
                     name,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 16,
+                      fontSize: 13,
                       fontWeight: FontWeight.bold,
                       color: Palette.text,
+                      decoration: TextDecoration.underline,
                     ),
                   ),
                 ),
@@ -326,19 +326,31 @@ class _Kampf extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 4),
-          if (bild != null)
-            TextUmBild(
-              seite: _bildSeite,
-              bild: PixelArt(
-                assetPath: bild,
-                side: _bildSeite,
-                fallback: const SizedBox.shrink(),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              if (bild != null) ...<Widget>[
+                PixelArt(
+                  assetPath: bild,
+                  side: _bildSeite,
+                  fallback: const SizedBox.square(dimension: _bildSeite),
+                ),
+                const SizedBox(width: 10),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    for (final zeile in kampf.zeilen)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 3),
+                        child: Text(zeile, style: _stil),
+                      ),
+                  ],
+                ),
               ),
-              text: kampf.text,
-              style: _stil,
-            )
-          else
-            Text(kampf.text, style: _stil),
+            ],
+          ),
         ],
       ),
     );

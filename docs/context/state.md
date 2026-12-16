@@ -88,8 +88,8 @@ gewinnt der Bot dort auf Stufe 12 zu 83 % statt 67 %, auf 13 wären es 38 %
 (24 Läufe je Feld). **Nicht nachgestellt.**
 
 **Und das Blatt einer Waffe zeigt das Bild ihrer Fähigkeit** (AktivesBrett):
-„Kampf“ heißt dort „Fähigkeit“, darunter steht das Bild, der Text beginnt
-rechts daneben und läuft unter dem Bild weiter (`TextUmBild`). „Kampf“ bleibt
+„Kampf“ heißt dort „Fähigkeit“, darunter steht das Bild, rechts daneben
+jeder Satz in seiner Zeile, nie unter dem Bild. „Kampf“ bleibt
 nur, wo ein Stück keine Fähigkeit hat, sondern bloß mehr Leben bringt.
 
 **16.12.: ein kritischer Treffer zeigt „CRIT!“** (AktivesBrett, mit eigenem
@@ -99,7 +99,7 @@ Treffer, mit ihr verblasst. Ändert keine Zahl des Kampfes.
 **Woher die Vorlage stammt, ist offen.**
 
 **Dazu im Blatt eines Stücks** (AktivesBrett, mit Skizze): „Grundangriff“
-ist weg, der Name der Fähigkeit steht fett neben „Fähigkeit“ (`itemKampf`),
+ist weg, der Name der Fähigkeit steht fett und unterstrichen neben „Fähigkeit“ (`itemKampf`),
 auch bei einer Kraft. Vom **Set** steht nur noch der Name da, ohne
 Anführungszeichen, unterstrichen mit Pfeil; ein Tipp klappt auf, was es
 bringt (`SetKlappe`). Die Tafel im Laden ist unverändert.

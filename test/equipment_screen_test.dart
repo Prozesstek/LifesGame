@@ -16,7 +16,6 @@ import 'package:lifes_game/gear/widgets/character_figure.dart';
 import 'package:lifes_game/gear/widgets/gear_sheet.dart';
 import 'package:lifes_game/gear/widgets/rarity_badge.dart';
 import 'package:lifes_game/gear/widgets/set_klappe.dart';
-import 'package:lifes_game/gear/widgets/text_um_bild.dart';
 import 'package:lifes_game/gear/weapon_ability_line.dart';
 import 'package:lifes_game/habits/habits_controller.dart';
 import 'package:lifes_game/ui/palette.dart';
@@ -596,30 +595,27 @@ void main() {
     });
 
     testWidgets('eine Waffe zeigt das Bild ihrer Fähigkeit, und der Text '
-        'bleibt ganz', (tester) async {
+        'steht daneben', (tester) async {
       final waffe = GearCatalog.forSlot(GearSlot.waffe).first;
       await blattVon(tester, waffe);
 
       expect(find.text('Fähigkeit'), findsOneWidget);
       expect(find.text(itemKampf(waffe)!.name!), findsOneWidget);
       expect(find.textContaining('Grundangriff'), findsNothing);
-      final umBild = find.byType(TextUmBild);
-      final bild = tester.widget<PixelArt>(
-        find.descendant(of: umBild, matching: find.byType(PixelArt)),
+      final bild = find.byWidgetPredicate(
+        (w) =>
+            w is PixelArt &&
+            w.assetPath ==
+                MoveIcons.forMoveId(AbilityCatalog.weaponMoveFor(waffe.id)),
       );
-      expect(
-        bild.assetPath,
-        MoveIcons.forMoveId(AbilityCatalog.weaponMoveFor(waffe.id)),
-      );
-      // Neben und unter dem Bild zusammen steht jedes Wort genau einmal.
-      final gezeigt = tester
-          .widgetList<Text>(
-            find.descendant(of: umBild, matching: find.byType(Text)),
-          )
-          .map((t) => t.data)
-          .join(' ');
-      String glatt(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
-      expect(glatt(gezeigt), glatt(itemKampf(waffe)!.text));
+      expect(bild, findsOneWidget);
+      // Jeder Satz steht für sich rechts neben dem Bild, keiner darunter.
+      for (final zeile in itemKampf(waffe)!.zeilen) {
+        expect(
+          tester.getTopLeft(find.text(zeile)).dx,
+          greaterThan(tester.getTopRight(bild).dx),
+        );
+      }
     });
 
     testWidgets('ein legendäres nennt die Stufe, ab der es geht', (
