@@ -109,9 +109,9 @@ ZweiterAtem, Bestform, Rueckspulen. Sie sind gezeichnet von
 `tool/faehigkeit_icons.py` und gehören dem Projekt; wer ein Raven-Bild
 lieber hat, legt es an dieselbe Stelle.
 
-**Ebenfalls nicht aus dem Paket** sind die zwölf Stücke aus ADR-0077 —
+**Ebenfalls nicht aus dem Paket** sind die Stücke aus ADR-0077 —
 Langspeer, Blutsichel, Flickenmantel, Nachtmantel, Falkenhaube,
-Fledermaushaube, Hasenlaeufer, Schattenstiefel, Seelenring, Frostreif,
+Fledermaushaube, Schattenstiefel, Seelenring, Frostreif,
 Echostein, Irrlichtamulett — und ihre sechs Bilder auf der Figur
 (`character/Charakter_<Name>.png`). Gezeichnet von `tool/item_icons.py`,
 die Rüstungen und Helme auf der Figur als umgefärbter Umriss von

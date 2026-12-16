@@ -83,7 +83,10 @@ dunkle Plattenstiefel mit Goldkanten.
 silbernes Schwert mit goldenen Sonnen auf der Klinge, Sonnengriff mit rotem
 Stein und Radknauf. Auf 64 × 64 nimmt je Bildpunkt die **häufigste** Farbe der
 Vorlage statt des Mittels, sonst verwischte das Gold. Die Fassung auf der Figur
-ist daraus neu (`tool/figur_posen.py`).
+ist daraus neu (`tool/figur_posen.py`). **Und die Hasenläufer**: braune
+Schnürstiefel mit umgeschlagenem Schaft, ebenso mit der häufigsten Farbe; der
+Hase auf dem Umschlag ist von Hand nachgezeichnet, sonst blieb ein Fleck.
+`tool/item_icons.py` zeichnet sie nicht mehr.
 
 **Dazu zündet der Sammelschlag jetzt an und heißt Glutschlag** (AktivesBrett;
 Id `staff_gather` und Bildname bleiben): Jeder Treffer des
