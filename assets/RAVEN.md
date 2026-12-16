@@ -59,7 +59,6 @@ sucht die Nummer im Paket und legt `fcN.png` vergrößert an dieselbe Stelle.
 | `Waffen/Boegen/Langbogen.png` | fc1805 |
 | `Ruestung/Lederwams.png` | fc1974 |
 | `Ruestung/GesteppteWams.png` | fc1969 |
-| `Ruestung/Schuppenpanzer.png` | fc1921 |
 | `Ruestung/Kettenpanzer.png` | fc2058 |
 | `Ruestung/Plattenharnisch.png` | fc2049 |
 | `Ruestung/Drachenschuppenpanzer.png` | fc1925 |

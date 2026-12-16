@@ -94,6 +94,11 @@ sind dabei kaum noch zu erkennen); die Funken daneben sind weg. **Damit tragen a
 Bild.**
 `tool/item_icons.py` zeichnet die Hasenläufer nicht mehr.
 
+**Und der Schuppenpanzer**: ein graues Schuppenhemd mit Lederkanten,
+Schulterriemen und Gürtel, von 75 auf 64 Bildpunkte verkleinert (mit dem
+Mittel, so bleibt das Schuppenmuster ruhiger). Auf der Figur bleibt die
+Fassung aus `tool/figur_ausruestung.py`.
+
 **Dazu zündet der Sammelschlag jetzt an und heißt Glutschlag** (AktivesBrett;
 Id `staff_gather` und Bildname bleiben): Jeder Treffer des
 Kriegsstabs brennt nach (0,25 × Angriff je Sekunde, wie die Sonnenklinge),
