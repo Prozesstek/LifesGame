@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -55,12 +56,14 @@ class GehrungsMaler extends CustomPainter {
   static const Color _gMitte = Color(0xFF4F9440);
   static const Color _gTief = Color(0xFF2C5A2A);
 
-  /// Ausgerechnete Rahmen, je Größe, Art und Pixel — ein Rahmen wird bei
-  /// jedem Bild der Karte neu gemalt (Abhaken animiert sie), ausgerechnet
-  /// aber nur einmal. Höchstens [_merkGrenze] Einträge, die ältesten
-  /// fliegen zuerst.
-  static final Map<(double, double, double, RahmenArt), List<(Color, Path)>>
-  _gemerkt = <(double, double, double, RahmenArt), List<(Color, Path)>>{};
+  /// Ausgerechnete Rahmen, je Größe in Bildpunkten und Art — **als kleines
+  /// Bild, ein Bildpunkt ein Pixel** (18.12.2026). Vorher lag jeder Rahmen
+  /// als Pfade aus Tausenden Rechtecken da, und die wurden in jedem Bild neu
+  /// gerastert: Im Rucksack mit 65 Stücken ruckelte das Rollen, im Browser
+  /// am meisten. Jetzt ist ein Rahmen ein `drawImageRect`. Höchstens
+  /// [_merkGrenze] Einträge, die ältesten fliegen zuerst.
+  static final Map<(int, int, RahmenArt), ui.Image> _gemerkt =
+      <(int, int, RahmenArt), ui.Image>{};
   static const int _merkGrenze = 64;
 
   @override
@@ -82,15 +85,19 @@ class GehrungsMaler extends CustomPainter {
         Paint()..color = m,
       );
     }
-    final schluessel = (size.width, size.height, pixel, art);
-    final pfade = _gemerkt.remove(schluessel) ?? _rechne(w, h, pw, ph);
-    _gemerkt[schluessel] = pfade;
+    final schluessel = (w, h, art);
+    final bild = _gemerkt.remove(schluessel) ?? _rechne(w, h);
+    _gemerkt[schluessel] = bild;
     if (_gemerkt.length > _merkGrenze) _gemerkt.remove(_gemerkt.keys.first);
 
-    final farbe = Paint()..isAntiAlias = false;
-    for (final (c, p) in pfade) {
-      canvas.drawPath(p, farbe..color = c);
-    }
+    canvas.drawImageRect(
+      bild,
+      Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
+      Offset.zero & size,
+      Paint()
+        ..filterQuality = FilterQuality.none
+        ..isAntiAlias = false,
+    );
   }
 
   /// Wie viele Rahmen gerade ausgerechnet bereitliegen — für Tests.
@@ -116,16 +123,25 @@ class GehrungsMaler extends CustomPainter {
     return bild;
   }
 
-  List<(Color, Path)> _rechne(int w, int h, double pw, double ph) {
+  /// Malt den Rahmen einmal in ein Bild von [w] × [h] Pixeln.
+  ui.Image _rechne(int w, int h) {
     final bild = _bild(w, h);
-
     final pfade = <Color, Path>{};
     bild.jeder(
-      (x, y, c) => (pfade[c] ??= Path()).addRect(
-        Rect.fromLTWH(x * pw, y * ph, pw + 0.01, ph + 0.01),
-      ),
+      (x, y, c) =>
+          (pfade[c] ??= Path())
+            ..addRect(Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 1)),
     );
-    return <(Color, Path)>[for (final e in pfade.entries) (e.key, e.value)];
+    final aufnahme = ui.PictureRecorder();
+    final leinwand = Canvas(aufnahme);
+    final farbe = Paint()..isAntiAlias = false;
+    for (final MapEntry(key: c, value: p) in pfade.entries) {
+      leinwand.drawPath(p, farbe..color = c);
+    }
+    final bildchen = aufnahme.endRecording();
+    final ergebnis = bildchen.toImageSync(w, h);
+    bildchen.dispose();
+    return ergebnis;
   }
 
   /// Die Farbe des Bildpunkts [x], [y] in einem Rahmen der Größe [w] × [h]
