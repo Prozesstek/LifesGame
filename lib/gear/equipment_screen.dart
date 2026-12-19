@@ -258,104 +258,109 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
                 child: SingleChildScrollView(
                   controller: _scroll,
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      _Anziehpuppe(
-                        links: _linkeSeite,
-                        rechts: _rechteSeite,
-                        figur: CharacterFigure(
-                          key: _figurKey,
-                          worn: <String>[
-                            for (final slot in GearSlot.values)
-                              ?loadout.equippedCopyIn(slot)?.itemId,
-                          ],
-                        ),
-                        platz: (platz) => _Ablage(
-                          slot: platz.slot,
-                          gezogen: _gezogen,
-                          onAblegen: (copy) => _lege(copy, platz),
-                          // Im Rundgang zeigt der Mentor auf das erste
-                          // angelegte Stück: das zum Sperren (07.11.2026).
-                          child: (dragState) => Zeigefinger(
-                            schritt: Schritt.sperren,
-                            aktiv: platz == _erstesAngelegtes(loadout),
-                            radius: 10,
-                            eng: true,
-                            child: EquipmentSlotTile(
-                              slot: platz.slot,
-                              name: platz.zweiter
-                                  ? '${platz.slot.label} 2'
-                                  : null,
-                              equipped: _getragen(loadout, platz),
-                              hasAny: loadout.copiesIn(platz.slot).isNotEmpty,
-                              dragState: dragState,
-                              onTap: () => _tippePlatz(platz, loadout),
+                  // **Eine eigene Ebene für alles, was rollt** (18.12.2026):
+                  // Ohne sie malte jedes Bild beim Rollen Figur, Plätze und
+                  // Werte neu; so wird die fertige Ebene nur verschoben.
+                  child: RepaintBoundary(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        _Anziehpuppe(
+                          links: _linkeSeite,
+                          rechts: _rechteSeite,
+                          figur: CharacterFigure(
+                            key: _figurKey,
+                            worn: <String>[
+                              for (final slot in GearSlot.values)
+                                ?loadout.equippedCopyIn(slot)?.itemId,
+                            ],
+                          ),
+                          platz: (platz) => _Ablage(
+                            slot: platz.slot,
+                            gezogen: _gezogen,
+                            onAblegen: (copy) => _lege(copy, platz),
+                            // Im Rundgang zeigt der Mentor auf das erste
+                            // angelegte Stück: das zum Sperren (07.11.2026).
+                            child: (dragState) => Zeigefinger(
+                              schritt: Schritt.sperren,
+                              aktiv: platz == _erstesAngelegtes(loadout),
+                              radius: 10,
+                              eng: true,
+                              child: EquipmentSlotTile(
+                                slot: platz.slot,
+                                name: platz.zweiter
+                                    ? '${platz.slot.label} 2'
+                                    : null,
+                                equipped: _getragen(loadout, platz),
+                                hasAny: loadout.copiesIn(platz.slot).isNotEmpty,
+                                dragState: dragState,
+                                onTap: () => _tippePlatz(platz, loadout),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      // **Was alles Angelegte bringt** (AktivesBrett,
-                      // 30.11.2026): direkt unter der Figur, darunter das Set.
-                      const SizedBox(height: 16),
-                      GetrageneWerte(bonus: loadout.bonus),
-                      // **Nur sichtbar, wenn etwas anliegt.** Eine Karte, die
-                      // „keine Sets" sagt, ist eine Zeile über nichts.
-                      if (loadout.wearsAnySetPiece) ...<Widget>[
+                        // **Was alles Angelegte bringt** (AktivesBrett,
+                        // 30.11.2026): direkt unter der Figur, darunter das Set.
                         const SizedBox(height: 16),
-                        SetCard(loadout: loadout),
-                      ],
-                      // **Mit Häkchen verkaufen** (ADR-0083). Das Aufräumen
-                      // je Seltenheit ist seit dem 01.12.2026 weg
-                      // (AktivesBrett).
-                      if (rucksack.isNotEmpty) ...<Widget>[
-                        const SizedBox(height: 12),
-                        VerkaufLeiste(
-                          waehlen: _waehlen,
-                          anzahl: auswahl.length,
-                          gold: VerkaufAuswahl.erloes(loadout, auswahl),
-                          onUmschalten: _umschalten,
-                          onVerkaufen: _verkaufeAuswahl,
-                          aufDunkel: true,
-                        ),
-                      ],
-                      const SizedBox(height: 20),
-                      // Wie viel im Rucksack liegt, und wie geordnet wird —
-                      // ohne Worte.
-                      Row(
-                        children: <Widget>[
-                          const Icon(
-                            Icons.backpack_outlined,
-                            size: 20,
-                            color: Palette.textOnDark,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            '${rucksack.length}',
-                            semanticsLabel:
-                                '${rucksack.length} Stück im Rucksack',
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
-                              color: Palette.textOnDark,
-                            ),
-                          ),
-                          const Spacer(),
-                          _Gruppenwahl(
-                            aktiv: _gruppierung,
-                            onWaehle: (g) => setState(() => _gruppierung = g),
+                        GetrageneWerte(bonus: loadout.bonus),
+                        // **Nur sichtbar, wenn etwas anliegt.** Eine Karte, die
+                        // „keine Sets" sagt, ist eine Zeile über nichts.
+                        if (loadout.wearsAnySetPiece) ...<Widget>[
+                          const SizedBox(height: 16),
+                          SetCard(loadout: loadout),
+                        ],
+                        // **Mit Häkchen verkaufen** (ADR-0083). Das Aufräumen
+                        // je Seltenheit ist seit dem 01.12.2026 weg
+                        // (AktivesBrett).
+                        if (rucksack.isNotEmpty) ...<Widget>[
+                          const SizedBox(height: 12),
+                          VerkaufLeiste(
+                            waehlen: _waehlen,
+                            anzahl: auswahl.length,
+                            gold: VerkaufAuswahl.erloes(loadout, auswahl),
+                            onUmschalten: _umschalten,
+                            onVerkaufen: _verkaufeAuswahl,
+                            aufDunkel: true,
                           ),
                         ],
-                      ),
-                      const SizedBox(height: 12),
-                      for (final gruppe in groupGear(_gruppierung))
-                        ..._gruppe(
-                          gruppe,
-                          loadout: loadout,
-                          rucksack: rucksack,
-                          auswahl: auswahl,
+                        const SizedBox(height: 20),
+                        // Wie viel im Rucksack liegt, und wie geordnet wird —
+                        // ohne Worte.
+                        Row(
+                          children: <Widget>[
+                            const Icon(
+                              Icons.backpack_outlined,
+                              size: 20,
+                              color: Palette.textOnDark,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              '${rucksack.length}',
+                              semanticsLabel:
+                                  '${rucksack.length} Stück im Rucksack',
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: Palette.textOnDark,
+                              ),
+                            ),
+                            const Spacer(),
+                            _Gruppenwahl(
+                              aktiv: _gruppierung,
+                              onWaehle: (g) => setState(() => _gruppierung = g),
+                            ),
+                          ],
                         ),
-                    ],
+                        const SizedBox(height: 12),
+                        for (final gruppe in groupGear(_gruppierung))
+                          ..._gruppe(
+                            gruppe,
+                            loadout: loadout,
+                            rucksack: rucksack,
+                            auswahl: auswahl,
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
