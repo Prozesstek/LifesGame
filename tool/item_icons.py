@@ -69,24 +69,6 @@ def speichern(bild, pfad):
     return pfad
 
 
-# --- Die Ladenbilder, 32 × 32 ---
-
-def _stiefel(b, c):
-    b.vieleck(((10, 4), (19, 4), (19, 22), (28, 24), (28, 29), (8, 29)), c)
-
-
-def hasenlaeufer():
-    b = Bild()
-    _stiefel(b, LEDER_HELL)
-    # Zwei Hasenohren, die über den Schaft ragen.
-    for x in (12, 17):
-        b.linie(x, 6, x - 1, 0, 3.2, HANF)
-        b.linie(x, 5, x - 1, 1, 1.0, BLUT_HELL)
-    b.linie(10, 6, 19, 6, 1.4, BRAUN)
-    b.linie(8, 26, 28, 26, 1.2, BRAUN)
-    return b.fertig()
-
-
 # --- Die Figur, 64 × 64 ---
 
 
@@ -181,10 +163,9 @@ def _figur_helme():
 
 
 LADEN = {
-    # Langspeer, Flickenmantel, Falkenhaube, Seelenring, Echostein und
+    # Langspeer, Flickenmantel, Falkenhaube, Hasenläufer, Seelenring, Echostein und
     # Irrlichtamulett sind KI-Vorlagen von AktivesBrett; dieses Skript darf
     # ihre Ladenbilder nicht mehr schreiben.
-    'Schuhe/Hasenlaeufer': hasenlaeufer,
 }
 
 # Die Grundangriffe Speerstich und Sichelhieb sind seit dem 15.12.2026

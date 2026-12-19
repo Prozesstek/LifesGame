@@ -57,14 +57,11 @@ sucht die Nummer im Paket und legt `fcN.png` vergrößert an dieselbe Stelle.
 | `Waffen/Staebe/Kriegsstab.png` | fc1712 |
 | `Waffen/Schwerter/Zweihaender.png` | fc1736 |
 | `Waffen/Boegen/Langbogen.png` | fc1805 |
-| `Waffen/Schwerter/Sonnenklinge.png` | fc1681 |
 | `Ruestung/Lederwams.png` | fc1974 |
 | `Ruestung/GesteppteWams.png` | fc1969 |
-| `Ruestung/Schuppenpanzer.png` | fc1921 |
 | `Ruestung/Kettenpanzer.png` | fc2058 |
 | `Ruestung/Plattenharnisch.png` | fc2049 |
 | `Ruestung/Drachenschuppenpanzer.png` | fc1925 |
-| `Ruestung/Runenharnisch.png` | fc1877 |
 | `Ruestung/Titanenpanzer.png` | fc1927 |
 | `Helme/Lederkappe.png` | fc1965 |
 | `Helme/Eisenhaube.png` | fc2052 |
@@ -77,9 +74,7 @@ sucht die Nummer im Paket und legt `fcN.png` vergrößert an dieselbe Stelle.
 | `Schuhe/FesteStiefel.png` | fc1990 |
 | `Schuhe/GenagelteStiefel.png` | fc1985 |
 | `Schuhe/Schienbeinschutz.png` | fc1937 |
-| `Schuhe/Windlaeufer.png` | fc2045 |
 | `Schuhe/Drachenschuppenstiefel.png` | fc1941 |
-| `Schuhe/StiefelDesTitanen.png` | fc1950 |
 | `Ringe/SchlichterRing.png` | fc1843 |
 | `Ringe/Kupferring.png` | fc1844 |
 | `Ringe/Taktring.png` | fc1847 |
@@ -110,9 +105,9 @@ ZweiterAtem, Bestform, Rueckspulen. Sie sind gezeichnet von
 `tool/faehigkeit_icons.py` und gehören dem Projekt; wer ein Raven-Bild
 lieber hat, legt es an dieselbe Stelle.
 
-**Ebenfalls nicht aus dem Paket** sind die zwölf Stücke aus ADR-0077 —
+**Ebenfalls nicht aus dem Paket** sind die Stücke aus ADR-0077 —
 Langspeer, Blutsichel, Flickenmantel, Nachtmantel, Falkenhaube,
-Fledermaushaube, Hasenlaeufer, Schattenstiefel, Seelenring, Frostreif,
+Fledermaushaube, Schattenstiefel, Seelenring, Frostreif,
 Echostein, Irrlichtamulett — und ihre sechs Bilder auf der Figur
 (`character/Charakter_<Name>.png`). Gezeichnet von `tool/item_icons.py`,
 die Rüstungen und Helme auf der Figur als umgefärbter Umriss von

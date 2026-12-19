@@ -79,6 +79,33 @@ Umriss dazu; auf der Figur stehen sie nicht): die **Stahlbeinlinge** als hohe
 Stahlstiefel mit Kniekappen und Lederriemen, die **Schweren Schienen** als
 dunkle Plattenstiefel mit Goldkanten.
 
+**16.12.: die Sonnenklinge** (AktivesBrett, KI-Vorlage, ohne Umriss dazu): ein
+silbernes Schwert mit goldenen Sonnen auf der Klinge, Sonnengriff mit rotem
+Stein und Radknauf. Auf 64 × 64 nimmt je Bildpunkt die **häufigste** Farbe der
+Vorlage statt des Mittels, sonst verwischte das Gold. Die Fassung auf der Figur
+ist daraus neu (`tool/figur_posen.py`). **Und die Hasenläufer**: braune
+Schnürstiefel mit umgeschlagenem Schaft, ebenso mit der häufigsten Farbe; der
+Hase auf dem Umschlag ist von Hand nachgezeichnet, sonst blieb ein Fleck. **Und die
+Windläufer**: hellblaue Stiefel mit Goldranken und vier weißen Flügeln; der
+Wind daneben ist weggelassen, er zerfiel zu Krümeln. **Und die Stiefel des
+Titanen**: dunkle Stahlstiefel mit goldenen Platten, Lavarissen und Krallen, auf
+64 × 64 wie die übrigen Schuhe (AktivesBrett; die Gesichter auf den Platten
+sind dabei kaum noch zu erkennen); die Funken daneben sind weg. **Damit tragen alle Schuhe ein neues
+Bild.**
+`tool/item_icons.py` zeichnet die Hasenläufer nicht mehr.
+
+**Und der Schuppenpanzer**: ein graues Schuppenhemd mit Lederkanten,
+Schulterriemen und Gürtel, von 75 auf 64 Bildpunkte verkleinert (mit dem
+Mittel, so bleibt das Schuppenmuster ruhiger). Auf der Figur bleibt die
+Fassung aus `tool/figur_ausruestung.py`.
+
+**Und der Runenharnisch**: eine blaue Plattenrüstung mit Goldranken, türkisem
+Stein und leuchtenden Runen, ohne die Funken daneben. Beim Verkleinern gewinnt
+je Bildpunkt Blau, Gold, Silber oder Schwarz ganz, statt sich zu mischen;
+Runen am Bauch und Stein sind von Hand nachgezeichnet. Auf der Figur bleibt
+die bisherige Fassung. **Damit trägt jedes Stück der Ausrüstung ein neues
+Bild.**
+
 **Dazu zündet der Sammelschlag jetzt an und heißt Glutschlag** (AktivesBrett;
 Id `staff_gather` und Bildname bleiben): Jeder Treffer des
 Kriegsstabs brennt nach (0,25 × Angriff je Sekunde, wie die Sonnenklinge),
