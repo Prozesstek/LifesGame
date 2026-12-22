@@ -91,7 +91,6 @@ class SaveData {
         habits.totalChecks == 0 &&
         habits.activeIds.isEmpty &&
         loadout.ownedCopies.isEmpty &&
-        loadout.keysConsumed == 0 &&
         !identity.hasName &&
         abilities.isEmpty &&
         ladder.highestDefeated == 0 &&

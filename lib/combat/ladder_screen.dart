@@ -1,13 +1,10 @@
 import 'package:action_combat/action_combat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gear/gear.dart';
 
 import '../action/pit_screen.dart' deferred as grube;
 import '../ui/schild_leiste.dart';
 import '../ui/spaeter_laden.dart';
-import '../gear/gear_controller.dart';
-import '../gear/gear_icon.dart';
 import '../home/erster_start.dart';
 import '../home/erster_start_provider.dart';
 import '../mentor/mentor.dart';
@@ -16,7 +13,6 @@ import '../mentor/zeigefinger.dart';
 import '../ui/der_reihe_nach.dart';
 import '../ui/gold_icon.dart';
 import '../ui/palette.dart';
-import '../ui/pixel_art.dart';
 import '../ui/pixel_hintergrund.dart';
 import 'ladder_controller.dart';
 import 'widgets/dropchancen.dart';
@@ -62,7 +58,7 @@ class LadderScreen extends ConsumerWidget {
     final stand = ref.watch(ladderProvider);
     final stufe = stand.nextRung;
     // **Im Tutorial** (08.11.2026): der Reihe nach — Etage, Beute, dann
-    // „Hinab“ —, und ohne Schlüssel und Blitz. Die erklärt dort niemand.
+    // „Hinab“ —, und ohne Blitz. Den erklärt dort niemand.
     final imTutorial = ref.watch(ersterStartProvider).schritt == Schritt.grube;
 
     return RahmenOrt(
@@ -106,14 +102,12 @@ class LadderScreen extends ConsumerWidget {
                                 child: _Belohnung(stand: stand, stufe: stufe),
                               ),
                               const Spacer(),
-                              // Der Blitz schrumpft, die Schlüssel nicht: Sein Text
-                              // kann lang werden („Angriff +10 %, Leben +10 %, …“).
+                              // Der Blitz schrumpft: Sein Text kann lang werden
+                              // („Angriff +10 %, Leben +10 %, …“).
                               if (!imTutorial)
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: <Widget>[
-                                    const _Schluessel(),
-                                    const SizedBox(width: 16),
                                     const Flexible(child: TagesformKreis()),
                                     const SizedBox(width: 16),
                                     // Was unten fällt, je Seltenheit (13.11.2026).
@@ -280,52 +274,6 @@ class _Belohnung extends StatelessWidget {
                 ),
               ],
             ),
-    );
-  }
-}
-
-/// Die Schlüssel zur Beute des Wächters (ADR-0048), als Zeichen mit Zahl.
-/// Ein Tipp sagt, wofür sie sind und woher sie kommen.
-class _Schluessel extends ConsumerWidget {
-  const _Schluessel();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final anzahl = ref.watch(availableKeysProvider);
-    return Tooltip(
-      triggerMode: TooltipTriggerMode.tap,
-      message:
-          'Schlüssel öffnen die Beute des Bosses, höchstens '
-          '${GearKeys.cap}. Jedes Häkchen, jede Seite und jede Rückfrage '
-          'bringt einen.',
-      child: Semantics(
-        label: '$anzahl Schlüssel',
-        excludeSemantics: true,
-        child: Padding(
-          padding: const EdgeInsets.all(6),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              PixelArt(
-                assetPath: GearIcons.schluessel,
-                side: 26,
-                fallback: const Icon(Icons.key, color: Palette.goldOnDark),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                '×$anzahl',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: anzahl > 0
-                      ? Palette.goldOnDark
-                      : Palette.textOnDarkDim,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

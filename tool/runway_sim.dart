@@ -6,16 +6,14 @@
 // bis zu zwei Seiten, solange Punkte da sind (am ersten Tag bis zu
 // sieben, wie früher mit dem Handbuch — seit ADR-0078 gibt es zum Start
 // nur einen Punkt, der Rest kommt mit dem Level), eine Rückfrage und
-// eine neue Stufe der Grube, soweit die Reichweite reicht. Seit
-// ADR-0048 auch die Beute: Jeder Sieg über den Wächter setzt einen
-// Schlüssel ein, der erste auf einer Stufe keinen.
+// eine neue Stufe der Grube, soweit die Reichweite reicht, und die drei
+// Dailies (seit 23.12.2026 Gold statt Schlüssel). Dazu die Beute des
+// ersten Siegs auf jeder Stufe.
 //
 // **Seit ADR-0072 ohne Dailies.** Bis dahin zahlten vier Stufen des
 // Tages je ein Viertel ihres Erstsiegs — rund ein Fünftel von Erfahrung
 // und Gold eines fleissigen Spielers. Die Tagesgrube, die sie ablöst,
-// zahlt nur Ruhm und steht deshalb hier nicht. Für die Beute nimmt die
-// Rechnung weiter vier Läufe am Tag auf geschafften Stufen an; wer
-// seltener spielt, findet weniger.
+// zahlt nur Ruhm und steht deshalb hier nicht.
 //
 // **Zwei Annahmen, die man kennen muss:** Die Reichweite in der Grube ist
 // aus `pit_sim` abgelesen (siehe [reichweite]), also eine untere Schranke,
@@ -58,6 +56,7 @@ void main() {
 
   var day = const Day(2026, 9, 21);
   var truhenGold = 0;
+  var aufgabenGold = 0;
   var seiten = 0;
   var geoeffnet = 0; // bezahlte Knoten
   var graphSeiten = 0;
@@ -69,12 +68,7 @@ void main() {
 
   final alle = GearCatalog.all;
 
-  // Beute (ADR-0048): Schlüssel aus Häkchen, Seiten und Rückfragen,
-  // eingesetzt bei jedem Sieg über den Wächter — der neuen Stufe und
-  // vier weiteren Läufen. Der erste Sieg auf einer Stufe bringt ohne
-  // Schlüssel.
-  var schluesselVerdient = 0;
-  var schluesselVerbraucht = 0;
+  // Beute (ADR-0048): der erste Sieg auf einer Stufe.
   var beuteNr = 0;
   final beuteJeSeltenheit = <GearRarity, int>{};
   final erstesMal = <String, int>{};
@@ -87,6 +81,8 @@ void main() {
       tracker = tracker.check(id, day).tracker;
     }
     truhenGold += DailyChest.forDay(day).gold;
+    // Die drei Dailies, alle abgeholt.
+    aufgabenGold += DailyQuests.perDay * DailyQuests.goldPerQuest;
 
     // Stand vor dem Lesen, um Punkte zu kennen.
     int xpGesamt() => tracker.totalXp + seiten * seiteXp + reiheXp + rueckXp;
@@ -116,20 +112,8 @@ void main() {
     }
 
     // Grube: höchstens eine neue Stufe am Tag, bis zur Reichweite.
-    schluesselVerdient = tracker.totalChecks + seiten + (tag - 1);
     final dayIndex = 20355 + tag;
-    void beute(int s, {required bool frei}) {
-      if (!frei) {
-        final da = GearKeys.available(
-          earned: schluesselVerdient,
-          consumed: schluesselVerbraucht,
-        );
-        if (da <= 0) return;
-        schluesselVerbraucht = GearKeys.consume(
-          earned: schluesselVerdient,
-          consumed: schluesselVerbraucht,
-        );
-      }
+    void beute(int s) {
       final r = GearLoot.drop(
         stage: s,
         dayIndex: dayIndex,
@@ -143,28 +127,17 @@ void main() {
       stufe++;
       reiheXp += LadderRewards.xpFor(stufe);
       reiheGold += LadderRewards.goldFor(stufe);
-      beute(stufe, frei: true);
+      beute(stufe);
     }
     for (final a in DailyShop.offersFor(dayIndex, highestRung: stufe)) {
       merke('Laden ${a.item!.rarity.label}', tag);
-    }
-    // Vier Läufe auf geschafften Stufen, jeder mit einem Schlüssel —
-    // sie zahlen nichts mehr (ADR-0072), lassen aber Beute fallen.
-    if (stufe > 0) {
-      for (final r in <int>[
-        1,
-        (stufe / 2).ceil(),
-        (stufe * 0.75).ceil(),
-        stufe,
-      ]) {
-        beute(r, frei: false);
-      }
     }
 
     level = LevelCurve.levelFor(xpGesamt()).level;
     final gold =
         tracker.totalGold +
         truhenGold +
+        aufgabenGold +
         seiten * seiteGold +
         reiheGold +
         rueckGold;

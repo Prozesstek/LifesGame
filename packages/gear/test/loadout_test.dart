@@ -275,18 +275,16 @@ void main() {
 
     test('die Historie überlebt Kaufen, Anlegen und Ablegen', () {
       // Jede Methode baut über `_copyWith` — dieser Weg hält fest, dass
-      // keine den Verkauf oder die Schlüssel vergisst.
+      // keine den Verkauf vergisst.
       final a = _angebot(klinge.id, uid: 'a');
       final l = const Loadout.empty()
           .buy(a, availableGold: _viel)
           .unequip(GearSlot.waffe)
           .sell('a')
-          .useKey(earned: 3)
           .buy(_angebot(bogen.id), availableGold: _viel)
           .equip('test-${bogen.id}')
           .unequip(GearSlot.waffe);
       expect(l.soldCount, 1);
-      expect(l.keysConsumed, 1);
       expect(
         l.spentGold,
         klinge.price - Loadout.refundFor(klinge) + bogen.price,
@@ -459,7 +457,6 @@ void main() {
           .buy(a, availableGold: _viel)
           .toggleLock('a')
           .buy(_angebot(bogen.id), availableGold: _viel)
-          .useKey(earned: 2)
           .unequip(GearSlot.waffe);
 
       expect(l.isLocked('a'), isTrue);
@@ -480,21 +477,6 @@ void main() {
     });
   });
 
-  group('Schlüssel', () {
-    test('ohne verdiente Schlüssel ändert Einsetzen nichts', () {
-      const leer = Loadout.empty();
-      expect(leer.useKey(earned: 0), same(leer));
-    });
-
-    test('der Überhang über zehn verfällt beim Einsetzen', () {
-      final l = const Loadout.empty().useKey(earned: 40);
-      expect(
-        GearKeys.available(earned: 40, consumed: l.keysConsumed),
-        GearKeys.cap - 1,
-      );
-    });
-  });
-
   group('Speichern und laden', () {
     test('ein voller Stand kommt unverändert zurück', () {
       const wurf = GearCopy(
@@ -509,14 +491,12 @@ void main() {
           .buy(_angebot(bogen.id), availableGold: _viel)
           .addFree(wurf)
           .equip(wurf.uid)
-          .sell('test-${bogen.id}')
-          .useKey(earned: 5);
+          .sell('test-${bogen.id}');
       final gelesen = Loadout.fromJson(l.toJson());
 
       expect(gelesen.toJson(), l.toJson());
       expect(gelesen.spentGold, l.spentGold);
       expect(gelesen.equippedCopyIn(GearSlot.waffe)?.bonus, wurf.bonus);
-      expect(gelesen.keysConsumed, l.keysConsumed);
     });
 
     test(
@@ -559,7 +539,6 @@ void main() {
         'keys': 'viele',
       });
       expect(l.ownedCopies, isEmpty);
-      expect(l.keysConsumed, 0);
     });
   });
 

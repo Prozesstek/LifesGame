@@ -1595,7 +1595,7 @@ class HabitTracker {
   bool isQuestClaimed(Day day, String questId) =>
       _claimedQuests[day]?.contains(questId) ?? false;
 
-  /// Wie viele Aufgaben je abgeholt wurden — die Quelle ihrer Schlüssel.
+  /// Wie viele Aufgaben je abgeholt wurden.
   int get claimedQuestCount =>
       _claimedQuests.values.fold(0, (sum, ids) => sum + ids.length);
 
@@ -1830,8 +1830,12 @@ class HabitTracker {
     return sum;
   }
 
-  /// Gold aus Häkchen **und** aus geöffneten Tagestruhen.
-  int get totalGold => totalChecks * HabitRewards.goldPerCheck + chestGold;
+  /// Gold aus Häkchen, aus geöffneten Tagestruhen **und** aus abgeholten
+  /// Tagesaufgaben.
+  int get totalGold =>
+      totalChecks * HabitRewards.goldPerCheck +
+      chestGold +
+      claimedQuestCount * DailyQuests.goldPerQuest;
 
   int get totalChecks {
     return _checks.values.fold(0, (sum, days) => sum + days.length);

@@ -6,9 +6,8 @@ import 'tracker.dart';
 /// Welche Art von Tagesaufgabe (ADR-0055).
 ///
 /// **Nur Gewohnheiten und Rückfrage, keine Grube.** Eine Aufgabe bringt
-/// einen Schlüssel, und die Zahl der Schlüssel soll nur an Gewohnheiten
-/// und Theorie hängen (ADR-0048): Wer mehr spielt, darf, wird dadurch
-/// aber nicht stärker.
+/// Gold, und das soll nur an Gewohnheiten und Theorie hängen: Wer mehr
+/// spielt, darf, wird dadurch aber nicht reicher.
 enum QuestKind {
   zweiHaekchen,
   dreiHaekchen,
@@ -58,8 +57,9 @@ class DailyQuest {
 abstract final class DailyQuests {
   static const int perDay = 3;
 
-  /// Schlüssel je abgeholter Aufgabe.
-  static const int keysPerQuest = 1;
+  /// Gold je abgeholter Aufgabe — so viel wie ein Häkchen. Bis zum
+  /// 23.12.2026 brachte sie einen Schlüssel; die gibt es nicht mehr.
+  static const int goldPerQuest = 5;
 
   /// Die Aufgaben für [day].
   ///

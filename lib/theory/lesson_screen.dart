@@ -24,7 +24,6 @@ import 'widgets/lese_haeppchen.dart';
 import 'widgets/lesson_result_view.dart';
 import 'widgets/mentor_dialog.dart';
 import 'widgets/seiten_farbe.dart';
-import '../gear/gear_controller.dart';
 import '../ui/gehrung.dart';
 
 /// Was der Bildschirm gerade zeigt.
@@ -73,8 +72,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   List<int?> _answers = const <int?>[];
   LessonResult? _result;
 
-  /// Ob die letzte Abgabe einen Schlüssel gebracht hat (ADR-0048).
-  bool _schluessel = false;
+  /// Ob die letzte Abgabe die Seite zum ersten Mal bestanden hat — dann
+  /// steht kein Hinweis „schon bestanden“ im Ergebnis.
+  bool _erstmals = false;
 
   /// Die Lektion in der Reihenfolge, in der sie **angezeigt** wird
   /// (ADR-0027). Null, solange noch gelesen wird.
@@ -280,7 +280,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final vorher = ref.read(unlockedAbilitiesProvider);
     final vorherErrungen = achievementsBefore(ref);
     final vorherLevel = levelBefore(ref);
-    final schluesselVorher = ref.read(availableKeysProvider);
+    final schonBestanden = ref
+        .read(theoryProgressProvider)
+        .isPassed(_lesson.id);
 
     final result = ref
         .read(theoryProgressProvider.notifier)
@@ -316,9 +318,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     setState(() {
       _result = result;
       _stage = _Stage.result;
-      // Eine erstmals bestandene Seite ist ein Schlüssel (ADR-0048) —
-      // gezeigt nur, wenn er nicht am Vorrat von zehn verfiel.
-      _schluessel = ref.read(availableKeysProvider) > schluesselVorher;
+      _erstmals = result.isPassed && !schonBestanden;
       _feier = feier;
     });
     // **Erst gezählt, dann gefeiert.** Zählen Erfahrung und Gold hoch,
@@ -480,7 +480,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     return LessonResultView(
       lesson: _lesson,
       result: result,
-      keyGained: _schluessel,
+      erstmalsBestanden: _erstmals,
       next: weiter,
       onNext: weiter == null ? null : () => _zurNaechsten(weiter),
       onRetry: _startQuiz,

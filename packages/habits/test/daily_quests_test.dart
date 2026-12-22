@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 ///
 /// Die schärfste Zusage steht ganz unten: Eine Aufgabe lässt sich nur
 /// **einmal** abholen, und nur, wenn sie erledigt ist — sonst wären die
-/// Schlüssel, die daran hängen, eine Frage der Geduld.
+/// das Gold, das daran hängt, eine Frage der Geduld.
 void main() {
   const heute = Day(2026, 9, 27);
   const alle = HabitCatalog.all;
@@ -207,6 +207,14 @@ void main() {
 
       expect(nachher.isQuestClaimed(heute, erledigt.id), isTrue);
       expect(nachher.claimedQuestCount, 1);
+    });
+
+    test('Abholen bringt Gold, und nur einmal (23.12.2026)', () {
+      final vorher = mitAktiven(1);
+      final einmal = vorher.claimQuest(heute, erledigt);
+
+      expect(einmal.totalGold, vorher.totalGold + DailyQuests.goldPerQuest);
+      expect(einmal.claimQuest(heute, erledigt).totalGold, einmal.totalGold);
     });
 
     test('eine offene nicht', () {

@@ -26,8 +26,7 @@ abstract final class LadeTipps {
     'Zeitkugeln füllen die Uhr im Dungeon wieder auf.',
     'Nur ein Sieg behält die Beute. Wer verliert, verliert, was er '
         'eingesammelt hat.',
-    'Schlüssel gibt es für Häkchen, Seiten und Rückfragen. Nach einem Sieg '
-        'öffnet einer eine Extra-Truhe.',
+    'Jede Daily am Lagerfeuer bringt Gold, wenn du sie abholst.',
     'Körper stärkt den Angriff, Geist das Mana, Wissenschaft die Abwehr, '
         'Gesellschaft das Leben.',
     'Ein verpasster Tag lässt die Kette eine Stufe fallen, nicht auf null.',

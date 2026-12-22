@@ -1,22 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:habits/habits.dart';
 
-import '../../gear/gear_icon.dart';
 import '../../ui/anschlagtafel.dart';
 import '../../ui/druck.dart';
+import '../../ui/gold_icon.dart';
 import '../../ui/palette.dart';
-import '../../ui/pixel_art.dart';
 
 /// Die drei Aufgaben des Tages (ADR-0055) — als **Anschlagtafel**, jede
 /// Aufgabe ein Steckbrief (Wunsch vom 23.10.2026).
 ///
 /// Ein Steckbrief hat ein Bild, darunter wer gesucht wird, und unten die
 /// Belohnung. Hier: das Zeichen der Aufgabe, ihr Satz, Kästchen für den
-/// Stand und der Schlüssel. Abgeholt wird mit einem Tipp aufs Blatt,
+/// Stand und das Gold. Abgeholt wird mit einem Tipp aufs Blatt,
 /// danach liegt ein Stempel darauf.
 ///
 /// **Abholen ist ein eigener Tipp**, nicht automatisch: Der kurze Moment,
-/// in dem der Schlüssel dazukommt, ist die Belohnung — wie beim Öffnen der
+/// in dem das Gold dazukommt, ist die Belohnung — wie beim Öffnen der
 /// Tagestruhe.
 class DailyQuestsCard extends StatelessWidget {
   const DailyQuestsCard({
@@ -255,7 +254,7 @@ class _Kaestchen extends StatelessWidget {
   }
 }
 
-/// Die Belohnung unten auf dem Blatt: ein Schlüssel. Ist die Aufgabe
+/// Die Belohnung unten auf dem Blatt: Gold. Ist die Aufgabe
 /// erledigt, wird daraus der Knopf — getippt wird aber das ganze Blatt.
 class _Belohnung extends StatelessWidget {
   const _Belohnung({required this.abholbar, required this.claimed});
@@ -269,7 +268,7 @@ class _Belohnung extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Text(
-          '+${DailyQuests.keysPerQuest}',
+          '+${DailyQuests.goldPerQuest}',
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.bold,
@@ -277,15 +276,7 @@ class _Belohnung extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 3),
-        PixelArt(
-          assetPath: GearIcons.schluessel,
-          side: 18,
-          fallback: Icon(
-            Icons.key,
-            size: 14,
-            color: abholbar ? Palette.surface : Palette.textDim,
-          ),
-        ),
+        const GoldIcon(),
       ],
     );
 
@@ -302,7 +293,7 @@ class _Belohnung extends StatelessWidget {
                 child: inhalt,
               ),
             )
-          // Abgeholt bleibt der Schlüssel blass stehen, damit die Blätter
+          // Abgeholt bleibt das Gold blass stehen, damit die Blätter
           // gleich hoch bleiben.
           : Opacity(
               opacity: claimed ? 0.35 : 1,

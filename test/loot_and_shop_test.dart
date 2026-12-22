@@ -21,14 +21,14 @@ import 'package:theory/theory.dart';
 import 'gear_helpers.dart';
 import 'test_view.dart';
 
-/// Exemplare, Tagesladen, Beute, Schlüssel und Bestzeiten in der App
+/// Exemplare, Tagesladen, Beute und Bestzeiten in der App
 /// (ADR-0048). Die Regeln selbst prüft `packages/gear`; hier geht es um
 /// die Nähte: was die App hereinreicht und was der Bildschirm zeigt.
 void main() {
   const heute = Day(2026, 9, 24);
 
   /// Ein Stand mit Gold: alle Lektionen bestanden und [tage] Tage lang
-  /// fünf Gewohnheiten abgehakt — das gibt auch Schlüssel.
+  /// fünf Gewohnheiten abgehakt.
   SaveData stand({int tage = 20, int rung = 0, Loadout? loadout}) {
     var progress = const TheoryProgress.empty();
     for (final branch in theoryTree.branches) {
@@ -158,36 +158,19 @@ void main() {
     });
   });
 
-  group('Schlüssel', () {
-    test('jedes Häkchen ist einer — höchstens zehn auf Vorrat', () {
-      final c = mit(stand(tage: 1));
-      expect(
-        c.read(earnedKeysProvider),
-        greaterThanOrEqualTo(HabitRewards.maxActiveHabits),
-      );
-      expect(c.read(availableKeysProvider), GearKeys.cap);
-    });
-
-    test('ohne irgendetwas gibt es keinen', () {
-      final c = mit(const SaveData());
-      expect(c.read(availableKeysProvider), 0);
-    });
-  });
-
   group('Beute aus der Grube (ADR-0083)', () {
     List<GearCopy> funde(int n) => <GearCopy>[
       for (var i = 1; i <= n; i++)
         GearLoot.cascade(stage: 3, run: 4711, nth: i, boss: i == n),
     ];
 
-    test('die Funde eines Laufs landen im Rucksack, ohne Schlüssel', () {
+    test('die Funde eines Laufs landen im Rucksack', () {
       final c = mit(const SaveData());
       final lauf = funde(4);
       c.read(loadoutProvider.notifier).takeRunLoot(lauf);
       for (final copy in lauf) {
         expect(c.read(loadoutProvider).owns(copy.uid), isTrue);
       }
-      expect(c.read(loadoutProvider).keysConsumed, 0);
     });
 
     test('derselbe Fund zweimal ist ein Exemplar', () {
@@ -197,37 +180,6 @@ void main() {
         ..takeRunLoot(lauf)
         ..takeRunLoot(lauf);
       expect(c.read(loadoutProvider).ownedCopies, hasLength(2));
-    });
-
-    test('ohne Schlüssel kein Extra-Wurf', () {
-      final c = mit(const SaveData());
-      expect(
-        c
-            .read(loadoutProvider.notifier)
-            .takeKeyLoot(stage: 3, run: 4711, nth: 5),
-        isNull,
-      );
-      expect(c.read(loadoutProvider).ownedCopies, isEmpty);
-    });
-
-    test('mit Schlüssel: ein Stück mehr, ein Schlüssel weniger', () {
-      final c = mit(stand(tage: 1));
-      final vorher = c.read(availableKeysProvider);
-      final beute = c
-          .read(loadoutProvider.notifier)
-          .takeKeyLoot(stage: 3, run: 4711, nth: 5);
-      expect(beute, isNotNull);
-      expect(c.read(loadoutProvider).owns(beute!.uid), isTrue);
-      expect(c.read(availableKeysProvider), vorher - 1);
-    });
-
-    test('der Extra-Wurf ist nicht einer der Funde', () {
-      final c = mit(stand(tage: 1));
-      final lauf = funde(4);
-      final controller = c.read(loadoutProvider.notifier)..takeRunLoot(lauf);
-      final extra = controller.takeKeyLoot(stage: 3, run: 4711, nth: 5);
-      expect(lauf.map((f) => f.uid), isNot(contains(extra!.uid)));
-      expect(c.read(loadoutProvider).ownedCopies, hasLength(5));
     });
 
     test('Beute kostet kein Gold', () {

@@ -21,8 +21,6 @@ import '../achievements/show_achievement_unlock.dart';
 import '../audio/sound_effects.dart';
 import '../character/abilities_controller.dart';
 import '../character/show_ability_unlock.dart';
-import '../gear/gear_controller.dart';
-import '../gear/gear_icon.dart';
 import '../home/erster_start_provider.dart';
 import '../lagerfeuer/morgen_zuerst_frage.dart';
 import '../progression/show_level_up.dart';
@@ -115,7 +113,6 @@ void _mitFeier(
   final vorherLevel = levelBefore(ref);
   final werteVorher = ref.read(characterStatsProvider);
   final formVorher = ref.read(dailyFormProvider);
-  final schluesselVorher = ref.read(availableKeysProvider);
   final trackerVorher = ref.read(habitTrackerProvider);
   final aufgabenVorher = ref.read(dailyQuestsProvider);
   final area = habit.area;
@@ -181,16 +178,7 @@ void _mitFeier(
     _feedback(result, _gains(ref, habit, werteVorher, formVorher)),
     treat: _danach(ref, habit),
   );
-  _steigen(
-    context,
-    ref,
-    result,
-    habit,
-    werteVorher,
-    formVorher,
-    schluesselVorher,
-    skillVorher,
-  );
+  _steigen(context, ref, result, habit, werteVorher, formVorher, skillVorher);
   if (moment.tagGeschafft) AufstiegHost.maybeOf(context)?.konfetti();
   zeigeAufgabenFortschritt(context, ref, aufgabenVorher);
 }
@@ -279,24 +267,19 @@ Future<void>? _zeigeFlamme(
 }
 
 /// Holt eine erledigte Tagesaufgabe ab (ADR-0055): Klang, Stoß, und
-/// der Schlüssel steigt dort auf, wo getippt wurde.
-///
-/// Ist der Vorrat voll, verfällt der Schlüssel (`GearKeys`) — dann steht
-/// das auch da, statt „+1 Schlüssel" zu behaupten.
+/// das Gold steigt dort auf, wo getippt wurde — bis zum 23.12.2026 war
+/// es ein Schlüssel.
 void claimDailyQuest(BuildContext context, WidgetRef ref, DailyQuest quest) {
-  final schluesselVorher = ref.read(availableKeysProvider);
   final geaendert = ref.read(habitTrackerProvider.notifier).claimQuest(quest);
   if (!geaendert) return;
 
   unawaited(HapticFeedback.mediumImpact());
   ref.read(soundPlayerProvider).play(SoundEffect.beute);
-  AufstiegHost.maybeOf(context)?.zeige(<AufstiegZeile>[
-    keyGainLine(ref, schluesselVorher) ??
-        const AufstiegZeile(
-          'Daily erledigt — Schlüssel voll',
-          color: Palette.goldOnDark,
-        ),
+  final host = AufstiegHost.maybeOf(context);
+  host?.zeige(const <AufstiegZeile>[
+    AufstiegZeile('+${DailyQuests.goldPerQuest} G', color: Palette.goldOnDark),
   ]);
+  host?.fliege(gold: DailyQuests.goldPerQuest, xp: 0);
 }
 
 /// Zeigt die Tagestruhe (ADR-0044) groß in der Mitte, drei Tipps bis sie
@@ -479,7 +462,6 @@ void _steigen(
   Habit habit,
   CharacterStats werteVorher,
   DailyForm formVorher,
-  int schluesselVorher,
   int? skillVorher,
 ) {
   final area = habit.area;
@@ -526,19 +508,7 @@ void _steigen(
             ? Palette.accentOnDark
             : GebietFarbe.leder(habit.stat.gebiet),
       ),
-    ?keyGainLine(ref, schluesselVorher),
   ]);
-}
-
-/// „+1 Schlüssel" — aber nur, wenn wirklich einer dazukam. Bei zehn auf
-/// Vorrat verfällt er (`GearKeys`), und dann wäre die Zeile gelogen.
-AufstiegZeile? keyGainLine(WidgetRef ref, int vorher) {
-  if (ref.read(availableKeysProvider) <= vorher) return null;
-  return const AufstiegZeile(
-    '+1 Schlüssel',
-    color: Palette.goldOnDark,
-    bild: GearIcons.schluessel,
-  );
 }
 
 /// Alles, was sich an ein Häkchen anhängt: ein gewonnener Punkt und

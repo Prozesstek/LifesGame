@@ -21,7 +21,7 @@ class AufstiegZeile {
   final String text;
   final Color color;
 
-  /// Ein kleines Bild vor dem Text — der Schlüssel (ADR-0048).
+  /// Ein kleines Bild vor dem Text.
   final String? bild;
 
   /// Ein Zeichen vor dem Text — das Gebiet eines Häkchens (ADR-0085).

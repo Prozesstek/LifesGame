@@ -13,7 +13,6 @@ export 'src/copy.dart';
 export 'src/gates.dart';
 export 'src/gear_set.dart';
 export 'src/item.dart';
-export 'src/keys.dart';
 export 'src/loadout.dart';
 export 'src/prices.dart';
 export 'src/rolls.dart';
