@@ -1,7 +1,7 @@
 import 'package:gear/gear.dart';
 import 'package:test/test.dart';
 
-/// Würfel, Tagesladen, Beute und Schlüssel (ADR-0048).
+/// Würfel, Tagesladen und Beute (ADR-0048).
 void main() {
   group('Die Tabelle', () {
     test('die Chancen der Anzeige summieren sich zu eins', () {
@@ -338,25 +338,6 @@ void main() {
         final mitte = GearLoot.cascade(stage: 15, run: 5, nth: n, boss: true);
         expect(mitte.item!.rarity, isNot(GearRarity.legendary));
       }
-    });
-  });
-
-  group('Die Schlüssel', () {
-    test('verdient minus verbraucht, höchstens zehn', () {
-      expect(GearKeys.available(earned: 0, consumed: 0), 0);
-      expect(GearKeys.available(earned: 4, consumed: 1), 3);
-      expect(GearKeys.available(earned: 40, consumed: 0), GearKeys.cap);
-    });
-
-    test('einsetzen nimmt einen, und der Überhang verfällt', () {
-      final nachher = GearKeys.consume(earned: 40, consumed: 0);
-      expect(GearKeys.available(earned: 40, consumed: nachher), 9);
-      // Neue Schlüssel kommen danach wieder dazu.
-      expect(GearKeys.available(earned: 43, consumed: nachher), 10);
-    });
-
-    test('ohne Schlüssel ändert Einsetzen nichts', () {
-      expect(GearKeys.consume(earned: 3, consumed: 3), 3);
     });
   });
 

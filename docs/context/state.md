@@ -12,7 +12,28 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 14.12.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 23.12.2026 · Frederik
+
+---
+
+## 23.12.2026: keine Schlüssel mehr
+
+Frederik: „entferne überall die Schlüsselmechanik da wir die nicht mehr
+nutzen“. [ADR-0106](../decisions/0106-keine-schluessel.md).
+
+| Was | Wie |
+|---|---|
+| **Weg** | `GearKeys`, `earnedKeysProvider`, `availableKeysProvider`, `takeKeyLoot`, die Frage nach dem Sieg, das Zeichen im Eingang, „+1 Schlüssel“ bei Häkchen, Seite und Rückfrage, der Schlüssel in der aufgehenden Truhe, das Bild `Items/Schluessel.png` |
+| **Dailies** | bringen jetzt **5 Gold** je abgeholter (in einer Rückfrage gewählt: Gold); rückwirkend für alles schon Abgeholte |
+| **Alte Stände** | `keys` im Ausrüstungsstand wird beim Laden übersprungen |
+
+**Ohne Rückfrage entschieden:** 5 Gold, so viel wie ein Häkchen. Der
+Ladetipp zu Schlüsseln heißt jetzt „Jede Daily am Lagerfeuer bringt Gold,
+wenn du sie abholst.“ (App und `web/index.html`).
+
+App 1228, gear 152, habits 382, action_combat 420. `runway_sim` neu
+gelaufen: Tag 60 rund 4.960 Gold, 30 Beutestücke. **`pit_sim beute`
+nicht gelaufen, nicht am Handy.** AktivesBrett hat es nicht gesehen.
 
 ---
 

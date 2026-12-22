@@ -11,8 +11,6 @@ import '../haustier/haustier_controller.dart';
 import '../progression/level_provider.dart';
 import '../achievements/achievement_stats.dart';
 import '../save/save_providers.dart';
-import '../theory/review_controller.dart';
-import '../theory/theory_controller.dart';
 import 'verkauf_auswahl.dart';
 
 /// Bindeglied zwischen Ausrüstung und Oberfläche.
@@ -91,27 +89,6 @@ class GearController extends Notifier<Loadout> {
       neu = neu.addFree(copy);
     }
     state = neu;
-  }
-
-  /// Ein Schlüssel öffnet nach dem Lauf einen Extra-Wurf auf der Kaskade
-  /// (ADR-0083) — so bleibt Abhaken die Quelle von mehr Beute (ADR-0048).
-  ///
-  /// [run] ist der Startwert des Laufs, [nth] die nächste freie Nummer
-  /// darin. Gibt das Exemplar zurück, oder null ohne Schlüssel.
-  GearCopy? takeKeyLoot({
-    required int stage,
-    required int run,
-    required int nth,
-  }) {
-    final verdient = ref.read(earnedKeysProvider);
-    final da = GearKeys.available(
-      earned: verdient,
-      consumed: state.keysConsumed,
-    );
-    if (da <= 0) return null;
-    final beute = GearLoot.cascade(stage: stage, run: run, nth: nth);
-    state = state.useKey(earned: verdient).addFree(beute);
-    return beute;
   }
 
   /// Verkauft ein Exemplar für ein Viertel seines Katalogpreises
@@ -208,34 +185,6 @@ final dailyOffersProvider = Provider<List<GearCopy>>((ref) {
   return ref.watch(ersterStartProvider).schritt == Schritt.laden
       ? DailyShop.mitMentorAngebot(offers, tag)
       : offers;
-});
-
-/// Wie viele Schlüssel je verdient wurden: jedes Häkchen, jede bestandene
-/// Seite, jede richtige Rückfrage (ADR-0048), jede abgeholte Tagesaufgabe
-/// (ADR-0055).
-///
-/// **Rechnet nicht, zählt nur zusammen** — die vier Zahlen stehen in
-/// ihren Packages. Wer eine vierte Quelle dazunimmt, trägt sie hier ein.
-final earnedKeysProvider = Provider<int>((ref) {
-  // Ausdrücklich getypt: Über den Importkreis zu `theory_controller`
-  // fiele die Inferenz sonst auf `num` zurück (`gotchas.md`).
-  final int haekchen = ref.watch(habitTrackerProvider).totalChecks;
-  final int seiten = ref.watch(passedPagesProvider);
-  final int rueckfragen = ref.watch(reviewLogProvider).correctCount;
-  // Abgeholte Tagesaufgaben (ADR-0055). Sie hängen nur an Gewohnheiten
-  // und Rückfrage, damit bleibt die Regel aus ADR-0048 gewahrt.
-  final int aufgaben =
-      ref.watch(habitTrackerProvider).claimedQuestCount *
-      DailyQuests.keysPerQuest;
-  return haekchen + seiten + rueckfragen + aufgaben;
-});
-
-/// Wie viele Schlüssel gerade da sind — höchstens `GearKeys.cap`.
-final availableKeysProvider = Provider<int>((ref) {
-  return GearKeys.available(
-    earned: ref.watch(earnedKeysProvider),
-    consumed: ref.watch(loadoutProvider).keysConsumed,
-  );
 });
 
 /// Welche Ausrüstungs-Sets gerade wirken.

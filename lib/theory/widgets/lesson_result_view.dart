@@ -5,9 +5,7 @@ import 'package:theory/theory.dart';
 
 import '../../ui/palette.dart';
 import '../../ui/holz.dart';
-import '../../ui/pixel_art.dart';
 import '../../ui/sprung.dart';
-import '../../gear/gear_icon.dart';
 import 'tree_overview.dart';
 
 /// Was nach der letzten Frage steht: Ergebnis, Ertrag, nächster Schritt.
@@ -23,7 +21,7 @@ class LessonResultView extends StatelessWidget {
     required this.result,
     required this.onRetry,
     required this.onDone,
-    this.keyGained = false,
+    this.erstmalsBestanden = false,
     this.next,
     this.onNext,
     this.onGezaehlt,
@@ -47,8 +45,9 @@ class LessonResultView extends StatelessWidget {
   static const Key nextKey = ValueKey<String>('seite-weiter');
   static const Key doneKey = ValueKey<String>('seite-fertig');
 
-  /// Ob die Seite einen Schlüssel gebracht hat (ADR-0048).
-  final bool keyGained;
+  /// Ob die Seite eben zum ersten Mal bestanden wurde. Dann braucht es
+  /// keinen Hinweis — Erfahrung und Gold sagen genug.
+  final bool erstmalsBestanden;
 
   /// Erfahrung und Gold sind fertig gezählt. Kommt nur, wenn es etwas zu
   /// zählen gibt.
@@ -97,10 +96,7 @@ class LessonResultView extends StatelessWidget {
             gold: result.goldGained,
             onGezaehlt: onGezaehlt,
           ),
-        if (keyGained) ...<Widget>[
-          const SizedBox(height: 10),
-          const _Schluessel(),
-        ] else
+        if (!erstmalsBestanden)
           _Note(
             text: passed
                 ? 'Diese Lektion war schon bestanden — es gibt nichts '
@@ -372,41 +368,6 @@ class _Note extends StatelessWidget {
       text,
       textAlign: TextAlign.center,
       style: const TextStyle(fontSize: 13, height: 1.4, color: Palette.muted),
-    );
-  }
-}
-
-/// „+1 Schlüssel", der einmal hineinspringt — ein Wurf mehr für die Beute
-/// des Wächters (ADR-0048).
-class _Schluessel extends StatelessWidget {
-  const _Schluessel();
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 700),
-      curve: Curves.elasticOut,
-      builder: (context, t, child) => Transform.scale(scale: t, child: child),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          const PixelArt(
-            assetPath: GearIcons.schluessel,
-            side: 28,
-            fallback: Icon(Icons.key, color: Palette.gold),
-          ),
-          const SizedBox(width: 6),
-          Text(
-            '+1 Schlüssel für die Beute',
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: Palette.gold,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

@@ -3,7 +3,6 @@ import 'copy.dart';
 import 'gates.dart';
 import 'gear_set.dart';
 import 'item.dart';
-import 'keys.dart';
 import 'prices.dart';
 import 'set_catalog.dart';
 
@@ -64,7 +63,6 @@ class Loadout {
     Iterable<GearCopy> acquired = const <GearCopy>[],
     Map<String, int> sold = const <String, int>{},
     Map<GearSlot, String> equipped = const <GearSlot, String>{},
-    this.keysConsumed = 0,
     Set<String> locked = const <String>{},
     String? zweiterRing,
   })  : _zweiterRing = zweiterRing,
@@ -77,7 +75,6 @@ class Loadout {
       : _acquired = const <GearCopy>[],
         _sold = const <String, int>{},
         _equipped = const <GearSlot, String>{},
-        keysConsumed = 0,
         _locked = const <String>{},
         _zweiterRing = null;
 
@@ -158,12 +155,12 @@ class Loadout {
       }
     }
 
-    final keys = json['keys'];
+    // `keys` alter Stände (ADR-0048) wird übersprungen: Die Schlüssel
+    // gibt es nicht mehr (23.12.2026).
     return Loadout(
       acquired: acquired,
       sold: sold,
       equipped: equipped,
-      keysConsumed: keys is int && keys > 0 ? keys : 0,
       locked: locked,
       zweiterRing: zweiterRing,
     );
@@ -232,17 +229,12 @@ class Loadout {
   /// dort jeder Platz genau ein Stück hat.
   final String? _zweiterRing;
 
-  /// Wie viele Schlüssel schon eingesetzt oder verfallen sind
-  /// ([GearKeys]). Fällt nie.
-  final int keysConsumed;
-
   static const Object _gleich = Object();
 
   Loadout _copyWith({
     List<GearCopy>? acquired,
     Map<String, int>? sold,
     Map<GearSlot, String>? equipped,
-    int? keysConsumed,
     Set<String>? locked,
     Object? zweiterRing = _gleich,
   }) {
@@ -250,7 +242,6 @@ class Loadout {
       acquired: acquired ?? _acquired,
       sold: sold ?? _sold,
       equipped: equipped ?? _equipped,
-      keysConsumed: keysConsumed ?? this.keysConsumed,
       locked: locked ?? _locked,
       zweiterRing: identical(zweiterRing, _gleich)
           ? _zweiterRing
@@ -266,7 +257,6 @@ class Loadout {
         for (final entry in _equipped.entries) entry.key.name: entry.value,
         if (_zweiterRing != null) zweiterRingSchluessel: _zweiterRing,
       },
-      if (keysConsumed > 0) 'keys': keysConsumed,
       if (_locked.isNotEmpty) 'locked': _locked.toList()..sort(),
     };
   }
@@ -668,16 +658,6 @@ class Loadout {
       aktiv.add(ActiveSet(set: set, pieces: pieces, perk: perk));
     }
     return List<ActiveSet>.unmodifiable(aktiv);
-  }
-
-  // --- Schlüssel (ADR-0048) ---
-
-  /// Setzt einen Schlüssel ein. [earned] rechnet die App aus Häkchen,
-  /// Seiten und Rückfragen. Unverändert, wenn keiner da ist.
-  Loadout useKey({required int earned}) {
-    final next = GearKeys.consume(earned: earned, consumed: keysConsumed);
-    if (next == keysConsumed) return this;
-    return _copyWith(keysConsumed: next);
   }
 
   // --- Was die Errungenschaften auslesen (ADR-0033) ---

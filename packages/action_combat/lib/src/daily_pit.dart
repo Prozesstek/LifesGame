@@ -35,8 +35,8 @@ class DailyLoadout {
 ///   Fähigkeiten ([loadouts]).
 ///
 /// Sie zahlt weder Erfahrung noch Gold und lässt nichts fallen: Kein
-/// Kampf wird zur Dauerquelle (ADR-0032), und Schlüssel kommen nie aus
-/// dem Spielen (ADR-0048). Was sie bringt, steht in [DailyPitRewards].
+/// Kampf wird zur Dauerquelle (ADR-0032). Was sie bringt, steht in
+/// [DailyPitRewards].
 abstract final class DailyPit {
   /// Der Tag der ersten Tagesgrube, in Tagen seit dem 1.1.1970: der
   /// 11.10.2026. An ihm hängt nur die laufende Nummer.

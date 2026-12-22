@@ -85,7 +85,7 @@ durch die Grube ersetzt und gelöscht.
 | `packages/habits/lib/src/skill_area.dart` | die **vier Gebiete** ([ADR-0085](docs/decisions/0085-skills-je-gebiet.md)): Körper, Geist, Wissenschaft, Gesellschaft — gleich benannt wie die Wurzeln des Baums; **und welchen Kampfwert jedes steigert** (`kampfwert`, [ADR-0088](docs/decisions/0088-der-kampfwert-folgt-dem-gebiet.md)) | nur Dart-SDK |
 | `packages/habits/lib/src/daily_form.dart` | die **Tagesform**: was heute abgehakt ist, macht heute stärker ([ADR-0043](docs/decisions/0043-tagesform.md)) | nur Dart-SDK |
 | `packages/habits/lib/src/daily_chest.dart` | die **Tagestruhe**: aus dem Datum gewürfelt, einmal je erledigtem Tag ([ADR-0044](docs/decisions/0044-tagestruhe.md)) | nur Dart-SDK |
-| `packages/habits/lib/src/daily_quests.dart` | die **drei Tagesaufgaben**: aus dem Datum gewürfelt, Stand aus der Historie, ein Schlüssel je abgeholter ([ADR-0055](docs/decisions/0055-tageskette-aufgaben-und-wiederholen.md)) | nur Dart-SDK |
+| `packages/habits/lib/src/daily_quests.dart` | die **drei Tagesaufgaben**: aus dem Datum gewürfelt, Stand aus der Historie, **5 Gold** je abgeholter ([ADR-0055](docs/decisions/0055-tageskette-aufgaben-und-wiederholen.md)) | nur Dart-SDK |
 | `packages/habits/lib/src/week_summary.dart` | der **Wochenrückblick**: was eine Woche gebracht hat, aus der Historie | nur Dart-SDK |
 | `packages/habits/lib/src/statistik.dart` | **die Statistik** ([ADR-0087](docs/decisions/0087-die-statistik.md)): Woche, Monat, Jahr, Gesamt; Quote **erledigt durch fällig nach dem Plan, der damals galt**, Vergleich mit den gleichen Tagen davor, Abschnitte für Balken und Kurve, Wochentage, Mengen, Rekorde, Jahresrückblick (`StatRechnung`) | nur Dart-SDK |
 | `packages/habits/lib/src/streak_freeze.dart` | das **Streak-Eis** und wie viele es davon gibt | nur Dart-SDK |
@@ -97,11 +97,10 @@ durch die Grube ersetzt und gelöscht.
 | `packages/gear/lib/src/gates.dart` | ab welcher Sprosse Episch und Legendär kaufbar sind | nur Dart-SDK |
 | `packages/gear/lib/src/rolls.dart` | **wie gewürfelt wird**: Werte 85–115 %, Seltenheit je Stufe, der Tagesladen, die Beute ([ADR-0048](docs/decisions/0048-exemplare-tagesladen-und-beute.md)); im Rundgang des Tutorials **ein Angebot für höchstens 70** (`DailyShop.mitMentorAngebot`) | nur Dart-SDK |
 | `packages/gear/lib/src/copy.dart` | ein **Exemplar**: Katalogstück plus gespeicherte Werte | nur Dart-SDK |
-| `packages/gear/lib/src/keys.dart` | die **Schlüssel** zur Beute — höchstens zehn, der Überhang verfällt beim Einsetzen | nur Dart-SDK |
 | `lib/gear/copy_text.dart` | wie ein Exemplar sich beschreibt — Werte **untereinander**, mit Unterschied zum Getragenen in Klammern (`CopyText.lines`) | Flutter |
 | `lib/gear/widgets/copy_stats.dart` | zeigt das: eine Zeile je Wert, „(+2)“ grün, „(−3)“ rot — Laden, Inventar, Beute, Charakter | Flutter |
-| `lib/combat/widgets/loot_dialog.dart` | die Beute des Wächters: fragen, ob ein Schlüssel sie öffnet, und zeigen, was fiel | Flutter |
-| `lib/combat/widgets/loot_reveal.dart` | wie die Truhe aufgeht: Schlüssel ins Schloss, aufplatzen in der Farbe der Seltenheit, das Stück springt heraus — **läuft einmal und hält an** | Flutter |
+| `lib/combat/widgets/loot_dialog.dart` | die erste Beute: zeigen, was fiel, der Mentor zeigt auf „Anlegen“ | Flutter |
+| `lib/combat/widgets/loot_reveal.dart` | wie die Truhe aufgeht: aufplatzen in der Farbe der Seltenheit, das Stück springt heraus — **läuft einmal und hält an** | Flutter |
 | `lib/gear/weapon_ability_line.dart` | was eine Waffe an Fähigkeit mitbringt — reine Rechnung | Flutter |
 | `lib/gear/widgets/rarity_badge.dart` | die Seltenheit als Marke — **die einzige Farbtabelle**, auch für Fähigkeiten; drei Spalten: Schriftton (`colorOf`, Marke und Name), Rahmenton (`rahmenOf`, der Rand um ein Stück) und Schrift auf dunklem Grund (`colorOnDarkOf`, Tafel und Fächer im Laden) | Flutter |
 | `packages/abilities/` | woher eine Fähigkeit kommt, reines Dart, 43 Tests | nur Dart-SDK |
@@ -241,7 +240,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/habits/widgets/anlegen_ergebnis.dart` | was das Blatt zurückgibt: `EigeneAngelegt`, `VorlageGestartet`, `Einrichtung` | Flutter |
 | `lib/habits/widgets/anlegen_teile.dart` | seine Bausteine: Kopf mit Strichen, große Wahl, Feld, Vorschläge | Flutter |
 | `lib/habits/daily_quests_provider.dart` | die Aufgaben von heute — setzt nur die Rückfrage ein, **rechnet nichts** | Flutter |
-| `lib/habits/widgets/daily_quests_card.dart` | die Aufgaben **als Anschlagtafel**, jede ein Steckbrief: Zeichen, Satz, Kästchen, Schlüssel; ein Tipp aufs Blatt holt ab — **am Lagerfeuer** (ADR-0076) | Flutter |
+| `lib/habits/widgets/daily_quests_card.dart` | die Aufgaben **als Anschlagtafel**, jede ein Steckbrief: Zeichen, Satz, Kästchen, Gold; ein Tipp aufs Blatt holt ab — **am Lagerfeuer** (ADR-0076) | Flutter |
 | `lib/habits/widgets/truhe_oeffnen.dart` | **die Tagestruhe kommt von selbst** ([ADR-0102](docs/decisions/0102-die-tagestruhe-kommt-von-selbst.md)): nach dem letzten Häkchen groß in der Mitte, drei Tipps, dann springt sie in der Farbe ihrer Seltenheit auf (`TruhenSeltenheit`, eine Tabelle); **kennt keine Provider** — gebucht wird in `zeigeTagestruhe` (`habit_check_flow.dart`), erst beim dritten Tipp | Flutter |
 | `lib/habits/widgets/aufgaben_streifen.dart` | **die Tagesaufgaben kommen kurz von unten**: was ein Häkchen oder eine Rückfrage voranbringt, fährt herein, füllt seinen Balken und fährt hinaus — nimmt keinen Tipp an; ausgelöst über `zeigeAufgabenFortschritt` in `habit_check_flow.dart` | Flutter |
 | `lib/habits/widgets/cue_dialog.dart` | **„Wann machst du das?“** zum **Ändern** einer laufenden Gewohnheit (beim Anlegen fragt seit ADR-0089 das Blatt) — der Auslöser einer Gewohnheit ([ADR-0052](docs/decisions/0052-ausloeser-und-startvorlage.md)) **, ihre Wochentage, woran sie gekoppelt ist und was es danach gibt** ([ADR-0066](docs/decisions/0066-versuchungsbuendel.md)) | Flutter |
@@ -328,7 +327,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/combat/widgets/schwerter_zeichen.dart` | **die gekreuzten Schwerter** auf „Hinab“ im Eingang und in der Tagesgrube — nachgezeichnet, aus Linien gerechnet, in der Farbe der Zeichen um sie herum | Flutter |
 | `lib/combat/widgets/eingangs_glut.dart` | **der Schlund im Eingang**: glüht in der Farbe dessen, was unten fällt — Feuer, ab 10 episch, ab 20 legendär, über 30 blutrot (`GlutStufe`); atmet in Tests nicht (`test/flutter_test_config.dart`) | Flutter |
 | `lib/combat/daily_pit_controller.dart` | Riverpod-Brücke Tagesgrube ↔ UI, **enthält keine Regeln**; `dailyConditionProvider` sagt, in welcher Verfassung es heute hinabginge | Flutter |
-| `lib/combat/widgets/dropchancen.dart` | **was auf der nächsten Etage fällt**: ein Knopf im Eingang neben Schlüsseln und Blitz, der Dialog je Seltenheit für Gegner und Boss — rechnet nichts (`GearRolls.chancesFor`) | Flutter |
+| `lib/combat/widgets/dropchancen.dart` | **was auf der nächsten Etage fällt**: ein Knopf im Eingang neben dem Blitz, der Dialog je Seltenheit für Gegner und Boss — rechnet nichts (`GearRolls.chancesFor`) | Flutter |
 | `lib/combat/widgets/tagesgrube_karte.dart` | die Tagesgrube im Eingang: Satz des Tages, Verfassung, „Hinab“ — **trägt den Versuch ein, bevor der Lauf beginnt**; danach Ergebnis und Teilen | Flutter |
 | `lib/combat/widgets/tagesgrube_ergebnis.dart` | das Blatt am Ende der Tagesgrube: Raumzeile, Zeit, Verfassung, Tageskette, Ruhm, Teilen | Flutter |
 | `lib/combat/widgets/raumzeile.dart` | die Raumzeile als Bild — gezeichnet, nicht als Emoji; dieselben Felder wie im Text | Flutter |
@@ -766,7 +765,7 @@ stehen und dort bleiben müssen:
 | Was tut ein Tipp auf eine Gewohnheit? | `tapHabit` in `habit_check_flow.dart` — ein offenes Zeitziel öffnet den Timer, alles andere hakt ab |
 | Welche Vorlage ist ab Start offen? | `HabitCatalog.starter` — Zwei Minuten lesen, samt Platz für eine eigene; die einzige Vorlage mit Timer |
 | Wie lang ist die Tageskette? | `HabitTracker.currentDayStreak` — Tage mit mindestens einem Häkchen, dieselbe Eis-Regel ([ADR-0055](docs/decisions/0055-tageskette-aufgaben-und-wiederholen.md)) |
-| Welche Aufgaben gibt es heute? | `DailyQuests.forDay` — nie aus der Grube, sonst kämen Schlüssel aus dem Spielen (ADR-0048); gezählt wird, was heute fällig ist |
+| Welche Aufgaben gibt es heute? | `DailyQuests.forDay` — nie aus der Grube, sonst käme Gold aus dem Spielen; gezählt wird, was heute fällig ist |
 
 **Seit [ADR-0064](docs/decisions/0064-wochenplan-und-kette-die-faellt.md) hat jede Gewohnheit einen
 Wochenplan, und eine Kette fällt, statt zu reißen.** Gezählt werden
@@ -866,9 +865,9 @@ was es ist, würfelt `PitBeute` aus dem Startwert des Laufs. **Hinlaufen
 sammelt ein**, was am Ende noch liegt, ist weg — und **seit
 [ADR-0084](docs/decisions/0084-die-niederlage-nimmt.md) behält nur ein
 Sieg das Eingesammelte**; nach einer Niederlage fliegt es im Bild mit
-weg. Ein **Schlüssel** — einer je Häkchen, Seite und richtiger
-Rückfrage (`earnedKeysProvider`), höchstens zehn (`GearKeys`) — öffnet
-nach einem Sieg einen Extra-Wurf. Die Tagesgrube wirft nichts.
+weg. **Schlüssel gibt es seit
+[ADR-0106](docs/decisions/0106-keine-schluessel.md) nicht mehr.** Die
+Tagesgrube wirft nichts.
 Wer an der Kaskade dreht, lässt `dart run tool/pit_sim.dart beute` und
 `tool/runway_sim.dart` laufen.
 
@@ -876,8 +875,6 @@ Wer an der Kaskade dreht, lässt `dart run tool/pit_sim.dart beute` und
 |---|---|
 | Was steht zum Verkauf? | `dailyOffersProvider` → `DailyShop.offersFor` |
 | Was fällt in der Grube? | erst `ActionBalance.itemDropChance` (ob), dann `GearLoot.cascade` (Platz, Seltenheit, Stück) |
-| Was ist ein Schlüssel wert? | ein Extra-Wurf auf der Kaskade nach dem Lauf (`GearController.takeKeyLoot`) |
-| Wie viele Schlüssel? | `availableKeysProvider` — verdient minus verbraucht, gedeckelt |
 | Was ist Ausschuss? | `Loadout.junkOf(seltenheit)` — nicht getragen, **nicht gesperrt** und nicht besser als das Getragene; seit ADR-0081 ohne Ausnahmen, dafür gibt es das Schloss |
 | Ist es besser? | `Loadout.vergleiche` — erst die Seltenheit, dann die Summe der Werte; ein leerer Platz macht alles besser |
 
@@ -887,7 +884,7 @@ aus dem Spielen. Gold bleibt eine Rechnung aus zwei **Historien**:
 alles je Erworbene samt bezahltem Preis, alles Verkaufte samt Erlös
 (`Loadout.spentGold`). Jede Methode baut einen neuen `Loadout` über
 `_copyWith`, das kein Feld vergessen kann; `loadout_test.dart` geht den
-Weg kaufen → verkaufen → Schlüssel → kaufen → anlegen → ablegen. Alte
+Weg kaufen → verkaufen → kaufen → anlegen → ablegen. Alte
 Stände (mit `ownedIds`) werden beim Laden übernommen: jedes Stück ein
 Exemplar mit 100 %, frühere Verkäufe zum alten Satz.
 

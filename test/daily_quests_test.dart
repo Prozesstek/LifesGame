@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habits/habits.dart';
-import 'package:lifes_game/gear/gear_controller.dart';
 import 'package:lifes_game/habits/daily_quests_provider.dart';
 import 'package:lifes_game/habits/habits_controller.dart';
 import 'package:lifes_game/habits/habits_screen.dart';
@@ -18,7 +17,7 @@ import 'package:lifes_game/ui/anschlagtafel.dart';
 
 import 'test_view.dart';
 
-/// Tagesaufgaben in der App (ADR-0055): vom Häkchen bis zum Schlüssel.
+/// Tagesaufgaben in der App (ADR-0055): vom Häkchen bis zum Gold.
 ///
 /// Mit **zwei** laufenden Gewohnheiten ist die Aufgabe zum Abhaken immer
 /// „Hake 2 ab" oder „Erledige heute alles" — beide sind erfüllt, sobald
@@ -93,10 +92,10 @@ void main() {
     expect(find.byType(DailyQuestsCard), findsNothing);
   });
 
-  testWidgets('Abholen bringt einen Schlüssel, und nur einmal', (tester) async {
+  testWidgets('Abholen bringt Gold, und nur einmal', (tester) async {
     final c = container(beideErledigt());
     await zeige(tester, c, const LagerfeuerScreen());
-    final vorher = c.read(earnedKeysProvider);
+    final vorher = c.read(habitTrackerProvider).totalGold;
     final abholbar = c.read(claimableQuestsProvider).length;
     final erste = c.read(claimableQuestsProvider).first;
 
@@ -109,7 +108,10 @@ void main() {
     await tester.tap(knopf.first);
     await tester.pump();
 
-    expect(c.read(earnedKeysProvider), vorher + DailyQuests.keysPerQuest);
+    expect(
+      c.read(habitTrackerProvider).totalGold,
+      vorher + DailyQuests.goldPerQuest,
+    );
     expect(c.read(claimableQuestsProvider), hasLength(abholbar - 1));
     // Auf dem abgeholten Blatt liegt der Stempel, auf keinem anderen.
     expect(

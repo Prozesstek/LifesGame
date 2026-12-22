@@ -8,7 +8,6 @@ import 'package:theory/theory.dart';
 
 import '../audio/sound_effects.dart';
 import '../combat/ladder_controller.dart';
-import '../gear/gear_controller.dart';
 import '../habits/daily_quests_provider.dart';
 import '../habits/habit_check_flow.dart';
 import '../habits/habits_controller.dart';
@@ -32,7 +31,6 @@ void answerReview(
   int wahl,
 ) {
   final vorherLevel = levelBefore(ref);
-  final schluesselVorher = ref.read(availableKeysProvider);
   final aufgabenVorher = ref.read(dailyQuestsProvider);
   final richtig = ref
       .read(reviewLogProvider.notifier)
@@ -47,7 +45,6 @@ void answerReview(
         '+${TheoryRewards.xpForReview} EP  +${TheoryRewards.goldForReview} G',
         color: Palette.goldOnDark,
       ),
-      ?keyGainLine(ref, schluesselVorher),
     ]);
     zeigeAufgabenFortschritt(context, ref, aufgabenVorher);
   } else {

@@ -13,49 +13,9 @@ import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
 import '../../ui/gehrung.dart';
 
-/// Fragt nach einem Lauf, ob ein Schlüssel einen Extra-Wurf auf der
-/// Kaskade öffnen soll (ADR-0048, ADR-0083). Gibt `true` zurück, wenn ja.
-///
-/// **Gefragt, nicht automatisch.** Ein Schlüssel ist ein Wurf, und wer
-/// ihn lieber auf einer tieferen Ebene einsetzt, soll ihn behalten
-/// können — die Seltenheit hängt an der Ebene.
-Future<bool> askToOpenLoot(
-  BuildContext context, {
-  required int stage,
-  required int keys,
-}) async {
-  final antwort = await showDialog<bool>(
-    context: context,
-    barrierDismissible: false,
-    builder: (dialogContext) => HolzDialog(
-      art: RahmenArt.messing,
-      child: AlertDialog(
-        backgroundColor: Palette.surface,
-        title: const Text('Ein Schlüssel'),
-        content: Text(
-          'Er öffnet einen Extra-Wurf: ein gewürfeltes Stück von Etage '
-          '$stage. Du hast $keys Schlüssel.',
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Behalten'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Öffnen'),
-          ),
-        ],
-      ),
-    ),
-  );
-  return antwort ?? false;
-}
-
 /// Zeigt, was gefallen ist — mit der Truhe, die aufgeht
 /// ([LootReveal]). Gibt `true` zurück, wenn es angelegt werden soll.
 ///
-/// [usedKey] heißt: Ein Schlüssel hat sie geöffnet, und er ist zu sehen.
 /// [onReveal] kommt im Moment, in dem die Truhe aufplatzt — für den
 /// Klang, damit er nicht vor dem Bild kommt.
 ///
@@ -66,7 +26,6 @@ Future<bool> showLoot(
   required GearCopy loot,
   required String headline,
   GearCopy? worn,
-  bool usedKey = false,
   VoidCallback? onReveal,
   bool mentor = false,
 }) async {
@@ -94,7 +53,6 @@ Future<bool> showLoot(
               const SizedBox(height: 14),
             ],
             LootReveal(
-              withKey: usedKey,
               glow: RarityBadge.rahmenOf(item.rarity),
               onBurst: onReveal,
               item: bild == null

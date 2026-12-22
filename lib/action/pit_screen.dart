@@ -209,15 +209,9 @@ class _PitScreenState extends ConsumerState<PitScreen> {
     );
 
     if (!mounted) return;
-    // Der Schlüssel öffnet nur nach einem Sieg (ADR-0084).
-    if (gewonnen) {
-      await _beute(
-        stufe,
-        funde: funde,
-        naechsteNummer: welt.itemsDropped + 1,
-        // Der erste Sieg überhaupt: Hier endet der Weg des Mentors.
-        ersteBeute: vorherReihe.highestDefeated == 0,
-      );
+    // Der erste Sieg überhaupt: Hier endet der Weg des Mentors.
+    if (gewonnen && vorherReihe.highestDefeated == 0) {
+      await _ersteBeute(stufe, funde: funde);
     }
     if (!mounted) return;
     await showAchievementUnlocks(context, ref, before: vorherErrungen);
@@ -253,51 +247,17 @@ class _PitScreenState extends ConsumerState<PitScreen> {
     ).pushReplacement(MaterialPageRoute<void>(builder: (_) => ziel));
   }
 
-  /// Nach einem Sieg (ADR-0083): Ein Schlüssel öffnet auf Wunsch einen
-  /// Extra-Wurf auf der Kaskade — seit ADR-0084 nur nach einem Sieg,
-  /// vorher auch nach einer Niederlage. Die Funde
-  /// selbst stehen schon im Siegerblatt, zum Antippen und Verkaufen.
-  ///
-  /// **Nur beim allerersten Sieg** springt vorher der beste Fund noch
-  /// einmal auf: Dort sagt der Mentor seinen letzten Satz und zeigt auf
-  /// „Anlegen“ (ADR-0079).
-  Future<void> _beute(
-    int stufe, {
-    required List<GearCopy> funde,
-    required int naechsteNummer,
-    required bool ersteBeute,
-  }) async {
-    final bester = ersteBeute ? _bester(funde) : null;
-    if (bester != null) {
-      await _zeigeFund(
-        bester,
-        headline: 'Erster Sieg auf Etage $stufe',
-        usedKey: false,
-        mentor: true,
-      );
-      // **Im Tutorial keine Frage nach dem Schlüssel** (08.11.2026): Nach
-      // Siegerblatt und erster Beute wäre sie das dritte Fenster, und
-      // was ein Schlüssel ist, hat niemand erklärt. Er bleibt liegen.
-      return;
-    }
-
-    final schluessel = ref.read(availableKeysProvider);
-    if (schluessel <= 0) return;
-    final oeffnen = await askToOpenLoot(
-      context,
-      stage: stufe,
-      keys: schluessel,
-    );
-    if (!oeffnen || !mounted) return;
-    final extra = ref
-        .read(loadoutProvider.notifier)
-        .takeKeyLoot(stage: stufe, run: _funde.run, nth: naechsteNummer);
-    if (extra == null || !mounted) return;
+  /// **Nur beim allerersten Sieg** springt der beste Fund noch einmal
+  /// auf: Dort sagt der Mentor seinen letzten Satz und zeigt auf
+  /// „Anlegen“ (ADR-0079). Sonst stehen die Funde im Siegerblatt, zum
+  /// Antippen und Verkaufen (ADR-0083).
+  Future<void> _ersteBeute(int stufe, {required List<GearCopy> funde}) async {
+    final bester = _bester(funde);
+    if (bester == null) return;
     await _zeigeFund(
-      extra,
-      headline: 'Der Schlüssel',
-      usedKey: true,
-      mentor: false,
+      bester,
+      headline: 'Erster Sieg auf Etage $stufe',
+      mentor: true,
     );
   }
 
@@ -323,7 +283,6 @@ class _PitScreenState extends ConsumerState<PitScreen> {
   Future<void> _zeigeFund(
     GearCopy beute, {
     required String headline,
-    required bool usedKey,
     required bool mentor,
   }) async {
     final slot = beute.item?.slot;
@@ -336,7 +295,6 @@ class _PitScreenState extends ConsumerState<PitScreen> {
       loot: beute,
       headline: headline,
       worn: getragen?.uid == beute.uid ? null : getragen,
-      usedKey: usedKey,
       mentor: mentor,
       onReveal: () => ref
           .read(soundPlayerProvider)
