@@ -774,4 +774,45 @@ abstract final class ActionBalance {
   /// So lange liegt ein Fund, bevor er gleitet oder eingesammelt wird —
   /// Zeit, Umriss und Farbe der Seltenheit zu sehen (13.11.2026).
   static const double itemPickupDelay = 0.45;
+
+  // --- Der Drache als Haustier (23.12.2026) ---
+
+  /// Wer als Haustier einen Drachen hat, nimmt ihn mit in die Grube. Er
+  /// läuft dem Helden nach und speit Feuer — **von selbst**, einen Angriff
+  /// lang, der so lang ist wie sein Bild: 3 Sekunden, das Feuer trifft
+  /// nach 1,6. Danach ruht er, bevor er wieder speit.
+  static const double petRadius = 12;
+
+  /// Sein Leben, als Anteil am Leben des Helden.
+  static const double petHpShare = 0.5;
+
+  /// Wie weit hinter dem Helden er bleibt.
+  static const double petFollowDistance = 30;
+
+  /// So schnell wie der Held und ein wenig mehr, sonst hinge er ab.
+  static const double petSpeed = heroSpeed * 1.15;
+
+  /// Steht er weiter weg oder eine Weile ohne Sicht, springt er zum
+  /// Helden — sonst bliebe er an einer Ecke oder vor dem Tor hängen.
+  static const double petCatchUpDistance = tileSize * 7;
+  static const double petLostSeconds = 1.5;
+
+  /// Wie lange der Angriff dauert, wann das Feuer trifft, wie lange er
+  /// danach ruht.
+  static const double petAttackSeconds = 3.0;
+  static const double petBreathAt = 1.6;
+  static const double petRestSeconds = 3.0;
+
+  /// Wen er angreift: einen Gegner in dieser Weite um sich, den er sieht —
+  /// so weit, wie das Feuer im Bild reicht.
+  static const double petBreathRange = tileSize * 2.5;
+  static const double petBreathDegrees = 70;
+
+  /// Was das Feuer anrichtet: mal dem Angriff des Helden, dazu ein Brand.
+  static const double petBreathPower = 2.0;
+  static const double petBurnPerSecond = 0.2;
+  static const double petBurnSeconds = 2;
+
+  /// Fällt er, steht er nach dieser Zeit mit halbem Leben wieder auf.
+  static const double petReviveSeconds = 20;
 }

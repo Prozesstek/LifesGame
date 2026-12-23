@@ -8,6 +8,7 @@ import 'flow_field.dart';
 import 'level.dart';
 import 'pit_ability.dart';
 import 'pit_modifier.dart';
+import 'pit_pet.dart';
 import 'pit_weapon.dart';
 import 'skalierung.dart';
 import 'projectile.dart';
@@ -23,6 +24,7 @@ part 'entwickler.dart';
 part 'gear_powers.dart';
 part 'hero_states.dart';
 part 'item_drops.dart';
+part 'pet.dart';
 part 'summons.dart';
 
 /// Ein Lauf durch eine Halle.
@@ -48,6 +50,7 @@ class ActionWorld {
     List<PitModifier> modifiers = const <PitModifier>[],
     this.rewardPot = const (xp: 0, gold: 0),
     this.dropsItems = false,
+    PitPet? pet,
     int seed = 1,
   })  : _level = level,
         _rng = math.Random(seed),
@@ -100,6 +103,12 @@ class ActionWorld {
       critFactor: heroStats.critFactor,
     );
     _entities.add(_hero);
+    if (pet != null) {
+      _pet = _Pet(
+        position: level.heroStart,
+        maxHp: heroStats.combatMaxHp * ActionBalance.petHpShare,
+      );
+    }
     _hpZuvor = _hero.hp;
     _damageByRoom = List<int>.filled(level.rooms.length, 0);
 
@@ -251,6 +260,7 @@ class ActionWorld {
 
   final List<_Trap> _traps = <_Trap>[];
   _Companion? _companion;
+  _Pet? _pet;
   final List<_RockLeft> _rocks = <_RockLeft>[];
 
   // --- Seit ADR-0074 ---
@@ -508,6 +518,20 @@ class ActionWorld {
       mirror: begleiter.effect.mirror,
       remaining:
           (begleiter.secondsLeft / begleiter.effect.seconds).clamp(0.0, 1.0),
+    );
+  }
+
+  /// Das Haustier, wenn eins mitgeht (23.12.2026).
+  PetView? get pet {
+    final drache = _pet;
+    if (drache == null) return null;
+    return PetView(
+      position: drache.position,
+      facingLeft: drache.facingLeft,
+      phase: drache.phase,
+      phaseTime: drache.phaseTime,
+      hp: drache.hp,
+      maxHp: drache.maxHp,
     );
   }
 
@@ -986,6 +1010,7 @@ class ActionWorld {
     _tickZones(dt);
     _tickTraps(dt);
     _tickCompanion(dt);
+    _tickPet(dt);
     _tickGearPowers(dt);
     _tickShoves(dt);
     _enemiesAct(dt);
@@ -1274,6 +1299,20 @@ class ActionWorld {
 
     if (gegner.cooldownLeft > 0) return;
     gegner.cooldownLeft = gegner.attackCooldown;
+    final drache = _pet;
+    if (drache != null && _strikesPet(gegner)) {
+      gegner.facing = (drache.position - gegner.position).normalized;
+      _events.add(
+        AttackSwung(
+          attackerId: gegner.id,
+          faction: Faction.gegner,
+          from: gegner.position,
+          direction: gegner.facing,
+        ),
+      );
+      _hurtPet(gegner.attack * gegner.damageMultiplier);
+      return;
+    }
     gegner.facing = (_hero.position - gegner.position).normalized;
     _events.add(
       AttackSwung(
@@ -1418,6 +1457,12 @@ class ActionWorld {
 
       if (_hitsWall(geschoss.position, geschoss.radius)) {
         geschoss.spent = true;
+        continue;
+      }
+
+      if (geschoss.faction == Faction.gegner && _projectileHitsPet(geschoss)) {
+        geschoss.spent = true;
+        _hurtPet(geschoss.damage.toDouble());
         continue;
       }
 

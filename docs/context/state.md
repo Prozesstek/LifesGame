@@ -16,6 +16,31 @@
 
 ---
 
+## 23.12.2026: der Drache kämpft mit
+
+AktivesBrett, mit zwei GIFs von Gemini (Flügelschlag, Feuerangriff): Wer als
+Haustier den Drachen hat, nimmt ihn mit in den Dungeon.
+
+| Was | Wie |
+|---|---|
+| **Wann** | Haustier ist der Drache **und geschlüpft** (`grubenHaustierProvider`); nicht in der Tagesgrube |
+| **Laufen** | bleibt hinter dem Helden, hinter der Richtung, in die er **läuft** (nicht, wohin er schlägt); hängt er fest oder sieht ihn nicht, springt er zu ihm |
+| **Angriff** | nur Feuer, von selbst: ein Gegner in 2,5 Feldern, den Drache **und** Held sehen. Der Angriff dauert so lang wie das Bild, 3 s, das Feuer trifft nach 1,6 s; danach 3 s Ruhe. Kegel 70° nach links oder rechts, 2 × Angriff des Helden, 2 s Brand |
+| **Leben** | halb so viel wie der Held, Balken über dem Kopf. Ihn treffen Nahkämpfer, die näher an ihm stehen als am Helden, und Geschosse der Gegner; die Abwehr des Helden mindert. Fällt er, liegt er dunkel da und steht nach 20 s mit halbem Leben auf |
+| **Bilder** | `assets/Grube/Drache_Ruhe.png` (15 Bilder) und `Drache_Feuer.png` (30), je 142 × 80, gepixelt aus Geminis GIFs, aufeinander ausgerichtet; gezeichnet von `DracheBild` |
+
+Die Zahlen stehen in `ActionBalance` unter „Der Drache als Haustier“, die
+Logik in `packages/action_combat/lib/src/pet.dart`; er ist keine Figur und
+zählt nicht für „erledigt“. Seine Kills laden die Ultimate nicht, wie beim
+Drachenatem der Ausrüstung.
+
+**Ohne Rückfrage entschieden:** alle Zahlen oben; seine Stärke wächst nicht
+mit dem Level des Haustiers; Eule und Katze bleiben zu Hause. Im Feuerbild
+zoomt Geminis Kamera noch heran. **`pit_sim` nicht gelaufen** (der Bot hat
+kein Haustier), **nicht gespielt, nicht am Handy.** action_combat 425.
+
+---
+
 ## 23.12.2026: keine Schlüssel mehr
 
 Frederik: „entferne überall die Schlüsselmechanik da wir die nicht mehr

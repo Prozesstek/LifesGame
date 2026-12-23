@@ -30,6 +30,7 @@ import '../ui/palette.dart';
 import '../ui/pixel_art.dart';
 import '../ui/schild_leiste.dart';
 import 'action_game.dart';
+import 'grube_haustier.dart';
 import 'hero_power.dart';
 import 'lauf_verlassen.dart';
 import 'lauf_zeichen.dart';
@@ -126,6 +127,8 @@ class _PitScreenState extends ConsumerState<PitScreen> {
       modifiers: veraenderungen,
       // Gegner werfen Ausrüstung (ADR-0083) — in der Tagesgrube nicht.
       dropsItems: true,
+      // Der Drache, wenn er das Haustier ist (23.12.2026).
+      pet: ref.read(grubenHaustierProvider),
       seed: seed,
     );
 

@@ -342,11 +342,24 @@ class DragonBreathed extends ActionEvent {
     required this.from,
     required this.to,
     required this.degrees,
+    this.byPet = false,
   });
 
   final Vec2 from;
   final Vec2 to;
   final double degrees;
+
+  /// Gespien vom Drachen, der als Haustier mitgeht — sein Bild trägt das
+  /// Feuer selbst, der Renderer zeichnet dann keinen Kegel dazu.
+  final bool byPet;
+}
+
+/// Der Drache, der als Haustier mitgeht, hat [amount] Schaden genommen.
+class PetHurt extends ActionEvent {
+  const PetHurt({required this.at, required this.amount});
+
+  final Vec2 at;
+  final int amount;
 }
 
 /// Das Flickwerk hat einen Schild um den Helden gelegt.
