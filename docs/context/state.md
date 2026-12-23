@@ -70,6 +70,17 @@ kein Haustier), **nicht gespielt, nicht am Handy.** action_combat 425.
 
 ---
 
+## 23.12.2026, abends: das Zahnrad im Kampf
+
+Frederik: „ein kleines zahnrad beim kämpfen oben rechts wo man nochmal in
+die einstellungen kommt“. In der Leiste von Dungeon und Tagesdungeon; der
+Lauf steht still, solange die Einstellungen offen sind, Ton und Seite der
+Fähigkeiten gelten danach sofort. **Ohne Rückfrage entschieden:** Den
+Entwicklermodus gibt es dort nicht, sonst buchte der Lauf nach einem
+Wechsel in den falschen Spielstand. App 1241.
+
+---
+
 ## 23.12.2026, zuletzt: die Horden wachsen mit der Etage
 
 Frederik: „kriegen wir es hin, dass die Gegnerhorden in den Dungeons

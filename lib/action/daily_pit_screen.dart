@@ -16,6 +16,7 @@ import '../ui/schild_leiste.dart';
 import 'action_game.dart';
 import 'lauf_ende_klang.dart';
 import 'lauf_verlassen.dart';
+import 'lauf_zahnrad.dart';
 import 'lauf_zeichen.dart';
 import 'pit_run_view.dart';
 
@@ -160,6 +161,7 @@ class _DailyPitScreenState extends ConsumerState<DailyPitScreen> {
         appBar: SchildLeiste(
           titel: 'Tagesdungeon #${DailyPit.numberFor(widget.day)}',
           hintergrund: Palette.backgroundRaised,
+          actions: <Widget>[if (!_vorbei) LaufZahnrad(game: _game)],
         ),
         body: OnDark(
           child: PitRunView(

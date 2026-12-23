@@ -10,10 +10,15 @@ import '../ui/schild_leiste.dart';
 import 'einstellungen.dart';
 
 /// **Die Einstellungen** (13.11.2026): Lautstärke und die Seite der
-/// Fähigkeiten im Kampf. Geöffnet über das Zahnrad auf der Startseite —
-/// nur dort, damit es einen festen Ort hat.
+/// Fähigkeiten im Kampf. Geöffnet über das Zahnrad auf der Startseite
+/// und mitten im Kampf (23.12.2026, `LaufZahnrad`).
 class EinstellungenScreen extends ConsumerWidget {
-  const EinstellungenScreen({super.key});
+  const EinstellungenScreen({this.imLauf = false, super.key});
+
+  /// Ob darunter ein Lauf wartet. Dann fehlt der Entwicklermodus: Dort
+  /// liesse sich der Spielstand wechseln, und der Lauf buchte am Ende in
+  /// den falschen.
+  final bool imLauf;
 
   static const Key lautstaerkeKey = ValueKey<String>('einstellung-laut');
   static const Key linksKey = ValueKey<String>('einstellung-links');
@@ -115,7 +120,7 @@ class EinstellungenScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                if (devModeAvailable) ...<Widget>[
+                if (devModeAvailable && !imLauf) ...<Widget>[
                   const SizedBox(height: 16),
                   const _Entwicklermodus(),
                 ],

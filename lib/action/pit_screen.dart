@@ -34,6 +34,7 @@ import 'grube_haustier.dart';
 import 'hero_power.dart';
 import 'lauf_ende_klang.dart';
 import 'lauf_verlassen.dart';
+import 'lauf_zahnrad.dart';
 import 'lauf_zeichen.dart';
 import 'pit_beute.dart';
 import 'pit_run_view.dart';
@@ -386,6 +387,7 @@ class _PitScreenState extends ConsumerState<PitScreen> {
               onPressed: () =>
                   GrubeWerkbank.zeige(context, game: _game, funde: _funde),
             ),
+          if (!_ergebnisGezeigt) LaufZahnrad(game: _game),
         ],
       ),
       body: OnDark(
