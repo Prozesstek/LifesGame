@@ -38,6 +38,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // Bilder werden in Widget-Tests nie fertig entpackt; der Ladebildschirm
   // wartete sonst bis zu seiner Grenze, und die Figur liefe endlos.
   SpaeterLaden.vorbereiten = false;
+  SpaeterLaden.voraus = false;
   Ladebildschirm.laeuft = false;
   await testMain();
 }

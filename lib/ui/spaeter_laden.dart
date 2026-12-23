@@ -23,6 +23,10 @@ abstract final class SpaeterLaden {
   /// In Widget-Tests werden Bilder nie fertig entpackt; dort wird
   /// `vorbereiten` übersprungen (`test/flutter_test_config.dart`).
   static bool vorbereiten = true;
+
+  /// Ob [LaedtVoraus] im Hintergrund holt. In Tests aus: Viele sehen die
+  /// Startseite nur kurz an und endeten mitten im Laden.
+  static bool voraus = true;
 }
 
 /// Öffnet einen Bildschirm, dessen Code erst beim ersten Öffnen geladen
@@ -38,6 +42,10 @@ abstract final class SpaeterLaden {
 /// [fortschritt] sagt, wie weit es ist. Dauert beides länger als
 /// [SpaeterLaden.ladebildschirmAb], steht so lange der [Ladebildschirm].
 ///
+/// Mit [ladebildschirm] `false` wartet der Spieler, wo er ist — für
+/// Seiten, die [LaedtVoraus] schon geholt hat (Statistik, 23.12.2026).
+/// Ein zweiter Tipp währenddessen öffnet nichts doppelt.
+///
 /// Scheitert das Nachladen — im Browser ohne Netz —, bleibt der Spieler
 /// stehen, wo er war, und erfährt es kurz.
 Future<T?> oeffneGeladen<T>(
@@ -46,7 +54,9 @@ Future<T?> oeffneGeladen<T>(
   required Widget Function() bauen,
   Future<void> Function()? vorbereiten,
   ValueListenable<double> Function()? fortschritt,
+  bool ladebildschirm = true,
 }) async {
+  if (!ladebildschirm) return _oeffneStill<T>(context, laden, bauen);
   final navigator = Navigator.of(context);
   final meldung = ScaffoldMessenger.maybeOf(context);
   final stand = ValueNotifier<double>(0.05);
@@ -69,14 +79,11 @@ Future<T?> oeffneGeladen<T>(
   try {
     await laden();
   } on DeferredLoadException catch (fehler) {
-    debugPrint('Nachladen gescheitert: $fehler');
     zeigen.cancel();
     final route = ladeRoute;
     if (route != null && navigator.mounted) navigator.removeRoute(route);
     stand.dispose();
-    meldung?.showSnackBar(
-      const SnackBar(content: Text('Konnte nicht laden. Verbindung?')),
-    );
+    _meldeFehler(meldung, fehler);
     return null;
   }
   stand.value = 0.3;
@@ -104,6 +111,84 @@ Future<T?> oeffneGeladen<T>(
   );
   unawaited(ergebnis.whenComplete(stand.dispose));
   return ergebnis;
+}
+
+bool _oeffnetStill = false;
+
+Future<T?> _oeffneStill<T>(
+  BuildContext context,
+  Future<void> Function() laden,
+  Widget Function() bauen,
+) async {
+  if (_oeffnetStill) return null;
+  _oeffnetStill = true;
+  final navigator = Navigator.of(context);
+  final meldung = ScaffoldMessenger.maybeOf(context);
+  try {
+    await laden();
+  } on DeferredLoadException catch (fehler) {
+    _meldeFehler(meldung, fehler);
+    return null;
+  } finally {
+    _oeffnetStill = false;
+  }
+  if (!navigator.mounted) return null;
+  return navigator.push<T>(MaterialPageRoute<T>(builder: (_) => bauen()));
+}
+
+void _meldeFehler(ScaffoldMessengerState? meldung, Object fehler) {
+  debugPrint('Nachladen gescheitert: $fehler');
+  meldung?.showSnackBar(
+    const SnackBar(content: Text('Konnte nicht laden. Verbindung?')),
+  );
+}
+
+/// Holt [laden] im Hintergrund, sobald [child] zum ersten Mal zu sehen
+/// ist — nach dem Bild, damit der Start nicht darauf wartet. Der Tipp
+/// öffnet dann sofort.
+///
+/// Mit [laden] `null` passiert nichts, etwa solange der Bereich gesperrt
+/// ist. Scheitert es, bleibt es still: Der Tipp versucht es noch einmal.
+class LaedtVoraus extends StatefulWidget {
+  const LaedtVoraus({required this.laden, required this.child, super.key});
+
+  final Future<void> Function()? laden;
+  final Widget child;
+
+  @override
+  State<LaedtVoraus> createState() => _LaedtVorausState();
+}
+
+class _LaedtVorausState extends State<LaedtVoraus> {
+  bool _geholt = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _hole();
+  }
+
+  @override
+  void didUpdateWidget(LaedtVoraus alt) {
+    super.didUpdateWidget(alt);
+    _hole();
+  }
+
+  void _hole() {
+    final laden = widget.laden;
+    if (_geholt || laden == null || !SpaeterLaden.voraus) return;
+    _geholt = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        await laden();
+      } on DeferredLoadException catch (fehler) {
+        debugPrint('Vorausladen gescheitert: $fehler');
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Wartet auf [vorbereiten] und überträgt [fortschritt] auf die

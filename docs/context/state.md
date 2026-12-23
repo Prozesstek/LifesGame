@@ -70,6 +70,16 @@ kein Haustier), **nicht gespielt, nicht am Handy.** action_combat 425.
 
 ---
 
+## 23.12.2026, zum Schluss: die Statistik ohne Ladebildschirm
+
+Frederik fragte, warum die Statistik einen hat. Er kam im Browser, wenn
+ihr Code beim ersten Öffnen länger als 0,18 s brauchte. Jetzt holt die
+Startseite ihn im Hintergrund, sobald der Kreis offen ist
+(`LaedtVoraus`); wer schneller tippt, wartet auf der Startseite. Der
+Dungeon behält seinen Ladebildschirm. App 1243.
+
+---
+
 ## 23.12.2026, abends: das Zahnrad im Kampf
 
 Frederik: „ein kleines zahnrad beim kämpfen oben rechts wo man nochmal in

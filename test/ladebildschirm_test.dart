@@ -60,6 +60,55 @@ void main() {
     );
   });
 
+  testWidgets('ohne Ladebildschirm wartet man, wo man ist', (tester) async {
+    final code = Completer<void>();
+    await tester.pumpWidget(
+      app(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => oeffneGeladen<void>(
+              context,
+              laden: () => code.future,
+              bauen: () => const Scaffold(body: Text('Statistik')),
+              ladebildschirm: false,
+            ),
+            child: const Text('Auf'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Auf'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Auf'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(Ladebildschirm), findsNothing);
+    expect(find.text('Auf'), findsOneWidget);
+
+    code.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Statistik'), findsOneWidget);
+
+    // Zweimal getippt, einmal geöffnet.
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('Statistik'), findsNothing);
+  });
+
+  testWidgets('LaedtVoraus holt einmal, und erst wenn offen', (tester) async {
+    SpaeterLaden.voraus = true;
+    addTearDown(() => SpaeterLaden.voraus = false);
+    var geholt = 0;
+    Widget mit({required bool offen}) => LaedtVoraus(
+      laden: offen ? () async => geholt++ : null,
+      child: const SizedBox(),
+    );
+    await tester.pumpWidget(mit(offen: false));
+    expect(geholt, 0);
+    await tester.pumpWidget(mit(offen: true));
+    await tester.pumpWidget(mit(offen: true));
+    expect(geholt, 1);
+  });
+
   group('oeffneGeladen', () {
     setUp(() => SpaeterLaden.vorbereiten = true);
     tearDown(() => SpaeterLaden.vorbereiten = false);

@@ -287,15 +287,21 @@ class HomeScreen extends ConsumerWidget {
                         level: LevelExtra.statistik.level,
                         aktiv: start.bereichGesperrt(Bereich.statistik),
                         rund: true,
-                        child: HubCircle(
-                          icon: Icons.insights,
-                          label: 'Statistik',
-                          image: HubCircleImage.plain,
-                          symbol: BereichZeichen.statistik,
-                          onTap: () => oeffneGeladen<void>(
-                            context,
-                            laden: statistik.loadLibrary,
-                            bauen: () => statistik.StatistikScreen(),
+                        child: LaedtVoraus(
+                          laden: start.bereichGesperrt(Bereich.statistik)
+                              ? null
+                              : statistik.loadLibrary,
+                          child: HubCircle(
+                            icon: Icons.insights,
+                            label: 'Statistik',
+                            image: HubCircleImage.plain,
+                            symbol: BereichZeichen.statistik,
+                            onTap: () => oeffneGeladen<void>(
+                              context,
+                              laden: statistik.loadLibrary,
+                              bauen: () => statistik.StatistikScreen(),
+                              ladebildschirm: false,
+                            ),
                           ),
                         ),
                       ),
