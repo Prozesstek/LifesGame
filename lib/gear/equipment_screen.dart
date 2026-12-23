@@ -544,9 +544,6 @@ class _Anziehpuppe extends StatelessWidget {
                       key: const Key('silhouette'),
                       fit: BoxFit.fill,
                       filterQuality: FilterQuality.none,
-                      // Etwas heller, damit er sich vom dunklen Saal abhebt.
-                      color: const Color(0x4DB8C8E0),
-                      colorBlendMode: BlendMode.srcATop,
                     ),
                   ),
                 ),
