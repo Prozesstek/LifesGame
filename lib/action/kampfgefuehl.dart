@@ -49,6 +49,33 @@ class Trefferstopp {
   }
 }
 
+/// **Die Zeitlupe des letzten Schlags** (23.12.2026): Fällt der Boss,
+/// läuft alles einen Augenblick langsamer — Zahlen, Funken, sein Fall.
+///
+/// Der Kampf ist dann schon entschieden; keine Zahl ändert sich.
+class Zeitlupe {
+  /// Wie lange sie nach der wirklichen Uhr dauert.
+  static const double dauer = 0.75;
+
+  /// Wie viel der Zeit in ihr vergeht.
+  static const double tempo = 0.22;
+
+  double _rest = 0;
+
+  bool get laeuft => _rest > 0;
+
+  void ausloesen() => _rest = dauer;
+
+  /// Wie viel von [dt] im Bild vergeht. Endet sie mitten darin, zählt der
+  /// Rest wieder voll.
+  double zeit(double dt) {
+    if (_rest <= 0) return dt;
+    final langsam = math.min(dt, _rest);
+    _rest -= langsam;
+    return langsam * tempo + (dt - langsam);
+  }
+}
+
 /// Das Beben des Bildes.
 ///
 /// Abklingend, und aus der Zeit statt aus dem Zufall — derselbe Lauf bebt
@@ -57,6 +84,10 @@ class Beben {
   /// Der Wächter schlägt bei seinem Auftritt auf.
   static const double landungDauer = 0.45;
   static const double landungStaerke = 7;
+
+  /// Der Boss fällt: der stärkste Stoss der Grube.
+  static const double siegDauer = 0.5;
+  static const double siegStaerke = 10;
 
   /// Der Held wurde getroffen: kurz und klein, es kommt oft.
   static const double trefferDauer = 0.18;

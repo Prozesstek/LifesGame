@@ -70,6 +70,161 @@ kein Haustier), **nicht gespielt, nicht am Handy.** action_combat 425.
 
 ---
 
+## 23.12.2026, zuletzt: Items haben ein Level
+
+Frederik: Items sollen „besser mit dem Level werden. Eben wie bei Diablo und
+Path of Exile“. [ADR-0109](../decisions/0109-itemlevel.md).
+
+| Was | Wie |
+|---|---|
+| **Itemlevel** | die Etage, nie höher als das Charakterlevel; +3 % je Level auf Angriffsschaden, Fähigkeitsstärke, Leben, Abwehr |
+| **Laden** | wächst mit, Preis unverändert |
+| **Seltenheit** | steigt auch ab Etage 30, 40 und 60 |
+| **In Form** | jeder vierte Fund eine Seltenheit höher |
+| **Tagesdungeon** | ein Sieg bringt ein Stück |
+| **Anzeige** | „Level 12 · Qualität 108 %“, auf der Kachel eine kleine Marke |
+
+Je Lauf fällt so viel wie vorher, Etagen bleiben einmalig (Frederik). Die
+Wand rückt um zwei bis vier Etagen (`pit_sim itemlevel`, neu); die Gegner
+sind nicht nachgestellt. Alte Stücke haben Level 1.
+
+**Ohne Rückfrage entschieden:** alle Zahlen; eine Seltenheit wiegt im
+Vergleich wie zehn Level. **Offen:** zufällige Eigenschaften. **AktivesBrett
+hat es nicht gesehen.** App 1249, gear 166.
+
+---
+
+## 23.12.2026, danach: das Blatt einer Fähigkeit
+
+Frederik, mit Liste: „Zielen“, „Schleudert“, der Satz über flache Zahlen,
+„Freigeschaltet: …“ und „Auf welchen Platz?“ sind raus; Schaden steht als
+nackte Zahl ohne Faktor. Dazu neu gesetzt: Bild groß im Rahmen der
+Seltenheit, der Schaden als große Zahl, Mana, Abklingzeit und Weite als
+Kacheln, jede Wirkung mit ihrem Zeichen (`AbilityWerte`).
+
+**Ohne Rückfrage entschieden:** Womit eine Fähigkeit skaliert, steht neben
+der großen Zahl nur als Zeichen (Tipp nennt es). Bei einer gesperrten
+bleibt die Bedingung stehen. App 1245.
+
+---
+
+## 23.12.2026, danach: angelegte Fähigkeiten ansehen
+
+Frederik: „Fähigkeiten, die man anklickt, soll man auch inspizieren
+können, auch bei ausgerüsteten“. Ein belegter Platz öffnet jetzt das
+Blatt mit allen Werten; „Tauschen“ ist dort ein Knopf, danach wackelt,
+was passt. Vorher stellte der Tipp sofort auf Wählen um (Issue #138), und
+jeder weitere legte nur noch an. Leere Plätze bleiben, wie sie waren.
+App 1243.
+
+---
+
+## 23.12.2026, zum Schluss: die Statistik ohne Ladebildschirm
+
+Frederik fragte, warum die Statistik einen hat. Er kam im Browser, wenn
+ihr Code beim ersten Öffnen länger als 0,18 s brauchte. Jetzt holt die
+Startseite ihn im Hintergrund, sobald der Kreis offen ist
+(`LaedtVoraus`); wer schneller tippt, wartet auf der Startseite. Der
+Dungeon behält seinen Ladebildschirm.
+
+**Danach zwei Aufräumer** (Frederik): In den Einstellungen steht über dem
+Schieber nicht mehr „Ton“. Im Laden ist das Zeichen „schon in der
+Sammlung“ weg — es lag golden auf dem Holzrahmen und war nicht zu sehen.
+App 1242.
+
+---
+
+## 23.12.2026, abends: das Zahnrad im Kampf
+
+Frederik: „ein kleines zahnrad beim kämpfen oben rechts wo man nochmal in
+die einstellungen kommt“. In der Leiste von Dungeon und Tagesdungeon; der
+Lauf steht still, solange die Einstellungen offen sind, Ton und Seite der
+Fähigkeiten gelten danach sofort. **Ohne Rückfrage entschieden:** Den
+Entwicklermodus gibt es dort nicht, sonst buchte der Lauf nach einem
+Wechsel in den falschen Spielstand. App 1241.
+
+---
+
+## 23.12.2026, zuletzt: die Horden wachsen mit der Etage
+
+Frederik: „kriegen wir es hin, dass die Gegnerhorden in den Dungeons
+gerade bei steigendem Level mehr werden?“
+[ADR-0107](../decisions/0107-horden.md).
+
+| Etage | Gegner vor dem Boss, vorher / jetzt |
+|---|---|
+| 1 | 20 / 20 |
+| 10 | 28 / 39 |
+| 20 | 28 / rund 51 |
+| 30 | 37 / rund 80 |
+| 40 | 42 / 105 |
+
+Die Neuen sind Nahkämpfer und stehen in Trupps; der Einzelne ist dafür
+weicher und schlägt schwächer, Beute, Kugeln und Ultimate-Ladung je
+Gegner sinken im selben Maß. Siegquoten des Bots, Laufzeit und Funde
+bleiben damit fast gleich (`pit_sim horde`, neu). Voll ist ein Raum ab
+etwa Etage 38 (das 2,5-Fache).
+
+**Ohne Rückfrage entschieden:** alle Zahlen; der **Tagesdungeon bleibt
+ohne Horden**, weil seine sieben Sätze auf die alte Karte eingemessen
+sind.
+
+**Danach** (Frederik: „in ‚natürlicher‘ Anordnung … wie bei Path of Exile
+oder Diablo“): **Gegner stehen in losen Trupps**, je Lauf neu gewürfelt,
+neben der Mitte ihres Feldes und mit verschiedener Blickrichtung
+([ADR-0108](../decisions/0108-gegner-in-trupps.md)); auch im Tagesdungeon.
+Der ist nachgestellt (Bot, 40 Läufe, ohne Form 35 bis 70 %, in Form 98 %
+und mehr): Montag und Dienstag Etage 11 statt 12, Samstag 11 statt 13,
+Sonntag 12 statt 13.
+
+**Gefunden dabei:** Der Bot schoss mit Bogen endlos in Mauerecken, bis die
+Uhr ablief. Behoben; **die niedrigen Quoten mit Kurzbogen vom 13.12.
+galten dem Bot, nicht dem Spiel**: Tag 14 gewinnt auf Etage 2 bis 6 jeden
+Lauf, Tag 30 bis Etage 8. Ein Held von Tag 0 ist nicht neu gemessen.
+
+**Offen:** Wie es sich anfühlt, hat niemand gespielt, und ob das Handy
+mit über hundert Figuren flüssig bleibt, ist nicht gemessen (am Rechner
+höchstens 2 ms je Schritt der Logik, ohne Bild). action_combat 439, App
+1240.
+
+---
+
+## 23.12.2026, danach: Sieg und Niederlage im Dungeon
+
+Frederik: „den Sieg / Niederlage beim Dungeon geiler machen“. In vier
+Fragen geklärt: erst ein Moment, dann das Blatt; Sieg mit „Gold und
+Wucht“, Niederlage „düster, dann Ansporn“; dazu „Nächste Etage“ und der
+Level-Balken (keine Sterne, keine Lauf-Statistik).
+
+| Was | Wie |
+|---|---|
+| **Letzter Schlag** | fällt der Boss, läuft alles 0,75 s in Zeitlupe, das Bild bebt |
+| **Sieg** | „Sieg“ knallt in Gold herein, die eigene Figur samt Ausrüstung steht in drehenden Strahlen, Funken sinken — beides bleibt hinter dem Blatt |
+| **Niederlage** | die Farbe weicht aus dem Dungeon, das Wort blendet in Blutrot ein; im Blatt läuft ein Balken herunter bis zu dem, was der Boss noch hatte („Noch 18 %“), ohne Boss stehen die besiegten Gegner da |
+| **Blatt** | XP und Gold zählen hoch, das Level steigt mit; so hoch wie sein Inhalt, die Knöpfe bleiben beim Rollen stehen; drei Funde nebeneinander, nur im Rahmen ihrer Seltenheit, ohne Holz |
+| **Weiter** | links ein Haus **zur Startseite**, daneben ein großer Knopf: „Etage 13“, „Nochmal“ oder „Weiter“; der dunkle Zwischenbildschirm danach ist weg |
+| **Klang** | `Einschlag.wav` und `Niederlage.wav`, gerechnet |
+
+**Ohne Rückfrage entschieden:** Der Tagesdungeon bekommt denselben
+Moment und dieselbe Hülle. „Nächste Etage“ fehlt im Tutorial. Das Buch
+nach einer Niederlage steht nur da, wenn kein Tipp in die Theorie führt.
+Ein Tipp überspringt den Moment nach gut 0,7 s.
+
+**Danach** (Frederik, lokal angesehen): Aufbau „sehr gut“, aber das
+gemalte Banner hinter „Sieg“ ist wieder weg („sieht billig aus“), ebenso
+das Holz um die Funde und die Wahl „Nächste Etage“ / „Zurück“. Zum
+Eingang des Dungeons führt „Zurück“ des Handys.
+
+**Gefunden dabei:** Alle Holzknöpfe der App standen seit dem 21.11. in
+der Systemschrift statt in Alegreya Sans — `Holz.buttonStyle` nannte
+keine. Jetzt schon.
+
+App 1240 (vorher 1228). In 390 × 844 und 360 × 640 gerendert. **Nicht gehört; Die nächste
+Etage aus einem echten Sieg heraus ist nicht durchgespielt.**
+AktivesBrett hat es nicht gesehen.
+
+---
+
 ## 23.12.2026: keine Schlüssel mehr
 
 Frederik: „entferne überall die Schlüsselmechanik da wir die nicht mehr

@@ -10,10 +10,15 @@ import '../ui/schild_leiste.dart';
 import 'einstellungen.dart';
 
 /// **Die Einstellungen** (13.11.2026): Lautstärke und die Seite der
-/// Fähigkeiten im Kampf. Geöffnet über das Zahnrad auf der Startseite —
-/// nur dort, damit es einen festen Ort hat.
+/// Fähigkeiten im Kampf. Geöffnet über das Zahnrad auf der Startseite
+/// und mitten im Kampf (23.12.2026, `LaufZahnrad`).
 class EinstellungenScreen extends ConsumerWidget {
-  const EinstellungenScreen({super.key});
+  const EinstellungenScreen({this.imLauf = false, super.key});
+
+  /// Ob darunter ein Lauf wartet. Dann fehlt der Entwicklermodus: Dort
+  /// liesse sich der Spielstand wechseln, und der Lauf buchte am Ende in
+  /// den falschen.
+  final bool imLauf;
 
   static const Key lautstaerkeKey = ValueKey<String>('einstellung-laut');
   static const Key linksKey = ValueKey<String>('einstellung-links');
@@ -36,46 +41,40 @@ class EinstellungenScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
               children: <Widget>[
                 HolzKarte(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Row(
                     children: <Widget>[
-                      const _Kopf(icon: Icons.volume_up, text: 'Ton'),
-                      Row(
-                        children: <Widget>[
-                          Icon(
-                            e.lautstaerke <= 0
-                                ? Icons.volume_off
-                                : Icons.volume_down,
-                            color: Palette.textDim,
-                            semanticLabel: 'leise',
+                      Icon(
+                        e.lautstaerke <= 0
+                            ? Icons.volume_off
+                            : Icons.volume_down,
+                        color: Palette.textDim,
+                        semanticLabel: 'leise',
+                      ),
+                      Expanded(
+                        child: Slider(
+                          key: lautstaerkeKey,
+                          value: e.lautstaerke,
+                          divisions: 10,
+                          label: '${(e.lautstaerke * 100).round()} %',
+                          semanticFormatterCallback: (v) =>
+                              'Lautstärke ${(v * 100).round()} Prozent',
+                          onChanged: steuer.setzeLautstaerke,
+                          // Probe: einmal hören, wie laut es jetzt ist.
+                          onChangeEnd: (_) => ref
+                              .read(soundPlayerProvider)
+                              .play(SoundEffect.ton3),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 44,
+                        child: Text(
+                          '${(e.lautstaerke * 100).round()} %',
+                          textAlign: TextAlign.end,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Palette.text,
                           ),
-                          Expanded(
-                            child: Slider(
-                              key: lautstaerkeKey,
-                              value: e.lautstaerke,
-                              divisions: 10,
-                              label: '${(e.lautstaerke * 100).round()} %',
-                              semanticFormatterCallback: (v) =>
-                                  'Lautstärke ${(v * 100).round()} Prozent',
-                              onChanged: steuer.setzeLautstaerke,
-                              // Probe: einmal hören, wie laut es jetzt ist.
-                              onChangeEnd: (_) => ref
-                                  .read(soundPlayerProvider)
-                                  .play(SoundEffect.ton3),
-                            ),
-                          ),
-                          SizedBox(
-                            width: 44,
-                            child: Text(
-                              '${(e.lautstaerke * 100).round()} %',
-                              textAlign: TextAlign.end,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Palette.text,
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ],
                   ),
@@ -115,7 +114,7 @@ class EinstellungenScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                if (devModeAvailable) ...<Widget>[
+                if (devModeAvailable && !imLauf) ...<Widget>[
                   const SizedBox(height: 16),
                   const _Entwicklermodus(),
                 ],

@@ -1,15 +1,20 @@
 import 'package:action_combat/action_combat.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifes_game/action/action_game.dart';
+import 'package:lifes_game/action/lauf_zahnrad.dart';
 import 'package:lifes_game/action/pit_run_view.dart';
 import 'package:lifes_game/action/pit_screen.dart';
 import 'package:lifes_game/combat/ladder_controller.dart';
-import 'package:lifes_game/combat/widgets/lauf_ergebnis.dart';
+import 'package:lifes_game/combat/widgets/lauf_knoepfe.dart';
+import 'package:lifes_game/einstellungen/einstellungen.dart';
+import 'package:lifes_game/einstellungen/einstellungen_screen.dart';
 import 'package:lifes_game/save/save_data.dart';
 import 'package:lifes_game/save/save_providers.dart';
 
+import 'lauf_ende_helfer.dart';
 import 'test_view.dart';
 
 /// Wer einen Lauf in der Grube verlässt, wird gefragt.
@@ -90,6 +95,40 @@ void main() {
     expect(spielVon(tester).paused, isFalse);
   });
 
+  testWidgets('das Zahnrad hält den Lauf an, danach geht er weiter', (
+    tester,
+  ) async {
+    final c = await hinab(tester);
+    final game = spielVon(tester);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.keyD);
+    expect(game.moveInput.isZero, isFalse);
+
+    await tester.tap(find.byKey(LaufZahnrad.knopfKey));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.byType(EinstellungenScreen), findsOneWidget);
+    expect(find.byKey(EinstellungenScreen.entwicklerKey), findsNothing);
+    expect(game.paused, isTrue);
+    final stand = game.sim.elapsed;
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.keyD);
+    await tester.tap(find.byKey(EinstellungenScreen.linksKey));
+    await tester.pump(const Duration(seconds: 2));
+    expect(game.sim.elapsed, stand);
+
+    await zurueck(tester);
+
+    expect(find.byType(EinstellungenScreen), findsNothing);
+    expect(spielVon(tester), same(game), reason: 'derselbe Lauf');
+    expect(game.paused, isFalse);
+    expect(game.moveInput.isZero, isTrue);
+    expect(c.read(einstellungenProvider).faehigkeitenLinks, isTrue);
+    expect(
+      tester.widget<PitRunView>(find.byType(PitRunView)).faehigkeitenLinks,
+      isTrue,
+    );
+  });
+
   testWidgets('wer abbricht, geht — und gebucht wird nichts', (tester) async {
     final c = await hinab(tester);
     final vorher = c.read(ladderProvider);
@@ -104,23 +143,23 @@ void main() {
     expect(c.read(ladderProvider), same(vorher));
   });
 
-  testWidgets('nach einer Niederlage geht „Zurück“ ohne Frage', (tester) async {
-    await hinab(tester);
-    final game = spielVon(tester);
-    for (var i = 0; i < 20000 && !game.sim.isOver; i++) {
-      game.update(0.05);
-    }
-    expect(game.sim.isWon, isFalse);
-    await tester.pump();
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 3));
-    await tester.tap(find.byKey(LaufErgebnis.weiterKey));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
+  testWidgets(
+    'nach einer Niederlage führt das Haus ohne Frage zur Startseite',
+    (tester) async {
+      await hinab(tester);
+      final game = spielVon(tester);
+      for (var i = 0; i < 20000 && !game.sim.isOver; i++) {
+        game.update(0.05);
+      }
+      expect(game.sim.isWon, isFalse);
+      await bisZumBlatt(tester);
+      await tester.tap(find.byKey(LaufKnopfZeile.startKey));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
 
-    await zurueck(tester);
-
-    expect(find.byKey(PitScreen.abbrechenKey), findsNothing);
-    expect(find.byType(PitScreen), findsNothing);
-  });
+      expect(find.byKey(PitScreen.abbrechenKey), findsNothing);
+      expect(find.byType(PitScreen), findsNothing);
+    },
+  );
 }

@@ -210,6 +210,48 @@ void main() {
       expect(wackelnd(), findsNothing);
     });
 
+    testWidgets('ein belegter Platz zeigt sein Blatt, dort geht Tauschen', (
+      tester,
+    ) async {
+      useTallView(tester);
+      final tau = PitAbilities.bluetentau;
+      await tester.pumpWidget(
+        appMit(
+          aufLevel(
+            3,
+            abilities: const ChosenAbilities.empty().withAt(0, tau.id),
+          ),
+        ),
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(AbilitiesScreen)),
+      );
+      final platz = find.bySemanticsLabel(RegExp('^Platz 2, ${tau.name}'));
+
+      await tester.tap(platz.first);
+      await tester.pumpAndSettle();
+
+      expect(find.text(tau.description), findsOneWidget);
+      expect(find.text('Platz räumen'), findsOneWidget);
+      expect(wackelnd(), findsNothing);
+      expect(container.read(chosenAbilitiesProvider).at(0), tau.id);
+
+      await tester.ensureVisible(find.text('Tauschen'));
+      await tester.tap(find.text('Tauschen'));
+      await tester.pumpAndSettle();
+      expect(find.text(tau.description), findsNothing);
+      expect(wackelnd(), findsWidgets);
+
+      await tester.tap(
+        find.descendant(of: wackelnd().first, matching: find.byType(InkWell)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(container.read(chosenAbilitiesProvider).at(0), isNot(tau.id));
+      expect(container.read(chosenAbilitiesProvider).length, 1);
+      expect(wackelnd(), findsNothing);
+    });
+
     testWidgets('ohne eigene Fähigkeit schickt der Platz zur Sammlung', (
       tester,
     ) async {
@@ -475,10 +517,20 @@ void main() {
       expect(find.text('${PitAbilities.funkenstoss.manaCost}'), findsOneWidget);
       expect(find.text('Abklingzeit'), findsOneWidget);
       expect(find.text('1,5 s'), findsOneWidget);
-      expect(find.text('Art'), findsOneWidget);
       expect(find.text(PitKind.angriff.label), findsOneWidget);
       expect(find.text('Schaden'), findsOneWidget);
       expect(find.text(PitAbilities.funkenstoss.description), findsOneWidget);
+      // Nur die Zahl, kein Faktor; und nichts mehr, was man nicht braucht
+      // (Frederik, 23.12.2026).
+      expect(find.textContaining('×'), findsNothing);
+      for (final weg in <String>[
+        'Zielen',
+        'Freigeschaltet',
+        'Auf welchen Platz',
+        'flach gerechnet',
+      ]) {
+        expect(find.textContaining(weg), findsNothing, reason: weg);
+      }
     });
 
     /// Öffnet das Blatt einer gesperrten Fähigkeit. Im Raster steht sie

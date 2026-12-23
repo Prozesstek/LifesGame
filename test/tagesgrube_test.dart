@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habits/habits.dart';
+import 'package:lifes_game/combat/widgets/siegerblatt_funde.dart';
+import 'package:lifes_game/gear/gear_controller.dart';
 import 'package:lifes_game/achievements/achievements_controller.dart';
 import 'package:lifes_game/action/action_game.dart';
 import 'package:lifes_game/action/daily_pit_screen.dart';
@@ -24,6 +26,7 @@ import 'package:lifes_game/save/save_data.dart';
 import 'package:lifes_game/save/save_providers.dart';
 import 'package:lifes_game/ui/ruhm_zahl.dart';
 
+import 'lauf_ende_helfer.dart';
 import 'test_view.dart';
 import 'nachladen.dart';
 
@@ -452,6 +455,29 @@ void main() {
       );
     });
 
+    testWidgets('ein Sieg legt ein Stück in den Rucksack (ADR-0109)', (
+      tester,
+    ) async {
+      final c = await eingang(
+        tester,
+        SaveData(ladder: warUnten, habits: allesErledigt()),
+      );
+      final vorher = c.read(loadoutProvider).ownedCopies.length;
+      await hinab(tester);
+      final sim = spielVon(tester).sim;
+      PitBot.play(sim);
+      expect(sim.isWon, isTrue, reason: 'der Bot gewinnt in Form');
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+
+      final neu = c.read(loadoutProvider).ownedCopies;
+      expect(neu, hasLength(vorher + 1));
+      final fund = neu.firstWhere((x) => x.uid.startsWith('beute-tages'));
+      expect(fund.level, 1, reason: 'noch keine Etage geschafft');
+      expect(find.byType(SiegerblattFunde), findsOneWidget);
+    });
+
     testWidgets('unten wartet die Grube des Tages mit dem Satz des Tages', (
       tester,
     ) async {
@@ -525,8 +551,7 @@ void main() {
         game.update(0.05);
       }
       expect(game.sim.isTimedOut, isTrue);
-      await tester.pump();
-      await tester.pump();
+      await bisZumBlatt(tester);
 
       expect(find.byType(TagesgrubeErgebnis), findsOneWidget);
       expect(find.text('Niederlage'), findsOneWidget);

@@ -155,6 +155,14 @@ void main() {
               }
               still[v.id] = (still[v.id] ?? 0) + 1;
               if (still[v.id] == 60) {
+                // **Schlange stehen ist kein Hängen.** Hinter einer Horde
+                // (ADR-0107) kommt eine Sekunde lang niemand durch; an
+                // einer Ecke hängt einer ohne so viele Nachbarn.
+                final nachbarn = welt.views
+                    .where((o) => o.id != v.id)
+                    .where((o) => (o.position - v.position).length < 45)
+                    .length;
+                if (nachbarn >= 8) continue;
                 haengen.add('Stufe $stufe, $seed: ${v.kind} bei ${v.position}');
               }
             }

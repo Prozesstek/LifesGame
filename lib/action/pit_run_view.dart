@@ -137,6 +137,13 @@ class _PitRunViewState extends State<PitRunView> {
     return Focus(
       autofocus: true,
       onKeyEvent: _onKey,
+      // Liegt etwas darüber, kommt das Loslassen einer Taste hier nie an —
+      // der Held liefe danach von selbst weiter.
+      onFocusChange: (hat) {
+        if (hat) return;
+        _tasten.clear();
+        _tastenGeaendert();
+      },
       // Um den ganzen Stapel: Das Steuerkreuz liegt über dem Spielfeld
       // und finge die Maus sonst ab. Die Koordinaten sind dieselben wie
       // die des Spielfelds, es füllt den Stapel.

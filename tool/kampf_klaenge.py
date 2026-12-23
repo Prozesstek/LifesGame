@@ -1,4 +1,4 @@
-"""Erzeugt die zehn Klänge der Grube nach `assets/Sound/`.
+"""Erzeugt die zwölf Klänge der Grube nach `assets/Sound/`.
 
 **Platzhalter.** Die Klänge sind gerechnet, nicht aufgenommen: Rauschen,
 ein paar Sinus- und Rechteckwellen, eine Hüllkurve. Damit gehören sie
@@ -250,6 +250,41 @@ def legendaer():
     return _klang(dauer, stimme, 0.5)
 
 
+def einschlag():
+    """Das Wort „Sieg“ schlägt auf: ein tiefer Stoss mit kurzem Krachen."""
+    dauer = 0.7
+    tief, rausch = _Ton(), _Rauschen(41, 0.35)
+
+    def stimme(t, a):
+        stoss = tief.sinus(_gleiten(120, 38, min(1, a * 2.5)))
+        krach = rausch.naechstes() * math.exp(-t * 26)
+        return stoss * _huelle(t, dauer, 0.002, 5) + krach * 1.1
+
+    return _klang(dauer, stimme, 0.8)
+
+
+def niederlage():
+    """„Niederlage“ blendet ein: ein dumpfer Schlag, darüber ein Moll-Ton
+    abwärts, der lange ausklingt. Düster, aber keine Strafe."""
+    dauer = 2.4
+    trommel, rausch = _Ton(), _Rauschen(43, 0.05)
+    toene = [(_Ton(), _Ton(), f) for f in (110.0, 130.81, 164.81)]
+
+    def stimme(t, a):
+        summe = trommel.sinus(_gleiten(85, 34, min(1, t * 3))) * math.exp(
+            -t * 5
+        )
+        summe += rausch.naechstes() * math.exp(-t * 7) * 1.4
+        # Der Akkord schwillt erst nach dem Schlag an und sinkt.
+        an = min(1, max(0, t - 0.12) / 0.35) * math.exp(-1.7 * t)
+        for grund, schwebung, hertz in toene:
+            h = _gleiten(hertz, hertz * 0.944, min(1, max(0, t - 0.7)))
+            summe += (grund.sinus(h) + schwebung.sinus(h * 1.006)) * an * 0.28
+        return summe
+
+    return _klang(dauer, stimme, 0.75)
+
+
 KLAENGE = {
     "Treffer": treffer,
     "Getroffen": getroffen,
@@ -261,6 +296,8 @@ KLAENGE = {
     "Aufstieg": aufstieg,
     "Fund": fund,
     "Legendaer": legendaer,
+    "Einschlag": einschlag,
+    "Niederlage": niederlage,
 }
 
 

@@ -162,6 +162,8 @@ void main() {
           stage: PitStage(30),
           seed: seed,
           cast: cast,
+          // Gemessen wird die Besetzung, nicht die Horde (ADR-0107).
+          horde: false,
         );
         summe += level.spawns.where((s) => s.kind == kind).length;
       }

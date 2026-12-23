@@ -4,6 +4,7 @@ import 'druck.dart';
 import 'gehrung.dart';
 import 'holz_teile.dart';
 import 'palette.dart';
+import 'schrift.dart';
 
 /// Die Holzflächen der Oberfläche: Planke, Knopf, Balken, Seil, Rahmen.
 ///
@@ -108,6 +109,10 @@ abstract final class Holz {
       ),
       textStyle: const WidgetStatePropertyAll<TextStyle>(
         TextStyle(
+          // Ein Knopf erbt die Schrift des Themes nicht, sobald er einen
+          // eigenen Stil hat — ohne sie stünde hier die des Systems.
+          fontFamily: Schrift.app,
+          fontFeatures: Schrift.ziffern,
           fontWeight: FontWeight.bold,
           fontSize: 15,
           // Helle Schrift auf Holz braucht einen Rand, sonst verschwimmt

@@ -5,6 +5,7 @@ import 'entity.dart';
 import 'health_orb.dart';
 import 'events.dart';
 import 'flow_field.dart';
+import 'horde.dart';
 import 'level.dart';
 import 'pit_ability.dart';
 import 'pit_modifier.dart';
@@ -112,8 +113,13 @@ class ActionWorld {
     _hpZuvor = _hero.hp;
     _damageByRoom = List<int>.filled(level.rooms.length, 0);
 
+    // Nicht alle schauen in dieselbe Richtung (ADR-0108). Ein eigener
+    // Würfel, damit der Blick keinen Treffer verschiebt.
+    final blick = math.Random(seed ^ 0xb11c);
     for (final spawn in level.spawns) {
-      _entities.add(_enemyFor(spawn));
+      _entities.add(
+        _enemyFor(spawn)..facing = Vec2(blick.nextBool() ? 1 : -1, 0),
+      );
     }
     _totalEnemies = level.spawns.length;
     _boss = _entities.where((e) => e.kind == EnemyKind.endgegner).firstOrNull;
@@ -814,10 +820,13 @@ class ActionWorld {
     if (ziel == null) return false;
     final weg = ziel.position - _hero.position;
     if (weg.length > weapon.range * 0.8) return false;
-    final schritte = (weg.length / (ActionBalance.tileSize / 4)).ceil();
+    // In Schritten von zwei Punkten und einen Punkt breiter als der Pfeil:
+    // Gröber abgetastet galt eine gestreifte Ecke als frei, und der Bot
+    // schoss bis zum Ablauf der Uhr hinein (23.12.2026).
+    final schritte = (weg.length / 2).ceil();
     for (var i = 1; i < schritte; i++) {
       final punkt = _hero.position + weg * (i / schritte);
-      if (_hitsWall(punkt, ActionBalance.projectileRadius)) return false;
+      if (_hitsWall(punkt, ActionBalance.heroBoltRadius + 1)) return false;
     }
     return true;
   }
@@ -1850,7 +1859,7 @@ class ActionWorld {
       }
       // Was im Lauf entsteht und was ein Begleiter tötet, lädt nicht.
       if (!entity.lootless && !entity.lastHitByCompanion) {
-        _chargeUltimate(ActionBalance.ultimatePerKill);
+        _chargeUltimate(_hordenChance(ActionBalance.ultimatePerKill));
       }
       _maybeDropOrb(entity);
       _maybeDropTime(entity);
@@ -2010,7 +2019,10 @@ class ActionWorld {
   void _maybeDropOrb(ActionEntity gefallen) {
     if (gefallen.kind == EnemyKind.endgegner || gefallen.lootless) return;
     final sicher = gefallen.kind == EnemyKind.brocken;
-    if (!sicher && _rng.nextDouble() >= ActionBalance.orbDropChance) return;
+    if (!sicher &&
+        _rng.nextDouble() >= _hordenChance(ActionBalance.orbDropChance)) {
+      return;
+    }
 
     final orb = HealthOrb(
       id: _nextId++,
@@ -2033,7 +2045,9 @@ class ActionWorld {
   void _maybeDropTime(ActionEntity gefallen) {
     if (stage == null || gefallen.kind == EnemyKind.endgegner) return;
     if (gefallen.lootless) return;
-    if (_rng.nextDouble() >= ActionBalance.timeDropChance) return;
+    if (_rng.nextDouble() >= _hordenChance(ActionBalance.timeDropChance)) {
+      return;
+    }
 
     final orb = HealthOrb(
       id: _nextId++,
@@ -2209,6 +2223,19 @@ class ActionWorld {
     return math.max(1, (base * faktor * ActionBalance.powerScale).round());
   }
 
+  /// Dasselbe für alle, die in der Horde laufen (ADR-0107): Je mehr es
+  /// sind, desto weicher und zahmer ist der Einzelne. **Wächter und Troll
+  /// nicht** — von ihnen werden es nicht mehr.
+  int _hordenHp(int base) =>
+      math.max(1, (_hp(base) * Horde.hpFor(level.hordeFactor)).round());
+
+  int _hordenAttack(int base) =>
+      math.max(1, (_attack(base) * Horde.attackFor(level.hordeFactor)).round());
+
+  /// Was je Gegner fällt, fällt in der Horde seltener — ein Lauf bringt
+  /// so viel wie vorher, auch wenn doppelt so viele fallen.
+  double _hordenChance(double chance) => chance / level.hordeFactor;
+
   int _defense(int base) {
     final stufe = stage;
     final roh = base + (stufe?.defenseBonus ?? 0);
@@ -2236,8 +2263,8 @@ class ActionWorld {
           faction: Faction.gegner,
           kind: spawn.kind,
           position: level.centerOfSpawn(spawn),
-          maxHp: _hp(ActionBalance.archerHp),
-          attack: _attack(ActionBalance.archerAttack),
+          maxHp: _hordenHp(ActionBalance.archerHp),
+          attack: _hordenAttack(ActionBalance.archerAttack),
           defense: _defense(ActionBalance.archerDefense),
           radius: ActionBalance.archerRadius,
           speed: ActionBalance.archerSpeed,
@@ -2249,8 +2276,8 @@ class ActionWorld {
           faction: Faction.gegner,
           kind: spawn.kind,
           position: level.centerOfSpawn(spawn),
-          maxHp: _hp(ActionBalance.flinkHp),
-          attack: _attack(ActionBalance.flinkAttack),
+          maxHp: _hordenHp(ActionBalance.flinkHp),
+          attack: _hordenAttack(ActionBalance.flinkAttack),
           defense: _defense(ActionBalance.flinkDefense),
           radius: ActionBalance.flinkRadius,
           speed: ActionBalance.flinkSpeed,
@@ -2262,8 +2289,8 @@ class ActionWorld {
           faction: Faction.gegner,
           kind: spawn.kind,
           position: level.centerOfSpawn(spawn),
-          maxHp: _hp(ActionBalance.flattererHp),
-          attack: _attack(ActionBalance.flattererAttack),
+          maxHp: _hordenHp(ActionBalance.flattererHp),
+          attack: _hordenAttack(ActionBalance.flattererAttack),
           defense: _defense(ActionBalance.flattererDefense),
           radius: ActionBalance.flattererRadius,
           speed: ActionBalance.flattererSpeed,
@@ -2295,8 +2322,8 @@ class ActionWorld {
           faction: Faction.gegner,
           kind: EnemyKind.fussvolk,
           position: level.centerOfSpawn(spawn),
-          maxHp: _hp(ActionBalance.trashHp),
-          attack: _attack(ActionBalance.trashAttack),
+          maxHp: _hordenHp(ActionBalance.trashHp),
+          attack: _hordenAttack(ActionBalance.trashAttack),
           defense: _defense(ActionBalance.trashDefense),
           radius: ActionBalance.trashRadius,
           speed: ActionBalance.trashSpeed,

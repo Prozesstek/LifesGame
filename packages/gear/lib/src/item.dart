@@ -1,3 +1,5 @@
+import 'item_level.dart';
+
 /// Die sechs Ausrüstungsplätze aus dem Konzept, Abschnitt 3.1.
 ///
 /// Ein Platz trägt genau ein Stück. Das ist die eigentliche Entscheidung
@@ -105,6 +107,22 @@ class GearBonus {
         cooldownReduction: cooldownReduction * combatScale,
         manaRegen: manaRegen * combatScale,
       );
+
+  /// Der Katalogwert im Kampfmassstab auf einem Itemlevel (ADR-0109) —
+  /// die Kampfwerte wachsen, Mana, Nachfluss und Abklingzeit nicht.
+  GearBonus scaledAt(int level) {
+    final b = scaled;
+    final f = ItemLevel.factor(level);
+    return GearBonus(
+      attack: (b.attack * f).round(),
+      maxHp: (b.maxHp * f).round(),
+      defense: (b.defense * f).round(),
+      abilityPower: (b.abilityPower * f).round(),
+      maxEnergy: b.maxEnergy,
+      cooldownReduction: b.cooldownReduction,
+      manaRegen: b.manaRegen,
+    );
+  }
 
   /// Die Summe der vier Werte — nur zum Vergleichen zweier Würfe
   /// desselben Stücks, nicht zweier verschiedener.

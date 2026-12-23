@@ -231,7 +231,9 @@ void main() {
           .map((r) => r.join().split('').where('ekstf'.contains).length)
           .reduce((a, b) => a > b ? a : b);
       for (var seed = 0; seed < 40; seed++) {
-        final level = LevelBuilder.build(stage: PitStage(30), seed: seed);
+        // Ohne Horde — die stellt absichtlich dazu (ADR-0107).
+        final level =
+            LevelBuilder.build(stage: PitStage(30), seed: seed, horde: false);
         final raeume = PitStage(30).roomCount;
         final bossRaum = RoomCatalog.bossRooms
             .map((r) => r.join().split('').where('ekstfB'.contains).length)

@@ -10,7 +10,19 @@ import 'package:gear/gear.dart';
 /// beim Einsammeln: Der Rand am Boden zeigt schon die Seltenheit, und eine
 /// Lichtsäule steht nur über Legendärem.
 class PitBeute {
-  PitBeute({required this.stage, required this.run});
+  PitBeute({
+    required this.stage,
+    required this.run,
+    this.heroLevel = 1,
+    this.inForm = false,
+  });
+
+  /// Das Level des Charakters beim Hinabsteigen — höher wird kein
+  /// Itemlevel (ADR-0109).
+  final int heroLevel;
+
+  /// Ob er in Form hinabstieg: Dann fällt Selteneres.
+  final bool inForm;
 
   /// Die Ebene, auf der gewürfelt wird — sie bestimmt die Seltenheit.
   final int stage;
@@ -35,6 +47,8 @@ class PitBeute {
         run: run,
         nth: fund.nth,
         boss: fund.boss,
+        heroLevel: heroLevel,
+        inForm: inForm,
         rarity: _gewuenscht[fund.nth],
       ),
     );
