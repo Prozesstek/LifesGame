@@ -14,6 +14,8 @@ import '../character/abilities_controller.dart';
 import '../character/abilities_screen.dart';
 import '../combat/ladder_controller.dart';
 import '../combat/widgets/loot_dialog.dart';
+import '../combat/widgets/lauf_balken.dart';
+import '../combat/widgets/lauf_ende.dart';
 import '../combat/widgets/lauf_ergebnis.dart';
 import '../dev/dev_controller.dart';
 import '../dev/grube_werkbank.dart';
@@ -24,14 +26,13 @@ import '../gear/shop_screen.dart';
 import '../habits/habits_screen.dart';
 import '../home/erster_start_provider.dart';
 import '../theory/skill_tree_screen.dart';
-import '../ui/bereich_zeichen.dart';
 import '../ui/on_dark.dart';
 import '../ui/palette.dart';
-import '../ui/pixel_art.dart';
 import '../ui/schild_leiste.dart';
 import 'action_game.dart';
 import 'grube_haustier.dart';
 import 'hero_power.dart';
+import 'lauf_ende_klang.dart';
 import 'lauf_verlassen.dart';
 import 'lauf_zeichen.dart';
 import 'pit_beute.dart';
@@ -56,9 +57,6 @@ class PitScreen extends ConsumerStatefulWidget {
 
   final PitStage stage;
 
-  /// Woran Tests den Weg zur Theorie nach einer Niederlage finden.
-  static const Key lesenKey = ValueKey<String>('grube-lesen');
-
   /// Woran Tests die Knöpfe der Rückfrage finden.
   static const Key abbrechenKey = ValueKey<String>('grube-abbrechen');
   static const Key bleibenKey = ValueKey<String>('grube-bleiben');
@@ -72,10 +70,13 @@ class _PitScreenState extends ConsumerState<PitScreen> {
 
   late ActionGame _game;
 
+  /// Die Etage dieses Laufs — „Nächste Etage“ zählt sie weiter, ohne den
+  /// Bildschirm zu wechseln.
+  late PitStage _stage = widget.stage;
+
   /// Was in diesem Lauf an Beute fällt (ADR-0083) — je Lauf neu.
   late PitBeute _funde;
   bool _ergebnisGezeigt = false;
-  bool _verloren = false;
   bool _abgebrochen = false;
 
   @override
@@ -110,16 +111,16 @@ class _PitScreenState extends ConsumerState<PitScreen> {
       orElse: () => '',
     );
 
-    _funde = PitBeute(stage: widget.stage.number, run: seed);
+    _funde = PitBeute(stage: _stage.number, run: seed);
     final welt = ActionWorld(
-      level: LevelBuilder.build(stage: widget.stage, seed: seed),
+      level: LevelBuilder.build(stage: _stage, seed: seed),
       // Der Rest des Topfs — je Gegner ein Teil, der Wächter den Rest
       // (ADR-0041).
-      rewardPot: ref.read(ladderProvider.notifier).potFor(widget.stage.number),
+      rewardPot: ref.read(ladderProvider.notifier).potFor(_stage.number),
       // Werte, Level und Seltenheit — zusammengesetzt an einer Stelle
       // (ADR-0042).
       heroStats: werte,
-      stage: widget.stage,
+      stage: _stage,
       abilityIds: plaetze,
       // Die Ultimate, ab Level 15 auf ihrem eigenen Platz (ADR-0073).
       ultimateId: ref.read(activeUltimateProvider),
@@ -167,7 +168,7 @@ class _PitScreenState extends ConsumerState<PitScreen> {
 
     final welt = _game.sim;
     final gewonnen = welt.isWon;
-    final stufe = widget.stage.number;
+    final stufe = _stage.number;
 
     final vorherErrungen = achievementsBefore(ref);
     final vorherLevel = levelBefore(ref);
@@ -187,7 +188,6 @@ class _PitScreenState extends ConsumerState<PitScreen> {
         ? _funde.eingesammelt(welt.collectedItems)
         : const <GearCopy>[];
     ref.read(loadoutProvider.notifier).takeRunLoot(funde);
-    if (gewonnen) ref.read(soundPlayerProvider).play(SoundEffect.sieg);
 
     final sekunden = welt.elapsed.round();
     // Nach einer Niederlage drei Wege, stärker zu werden (ADR-0084) —
@@ -195,10 +195,19 @@ class _PitScreenState extends ConsumerState<PitScreen> {
     final tipps = gewonnen
         ? const <StaerkerTipp>[]
         : ref.read(staerkerTippsProvider);
-    final weg = await showDialog<StaerkerWeg>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => LaufErgebnis(
+    final start = ref.read(ersterStartProvider);
+    // **Nicht im Tutorial**: Nach dem ersten Sieg führt der Mentor weiter.
+    final naechste =
+        gewonnen && stufe < PitStage.count && start.schritt == null;
+    // Nach einer Niederlage steht das Bild — dahinter liegt ein Filter, der
+    // sonst jedes Bild neu rechnete.
+    if (!gewonnen) _game.pauseEngine();
+    final wahl = await zeigeLaufEnde<LaufWahl>(
+      context,
+      won: gewonnen,
+      worn: getrageneIds(ref),
+      onEinschlag: () => klingeLaufEnde(ref, won: gewonnen),
+      blatt: LaufErgebnis(
         won: gewonnen,
         stage: stufe,
         seconds: sekunden,
@@ -208,6 +217,12 @@ class _PitScreenState extends ConsumerState<PitScreen> {
         timedOut: welt.isTimedOut,
         beute: funde,
         tipps: tipps,
+        xpVorher: _game.startXp,
+        weite: gewonnen ? null : LaufWeite.aus(welt),
+        naechsteEtage: naechste,
+        // **Die Niederlage zeigt den Weg** (ADR-0069), solange keine Etage
+        // geschafft ist.
+        zeigtBuch: start.grubeErklaertSich,
       ),
     );
 
@@ -222,15 +237,17 @@ class _PitScreenState extends ConsumerState<PitScreen> {
     await showLevelUp(context, ref, before: vorherLevel);
     if (!mounted) return;
 
-    // **Nach einem Sieg zurück zur Grube**, dort steht schon die nächste
-    // Stufe. Nach einer Niederlage bleibt man hier: „Nochmal" ist dann
-    // genau der nächste Schritt.
-    if (gewonnen) {
-      await Navigator.of(context).maybePop();
-    } else if (weg != null) {
-      _gehe(weg);
-    } else {
-      setState(() => _verloren = true);
+    // Wer das Blatt mit „Zurück“ des Handys schliesst, gibt nichts zurück
+    // und geht zum Eingang.
+    switch (wahl ?? const LaufZurueck()) {
+      case LaufZumStart():
+        Navigator.of(context).popUntil((route) => route.isFirst);
+      case LaufZurueck():
+        await Navigator.of(context).maybePop();
+      case LaufWeiter():
+        _nochEinLauf(gewonnen ? PitStage(stufe + 1) : _stage);
+      case LaufInBereich(:final weg):
+        _gehe(weg);
     }
   }
 
@@ -308,11 +325,6 @@ class _PitScreenState extends ConsumerState<PitScreen> {
     }
   }
 
-  /// Nach einer Niederlage zur Theorie — an die Stelle der Grube, damit
-  /// „Zurück“ von dort zum Eingang führt und nicht in den verlorenen
-  /// Lauf.
-  void _zurTheorie() => _gehe(StaerkerWeg.baum);
-
   /// „Zurück“ mitten im Lauf — auch die Geste vom Rand: fragen, bevor er
   /// verloren ist. Gebucht wird nur in [_zeigeErgebnis], wer jetzt geht,
   /// verliert also auch, was schon gefallen ist.
@@ -332,38 +344,33 @@ class _PitScreenState extends ConsumerState<PitScreen> {
     Navigator.of(context).pop();
   }
 
-  void _nochmal() {
+  void _nochEinLauf(PitStage stage) {
     _game.disposeTakte();
     setState(() {
+      _stage = stage;
       _game = _neuerLauf();
       _ergebnisGezeigt = false;
-      _verloren = false;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    // **Die Niederlage zeigt den Weg** (ADR-0069): Solange keine Stufe
-    // geschafft ist, steht neben „Nochmal“ das Buch. Wer zuerst kämpft,
-    // soll danach wissen, wofür er liest (ADR-0068).
-    final zeigtWeg = ref.watch(ersterStartProvider).grubeErklaertSich;
-
     // Gehen ohne Frage, sobald der Lauf vorbei ist: Das Ergebnis ist
-    // gebucht, oder er ist verloren und „Zurück“ steht schon da.
+    // gebucht.
     return PopScope(
       canPop: _ergebnisGezeigt || _abgebrochen,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _fragtNachAbbrechen();
       },
-      child: _seite(zeigtWeg),
+      child: _seite(),
     );
   }
 
-  Widget _seite(bool zeigtWeg) {
+  Widget _seite() {
     return Scaffold(
       backgroundColor: Palette.background,
       appBar: SchildLeiste(
-        titel: 'Dungeon · Etage ${widget.stage.number}',
+        titel: 'Dungeon · Etage ${_stage.number}',
         hintergrund: Palette.backgroundRaised,
         actions: <Widget>[
           // Die Werkbank: Funde und Gegner von Hand — nur im
@@ -395,48 +402,6 @@ class _PitScreenState extends ConsumerState<PitScreen> {
                 ),
               ),
             ),
-            if (_verloren)
-              ColoredBox(
-                color: Palette.background.withValues(alpha: 0.85),
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      FilledButton(
-                        onPressed: _nochmal,
-                        child: const Text('Nochmal'),
-                      ),
-                      if (zeigtWeg) ...<Widget>[
-                        const SizedBox(height: 10),
-                        OutlinedButton.icon(
-                          key: PitScreen.lesenKey,
-                          onPressed: _zurTheorie,
-                          // Auf Leder, nicht auf Pergament: Die Farben
-                          // des Themes wären hier kaum zu lesen.
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: Palette.textOnDark,
-                            side: const BorderSide(color: Palette.goldOnDark),
-                          ),
-                          icon: const PixelArt(
-                            assetPath: BereichZeichen.theorie,
-                            side: 22,
-                            fallback: Icon(Icons.menu_book_outlined, size: 20),
-                          ),
-                          label: const Text('Stärker werden'),
-                        ),
-                      ],
-                      const SizedBox(height: 8),
-                      TextButton(
-                        onPressed: () => Navigator.of(context).maybePop(),
-                        style: TextButton.styleFrom(
-                          foregroundColor: Palette.textOnDarkDim,
-                        ),
-                        child: const Text('Zurück'),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
           ],
         ),
       ),

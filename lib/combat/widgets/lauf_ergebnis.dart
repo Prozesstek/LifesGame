@@ -5,20 +5,53 @@ import '../../action/staerker_werden.dart';
 import '../../ui/bereich_zeichen.dart';
 import '../../ui/druck.dart';
 import '../../ui/gold_icon.dart';
-import '../../ui/holz.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
+import '../../ui/schrift.dart';
+import '../../ui/sprung.dart';
+import 'lauf_balken.dart';
+import 'lauf_blatt.dart';
+import 'lauf_knoepfe.dart';
+import 'schwerter_zeichen.dart';
 import 'siegerblatt_funde.dart';
-import '../../ui/gehrung.dart';
+
+/// Womit sich das Blatt am Ende eines Laufs schliesst.
+sealed class LaufWahl {
+  const LaufWahl();
+}
+
+/// Gleich zur Startseite.
+class LaufZumStart extends LaufWahl {
+  const LaufZumStart();
+}
+
+/// Zurück zum Eingang.
+class LaufZurueck extends LaufWahl {
+  const LaufZurueck();
+}
+
+/// Noch ein Lauf: nach einer Niederlage dieselbe Etage, nach einem Sieg
+/// die nächste.
+class LaufWeiter extends LaufWahl {
+  const LaufWeiter();
+}
+
+/// Ein Tipp der Niederlage führt in seinen Bereich.
+class LaufInBereich extends LaufWahl {
+  const LaufInBereich(this.weg);
+
+  final StaerkerWeg weg;
+}
 
 /// Das Blatt am Ende eines Laufs in der Grube (Frederik, 30.09.) —
 /// **Sieg und Niederlage im selben Aufbau.**
 ///
+/// Davor steht der Moment über dem Dungeon (`zeigeLaufEnde`, 23.12.2026).
 /// Von oben nach unten, und in dieser Reihenfolge erscheint es auch:
-/// „Sieg“ in Grün oder „Niederlage“ in Rot, darunter ruhig die Ebene und
-/// die Zeit, dann Erfahrung und Gold nacheinander — sie gleiten herein
-/// und blenden von der Farbe der Überschrift in ihre eigene —, zuletzt
-/// mittig „Weiter“.
+/// „Sieg“ in Gold oder „Niederlage“ in Rot, darunter ruhig
+/// die Etage und die Zeit, dann Erfahrung und Gold, die hochzählen, und der
+/// Balken bis zum nächsten Level; zuletzt das Haus zur Startseite und
+/// ein großer Knopf: „Etage 13“, „Nochmal“ oder „Weiter“.
 ///
 /// **Darunter die Funde** (ADR-0083), nach AktivesBretts Skizze zu #136:
 /// Sie drehen sich nacheinander um, tragen den Pfeil gegen das Getragene,
@@ -27,9 +60,10 @@ import '../../ui/gehrung.dart';
 ///
 /// **Nach einer Niederlage keine Beute und keine Funde, dafür drei Wege**
 /// (ADR-0084): Was gefallen ist, hat die Grube schon wieder genommen. An
-/// ihre Stelle treten drei Tipps aus dem eigenen Stand
-/// ([StaerkerWerden]); ein Tipp schliesst das Blatt und gibt seinen
-/// [StaerkerWeg] zurück. Ein zweiter Sieg bringt nichts (ADR-0032); dann
+/// ihre Stelle treten der Balken, wie viel der Boss noch hatte
+/// ([LaufWeite]), und drei Tipps aus dem eigenen Stand
+/// ([StaerkerWerden]); „Nochmal“ steht gleich darunter. Womit das Blatt
+/// sich schliesst, sagt [LaufWahl]. Ein zweiter Sieg bringt nichts (ADR-0032); dann
 /// fehlen die Zeilen, und der Tipp auf die Überschrift sagt warum.
 class LaufErgebnis extends StatefulWidget {
   const LaufErgebnis({
@@ -42,6 +76,10 @@ class LaufErgebnis extends StatefulWidget {
     this.timedOut = false,
     this.tipps = const <StaerkerTipp>[],
     this.beute = const <GearCopy>[],
+    this.xpVorher,
+    this.weite,
+    this.naechsteEtage = false,
+    this.zeigtBuch = false,
     super.key,
   });
 
@@ -61,13 +99,35 @@ class LaufErgebnis extends StatefulWidget {
   /// Was in diesem Lauf eingesammelt wurde, in der Reihenfolge des Fundes.
   final List<GearCopy> beute;
 
+  /// Die Erfahrung vor dem Lauf — für den Balken bis zum nächsten Level.
+  /// Null zeigt keinen.
+  final int? xpVorher;
+
+  /// Wie weit eine Niederlage kam, oder null.
+  final LaufWeite? weite;
+
+  /// Ob es nach dem Sieg gleich weiter hinab gehen kann. Nicht im
+  /// Tutorial — dort führt der Mentor woandershin.
+  final bool naechsteEtage;
+
+  /// Ob nach einer Niederlage das Buch dasteht (ADR-0069). Führt schon ein
+  /// Tipp in die Theorie, fehlt es: Zwei Knöpfe an dieselbe Stelle.
+  final bool zeigtBuch;
+
   /// Woran Tests die Funde finden.
   static const Key fundeKey = ValueKey<String>('lauf-funde');
 
   /// Was nach einer Niederlage stärker macht. Nach einem Sieg leer.
   final List<StaerkerTipp> tipps;
 
-  /// Woran Tests den Knopf finden.
+  /// Woran Tests „Nochmal“ oder die nächste Etage finden.
+  static const Key nochmalKey = ValueKey<String>('lauf-nochmal');
+
+  /// Woran Tests das Buch finden.
+  static const Key buchKey = ValueKey<String>('lauf-buch');
+
+  /// Woran Tests „Weiter“ zum Eingang finden — nur, wenn es keinen
+  /// nächsten Lauf anzubieten gibt.
   static const Key weiterKey = ValueKey<String>('lauf-weiter');
 
   /// Woran Tests einen Tipp finden.
@@ -90,8 +150,6 @@ class _LaufErgebnisState extends State<LaufErgebnis>
 
   bool get _hatTipps => !widget.won && widget.tipps.isNotEmpty;
 
-  Color get _farbe => widget.won ? Palette.success : Palette.enemy;
-
   String get _fussnote {
     if (!widget.won) {
       return 'Ohne den Boss bleibt nichts: Was gefallen ist, ist wieder '
@@ -113,89 +171,90 @@ class _LaufErgebnisState extends State<LaufErgebnis>
 
   @override
   Widget build(BuildContext context) {
-    return HolzDialog(
-      art: RahmenArt.eisen,
-      child: AlertDialog(
-        backgroundColor: Palette.surface,
-        // Viele Funde machen das Blatt höher als ein kleines Handy.
-        scrollable: true,
-        elevation: 0,
-        insetPadding: EdgeInsets.zero,
-        shape: const RoundedRectangleBorder(),
-        title: Center(
-          child: Tooltip(
-            triggerMode: TooltipTriggerMode.tap,
-            message: _fussnote,
-            child: Text(
-              widget.won ? 'Sieg' : 'Niederlage',
-              style: TextStyle(
-                fontSize: 34,
-                fontWeight: FontWeight.bold,
-                color: _farbe,
-              ),
-            ),
-          ),
+    return LaufBlatt(
+      won: widget.won,
+      fussnote: _fussnote,
+      inhalt: <Widget>[
+        _Fakten(
+          stage: widget.stage,
+          seconds: widget.seconds,
+          newBest: widget.newBest,
+          timedOut: widget.timedOut,
         ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            _Fakten(
-              stage: widget.stage,
-              seconds: widget.seconds,
-              newBest: widget.newBest,
-              timedOut: widget.timedOut,
-            ),
-            if (_hatBeute) ...<Widget>[
-              const SizedBox(height: 18),
-              _BeuteZeile(
-                ablauf: _ablauf,
-                beginn: 0.15,
-                icon: const Icon(Icons.auto_awesome, size: 22),
-                wert: widget.earnedXp,
-                startfarbe: _farbe,
-                endfarbe: Palette.accent,
-                semanticLabel: '${widget.earnedXp} Erfahrung',
-              ),
-              const SizedBox(height: 8),
-              _BeuteZeile(
-                ablauf: _ablauf,
-                beginn: 0.40,
-                icon: const GoldIcon(size: 22),
-                wert: widget.earnedGold,
-                startfarbe: _farbe,
-                endfarbe: Palette.gold,
-                semanticLabel: '${widget.earnedGold} Gold',
-              ),
-            ],
-            if (widget.beute.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 16),
-              SiegerblattFunde(
-                key: LaufErgebnis.fundeKey,
-                funde: widget.beute,
-                // Erst wenn Erfahrung und Gold da sind — ohne sie gleich.
-                vorlauf: Duration(milliseconds: _hatBeute ? 1200 : 300),
-              ),
-            ],
-            if (_hatTipps) ...<Widget>[
-              const SizedBox(height: 18),
-              for (final (i, tipp) in widget.tipps.indexed) ...<Widget>[
-                if (i > 0) const SizedBox(height: 8),
-                _TippKnopf(
+        if (_hatBeute) ...<Widget>[
+          const SizedBox(height: 14),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                _BeuteZahl(
                   ablauf: _ablauf,
-                  beginn: 0.15 + 0.15 * i,
-                  tipp: tipp,
+                  beginn: 0.12,
+                  icon: const Icon(
+                    Icons.auto_awesome,
+                    size: 26,
+                    color: Palette.accent,
+                  ),
+                  wert: widget.earnedXp,
+                  farbe: Palette.accent,
+                  semanticLabel: '${widget.earnedXp} Erfahrung',
+                ),
+                const SizedBox(width: 26),
+                _BeuteZahl(
+                  ablauf: _ablauf,
+                  beginn: 0.24,
+                  icon: const GoldIcon(size: 28),
+                  wert: widget.earnedGold,
+                  farbe: Palette.gold,
+                  semanticLabel: '${widget.earnedGold} Gold',
                 ),
               ],
-            ],
-            const SizedBox(height: 22),
-            _WeiterKnopf(
+            ),
+          ),
+          if (widget.xpVorher case final vorher?) ...<Widget>[
+            const SizedBox(height: 12),
+            LevelFortschritt(
+              vorher: vorher,
+              dazu: widget.earnedXp,
               ablauf: _ablauf,
-              beginn: _hatBeute || _hatTipps || widget.beute.isNotEmpty
-                  ? 0.75
-                  : 0.2,
             ),
           ],
-        ),
+        ],
+        if (widget.weite case final weite? when !widget.won) ...<Widget>[
+          const SizedBox(height: 14),
+          LaufWeiteBalken(weite: weite, ablauf: _ablauf),
+        ],
+        if (widget.beute.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 16),
+          SiegerblattFunde(
+            key: LaufErgebnis.fundeKey,
+            funde: widget.beute,
+            // Erst wenn Erfahrung und Gold da sind — ohne sie gleich.
+            vorlauf: Duration(milliseconds: _hatBeute ? 1200 : 300),
+          ),
+        ],
+        if (_hatTipps) ...<Widget>[
+          const SizedBox(height: 18),
+          for (final (i, tipp) in widget.tipps.indexed) ...<Widget>[
+            if (i > 0) const SizedBox(height: 8),
+            _TippKnopf(ablauf: _ablauf, beginn: 0.35 + 0.12 * i, tipp: tipp),
+          ],
+        ],
+      ],
+      knoepfe: _Knoepfe(
+        ablauf: _ablauf,
+        // Wer verloren hat, will meist sofort wieder hinein.
+        beginn: !widget.won || !(_hatBeute || widget.beute.isNotEmpty)
+            ? 0.2
+            : 0.6,
+        haupt: widget.won
+            ? (widget.naechsteEtage ? 'Etage ${widget.stage + 1}' : null)
+            : 'Nochmal',
+        buch:
+            !widget.won &&
+            widget.zeigtBuch &&
+            !widget.tipps.any((t) => t.weg == StaerkerWeg.baum),
       ),
     );
   }
@@ -250,70 +309,69 @@ class _Fakten extends StatelessWidget {
   }
 }
 
-/// Eine Zeile Beute: gleitet von unten herein und blendet von
-/// [startfarbe] — der Farbe der Überschrift — in [endfarbe].
-class _BeuteZeile extends StatelessWidget {
-  const _BeuteZeile({
+/// Erfahrung oder Gold: springt herein und zählt dann hoch.
+class _BeuteZahl extends StatelessWidget {
+  const _BeuteZahl({
     required this.ablauf,
     required this.beginn,
     required this.icon,
     required this.wert,
-    required this.startfarbe,
-    required this.endfarbe,
+    required this.farbe,
     required this.semanticLabel,
   });
 
   final Animation<double> ablauf;
 
-  /// Wann im [ablauf] die Zeile hereinkommt, als Anteil von 0 bis 1.
+  /// Wann im [ablauf] die Zahl hereinkommt, als Anteil von 0 bis 1.
   final double beginn;
   final Widget icon;
   final int wert;
-  final Color startfarbe;
-  final Color endfarbe;
+  final Color farbe;
   final String semanticLabel;
+
+  TextStyle get _stil => TextStyle(
+    fontSize: 32,
+    height: 1.1,
+    fontWeight: FontWeight.bold,
+    color: farbe,
+    fontFeatures: Schrift.tabelle,
+  );
 
   @override
   Widget build(BuildContext context) {
-    final herein = CurvedAnimation(
-      parent: ablauf,
-      curve: Interval(beginn, beginn + 0.2, curve: Curves.easeOutBack),
-    );
-    final farbe = ColorTween(begin: startfarbe, end: endfarbe).animate(
-      CurvedAnimation(
-        parent: ablauf,
-        curve: Interval(beginn + 0.2, beginn + 0.45, curve: Curves.easeInOut),
-      ),
-    );
-
     return Semantics(
       label: semanticLabel,
       excludeSemantics: true,
       child: AnimatedBuilder(
         animation: ablauf,
         builder: (context, _) {
-          final t = herein.value;
+          final herein = Sprung.abschnitt(ablauf.value, beginn, beginn + 0.2);
+          final zaehlt = Curves.easeOut.transform(
+            Sprung.abschnitt(ablauf.value, beginn + 0.08, beginn + 0.42),
+          );
           return Opacity(
-            opacity: t.clamp(0.0, 1.0),
-            child: Transform.translate(
-              offset: Offset(0, 24 * (1 - t)),
-              child: IconTheme.merge(
-                data: IconThemeData(color: farbe.value),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    icon,
-                    const SizedBox(width: 8),
-                    Text(
-                      '+$wert',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                        color: farbe.value,
+            opacity: (herein * 3).clamp(0.0, 1.0),
+            child: Transform.scale(
+              scale: Sprung.feder(herein),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  icon,
+                  const SizedBox(width: 8),
+                  // Die Breite der Endzahl steht von Anfang an, sonst
+                  // schöbe das Zählen die Zahl daneben hin und her.
+                  Stack(
+                    children: <Widget>[
+                      Opacity(
+                        opacity: 0,
+                        child: ExcludeSemantics(
+                          child: Text('+$wert', style: _stil),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
+                      Text('+${(wert * zaehlt).round()}', style: _stil),
+                    ],
+                  ),
+                ],
               ),
             ),
           );
@@ -393,7 +451,8 @@ class _TippKnopf extends StatelessWidget {
           child: InkWell(
             key: LaufErgebnis.tippKey(tipp.weg),
             borderRadius: BorderRadius.circular(10),
-            onTap: () => Navigator.of(context).pop(tipp.weg),
+            onTap: () =>
+                Navigator.of(context).pop<LaufWahl>(LaufInBereich(tipp.weg)),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
               child: Row(
@@ -423,33 +482,77 @@ class _TippKnopf extends StatelessWidget {
   }
 }
 
-/// „Weiter“, mittig, erst wenn die Beute da ist.
-class _WeiterKnopf extends StatelessWidget {
-  const _WeiterKnopf({required this.ablauf, required this.beginn});
+/// Wie es weitergeht: das Haus und groß [haupt], darunter das Buch. Ohne
+/// [haupt] ist „Weiter“ der große Knopf.
+class _Knoepfe extends StatelessWidget {
+  const _Knoepfe({
+    required this.ablauf,
+    required this.beginn,
+    required this.haupt,
+    required this.buch,
+  });
 
   final Animation<double> ablauf;
   final double beginn;
+  final String? haupt;
+  final bool buch;
+
+  static const TextStyle _gross = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.bold,
+  );
 
   @override
   Widget build(BuildContext context) {
     final sichtbar = CurvedAnimation(
       parent: ablauf,
-      curve: Interval(beginn, 1, curve: Curves.easeOut),
+      curve: Interval(beginn, beginn + 0.2, curve: Curves.easeOut),
     );
+    void schliesse(LaufWahl wahl) => Navigator.of(context).pop(wahl);
+    final haupt = this.haupt;
 
     return FadeTransition(
       opacity: sichtbar,
       child: AnimatedBuilder(
         animation: sichtbar,
-        // Unsichtbar lässt er sich nicht drücken.
+        // Unsichtbar lässt sich nichts drücken.
         builder: (context, child) =>
             IgnorePointer(ignoring: sichtbar.value < 0.5, child: child),
-        child: Center(
-          child: FilledButton(
-            key: LaufErgebnis.weiterKey,
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Weiter'),
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            LaufKnopfZeile(
+              onStart: () => schliesse(const LaufZumStart()),
+              haupt: haupt == null
+                  ? FilledButton(
+                      key: LaufErgebnis.weiterKey,
+                      onPressed: () => schliesse(const LaufZurueck()),
+                      child: const Text('Weiter', style: _gross),
+                    )
+                  : FilledButton.icon(
+                      key: LaufErgebnis.nochmalKey,
+                      onPressed: () => schliesse(const LaufWeiter()),
+                      // Die Schwerter von „Hinab“ im Eingang.
+                      icon: const SchwerterZeichen(size: 24),
+                      label: Text(haupt, style: _gross),
+                    ),
+            ),
+            if (buch) ...<Widget>[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                key: LaufErgebnis.buchKey,
+                onPressed: () =>
+                    schliesse(const LaufInBereich(StaerkerWeg.baum)),
+                icon: const PixelArt(
+                  assetPath: BereichZeichen.theorie,
+                  side: 22,
+                  fallback: Icon(Icons.menu_book_outlined, size: 20),
+                ),
+                label: const Text('Stärker werden'),
+              ),
+            ],
+          ],
         ),
       ),
     );

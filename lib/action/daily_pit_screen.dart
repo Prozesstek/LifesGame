@@ -6,6 +6,7 @@ import '../einstellungen/einstellungen.dart';
 import '../audio/sound_effects.dart';
 import '../combat/daily_pit_controller.dart';
 import '../combat/ladder_controller.dart';
+import '../combat/widgets/lauf_ende.dart';
 import '../combat/widgets/tagesgrube_ergebnis.dart';
 import '../habits/habits_controller.dart';
 import '../home/erster_start_provider.dart';
@@ -13,6 +14,7 @@ import '../ui/on_dark.dart';
 import '../ui/palette.dart';
 import '../ui/schild_leiste.dart';
 import 'action_game.dart';
+import 'lauf_ende_klang.dart';
 import 'lauf_verlassen.dart';
 import 'lauf_zeichen.dart';
 import 'pit_run_view.dart';
@@ -100,21 +102,27 @@ class _DailyPitScreenState extends ConsumerState<DailyPitScreen> {
     ref.read(ladderProvider.notifier).recordKills(_game.sim);
     setState(() => _vorbei = true);
     if (lauf == null) return;
-    if (lauf.won) ref.read(soundPlayerProvider).play(SoundEffect.sieg);
 
     final kette = ref
         .read(habitTrackerProvider)
         .currentDayStreak(ref.read(todayProvider));
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => TagesgrubeErgebnis(
+    if (!lauf.won) _game.pauseEngine();
+    final zumStart = await zeigeLaufEnde<bool>(
+      context,
+      won: lauf.won,
+      worn: getrageneIds(ref),
+      onEinschlag: () => klingeLaufEnde(ref, won: lauf.won),
+      blatt: TagesgrubeErgebnis(
         number: DailyPit.numberFor(widget.day),
         run: lauf,
         dayStreak: kette,
       ),
     );
     if (!mounted) return;
+    if (zumStart ?? false) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+      return;
+    }
     await Navigator.of(context).maybePop();
   }
 

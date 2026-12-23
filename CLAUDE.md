@@ -149,7 +149,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/action/staerker_werden_provider.dart` | trägt die Zahlen dafür zusammen, **rechnet nichts** | Flutter |
 | `lib/action/beute_bild.dart` | zeichnet Münzen und Funken | Flutter |
 | `lib/action/beute_anzeige.dart` | die Kasse oben, der Erfahrungsbalken unten, das Level in der Mitte, wenn es mitten im Lauf steigt | Flutter |
-| `lib/action/kampfgefuehl.dart` | **wie laut das Bild auf die Welt antwortet**: Trefferstopp, Beben, roter Rand bei wenig Leben, und wie dicht Klänge folgen dürfen — reine Rechnung, ändert keine Zahl des Kampfes | Flutter |
+| `lib/action/kampfgefuehl.dart` | **wie laut das Bild auf die Welt antwortet**: Trefferstopp, Zeitlupe beim Fall des Bosses, Beben, roter Rand bei wenig Leben, und wie dicht Klänge folgen dürfen — reine Rechnung, ändert keine Zahl des Kampfes | Flutter |
 | `lib/action/minimap.dart` | die **Karte oben links** — was gesehen ist, bleibt aufgedeckt; der Boden als fertiges Bild, neu gemalt nur bei neuen Feldern; nur Darstellung | Flutter |
 | `lib/action/hero_power.dart` | womit der Held in die Grube geht — Werte, Level, Seltenheit, **eine Stelle** | Flutter |
 | `lib/action/neue_arten_bild.dart` | wie Falle, Begleiter, Haken-Faden, Eis, Stillstand und die Kerben des Wächters im Bild stehen — **nur Darstellung** | Flutter |
@@ -286,7 +286,7 @@ durch die Grube ersetzt und gelöscht.
 | `tool/pixel/app_icon.js` | legt es in alle Größen: Android klassisch und adaptiv in zwei Ebenen (`ic_launcher_background`/`_foreground`, ohne Rahmen, Vordergrund auf 88 % — **die Form des Launchers schneidet**, `--vorschau` zeigt Squircle und Kreis), Web, Favicon, 512 für den Store (`docs/store/`) | Node |
 | `tool/sprite_verpixeln.py` | **macht aus einem Bild der KI ein Sprite**: freistellen, auf 64 × 64 verkleinern, Farben zusammenlegen, Umriss (ohne um die Sehne), abgelegt als 256 × 256 — die Bilder kommen aus ComfyUI mit SDXL und der LoRA `pixel-art-xl`, **ComfyUI liegt nicht im Repo** | Python |
 | `tool/faehigkeit_icons.py` | **zeichnet** die zwölf Bilder zu AktivesBretts Fähigkeiten nach `assets/Faehigkeiten/` — aus Formen, nicht aus dem Raven-Paket (nur Standardbibliothek) | Python |
-| `tool/kampf_klaenge.py` | **rechnet** die zehn Klänge der Grube nach `assets/Sound/` — Platzhalter, die dem Projekt gehören (nur Standardbibliothek) | Python |
+| `tool/kampf_klaenge.py` | **rechnet** die zwölf Klänge der Grube nach `assets/Sound/` — Platzhalter, die dem Projekt gehören (nur Standardbibliothek) | Python |
 | `tool/haekchen_klaenge.py` | **rechnet** die **Tonleiter des Tages**: fünf Stufen, der Akkord, wenn der Tag geschafft ist, das Fauchen der Flamme, die Glocken, wenn die große Flamme einen Tag höher tickt (`KetteSteigt`) — mit den Helfern aus `kampf_klaenge.py` | Python |
 | `tool/lern_klaenge.py` | **rechnet** den Klang einer **falschen Antwort** — zwei weiche Schläge abwärts, die nicht strafen — und das **Rascheln beim Umblättern** | Python |
 | `lib/dev/dev_screen.dart` | Entwicklermodus, **nur im Debug-Build** | Flutter |
@@ -336,7 +336,11 @@ durch die Grube ersetzt und gelöscht.
 | `lib/combat/widgets/tagesform_kreis.dart` | die **Tagesform als Blitz**, der sich mit jedem Häkchen auflädt; Tipp zeigt, was sie bringt | Flutter |
 | `lib/combat/move_icon.dart` | welches Bild zu einer Fähigkeit oder Waffe gehört | Flutter |
 | `lib/gear/gear_icon.dart` | welches Bild zu einem Ausrüstungsstück gehört | Flutter |
-| `lib/combat/widgets/lauf_ergebnis.dart` | das Blatt am Ende eines Laufs: „Sieg“ grün oder „Niederlage“ rot, Ebene und Zeit, XP und Gold gleiten herein, die Funde — **nach einer Niederlage statt dessen drei Tipps**, jeder ein Knopf in seinen Bereich (ADR-0084) —, zuletzt „Weiter“ | Flutter |
+| `lib/combat/widgets/lauf_ende.dart` | **der Moment am Ende eines Laufs** (23.12.2026, `zeigeLaufEnde`), Dungeon und Tagesdungeon: beim Sieg knallt das Wort in Gold herein, die eigene Figur steht in drehenden Strahlen; bei der Niederlage weicht die Farbe, das Wort blendet in Blutrot ein; danach das Blatt darüber; ein Tipp überspringt; in Tests still (`LaufEnde.lebt`) | Flutter |
+| `lib/combat/widgets/lauf_wort.dart` | das Wort „Sieg“ in Gold oder „Niederlage“ in Blutrot — **eine Stelle** für Moment und Blatt | Flutter |
+| `lib/combat/widgets/lauf_blatt.dart` | die Hülle beider Blätter: so hoch wie ihr Inhalt, der rollt, **die Knöpfe bleiben stehen** | Flutter |
+| `lib/combat/widgets/lauf_balken.dart` | die Balken im Blatt: Level nach einem Sieg, **was der Boss noch hatte** nach einer Niederlage (`LaufWeite`; ohne Boss die Gefallenen) | Flutter |
+| `lib/combat/widgets/lauf_ergebnis.dart` | das Blatt am Ende eines Laufs: Etage und Zeit, XP und Gold zählen hoch, Level-Balken, die Funde — **nach einer Niederlage statt dessen der Boss-Balken und drei Tipps**, jeder ein Knopf in seinen Bereich (ADR-0084) —, zuletzt das Haus zur Startseite (`LaufKnopfZeile`) und **ein** großer Knopf: die nächste Etage (nicht im Tutorial), „Nochmal“ oder „Weiter“ (`LaufWahl`) | Flutter |
 | `lib/combat/widgets/siegerblatt_funde.dart` | **die Funde im Siegerblatt** (ADR-0083): drehen sich nacheinander um, **das Seltenste zuletzt**, Pfeil gegen das Getragene, Tipp öffnet das Blatt, Häkchen verkaufen | Flutter |
 | `lib/theory/theory_controller.dart` | Riverpod-Brücke Inhalt ↔ UI, **enthält keine Regeln** | Flutter |
 | `lib/theory/skill_tree_screen.dart` | vier Gebiete zum Wischen, Kopfzeile — **immer offen**, schlägt den Weg der Grundlagen vor; **solange die erste Seite fehlt, steht statt des Baums der Einstieg**: drei Seiten (`einstiegVorschlaegeProvider`) und „Baum selbst erkunden“ | Flutter |
@@ -380,7 +384,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1219 Tests
+flutter test             # 1240 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation
@@ -1003,8 +1007,8 @@ Häkchen weitertippen, nehmen `hinweisGesehen` aus
 **Die Grube erklärt sich, bis die erste Stufe geschafft ist**
 ([ADR-0069](docs/decisions/0069-die-grube-erklaert-sich-im-ersten-lauf.md)): ein
 Geister-Steuerkreuz, das mit dem ersten Schritt geht, und die Waffe in
-zwei drehenden Pfeilen beim ersten Schlag. Nach einer Niederlage steht
-neben „Nochmal“ das Buch und führt in die Theorie. Was ein Lauf davon
+zwei drehenden Pfeilen beim ersten Schlag. Nach einer Niederlage führt
+ein Tipp oder, wenn keiner dorthin zeigt, das Buch in die Theorie. Was ein Lauf davon
 zeigt, steht in `LaufZeichen`; `ActionGame` meldet nur Weg und Schlag.
 **Ein neues Zeichen nimmt keinen Tipp an und hat keinen eigenen Takt** —
 es liegt über dem Steuerkreuz und läuft aus `ActionWorld.elapsed`.

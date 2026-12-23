@@ -274,6 +274,7 @@ class ActionGame extends Game {
   /// Stopp, Beben und Klänge — wie laut das Bild auf die Welt antwortet
   /// (`kampfgefuehl.dart`).
   final Trefferstopp _stopp = Trefferstopp();
+  final Zeitlupe _zeitlupe = Zeitlupe();
   final Beben _beben = Beben();
   final KampfKlang _klaenge = KampfKlang();
 
@@ -297,7 +298,7 @@ class ActionGame extends Game {
   void update(double wirklich) {
     // **Der Trefferstopp.** Solange er hält, vergeht für Welt und Bild
     // keine Zeit. `update(0)` aus Flames Bau läuft wie bisher durch.
-    final dt = _stopp.zeit(wirklich);
+    final dt = _zeitlupe.zeit(_stopp.zeit(wirklich));
     if (wirklich > 0 && dt <= 0) return;
 
     final vorher = sim.heroView.position;
@@ -397,6 +398,10 @@ class ActionGame extends Game {
           );
         case RunEnded():
           _endeGemeldet = true;
+          if (sim.isWon) {
+            _zeitlupe.ausloesen();
+            _beben.stoss(dauer: Beben.siegDauer, staerke: Beben.siegStaerke);
+          }
           // **Verloren nimmt alles wieder** (ADR-0084): Was gefallen ist,
           // verlässt den Helden, bevor das Blatt kommt.
           if (!sim.isWon &&
@@ -508,9 +513,10 @@ class ActionGame extends Game {
     }
   }
 
-  /// So lange wartet das Ergebnis höchstens auf die Beute in der Luft.
+  /// So lange wartet das Ergebnis höchstens auf die Beute in der Luft,
+  /// die Zeitlupe des letzten Schlags eingerechnet.
   /// Nach einer Niederlage wartet es, bis alles genommen ist.
-  static const double endeWartetHoechstens = 1.6;
+  static const double endeWartetHoechstens = 2.2;
   double _endeWartet = 0;
 
   /// Was ein Treffer ausser der Zahl auslöst.

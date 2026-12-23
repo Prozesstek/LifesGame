@@ -70,6 +70,42 @@ kein Haustier), **nicht gespielt, nicht am Handy.** action_combat 425.
 
 ---
 
+## 23.12.2026, danach: Sieg und Niederlage im Dungeon
+
+Frederik: „den Sieg / Niederlage beim Dungeon geiler machen“. In vier
+Fragen geklärt: erst ein Moment, dann das Blatt; Sieg mit „Gold und
+Wucht“, Niederlage „düster, dann Ansporn“; dazu „Nächste Etage“ und der
+Level-Balken (keine Sterne, keine Lauf-Statistik).
+
+| Was | Wie |
+|---|---|
+| **Letzter Schlag** | fällt der Boss, läuft alles 0,75 s in Zeitlupe, das Bild bebt |
+| **Sieg** | „Sieg“ knallt in Gold herein, die eigene Figur samt Ausrüstung steht in drehenden Strahlen, Funken sinken — beides bleibt hinter dem Blatt |
+| **Niederlage** | die Farbe weicht aus dem Dungeon, das Wort blendet in Blutrot ein; im Blatt läuft ein Balken herunter bis zu dem, was der Boss noch hatte („Noch 18 %“), ohne Boss stehen die besiegten Gegner da |
+| **Blatt** | XP und Gold zählen hoch, das Level steigt mit; so hoch wie sein Inhalt, die Knöpfe bleiben beim Rollen stehen; drei Funde nebeneinander, nur im Rahmen ihrer Seltenheit, ohne Holz |
+| **Weiter** | links ein Haus **zur Startseite**, daneben ein großer Knopf: „Etage 13“, „Nochmal“ oder „Weiter“; der dunkle Zwischenbildschirm danach ist weg |
+| **Klang** | `Einschlag.wav` und `Niederlage.wav`, gerechnet |
+
+**Ohne Rückfrage entschieden:** Der Tagesdungeon bekommt denselben
+Moment und dieselbe Hülle. „Nächste Etage“ fehlt im Tutorial. Das Buch
+nach einer Niederlage steht nur da, wenn kein Tipp in die Theorie führt.
+Ein Tipp überspringt den Moment nach gut 0,7 s.
+
+**Danach** (Frederik, lokal angesehen): Aufbau „sehr gut“, aber das
+gemalte Banner hinter „Sieg“ ist wieder weg („sieht billig aus“), ebenso
+das Holz um die Funde und die Wahl „Nächste Etage“ / „Zurück“. Zum
+Eingang des Dungeons führt „Zurück“ des Handys.
+
+**Gefunden dabei:** Alle Holzknöpfe der App standen seit dem 21.11. in
+der Systemschrift statt in Alegreya Sans — `Holz.buttonStyle` nannte
+keine. Jetzt schon.
+
+App 1240 (vorher 1228). In 390 × 844 und 360 × 640 gerendert. **Nicht gehört; Die nächste
+Etage aus einem echten Sieg heraus ist nicht durchgespielt.**
+AktivesBrett hat es nicht gesehen.
+
+---
+
 ## 23.12.2026: keine Schlüssel mehr
 
 Frederik: „entferne überall die Schlüsselmechanik da wir die nicht mehr

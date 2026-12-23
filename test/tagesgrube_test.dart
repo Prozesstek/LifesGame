@@ -24,6 +24,7 @@ import 'package:lifes_game/save/save_data.dart';
 import 'package:lifes_game/save/save_providers.dart';
 import 'package:lifes_game/ui/ruhm_zahl.dart';
 
+import 'lauf_ende_helfer.dart';
 import 'test_view.dart';
 import 'nachladen.dart';
 
@@ -525,8 +526,7 @@ void main() {
         game.update(0.05);
       }
       expect(game.sim.isTimedOut, isTrue);
-      await tester.pump();
-      await tester.pump();
+      await bisZumBlatt(tester);
 
       expect(find.byType(TagesgrubeErgebnis), findsOneWidget);
       expect(find.text('Niederlage'), findsOneWidget);

@@ -6,10 +6,11 @@ import 'package:lifes_game/action/action_game.dart';
 import 'package:lifes_game/action/pit_run_view.dart';
 import 'package:lifes_game/action/pit_screen.dart';
 import 'package:lifes_game/combat/ladder_controller.dart';
-import 'package:lifes_game/combat/widgets/lauf_ergebnis.dart';
+import 'package:lifes_game/combat/widgets/lauf_knoepfe.dart';
 import 'package:lifes_game/save/save_data.dart';
 import 'package:lifes_game/save/save_providers.dart';
 
+import 'lauf_ende_helfer.dart';
 import 'test_view.dart';
 
 /// Wer einen Lauf in der Grube verlässt, wird gefragt.
@@ -104,23 +105,23 @@ void main() {
     expect(c.read(ladderProvider), same(vorher));
   });
 
-  testWidgets('nach einer Niederlage geht „Zurück“ ohne Frage', (tester) async {
-    await hinab(tester);
-    final game = spielVon(tester);
-    for (var i = 0; i < 20000 && !game.sim.isOver; i++) {
-      game.update(0.05);
-    }
-    expect(game.sim.isWon, isFalse);
-    await tester.pump();
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 3));
-    await tester.tap(find.byKey(LaufErgebnis.weiterKey));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
+  testWidgets(
+    'nach einer Niederlage führt das Haus ohne Frage zur Startseite',
+    (tester) async {
+      await hinab(tester);
+      final game = spielVon(tester);
+      for (var i = 0; i < 20000 && !game.sim.isOver; i++) {
+        game.update(0.05);
+      }
+      expect(game.sim.isWon, isFalse);
+      await bisZumBlatt(tester);
+      await tester.tap(find.byKey(LaufKnopfZeile.startKey));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
 
-    await zurueck(tester);
-
-    expect(find.byKey(PitScreen.abbrechenKey), findsNothing);
-    expect(find.byType(PitScreen), findsNothing);
-  });
+      expect(find.byKey(PitScreen.abbrechenKey), findsNothing);
+      expect(find.byType(PitScreen), findsNothing);
+    },
+  );
 }

@@ -1,13 +1,13 @@
 import 'package:action_combat/action_combat.dart';
 import 'package:flutter/material.dart';
 
-import '../../ui/holz.dart';
 import '../../ui/palette.dart';
 import '../../ui/ruhm_zahl.dart';
 import '../tagesgrube_text.dart';
+import 'lauf_blatt.dart';
+import 'lauf_knoepfe.dart';
 import 'raumzeile.dart';
 import 'teilen_knopf.dart';
-import '../../ui/gehrung.dart';
 
 /// Das Blatt am Ende der Tagesgrube (ADR-0072): wie es lief, was es an
 /// Ruhm bringt, und der Knopf zum Teilen.
@@ -35,64 +35,48 @@ class TagesgrubeErgebnis extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final farbe = run.won ? Palette.success : Palette.enemy;
     final fussnote = run.won
         ? 'Der Tagesdungeon bringt Ruhm, keine Erfahrung und kein Gold. '
               'Morgen wartet ein neuer.'
         : 'Ein Versuch am Tag. Das kostet nichts — morgen wartet ein '
               'neuer Dungeon.';
 
-    return HolzDialog(
-      art: RahmenArt.eisen,
-      child: AlertDialog(
-        backgroundColor: Palette.surface,
-        elevation: 0,
-        insetPadding: EdgeInsets.zero,
-        shape: const RoundedRectangleBorder(),
-        title: Center(
-          child: Tooltip(
-            triggerMode: TooltipTriggerMode.tap,
-            message: fussnote,
-            child: Text(
-              run.won ? 'Sieg' : 'Niederlage',
-              style: TextStyle(
-                fontSize: 34,
-                fontWeight: FontWeight.bold,
-                color: farbe,
-              ),
+    return LaufBlatt(
+      won: run.won,
+      fussnote: fussnote,
+      inhalt: <Widget>[
+        Text(
+          'Tagesdungeon #$number',
+          style: const TextStyle(fontSize: 15, color: Palette.textDim),
+        ),
+        const SizedBox(height: 14),
+        Raumzeile(rooms: run.rooms, side: 30),
+        const SizedBox(height: 14),
+        TagesgrubeFakten(run: run, dayStreak: dayStreak),
+        const SizedBox(height: 16),
+        RuhmZahl(fame: run.fame, size: 24),
+      ],
+      knoepfe: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          TeilenKnopf(
+            key: teilenKey,
+            text: TagesgrubeText.teilen(
+              number: number,
+              run: run,
+              dayStreak: dayStreak,
             ),
           ),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(
-              'Tagesdungeon #$number',
-              style: const TextStyle(fontSize: 15, color: Palette.textDim),
-            ),
-            const SizedBox(height: 14),
-            Raumzeile(rooms: run.rooms, side: 30),
-            const SizedBox(height: 14),
-            TagesgrubeFakten(run: run, dayStreak: dayStreak),
-            const SizedBox(height: 16),
-            RuhmZahl(fame: run.fame, size: 24),
-            const SizedBox(height: 20),
-            TeilenKnopf(
-              key: teilenKey,
-              text: TagesgrubeText.teilen(
-                number: number,
-                run: run,
-                dayStreak: dayStreak,
-              ),
-            ),
-            const SizedBox(height: 4),
-            TextButton(
+          const SizedBox(height: 4),
+          LaufKnopfZeile(
+            onStart: () => Navigator.of(context).pop(true),
+            haupt: FilledButton(
               key: weiterKey,
-              onPressed: () => Navigator.of(context).pop(),
+              onPressed: () => Navigator.of(context).pop(false),
               child: const Text('Weiter'),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

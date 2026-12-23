@@ -112,7 +112,15 @@ enum SoundEffect {
   fund('Sound/Fund.wav'),
 
   /// Etwas Legendäres fällt — der einzige lange Klang der Grube.
-  legendaer('Sound/Legendaer.wav');
+  legendaer('Sound/Legendaer.wav'),
+
+  // Das Ende eines Laufs (23.12.2026, `LaufEnde`).
+
+  /// Das Wort „Sieg“ schlägt auf — liegt unter der Fanfare [sieg].
+  einschlag('Sound/Einschlag.wav'),
+
+  /// „Niederlage“ blendet ein: ein dumpfer Schlag, der lange ausklingt.
+  niederlage('Sound/Niederlage.wav');
 
   const SoundEffect(this.asset);
 
