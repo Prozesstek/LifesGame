@@ -1,15 +1,20 @@
 import 'package:action_combat/action_combat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gear/gear.dart';
 
+import '../achievements/show_achievement_unlock.dart';
 import '../einstellungen/einstellungen.dart';
 import '../audio/sound_effects.dart';
 import '../combat/daily_pit_controller.dart';
 import '../combat/ladder_controller.dart';
 import '../combat/widgets/lauf_ende.dart';
 import '../combat/widgets/tagesgrube_ergebnis.dart';
+import '../gear/gear_controller.dart';
 import '../habits/habits_controller.dart';
 import '../home/erster_start_provider.dart';
+import '../progression/level_provider.dart';
+import '../progression/show_level_up.dart';
 import '../ui/on_dark.dart';
 import '../ui/palette.dart';
 import '../ui/schild_leiste.dart';
@@ -32,7 +37,7 @@ export 'grube_vorladen.dart';
 ///
 /// Was sie von `PitScreen` unterscheidet: Karte, Held und Ausstattung
 /// kommen aus `DailyPit` und nicht vom eigenen Charakter, es gibt keinen
-/// Topf und keine Beute, und es gibt kein „Nochmal“.
+/// Topf, unten fällt nichts — nur ein Sieg bringt ein Stück (ADR-0109) —, und es gibt kein „Nochmal“.
 class DailyPitScreen extends ConsumerStatefulWidget {
   const DailyPitScreen({super.key, required this.day, required this.condition});
 
@@ -69,7 +74,7 @@ class _DailyPitScreenState extends ConsumerState<DailyPitScreen> {
         inForm: widget.condition == DailyCondition.inForm,
       ),
       klang: ref.read(soundPlayerProvider),
-      // Die Tagesgrube zahlt nur Ruhm (ADR-0072), also kein Balken.
+      // Die Tagesgrube zahlt keine Erfahrung (ADR-0072), also kein Balken.
       startXp: null,
       // Dieselbe Regel wie in der Grube (ADR-0069): Bis die erste Stufe
       // geschafft ist, erklärt sich der Lauf.
@@ -96,6 +101,8 @@ class _DailyPitScreenState extends ConsumerState<DailyPitScreen> {
     if (!mounted || _ergebnisGezeigt) return;
     _ergebnisGezeigt = true;
 
+    final vorherErrungen = achievementsBefore(ref);
+    final vorherLevel = levelBefore(ref);
     final lauf = ref
         .read(dailyPitProvider.notifier)
         .finish(widget.day, _game.sim);
@@ -103,6 +110,19 @@ class _DailyPitScreenState extends ConsumerState<DailyPitScreen> {
     ref.read(ladderProvider.notifier).recordKills(_game.sim);
     setState(() => _vorbei = true);
     if (lauf == null) return;
+
+    // **Ein Sieg bringt ein Stück** (ADR-0109), eins je Tag, gewürfelt auf
+    // der eigenen tiefsten Etage.
+    GearCopy? fund;
+    if (lauf.won) {
+      fund = GearLoot.daily(
+        dayIndex: widget.day,
+        highestRung: ref.read(ladderProvider).highestDefeated,
+        heroLevel: ref.read(playerLevelProvider).level,
+        inForm: widget.condition == DailyCondition.inForm,
+      );
+      ref.read(loadoutProvider.notifier).takeRunLoot(<GearCopy>[fund]);
+    }
 
     final kette = ref
         .read(habitTrackerProvider)
@@ -117,8 +137,13 @@ class _DailyPitScreenState extends ConsumerState<DailyPitScreen> {
         number: DailyPit.numberFor(widget.day),
         run: lauf,
         dayStreak: kette,
+        fund: fund,
       ),
     );
+    if (!mounted) return;
+    await showAchievementUnlocks(context, ref, before: vorherErrungen);
+    if (!mounted) return;
+    await showLevelUp(context, ref, before: vorherLevel);
     if (!mounted) return;
     if (zumStart ?? false) {
       Navigator.of(context).popUntil((route) => route.isFirst);

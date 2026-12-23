@@ -158,7 +158,7 @@ class _Titel extends StatelessWidget {
       message:
           'Derselbe Dungeon für alle, ein Versuch am Tag. Jeder geht mit '
           'demselben Helden hinab — stärker macht nur, ob du heute in Form '
-          'bist. Sie bringt Ruhm.',
+          'bist. Ein Sieg bringt Ruhm und ein Stück Ausrüstung.',
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[

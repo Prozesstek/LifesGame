@@ -90,12 +90,13 @@ durch die Grube ersetzt und gelöscht.
 | `packages/habits/lib/src/statistik.dart` | **die Statistik** ([ADR-0087](docs/decisions/0087-die-statistik.md)): Woche, Monat, Jahr, Gesamt; Quote **erledigt durch fällig nach dem Plan, der damals galt**, Vergleich mit den gleichen Tagen davor, Abschnitte für Balken und Kurve, Wochentage, Mengen, Rekorde, Jahresrückblick (`StatRechnung`) | nur Dart-SDK |
 | `packages/habits/lib/src/streak_freeze.dart` | das **Streak-Eis** und wie viele es davon gibt | nur Dart-SDK |
 | `packages/habits/example/curve_sim.dart` | 90 Tage Ertrag und Werte durchspielen | nur Dart-SDK |
-| `packages/gear/` | Ausrüstung, Preise, Inventar aus **Exemplaren**, Tagesladen, Beute samt **Kaskade** (ADR-0083), **Vergleich und Schloss**, reines Dart, 146 Tests | nur Dart-SDK |
+| `packages/gear/` | Ausrüstung, Preise, Inventar aus **Exemplaren**, Tagesladen, Beute samt **Kaskade** (ADR-0083), **Vergleich und Schloss**, reines Dart, 166 Tests | nur Dart-SDK |
 | `packages/gear/lib/src/catalog.dart` | die Ausrüstungsstücke selbst | nur Dart-SDK |
 | `packages/gear/lib/src/prices.dart` | alle Preise | nur Dart-SDK |
 | `packages/gear/lib/src/set_catalog.dart` | die **fünf Sets** und ihre Wirkung — drei offene, dazu die verdienten **Vampir** ([ADR-0077](docs/decisions/0077-ausruestung-mit-kraeften.md)) und **Drache** (10.12.2026) | nur Dart-SDK |
 | `packages/gear/lib/src/gates.dart` | ab welcher Sprosse Episch und Legendär kaufbar sind | nur Dart-SDK |
 | `packages/gear/lib/src/rolls.dart` | **wie gewürfelt wird**: Werte 85–115 %, Seltenheit je Stufe, der Tagesladen, die Beute ([ADR-0048](docs/decisions/0048-exemplare-tagesladen-und-beute.md)); im Rundgang des Tutorials **ein Angebot für höchstens 70** (`DailyShop.mitMentorAngebot`) | nur Dart-SDK |
+| `packages/gear/lib/src/item_level.dart` | **das Itemlevel** ([ADR-0109](docs/decisions/0109-itemlevel.md)): die Etage, nie höher als das Charakterlevel, 3 % je Level | nur Dart-SDK |
 | `packages/gear/lib/src/copy.dart` | ein **Exemplar**: Katalogstück plus gespeicherte Werte | nur Dart-SDK |
 | `lib/gear/copy_text.dart` | wie ein Exemplar sich beschreibt — Werte **untereinander**, mit Unterschied zum Getragenen in Klammern (`CopyText.lines`) | Flutter |
 | `lib/gear/widgets/copy_stats.dart` | zeigt das: eine Zeile je Wert, „(+2)“ grün, „(−3)“ rot — Laden, Inventar, Beute, Charakter | Flutter |
@@ -387,7 +388,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1245 Tests
+flutter test             # 1249 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation
@@ -396,6 +397,7 @@ dart run tool/pit_sim.dart mana        # nur: wie oft ein Platz am Mana hängt
 dart run tool/pit_sim.dart faehigkeiten  # nur: was jede Fähigkeit einzeln trägt
 dart run tool/pit_sim.dart ausruestung   # nur: was jede Kraft der Ausrüstung trägt
 dart run tool/pit_sim.dart beute         # nur: wie viel Ausrüstung je Lauf fällt
+dart run tool/pit_sim.dart itemlevel     # nur: was das Itemlevel trägt (ADR-0109)
 dart run tool/pit_sim.dart horde         # nur: jede Etage mit und ohne Horde (ADR-0107)
 dart run tool/pit_sim.dart skalierung    # nur: Körper mit Klinge gegen Geist mit Stab (ADR-0100)
 dart run tool/runway_sim.dart          # wann einem fleissigen Spieler was ausgeht
@@ -414,7 +416,7 @@ dart run example/curve_sim.dart        # 90 Tage Ertrag und Werte
 # Theorie, Levelkurve, Ausrüstung allein, ohne Flutter
 cd packages/theory      ; dart test    # 223 Tests, prüft auch den Inhalt
 cd packages/progression ; dart test    # 58 Tests
-cd packages/gear        ; dart test    # 146 Tests, prüft Preise, Sets, Würfel, Laden, Beute, Vergleich, Schloss und Übernahme
+cd packages/gear        ; dart test    # 166 Tests, prüft Preise, Sets, Würfel, Laden, Beute, Vergleich, Schloss und Übernahme
 cd packages/abilities   ; dart test    # 43 Tests
 cd packages/identity    ; dart test    # 25 Tests, prüft nur noch den Wortlaut
 cd packages/achievements; dart test    # 25 Tests, prüft den ganzen Katalog
@@ -874,8 +876,11 @@ sammelt ein**, was am Ende noch liegt, ist weg — und **seit
 [ADR-0084](docs/decisions/0084-die-niederlage-nimmt.md) behält nur ein
 Sieg das Eingesammelte**; nach einer Niederlage fliegt es im Bild mit
 weg. **Schlüssel gibt es seit
-[ADR-0106](docs/decisions/0106-keine-schluessel.md) nicht mehr.** Die
-Tagesgrube wirft nichts.
+[ADR-0106](docs/decisions/0106-keine-schluessel.md) nicht mehr.** In der
+Tagesgrube fällt nichts, **ein Sieg dort bringt ein Stück**
+(`GearLoot.daily`, ADR-0109).
+Wer am Itemlevel dreht, lässt `dart run tool/pit_sim.dart itemlevel`
+laufen.
 Wer an der Kaskade dreht, lässt `dart run tool/pit_sim.dart beute` und
 `tool/runway_sim.dart` laufen.
 
@@ -883,8 +888,10 @@ Wer an der Kaskade dreht, lässt `dart run tool/pit_sim.dart beute` und
 |---|---|
 | Was steht zum Verkauf? | `dailyOffersProvider` → `DailyShop.offersFor` |
 | Was fällt in der Grube? | erst `ActionBalance.itemDropChance` (ob), dann `GearLoot.cascade` (Platz, Seltenheit, Stück) |
+| Welches Level hat ein Stück? | `ItemLevel.forStage` — kleinere Zahl aus Etage und Charakterlevel; im Laden aus der tiefsten geschafften Etage (ADR-0109) |
+| Was bringt „In Form“ bei der Beute? | `GearRolls.formLuck` — jeder vierte Fund eine Seltenheit höher |
 | Was ist Ausschuss? | `Loadout.junkOf(seltenheit)` — nicht getragen, **nicht gesperrt** und nicht besser als das Getragene; seit ADR-0081 ohne Ausnahmen, dafür gibt es das Schloss |
-| Ist es besser? | `Loadout.vergleiche` — erst die Seltenheit, dann die Summe der Werte; ein leerer Platz macht alles besser |
+| Ist es besser? | `Loadout.vergleiche` — bei gleicher Seltenheit die Summe der Werte, sonst wiegt eine Seltenheit wie zehn Itemlevel (ADR-0109); ein leerer Platz macht alles besser |
 
 **Verkauf bringt ein Viertel**, egal ob gekauft oder erbeutet
 (`GearPrices.refundShare`); bei der Hälfte wäre Beute eine Goldquelle
@@ -1061,7 +1068,8 @@ mit in den vier Kurven.
 
 **Seit [ADR-0072](docs/decisions/0072-die-tagesgrube.md) gibt es einen
 Kampf des Tages: die Tagesgrube** — dieselbe Grube für alle, ein Versuch
-am Tag, und sie zahlt **nur Ruhm**. Die vier Stufen des Tages aus
+am Tag, und sie zahlt Ruhm und seit ADR-0109 für einen Sieg ein Stück
+Ausrüstung, **weder Erfahrung noch Gold**. Die vier Stufen des Tages aus
 ADR-0040 gibt es nicht mehr; eine geschaffte Stufe zahlt nichts, an
 keinem Tag. Was ein Stand mit Dailies verdient hat, bleibt als Historie
 in `LadderProgress` und zählt weiter (`dailies_test.dart`), sonst fiele

@@ -88,7 +88,8 @@ abstract final class CopyText {
   static String quality(GearCopy copy) => '${(copy.quality * 100).round()} %';
 
   /// „Qualität 108 %" — so heisst der Wurf seit dem 13.11.2026 überall.
-  static String qualitaet(GearCopy copy) => 'Qualität ${quality(copy)}';
+  static String qualitaet(GearCopy copy) =>
+      'Level ${copy.level} · Qualität ${quality(copy)}';
 
   /// Die Werte untereinander, samt Unterschied zu [worn].
   ///

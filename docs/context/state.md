@@ -70,6 +70,30 @@ kein Haustier), **nicht gespielt, nicht am Handy.** action_combat 425.
 
 ---
 
+## 23.12.2026, zuletzt: Items haben ein Level
+
+Frederik: Items sollen „besser mit dem Level werden. Eben wie bei Diablo und
+Path of Exile“. [ADR-0109](../decisions/0109-itemlevel.md).
+
+| Was | Wie |
+|---|---|
+| **Itemlevel** | die Etage, nie höher als das Charakterlevel; +3 % je Level auf Angriffsschaden, Fähigkeitsstärke, Leben, Abwehr |
+| **Laden** | wächst mit, Preis unverändert |
+| **Seltenheit** | steigt auch ab Etage 30, 40 und 60 |
+| **In Form** | jeder vierte Fund eine Seltenheit höher |
+| **Tagesdungeon** | ein Sieg bringt ein Stück |
+| **Anzeige** | „Level 12 · Qualität 108 %“, auf der Kachel eine kleine Marke |
+
+Je Lauf fällt so viel wie vorher, Etagen bleiben einmalig (Frederik). Die
+Wand rückt um zwei bis vier Etagen (`pit_sim itemlevel`, neu); die Gegner
+sind nicht nachgestellt. Alte Stücke haben Level 1.
+
+**Ohne Rückfrage entschieden:** alle Zahlen; eine Seltenheit wiegt im
+Vergleich wie zehn Level. **Offen:** zufällige Eigenschaften. **AktivesBrett
+hat es nicht gesehen.** App 1249, gear 166.
+
+---
+
 ## 23.12.2026, danach: das Blatt einer Fähigkeit
 
 Frederik, mit Liste: „Zielen“, „Schleudert“, der Satz über flache Zahlen,

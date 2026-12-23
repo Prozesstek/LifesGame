@@ -756,7 +756,7 @@ class ExemplarKachel extends StatelessWidget {
       child: Semantics(
         button: true,
         label:
-            '${item.name}, $wort als das Getragene'
+            '${item.name}, Level ${copy.level}, $wort als das Getragene'
             '${gesperrt ? ', gesperrt' : ''}'
             '${ausgewaehlt == true ? ', ausgewählt' : ''}',
         excludeSemantics: true,
@@ -801,6 +801,14 @@ class ExemplarKachel extends StatelessWidget {
                       color: Palette.gold,
                     ),
                   ),
+                // Das Itemlevel (ADR-0109), unten am Bild über dem Namen.
+                Positioned(
+                  right: ohneHolz ? 6 : FaehigkeitFeld.holz + 6,
+                  bottom:
+                      FaehigkeitFeld.untenHoehe +
+                      (ohneHolz ? 8 : FaehigkeitFeld.holz + 8),
+                  child: _LevelMarke(level: copy.level),
+                ),
                 if (ausgewaehlt case final bool an when !gesperrt)
                   Positioned(
                     right: 2,
@@ -816,6 +824,35 @@ class ExemplarKachel extends StatelessWidget {
                   ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Das Itemlevel als kleine dunkle Marke in der Ecke einer Kachel.
+class _LevelMarke extends StatelessWidget {
+  const _LevelMarke({required this.level});
+
+  final int level;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Palette.background,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+        child: Text(
+          '$level',
+          style: const TextStyle(
+            fontSize: 10,
+            height: 1.1,
+            fontWeight: FontWeight.bold,
+            color: Palette.textOnDark,
           ),
         ),
       ),

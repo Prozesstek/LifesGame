@@ -1,5 +1,6 @@
 import 'package:action_combat/action_combat.dart';
 import 'package:flutter/material.dart';
+import 'package:gear/gear.dart';
 
 import '../../ui/palette.dart';
 import '../../ui/ruhm_zahl.dart';
@@ -7,6 +8,7 @@ import '../tagesgrube_text.dart';
 import 'lauf_blatt.dart';
 import 'lauf_knoepfe.dart';
 import 'raumzeile.dart';
+import 'siegerblatt_funde.dart';
 import 'teilen_knopf.dart';
 
 /// Das Blatt am Ende der Tagesgrube (ADR-0072): wie es lief, was es an
@@ -20,8 +22,12 @@ class TagesgrubeErgebnis extends StatelessWidget {
     required this.number,
     required this.run,
     required this.dayStreak,
+    this.fund,
     super.key,
   });
+
+  /// Das Stück für den Sieg (ADR-0109), null nach einer Niederlage.
+  final GearCopy? fund;
 
   final int number;
   final DailyRun run;
@@ -36,7 +42,7 @@ class TagesgrubeErgebnis extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fussnote = run.won
-        ? 'Der Tagesdungeon bringt Ruhm, keine Erfahrung und kein Gold. '
+        ? 'Der Tagesdungeon bringt Ruhm und ein Stück Ausrüstung. '
               'Morgen wartet ein neuer.'
         : 'Ein Versuch am Tag. Das kostet nichts — morgen wartet ein '
               'neuer Dungeon.';
@@ -55,6 +61,10 @@ class TagesgrubeErgebnis extends StatelessWidget {
         TagesgrubeFakten(run: run, dayStreak: dayStreak),
         const SizedBox(height: 16),
         RuhmZahl(fame: run.fame, size: 24),
+        if (fund case final copy?) ...<Widget>[
+          const SizedBox(height: 14),
+          SiegerblattFunde(funde: <GearCopy>[copy]),
+        ],
       ],
       knoepfe: Column(
         mainAxisSize: MainAxisSize.min,

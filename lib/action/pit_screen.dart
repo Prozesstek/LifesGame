@@ -12,6 +12,7 @@ import '../achievements/show_achievement_unlock.dart';
 import '../audio/sound_effects.dart';
 import '../character/abilities_controller.dart';
 import '../character/abilities_screen.dart';
+import '../combat/daily_pit_controller.dart';
 import '../combat/ladder_controller.dart';
 import '../combat/widgets/loot_dialog.dart';
 import '../combat/widgets/lauf_balken.dart';
@@ -112,7 +113,13 @@ class _PitScreenState extends ConsumerState<PitScreen> {
       orElse: () => '',
     );
 
-    _funde = PitBeute(stage: _stage.number, run: seed);
+    // Level und Form frieren beim Hinabsteigen ein, wie die Werte.
+    _funde = PitBeute(
+      stage: _stage.number,
+      run: seed,
+      heroLevel: ref.read(playerLevelProvider).level,
+      inForm: ref.read(dailyConditionProvider) == DailyCondition.inForm,
+    );
     final welt = ActionWorld(
       level: LevelBuilder.build(stage: _stage, seed: seed),
       // Der Rest des Topfs — je Gegner ein Teil, der Wächter den Rest
@@ -282,19 +289,13 @@ class _PitScreenState extends ConsumerState<PitScreen> {
     );
   }
 
-  /// Das beste Stück eines Laufs: erst die Seltenheit, dann die Summe der
-  /// Werte — dieselbe Regel wie der Pfeil im Rucksack (ADR-0081).
+  /// Das beste Stück eines Laufs — dieselbe Regel wie der Pfeil im
+  /// Rucksack (`Loadout.staerker`).
   static GearCopy? _bester(List<GearCopy> funde) {
     GearCopy? bester;
     for (final copy in funde) {
-      final item = copy.item;
-      if (item == null) continue;
-      final b = bester?.item;
-      if (b == null ||
-          item.rarity.index > b.rarity.index ||
-          (item.rarity == b.rarity && copy.bonus.total > bester!.bonus.total)) {
-        bester = copy;
-      }
+      if (copy.item == null) continue;
+      if (bester == null || Loadout.staerker(copy, bester)) bester = copy;
     }
     return bester;
   }
