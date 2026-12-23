@@ -16,7 +16,7 @@ abstract final class DracheBild {
   static const double hoehe = 80;
   static const int ruheBilder = 15;
   static const int feuerBilder = 30;
-  static const double fps = 10;
+  static const double fps = ActionBalance.petFps;
 
   /// Wo im Bild die Füße stehen — gemessen am ersten Bild der Ruhe.
   static const double fussX = 75;

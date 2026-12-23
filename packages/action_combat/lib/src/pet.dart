@@ -57,12 +57,29 @@ extension _Pets on ActionWorld {
       return;
     }
 
-    _followHero(drache, dt);
     drache.restLeft -= dt;
-    if (drache.restLeft > 0 || !_hero.isAlive) return;
-
-    final ziel = _petTarget(drache);
-    if (ziel == null) return;
+    final ziel =
+        drache.restLeft > 0 || !_hero.isAlive ? null : _petTarget(drache);
+    if (ziel == null) {
+      _followHero(drache, dt);
+      return;
+    }
+    // Zu weit oder ohne Sicht: hinfliegen, bis der Gegner im Feuer steht.
+    final r = ActionBalance.petBreathRange + ziel.radius;
+    if (drache.position.distanceTo(ziel.position) > r * 0.9 ||
+        !_canSee(drache.position, ziel.position)) {
+      final weg = ziel.position - drache.position;
+      drache.position = _slide(
+        drache.position,
+        weg.normalized * math.min(weg.length, ActionBalance.petHuntSpeed * dt),
+        ActionBalance.petRadius,
+      );
+      if (weg.x.abs() > 1) drache.facingLeft = weg.x < 0;
+      if (drache.phase != PetPhase.laeuft) {
+        _setPetPhase(drache, PetPhase.laeuft);
+      }
+      return;
+    }
     // Das Bild speit zur Seite: nach links oder, gespiegelt, nach rechts.
     final links = ziel.position.x < drache.position.x;
     drache.facingLeft = links;
@@ -117,17 +134,17 @@ extension _Pets on ActionWorld {
     }
   }
 
-  /// Der nächste Gegner in seiner Weite, den er sieht — **und** den der
-  /// Held sieht, damit er keinen Raum hinter der Wand weckt.
+  /// Der Gegner, der ihm am nächsten ist, im Umkreis des Helden — und
+  /// den der Held sieht, damit er keinen Raum hinter der Wand weckt.
   ActionEntity? _petTarget(_Pet drache) {
     ActionEntity? bester;
     var besteDistanz = double.infinity;
     for (final ziel in _entities) {
       if (!ziel.isAlive || ziel.isHero || ziel.untouchable) continue;
-      final r = ActionBalance.petBreathRange + ziel.radius;
+      final r = ActionBalance.petNoticeRange + ziel.radius;
+      if (_hero.position.distanceSquaredTo(ziel.position) > r * r) continue;
       final d = drache.position.distanceSquaredTo(ziel.position);
-      if (d > r * r || d >= besteDistanz) continue;
-      if (!_canSee(drache.position, ziel.position)) continue;
+      if (d >= besteDistanz) continue;
       if (!_canSee(_hero.position, ziel.position)) continue;
       besteDistanz = d;
       bester = ziel;

@@ -34,6 +34,12 @@ Logik in `packages/action_combat/lib/src/pet.dart`; er ist keine Figur und
 zählt nicht für „erledigt“. Seine Kills laden die Ultimate nicht, wie beim
 Drachenatem der Ausrüstung.
 
+**Danach** (AktivesBrett: „schneller“ und „in einem viel größeren Radius“):
+Die Animation läuft mit 15 statt 10 Bildern je Sekunde, der Angriff dauert
+damit 2 s, das Feuer trifft nach gut 1 s, danach 2 s Ruhe. Er bemerkt Gegner
+in **6 Feldern um den Helden** und fliegt hin (1,5 × so schnell wie der Held),
+bis sie im Feuer stehen; ohne Ziel kehrt er zurück.
+
 **Ohne Rückfrage entschieden:** alle Zahlen oben; seine Stärke wächst nicht
 mit dem Level des Haustiers; Eule und Katze bleiben zu Hause. Im Feuerbild
 zoomt Geminis Kamera noch heran. **`pit_sim` nicht gelaufen** (der Bot hat

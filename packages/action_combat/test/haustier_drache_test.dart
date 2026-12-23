@@ -102,4 +102,29 @@ void main() {
     expect(w.pet!.phase, isNot(PetPhase.liegt));
     expect(w.pet!.hpRatio, closeTo(0.5, 0.2));
   });
+
+  test('er fliegt zu Gegnern weiter weg und speit dort', () {
+    // Ein blinder Grimlock bleibt stehen, fünf Felder weit — ausser
+    // Reichweite des Feuers.
+    final w = welt(const <String>[
+      '##############',
+      '#.......@....#',
+      '#..g........B#',
+      '##############',
+    ]);
+    var gespien = false;
+    var weitVomHelden = 0.0;
+    for (var i = 0; i < 3 / ActionBalance.stepSeconds && !gespien; i++) {
+      w.step(Vec2.zero);
+      if (w.drainEvents().any((e) => e is DragonBreathed && e.byPet)) {
+        gespien = true;
+        final held = w.views.firstWhere((v) => v.faction == Faction.held);
+        final gegner = w.views.firstWhere((v) => v.kind == EnemyKind.grimlock);
+        weitVomHelden = held.position.distanceTo(gegner.position);
+      }
+    }
+    expect(gespien, isTrue);
+    // Ohne Hinfliegen hätte er so weit vom Helden nicht getroffen.
+    expect(weitVomHelden, greaterThan(ActionBalance.petBreathRange));
+  });
 }

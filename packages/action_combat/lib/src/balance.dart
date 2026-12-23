@@ -779,8 +779,8 @@ abstract final class ActionBalance {
 
   /// Wer als Haustier einen Drachen hat, nimmt ihn mit in die Grube. Er
   /// läuft dem Helden nach und speit Feuer — **von selbst**, einen Angriff
-  /// lang, der so lang ist wie sein Bild: 3 Sekunden, das Feuer trifft
-  /// nach 1,6. Danach ruht er, bevor er wieder speit.
+  /// lang, der so lang ist wie sein Bild: 30 Bilder zu 15 je Sekunde, das
+  /// Feuer trifft mit dem 16. Danach ruht er, bevor er wieder speit.
   static const double petRadius = 12;
 
   /// Sein Leben, als Anteil am Leben des Helden.
@@ -799,9 +799,15 @@ abstract final class ActionBalance {
 
   /// Wie lange der Angriff dauert, wann das Feuer trifft, wie lange er
   /// danach ruht.
-  static const double petAttackSeconds = 3.0;
-  static const double petBreathAt = 1.6;
-  static const double petRestSeconds = 3.0;
+  static const double petFps = 15;
+  static const double petAttackSeconds = 30 / petFps;
+  static const double petBreathAt = 16 / petFps;
+  static const double petRestSeconds = 2.0;
+
+  /// Wie weit um den Helden er Gegner bemerkt — und hinfliegt, bis sie
+  /// im Feuer stehen (AktivesBrett: „in einem viel größeren Radius“).
+  static const double petNoticeRange = tileSize * 6;
+  static const double petHuntSpeed = heroSpeed * 1.5;
 
   /// Wen er angreift: einen Gegner in dieser Weite um sich, den er sieht —
   /// so weit, wie das Feuer im Bild reicht.
