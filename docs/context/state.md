@@ -70,6 +70,17 @@ kein Haustier), **nicht gespielt, nicht am Handy.** action_combat 425.
 
 ---
 
+## 23.12.2026, danach: angelegte Fähigkeiten ansehen
+
+Frederik: „Fähigkeiten, die man anklickt, soll man auch inspizieren
+können, auch bei ausgerüsteten“. Ein belegter Platz öffnet jetzt das
+Blatt mit allen Werten; „Tauschen“ ist dort ein Knopf, danach wackelt,
+was passt. Vorher stellte der Tipp sofort auf Wählen um (Issue #138), und
+jeder weitere legte nur noch an. Leere Plätze bleiben, wie sie waren.
+App 1243.
+
+---
+
 ## 23.12.2026, zum Schluss: die Statistik ohne Ladebildschirm
 
 Frederik fragte, warum die Statistik einen hat. Er kam im Browser, wenn

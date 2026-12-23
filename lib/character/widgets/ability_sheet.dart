@@ -44,6 +44,11 @@ final class RaeumePlatz extends AbilityPick {
   const RaeumePlatz();
 }
 
+/// Ihr Platz soll etwas anderes tragen: danach wählt man im Raster.
+final class TauschePlatz extends AbilityPick {
+  const TauschePlatz();
+}
+
 /// Auf den Platz der Ultimate (ADR-0073).
 final class LegeUltimate extends AbilityPick {
   const LegeUltimate();
@@ -140,24 +145,36 @@ class AbilityCard {
 }
 
 /// Zeigt das Blatt und gibt zurück, was der Spieler damit vorhat.
+///
+/// [kannTauschen]: ob es noch eine andere Fähigkeit für ihren Platz gibt.
 Future<AbilityPick?> showAbilitySheet(
   BuildContext context, {
   required AbilityCard karte,
   required List<String?> freiePlaetze,
+  bool kannTauschen = false,
 }) {
   return showModalBottomSheet<AbilityPick>(
     context: context,
     backgroundColor: Colors.transparent,
     elevation: 0,
     isScrollControlled: true,
-    builder: (sheetContext) => _Blatt(karte: karte, freiePlaetze: freiePlaetze),
+    builder: (sheetContext) => _Blatt(
+      karte: karte,
+      freiePlaetze: freiePlaetze,
+      kannTauschen: kannTauschen,
+    ),
   );
 }
 
 class _Blatt extends StatelessWidget {
-  const _Blatt({required this.karte, required this.freiePlaetze});
+  const _Blatt({
+    required this.karte,
+    required this.freiePlaetze,
+    required this.kannTauschen,
+  });
 
   final AbilityCard karte;
+  final bool kannTauschen;
 
   /// Was auf den offenen freien Plätzen liegt — ein Eintrag je Platz,
   /// `null` für leer. Die Länge ist die Zahl der **offenen** Plätze.
@@ -292,6 +309,16 @@ class _Blatt extends StatelessWidget {
       ),
       if (karte.currentFreeIndex != null) ...<Widget>[
         const SizedBox(height: 10),
+        if (kannTauschen) ...<Widget>[
+          Druck(
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).pop(const TauschePlatz()),
+              icon: const Icon(Icons.swap_horiz, size: 18),
+              label: const Text('Tauschen'),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
         Druck(
           child: OutlinedButton.icon(
             onPressed: () => Navigator.of(context).pop(const RaeumePlatz()),
