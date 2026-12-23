@@ -20,7 +20,6 @@ import 'gear_grouping.dart';
 import 'gear_icon.dart';
 import 'sell_flow.dart';
 import 'verkauf_auswahl.dart';
-import 'widgets/character_figure.dart';
 import 'widgets/gear_sheet.dart';
 import 'widgets/getragene_werte.dart';
 import 'widgets/podest_hintergrund.dart';
@@ -81,23 +80,25 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   /// Spielstand: Wer den Bildschirm wieder öffnet, sieht wieder A bis Z.
   GearGrouping _gruppierung = GearGrouping.values.first;
 
-  /// Welche Plätze links und rechts der Figur stehen, von oben nach
-  /// unten. Links, was sie am Leib trägt, rechts, was sie hält und
-  /// umhängt. Die Hose (30.11.2026) steht links zwischen Rüstung und
-  /// Schuhen; links sind es damit vier. **Rechts zwei Ringe**
-  /// (AktivesBrett, 30.11.2026), damit sind es auch dort vier.
-  static const List<_Platz> _linkeSeite = <_Platz>[
-    (slot: GearSlot.helm, zweiter: false),
-    (slot: GearSlot.ruestung, zweiter: false),
-    (slot: GearSlot.hose, zweiter: false),
-    (slot: GearSlot.schuhe, zweiter: false),
-  ];
-  static const List<_Platz> _rechteSeite = <_Platz>[
-    (slot: GearSlot.waffe, zweiter: false),
-    (slot: GearSlot.ring, zweiter: false),
-    (slot: GearSlot.ring, zweiter: true),
-    (slot: GearSlot.talisman, zweiter: false),
-  ];
+  /// Wo jeder Platz an der Silhouette liegt, **wie in Diablo**
+  /// (AktivesBrett, 23.12.2026): in der Mitte von oben nach unten, was sie
+  /// am Leib trägt; links die Waffe und ein Ring, rechts der Talisman am
+  /// Hals und der zweite Ring. Spalte 0 bis 2, Zeile in Platzhöhen.
+  static const List<({_Platz platz, int spalte, double zeile})> _plaetze =
+      <({_Platz platz, int spalte, double zeile})>[
+        (platz: (slot: GearSlot.helm, zweiter: false), spalte: 1, zeile: 0),
+        (platz: (slot: GearSlot.ruestung, zweiter: false), spalte: 1, zeile: 1),
+        (platz: (slot: GearSlot.hose, zweiter: false), spalte: 1, zeile: 2),
+        (platz: (slot: GearSlot.schuhe, zweiter: false), spalte: 1, zeile: 3),
+        (
+          platz: (slot: GearSlot.talisman, zweiter: false),
+          spalte: 2,
+          zeile: 0.5,
+        ),
+        (platz: (slot: GearSlot.waffe, zweiter: false), spalte: 0, zeile: 1.25),
+        (platz: (slot: GearSlot.ring, zweiter: false), spalte: 0, zeile: 2.4),
+        (platz: (slot: GearSlot.ring, zweiter: true), spalte: 2, zeile: 2.4),
+      ];
 
   /// Drei Spalten wie bei den Fähigkeiten (AktivesBrett, 30.11.2026) —
   /// dieselben Maße, damit die Bilder gleich groß sind.
@@ -266,15 +267,8 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
                         _Anziehpuppe(
-                          links: _linkeSeite,
-                          rechts: _rechteSeite,
-                          figur: CharacterFigure(
-                            key: _figurKey,
-                            worn: <String>[
-                              for (final slot in GearSlot.values)
-                                ?loadout.equippedCopyIn(slot)?.itemId,
-                            ],
-                          ),
+                          plaetze: _plaetze,
+                          figurKey: _figurKey,
                           platz: (platz) => _Ablage(
                             slot: platz.slot,
                             gezogen: _gezogen,
@@ -486,61 +480,81 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
 /// zweite (AktivesBrett, 30.11.2026).
 typedef _Platz = ({GearSlot slot, bool zweiter});
 
-/// Die Figur in der Mitte, Plätze links und rechts (Frederik, 28.09.;
-/// links vier seit der Hose, 30.11.2026) — wie in einem Rollenspiel,
-/// statt eines Rasters darüber.
+/// **Die Plätze über einer Silhouette, wie in Diablo** (AktivesBrett,
+/// 23.12.2026). Bis dahin stand die Figur samt Ausrüstung in der Mitte,
+/// und jedes Stück musste zweimal gezeichnet werden — fürs Inventar und
+/// für die Figur. Jetzt zeigt nur noch der Platz das Stück.
 ///
-/// **Alle Plätze gleich hoch**, sonst stünde ein Platz mit zweizeiligem
-/// Namen höher als sein Nachbar, und die Seiten liefen auseinander.
+/// **Alle Plätze gleich groß**; die Spalten teilen sich die Breite.
 class _Anziehpuppe extends StatelessWidget {
   const _Anziehpuppe({
-    required this.links,
-    required this.rechts,
-    required this.figur,
+    required this.plaetze,
+    required this.figurKey,
     required this.platz,
   });
 
-  final List<_Platz> links;
-  final List<_Platz> rechts;
-  final Widget figur;
+  final List<({_Platz platz, int spalte, double zeile})> plaetze;
+
+  /// Die Silhouette — an ihren Füßen richtet sich der Saal dahinter aus.
+  final GlobalKey figurKey;
   final Widget Function(_Platz platz) platz;
 
-  static const double platzHoehe = 112;
-  static const double abstand = 8;
+  static const double abstand = 6;
 
-  /// Wie hoch eine Seite mit [plaetze] Plätzen ist.
-  static double hoehe(int plaetze) =>
-      plaetze * platzHoehe + (plaetze - 1) * abstand;
+  /// Der dunkle Ritter hinter den Plätzen — AktivesBretts KI-Vorlage, auf
+  /// ihrem Raster von 8 Pixeln gepixelt (56 × 127), hart vergrößert.
+  static const String silhouette = 'assets/UI/Silhouette.png';
 
-  Widget _seite(List<_Platz> plaetze) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        for (final (i, p) in plaetze.indexed) ...<Widget>[
-          if (i > 0) const SizedBox(height: abstand),
-          SizedBox(height: platzHoehe, child: platz(p)),
-        ],
-      ],
-    );
-  }
+  /// Wie viel seiner Spalte ein Platz einnimmt.
+  static const double platzAnteil = 0.82;
+
+  /// Höhe eines Platzes zu seiner Breite — wie bisher, Bild und Name.
+  static const double seitenVerhaeltnis = 1.08;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: <Widget>[
-        Expanded(flex: 3, child: _seite(links)),
-        const SizedBox(width: abstand),
-        Expanded(
-          flex: 4,
-          child: SizedBox(
-            height: hoehe(math.max(links.length, rechts.length)),
-            child: Center(child: figur),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Je Spalte ein Drittel der Breite; der Platz selbst ist etwas
+        // schmaler, damit die Silhouette zwischen den Plätzen zu sehen ist.
+        final spalte = constraints.maxWidth / 3;
+        final breite = spalte * platzAnteil;
+        final hoehe = breite * seitenVerhaeltnis;
+        final zeilen = plaetze.map((p) => p.zeile).reduce(math.max) + 1;
+        final gesamt = zeilen * hoehe + (zeilen - 1) * abstand;
+        double links(int s) => s * spalte + (spalte - breite) / 2;
+        double oben(double zeile) => zeile * (hoehe + abstand);
+        return SizedBox(
+          height: gesamt,
+          child: Stack(
+            children: <Widget>[
+              Positioned.fill(
+                child: Center(
+                  child: SizedBox(
+                    key: figurKey,
+                    height: gesamt,
+                    child: Image.asset(
+                      silhouette,
+                      key: const Key('silhouette'),
+                      fit: BoxFit.fitHeight,
+                      filterQuality: FilterQuality.none,
+                      opacity: const AlwaysStoppedAnimation<double>(0.9),
+                    ),
+                  ),
+                ),
+              ),
+              for (final p in plaetze)
+                Positioned(
+                  left: links(p.spalte),
+                  top: oben(p.zeile),
+                  width: breite,
+                  height: hoehe,
+                  child: platz(p.platz),
+                ),
+            ],
           ),
-        ),
-        const SizedBox(width: abstand),
-        Expanded(flex: 3, child: _seite(rechts)),
-      ],
+        );
+      },
     );
   }
 }

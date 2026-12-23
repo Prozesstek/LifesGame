@@ -16,6 +16,29 @@
 
 ---
 
+## 23.12.2026: die Ausrüstung wie in Diablo
+
+AktivesBrett, mit einem Bild aus Diablo: „ohne den charakter, dadurch müssen
+wir die items nur 2x zeichen … eine leichte siluette und lege darüber die
+ensprechenden felder“. Die Figur mit angelegter Ausrüstung steht nicht mehr in
+der Ausrüstung; dahinter steht ein dunkler Ritter (`assets/UI/Silhouette.png`,
+AktivesBretts KI-Vorlage auf ihrem Raster von 8 Pixeln, 56 × 127, hart
+vergrößert), darüber die acht Plätze:
+
+| Wo | Plätze |
+|---|---|
+| Mitte, von oben | Helm, Rüstung, Hose, Schuhe |
+| links | Waffe, Ring |
+| rechts | Talisman (am Hals), Ring 2 |
+
+Die Plätze nehmen 82 % ihrer Spalte ein, damit der Ritter dazwischen zu sehen
+ist. Der Saal dahinter richtet sich nach den Füßen der Silhouette. Andere
+Stellen (Mentor beim Abfragen, Ladebildschirm, Figur im Dorf) zeigen weiter
+`CharacterFigure`. **Woher die Vorlage stammt, ist offen.** In 375 × 812 im
+Browser angesehen, **nicht am Handy**.
+
+---
+
 ## 23.12.2026: keine Schlüssel mehr
 
 Frederik: „entferne überall die Schlüsselmechanik da wir die nicht mehr
