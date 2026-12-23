@@ -517,10 +517,20 @@ void main() {
       expect(find.text('${PitAbilities.funkenstoss.manaCost}'), findsOneWidget);
       expect(find.text('Abklingzeit'), findsOneWidget);
       expect(find.text('1,5 s'), findsOneWidget);
-      expect(find.text('Art'), findsOneWidget);
       expect(find.text(PitKind.angriff.label), findsOneWidget);
       expect(find.text('Schaden'), findsOneWidget);
       expect(find.text(PitAbilities.funkenstoss.description), findsOneWidget);
+      // Nur die Zahl, kein Faktor; und nichts mehr, was man nicht braucht
+      // (Frederik, 23.12.2026).
+      expect(find.textContaining('×'), findsNothing);
+      for (final weg in <String>[
+        'Zielen',
+        'Freigeschaltet',
+        'Auf welchen Platz',
+        'flach gerechnet',
+      ]) {
+        expect(find.textContaining(weg), findsNothing, reason: weg);
+      }
     });
 
     /// Öffnet das Blatt einer gesperrten Fähigkeit. Im Raster steht sie

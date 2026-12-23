@@ -70,6 +70,20 @@ kein Haustier), **nicht gespielt, nicht am Handy.** action_combat 425.
 
 ---
 
+## 23.12.2026, danach: das Blatt einer Fähigkeit
+
+Frederik, mit Liste: „Zielen“, „Schleudert“, der Satz über flache Zahlen,
+„Freigeschaltet: …“ und „Auf welchen Platz?“ sind raus; Schaden steht als
+nackte Zahl ohne Faktor. Dazu neu gesetzt: Bild groß im Rahmen der
+Seltenheit, der Schaden als große Zahl, Mana, Abklingzeit und Weite als
+Kacheln, jede Wirkung mit ihrem Zeichen (`AbilityWerte`).
+
+**Ohne Rückfrage entschieden:** Womit eine Fähigkeit skaliert, steht neben
+der großen Zahl nur als Zeichen (Tipp nennt es). Bei einer gesperrten
+bleibt die Bedingung stehen. App 1245.
+
+---
+
 ## 23.12.2026, danach: angelegte Fähigkeiten ansehen
 
 Frederik: „Fähigkeiten, die man anklickt, soll man auch inspizieren

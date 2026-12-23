@@ -64,8 +64,7 @@ String pitWeaponSummary(PitWeapon waffe) {
 /// Eine Zeile im Blatt, das eine Fähigkeit erklärt: „Mana" → „18".
 typedef PitStat = ({String label, String value});
 
-/// Alles, was über eine Fähigkeit zu sagen ist — Kosten, Zielen,
-/// Reichweite und jede einzelne Wirkung.
+/// Alles, was über eine Fähigkeit zu sagen ist — Kosten, Reichweite und jede einzelne Wirkung.
 ///
 /// **Die Wirkungen kommen aus [PitAbility.effects], nicht aus einer
 /// zweiten Liste.** `PitEffect` ist `sealed`: Wer eine neue Art baut,
@@ -73,9 +72,9 @@ typedef PitStat = ({String label, String value});
 /// verschweigt. Dieselbe Naht wie in `world.dart`, nur fürs Lesen.
 ///
 /// [attack] ist der Angriff, mit dem der Spieler gerade in die Grube
-/// geht ([ActionStats.combatAttack]). Ist er da, steht neben dem Faktor
-/// die Zahl, die dabei herauskommt — **flach**, ohne Abwehr des Gegners,
-/// ohne Streuung und ohne kritische Treffer. Dieselbe Regel wie beim
+/// geht ([ActionStats.combatAttack]). Ist er da, steht **nur die Zahl**,
+/// die dabei herauskommt, ohne Faktor (Frederik, 23.12.2026) — flach,
+/// ohne Abwehr des Gegners, Streuung und kritische Treffer. Dieselbe Regel wie beim
 /// alten `move_help.dart`: Was sich ausrechnen lässt, wird ausgerechnet.
 ///
 /// **Seit der Skalierung (08.11.2026) sind es zwei Werte** ([KampfWerte]):
@@ -102,13 +101,9 @@ List<PitStat> pitAbilityStats(PitAbility ability, {KampfWerte? werte}) {
             'jeder Lauf beginnt leer',
       )
     else ...<PitStat>[
-      (
-        label: 'Mana',
-        value: ability.manaCost == 0 ? 'kostet nichts' : '${ability.manaCost}',
-      ),
+      (label: 'Mana', value: '${ability.manaCost}'),
       (label: 'Abklingzeit', value: '${pitNumber(ability.cooldown)} s'),
     ],
-    if (!ability.isPassive) (label: 'Zielen', value: _zielen(ability.aim)),
     if (_macht(ability.effects))
       (label: 'Skaliert mit', value: skaliertMit(ability.fs)),
   ];
@@ -171,7 +166,6 @@ List<PitStat> pitWeaponStats(PitWeapon waffe, {KampfWerte? werte}) {
   ]);
 }
 
-/// „×1,2" allein, oder „×1,2 · etwa 34", wenn der Angriff bekannt ist.
 /// Angriffsschaden und Fähigkeitsstärke, mit denen der Spieler gerade in
 /// die Grube geht ([ActionStats.combatAttack],
 /// [ActionStats.combatAbilityPower]).
@@ -215,19 +209,10 @@ bool _macht(List<PitEffect> effects) => effects.any(
   },
 );
 
+/// „34“ — oder „×1,2“, solange der Angriff nicht bekannt ist.
 String _schaden(double power, int? attack) {
-  final faktor = '×${pitNumber(power)}';
-  if (attack == null) return faktor;
-  return '$faktor · etwa ${(attack * power).round()}';
-}
-
-String _zielen(PitAim aim) {
-  return switch (aim) {
-    PitAim.selbst => 'wirkt auf dich',
-    PitAim.richtung => 'Richtung — daneben ist daneben',
-    PitAim.umDenHelden => 'Umkreis um dich',
-    PitAim.bereich => 'Fläche, die man absetzt',
-  };
+  if (attack == null) return '×${pitNumber(power)}';
+  return '${(attack * power).round()}';
 }
 
 /// Eine Zahl mit Komma und ohne überflüssige Nullen: 1,25 · 0,8 · 2.
@@ -397,9 +382,9 @@ void _wirkung(PitEffect effect, int? attack, List<PitStat> stats) {
         label: 'Fels',
         value: 'ein Feld Wand, ${pitNumber(seconds)} s',
       ));
-    case SweepCone(:final power, :final fling):
+    // Dass er schleudert, sagt die Beschreibung.
+    case SweepCone(:final power):
       stats.add((label: 'Schaden', value: _schaden(power, attack)));
-      stats.add((label: 'Schleudert', value: '${fling.round()} zur Seite'));
     case FreezeBolt(:final power, :final stunSeconds):
       stats.add((label: 'Schaden', value: _schaden(power, attack)));
       stats.add((
@@ -420,7 +405,7 @@ void _wirkung(PitEffect effect, int? attack, List<PitStat> stats) {
       if (ambush > 1) {
         stats.add((
           label: 'Erster Treffer',
-          value: '×${pitNumber(ambush)} Schaden',
+          value: '+${((ambush - 1) * 100).round()} % Schaden',
         ));
       }
     case StunAround(:final seconds):

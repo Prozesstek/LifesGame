@@ -265,6 +265,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/character/abilities_screen.dart` | **die Fähigkeiten** ([ADR-0049](docs/decisions/0049-faehigkeiten-bekommen-einen-eigenen-bereich.md)): vier Plätze, darunter **nur die eigenen** ([ADR-0082](docs/decisions/0082-nur-eigene-faehigkeiten.md)), **ein Raster ohne Überschriften** in drei Ordnungen; **ein Tipp zeigt das Blatt, auch auf einem belegten Platz** (dort „Tauschen“); leeren Platz antippen, dann eine Fähigkeit — oder ziehen | Flutter |
 | `lib/character/faehigkeit_ordnung.dart` | wie die eigenen Fähigkeiten geordnet stehen: Seltenheit, A bis Z, Art — reine Rechnung | Flutter |
 | `lib/character/widgets/ability_sheet.dart` | das Blatt mit **allen** Werten — es kann auch gesperrte, aufgerufen wird es seit ADR-0082 nur für eigene | Flutter |
+| `lib/character/widgets/ability_werte.dart` | **die Werte darin** (23.12.2026): Schaden groß und als nackte Zahl, Mana, Abklingzeit und Weite als Kacheln, jede Wirkung mit Zeichen — `WerteZeichen`, **eine Tabelle** über die Namen aus `pit_text.dart` | Flutter |
 | `lib/character/widgets/ability_slots_row.dart` | die vier Fähigkeitsplätze — zeigt nur, wählt nicht | Flutter |
 | `lib/character/widgets/ultimate_platz.dart` | der Platz der Ultimate und ihr **goldener Doppelrand** (`UltimateRand`) — eine Stelle für Platz, Kachel und Blatt | Flutter |
 | `lib/character/abilities_controller.dart` | Riverpod-Brücke Fähigkeiten ↔ UI, **enthält keine Regeln** | Flutter |
@@ -386,7 +387,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1243 Tests
+flutter test             # 1245 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation

@@ -16,12 +16,13 @@ import 'package:flutter/material.dart';
 import 'package:progression/progression.dart';
 
 import '../../action/pit_text.dart';
-import '../../combat/move_icon.dart';
 import '../../gear/widgets/rarity_badge.dart';
 import '../../ui/druck.dart';
 import '../../ui/holz.dart';
 import '../../ui/palette.dart';
-import '../../ui/pixel_art.dart';
+import 'ability_slots_row.dart';
+import 'ability_werte.dart';
+import 'ultimate_platz.dart';
 
 /// Was das Blatt zurückgibt.
 ///
@@ -71,6 +72,7 @@ class AbilityCard {
        name = pit.name,
        description = pit.description,
        stats = pitAbilityStats(pit, werte: werte),
+       fs = pit.fs,
        rarityStufe = ability.rarity.index,
        rarityLabel = ability.rarity.label,
        requirement = ability.requirement,
@@ -92,6 +94,7 @@ class AbilityCard {
        name = pit.name,
        description = pit.description,
        stats = pitAbilityStats(pit, werte: werte),
+       fs = pit.fs,
        rarityStufe = null,
        rarityLabel = null,
        requirement = ability.requirement,
@@ -108,6 +111,7 @@ class AbilityCard {
           'Der Grundangriff: Was die getragene Waffe aus jedem Schlag '
           'macht.',
       stats = pitWeaponStats(waffe, werte: werte),
+      fs = waffe.fs,
       rarityStufe = null,
       rarityLabel = null,
       requirement = null,
@@ -123,11 +127,19 @@ class AbilityCard {
   final String description;
   final List<PitStat> stats;
 
+  /// Der Anteil der Fähigkeitsstärke am Schaden (`PitAbility.fs`).
+  final double fs;
+
+  /// „Angriff“, „Schutz“, „Passiv“ — ohne die Erklärung dahinter.
+  String get art =>
+      stats.firstWhere((s) => s.label == 'Art').value.split(' — ').first;
+
   /// Nummer und Wortlaut der Seltenheit, oder null beim Waffenzug.
   final int? rarityStufe;
   final String? rarityLabel;
 
-  /// Die Bedingung im Klartext — auch dann, wenn sie erfüllt ist.
+  /// Die Bedingung im Klartext. Das Blatt zeigt sie nur, solange sie
+  /// nicht erfüllt ist.
   final String? requirement;
 
   final bool unlocked;
@@ -180,75 +192,28 @@ class _Blatt extends StatelessWidget {
   /// `null` für leer. Die Länge ist die Zahl der **offenen** Plätze.
   final List<String?> freiePlaetze;
 
-  static const double _bildSeite = 52;
-
   @override
   Widget build(BuildContext context) {
-    final pfad = MoveIcons.forMoveId(karte.moveId);
-
     return HolzBlatt(
       child: SafeArea(
         child: ListView(
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
           children: <Widget>[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                if (pfad != null)
-                  PixelArt(
-                    assetPath: pfad,
-                    side: _bildSeite,
-                    fallback: const SizedBox.square(dimension: _bildSeite),
-                  )
-                else
-                  const SizedBox.square(
-                    dimension: _bildSeite,
-                    child: Icon(Icons.bolt, color: Palette.accent),
-                  ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        karte.name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Palette.text,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      if (karte.rarityStufe case final stufe?)
-                        RarityBadge.stufe(
-                          stufe: stufe,
-                          label: karte.rarityLabel ?? '',
-                          faded: !karte.unlocked,
-                        ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
+            _Kopf(karte: karte),
+            const SizedBox(height: 10),
             Text(
               karte.description,
-              style: const TextStyle(fontSize: 13, color: Palette.textDim),
+              style: const TextStyle(fontSize: 14, color: Palette.textDim),
             ),
-            const SizedBox(height: 14),
-            for (final stat in karte.stats) _StatZeile(stat: stat),
-            const SizedBox(height: 8),
-            const Text(
-              'Schadenszahlen sind flach gerechnet — ohne Abwehr des '
-              'Gegners, ohne Streuung.',
-              style: TextStyle(fontSize: 11, color: Palette.muted),
-            ),
-            const SizedBox(height: 14),
-            _Herkunft(karte: karte),
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
+            AbilityWerte(stats: karte.stats, fs: karte.fs),
+            // Woher sie kommt, zählt nur, solange sie fehlt.
+            if (!karte.unlocked) ...<Widget>[
+              const SizedBox(height: 12),
+              _Bedingung(karte: karte),
+            ],
+            const SizedBox(height: 16),
             ..._handlungen(context),
           ],
         ),
@@ -280,15 +245,6 @@ class _Blatt extends StatelessWidget {
     }
 
     return <Widget>[
-      Text(
-        karte.unlocked ? 'Auf welchen Platz?' : 'Erst freischalten:',
-        style: const TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.bold,
-          color: Palette.text,
-        ),
-      ),
-      const SizedBox(height: 8),
       Row(
         children: <Widget>[
           for (var i = 0; i < freiePlaetze.length; i++) ...<Widget>[
@@ -309,22 +265,26 @@ class _Blatt extends StatelessWidget {
       ),
       if (karte.currentFreeIndex != null) ...<Widget>[
         const SizedBox(height: 10),
-        if (kannTauschen) ...<Widget>[
-          Druck(
-            child: OutlinedButton.icon(
-              onPressed: () => Navigator.of(context).pop(const TauschePlatz()),
-              icon: const Icon(Icons.swap_horiz, size: 18),
-              label: const Text('Tauschen'),
+        Row(
+          children: <Widget>[
+            if (kannTauschen) ...<Widget>[
+              const Expanded(
+                child: _Handlung(
+                  icon: Icons.swap_horiz,
+                  text: 'Tauschen',
+                  pick: TauschePlatz(),
+                ),
+              ),
+              const SizedBox(width: 8),
+            ],
+            const Expanded(
+              child: _Handlung(
+                icon: Icons.close,
+                text: 'Platz räumen',
+                pick: RaeumePlatz(),
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-        ],
-        Druck(
-          child: OutlinedButton.icon(
-            onPressed: () => Navigator.of(context).pop(const RaeumePlatz()),
-            icon: const Icon(Icons.close, size: 18),
-            label: const Text('Platz räumen'),
-          ),
+          ],
         ),
       ],
     ];
@@ -343,12 +303,10 @@ class _Blatt extends StatelessWidget {
     }
     if (karte.onUltimateSlot) {
       return <Widget>[
-        Druck(
-          child: OutlinedButton.icon(
-            onPressed: () => Navigator.of(context).pop(const RaeumePlatz()),
-            icon: const Icon(Icons.close, size: 18),
-            label: const Text('Platz räumen'),
-          ),
+        const _Handlung(
+          icon: Icons.close,
+          text: 'Platz räumen',
+          pick: RaeumePlatz(),
         ),
       ];
     }
@@ -367,51 +325,115 @@ class _Blatt extends StatelessWidget {
   }
 }
 
-/// Eine Zeile der Werte-Tabelle: Name links, Zahl rechts.
-class _StatZeile extends StatelessWidget {
-  const _StatZeile({required this.stat});
+/// Ein Knopf unten im Blatt: Er schließt es und gibt [pick] zurück.
+class _Handlung extends StatelessWidget {
+  const _Handlung({required this.icon, required this.text, required this.pick});
 
-  final PitStat stat;
+  final IconData icon;
+  final String text;
+  final AbilityPick pick;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          // **Beide dürfen schrumpfen.** Zwei Texte nebeneinander, von
-          // denen keiner nachgibt, sind der Fehler aus `gotchas.md` —
-          // und „auf 35 % Tempo, 4 s" ist lang.
-          Flexible(
-            child: Text(
-              stat.label,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 13, color: Palette.textDim),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Flexible(
-            flex: 2,
-            child: Text(
-              stat.value,
-              textAlign: TextAlign.right,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: Palette.text,
-              ),
-            ),
-          ),
-        ],
+    return Druck(
+      child: OutlinedButton.icon(
+        onPressed: () => Navigator.of(context).pop(pick),
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+        ),
+        icon: Icon(icon, size: 18),
+        label: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
     );
   }
 }
 
-/// Woher sie kommt — und ob sie schon da ist.
-class _Herkunft extends StatelessWidget {
-  const _Herkunft({required this.karte});
+/// Bild im Rahmen der Seltenheit, daneben Name, Seltenheit und Art.
+class _Kopf extends StatelessWidget {
+  const _Kopf({required this.karte});
+
+  final AbilityCard karte;
+
+  static const double _bildSeite = 72;
+
+  @override
+  Widget build(BuildContext context) {
+    final stufe = karte.rarityStufe;
+    final bild = Container(
+      color: Palette.surfaceRaised,
+      padding: const EdgeInsets.all(3),
+      child: MoveBild(
+        moveId: karte.moveId,
+        side: _bildSeite,
+        fallback: const Icon(Icons.bolt, size: 40, color: Palette.accent),
+      ),
+    );
+    return Row(
+      children: <Widget>[
+        if (karte.isUltimate)
+          UltimateRand(radius: 6, child: bild)
+        else
+          DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: stufe == null
+                    ? Palette.accent
+                    : RarityBadge.rahmenOfStufe(stufe),
+                width: 3,
+              ),
+            ),
+            child: bild,
+          ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                karte.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 23,
+                  height: 1.1,
+                  fontWeight: FontWeight.bold,
+                  color: Palette.text,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: <Widget>[
+                  if (stufe != null)
+                    RarityBadge.stufe(
+                      stufe: stufe,
+                      label: karte.rarityLabel ?? '',
+                      faded: !karte.unlocked,
+                    ),
+                  Text(
+                    karte.art,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: Palette.textDim,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Was es braucht, um sie freizuschalten.
+class _Bedingung extends StatelessWidget {
+  const _Bedingung({required this.karte});
 
   final AbilityCard karte;
 
@@ -419,10 +441,7 @@ class _Herkunft extends StatelessWidget {
   Widget build(BuildContext context) {
     final bedingung = karte.requirement;
     if (bedingung == null) return const SizedBox.shrink();
-
-    final offen = karte.unlocked;
-    final farbe = offen ? Palette.success : Palette.gold;
-
+    const farbe = Palette.gold;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
@@ -432,16 +451,12 @@ class _Herkunft extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          Icon(
-            offen ? Icons.check_circle_outline : Icons.lock_outline,
-            size: 16,
-            color: farbe,
-          ),
+          const Icon(Icons.lock_outline, size: 16, color: farbe),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              offen ? 'Freigeschaltet: $bedingung' : bedingung,
-              style: TextStyle(fontSize: 12, color: farbe),
+              bedingung,
+              style: const TextStyle(fontSize: 12, color: farbe),
             ),
           ),
         ],
