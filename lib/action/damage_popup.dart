@@ -76,6 +76,17 @@ class DamagePopup {
     );
   }
 
+  /// Schaden am Drachen, der als Haustier mitgeht — in der Farbe, die
+  /// beim Helden ankommt, nur kleiner.
+  static DamagePopup forPet(int amount, Vec2 at) {
+    return DamagePopup(
+      text: '$amount',
+      color: Palette.enemyOnDark,
+      origin: Vec2(at.x, at.y - 30),
+      scale: 0.85,
+    );
+  }
+
   /// Was eine Zeitkugel über dem Kopf zeigt: „+8 s" in der Farbe der
   /// Zeit. Bei voller Uhr bringt sie nichts, dann steht dort nichts.
   static DamagePopup? forTime(double seconds, Vec2 at) {

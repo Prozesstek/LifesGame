@@ -27,6 +27,7 @@ export 'src/level_builder.dart';
 export 'src/level_catalog.dart';
 export 'src/pit_ability.dart';
 export 'src/pit_modifier.dart';
+export 'src/pit_pet.dart';
 export 'src/pit_weapon.dart';
 export 'src/projectile.dart';
 export 'src/room_catalog.dart';

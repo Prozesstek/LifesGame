@@ -15,6 +15,7 @@ import 'beute_am_boden.dart';
 import 'beute_bild.dart';
 import 'beute_regen.dart';
 import 'damage_popup.dart';
+import 'drache_bild.dart';
 import 'fels_tiefe.dart';
 import 'figure_state.dart';
 import 'grube_licht.dart';
@@ -312,6 +313,8 @@ class ActionGame extends Game {
           _popups.hit(event);
           _flashes[event.targetId] = Burst.flashTime;
           _figuren[event.targetId]?.hit();
+        case PetHurt(:final amount, :final at):
+          _popups.add(DamagePopup.forPet(amount, at));
         case AttackSwung():
           if (event.faction == Faction.held) zeichen?.heldSchlaegt();
           _figuren[event.attackerId]?.swing(Pose.attack);
@@ -817,6 +820,14 @@ class ActionGame extends Game {
     final views = sim.views
       ..sort((a, b) => a.position.y.compareTo(b.position.y));
 
+    // Der Drache, der als Haustier mitgeht (23.12.2026): hinter dem
+    // Helden, wenn er weiter oben steht, sonst davor.
+    final drache = sim.pet;
+    final heldY = sim.heroView.position.y;
+    if (drache != null && drache.position.y <= heldY) {
+      DracheBild.zeichne(canvas, drache, bilder, sim.elapsed);
+    }
+
     for (final view in views) {
       final zustand = _figuren[view.id];
       if (zustand == null) continue;
@@ -857,6 +868,9 @@ class ActionGame extends Game {
       if (view.faction == Faction.held && view.isAlive) {
         _drawHeroBar(canvas, view, fuss.dy - figur.visibleHeight - 10);
       }
+    }
+    if (drache != null && drache.position.y > heldY) {
+      DracheBild.zeichne(canvas, drache, bilder, sim.elapsed);
     }
     _drawSpiegelbild(canvas, bilder);
   }

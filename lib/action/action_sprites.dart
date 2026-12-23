@@ -460,6 +460,11 @@ abstract final class GrubeFiguren {
   /// AktivesBrett): sein Bild, freigestellt — **nicht gepixelt**.
   static const String crit = 'Crit.png';
 
+  /// Der Drache, der als Haustier mitgeht (23.12.2026): Flügelschlag und
+  /// Feuer, beide aus Geminis GIFs gepixelt — `DracheBild` zeichnet sie.
+  static const String drache = 'Drache_Ruhe.png';
+  static const String dracheFeuer = 'Drache_Feuer.png';
+
   /// So breit steht er bei Grösse 1, in Punkten; er wächst mit der Zahl.
   static const double critBreite = 40;
 
@@ -564,6 +569,8 @@ abstract final class GrubeFiguren {
     stein,
     pfeil,
     crit,
+    drache,
+    dracheFeuer,
     boden,
     ...bodenFlecken,
   };
@@ -603,6 +610,9 @@ class GrubeBilder {
 
   /// Das Bild der Waffe mit dem Zug [zug], wenn es geladen ist.
   ui.Image? waffe(String zug) => _waffen[zug];
+
+  /// Ein Bild unter [GrubeFiguren.folder], wenn es geladen ist.
+  ui.Image? bild(String file) => _images[file];
 
   static Future<GrubeBilder>? _laden;
 
