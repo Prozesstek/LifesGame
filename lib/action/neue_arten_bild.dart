@@ -55,6 +55,9 @@ class NeueArtenBild {
         _blitze.add(_Blitz.ring(to, Palette.tintBlut, 16));
       case WispBurst(:final at, :final radius):
         _blitze.add(_Blitz.ring(at, Palette.tintIrrlicht, radius));
+      // Der Drache, der als Haustier mitgeht, trägt sein Feuer im Bild.
+      case DragonBreathed(byPet: true):
+        break;
       case DragonBreathed(:final from, :final to, :final degrees):
         // Drei Flammenzungen im Kegel und ein Glutring am Ende.
         final weg = to - from;
