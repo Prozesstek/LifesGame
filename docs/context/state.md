@@ -76,7 +76,12 @@ Frederik fragte, warum die Statistik einen hat. Er kam im Browser, wenn
 ihr Code beim ersten Öffnen länger als 0,18 s brauchte. Jetzt holt die
 Startseite ihn im Hintergrund, sobald der Kreis offen ist
 (`LaedtVoraus`); wer schneller tippt, wartet auf der Startseite. Der
-Dungeon behält seinen Ladebildschirm. App 1243.
+Dungeon behält seinen Ladebildschirm.
+
+**Danach zwei Aufräumer** (Frederik): In den Einstellungen steht über dem
+Schieber nicht mehr „Ton“. Im Laden ist das Zeichen „schon in der
+Sammlung“ weg — es lag golden auf dem Holzrahmen und war nicht zu sehen.
+App 1242.
 
 ---
 

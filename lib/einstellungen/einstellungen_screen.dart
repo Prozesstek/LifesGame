@@ -41,46 +41,40 @@ class EinstellungenScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
               children: <Widget>[
                 HolzKarte(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Row(
                     children: <Widget>[
-                      const _Kopf(icon: Icons.volume_up, text: 'Ton'),
-                      Row(
-                        children: <Widget>[
-                          Icon(
-                            e.lautstaerke <= 0
-                                ? Icons.volume_off
-                                : Icons.volume_down,
-                            color: Palette.textDim,
-                            semanticLabel: 'leise',
+                      Icon(
+                        e.lautstaerke <= 0
+                            ? Icons.volume_off
+                            : Icons.volume_down,
+                        color: Palette.textDim,
+                        semanticLabel: 'leise',
+                      ),
+                      Expanded(
+                        child: Slider(
+                          key: lautstaerkeKey,
+                          value: e.lautstaerke,
+                          divisions: 10,
+                          label: '${(e.lautstaerke * 100).round()} %',
+                          semanticFormatterCallback: (v) =>
+                              'Lautstärke ${(v * 100).round()} Prozent',
+                          onChanged: steuer.setzeLautstaerke,
+                          // Probe: einmal hören, wie laut es jetzt ist.
+                          onChangeEnd: (_) => ref
+                              .read(soundPlayerProvider)
+                              .play(SoundEffect.ton3),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 44,
+                        child: Text(
+                          '${(e.lautstaerke * 100).round()} %',
+                          textAlign: TextAlign.end,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Palette.text,
                           ),
-                          Expanded(
-                            child: Slider(
-                              key: lautstaerkeKey,
-                              value: e.lautstaerke,
-                              divisions: 10,
-                              label: '${(e.lautstaerke * 100).round()} %',
-                              semanticFormatterCallback: (v) =>
-                                  'Lautstärke ${(v * 100).round()} Prozent',
-                              onChanged: steuer.setzeLautstaerke,
-                              // Probe: einmal hören, wie laut es jetzt ist.
-                              onChangeEnd: (_) => ref
-                                  .read(soundPlayerProvider)
-                                  .play(SoundEffect.ton3),
-                            ),
-                          ),
-                          SizedBox(
-                            width: 44,
-                            child: Text(
-                              '${(e.lautstaerke * 100).round()} %',
-                              textAlign: TextAlign.end,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Palette.text,
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ],
                   ),
