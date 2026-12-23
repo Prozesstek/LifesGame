@@ -146,22 +146,27 @@ void main() {
       );
     });
 
-    testWidgets('die Figur steht zwischen den Plätzen und trägt die Waffe', (
+    testWidgets('die Plätze liegen über einer Silhouette, wie in Diablo', (
       tester,
     ) async {
-      // Seit dem 28.09. hier statt auf der Startseite: drei Plätze links,
-      // drei rechts, die Figur dazwischen.
+      // Seit dem 23.12.2026 ohne Figur (AktivesBrett): in der Mitte, was
+      // man am Leib trägt, links die Waffe, rechts der Talisman.
       useTallView(tester);
       await tester.pumpWidget(appMit(mitAllenWaffen()));
 
-      final figur = find.byType(CharacterFigure);
-      expect(figur, findsOneWidget);
-      final mitte = tester.getCenter(figur).dx;
-      expect(tester.getCenter(aufDenPlaetzen('Helm')).dx, lessThan(mitte));
-      expect(tester.getCenter(aufDenPlaetzen('Waffe')).dx, greaterThan(mitte));
-
-      final waffe = GearCatalog.forSlot(GearSlot.waffe).first.id;
-      expect(tester.widget<CharacterFigure>(figur).worn, contains(waffe));
+      expect(find.byType(CharacterFigure), findsNothing);
+      final silhouette = find.byKey(const Key('silhouette'));
+      expect(silhouette, findsOneWidget);
+      final mitte = tester.getCenter(silhouette).dx;
+      final helm = tester.getCenter(aufDenPlaetzen('Helm'));
+      final schuhe = tester.getCenter(aufDenPlaetzen('Schuhe'));
+      expect(helm.dx, closeTo(mitte, 1));
+      expect(schuhe.dy, greaterThan(helm.dy));
+      expect(tester.getCenter(aufDenPlaetzen('Waffe')).dx, lessThan(mitte));
+      expect(
+        tester.getCenter(aufDenPlaetzen('Talisman')).dx,
+        greaterThan(mitte),
+      );
     });
 
     testWidgets('ein belegter Platz zeigt das Blatt mit den Werten', (
@@ -338,9 +343,8 @@ void main() {
       useTallView(tester);
       await tester.pumpWidget(appMit(const SaveData.empty()));
 
-      // 260 seit der Hose (30.11.2026): Links stehen vier Plätze, die Figur
-      // steht in deren Mitte und damit 60 Punkte tiefer.
-      expect(tester.getTopLeft(find.byType(CharacterFigure)).dy, lessThan(260));
+      // Seit dem 23.12.2026 steht der Helm oben in der Mitte.
+      expect(tester.getTopLeft(aufDenPlaetzen('Helm')).dy, lessThan(200));
     });
 
     testWidgets('ein leerer Stand hat einen leeren Rucksack', (tester) async {

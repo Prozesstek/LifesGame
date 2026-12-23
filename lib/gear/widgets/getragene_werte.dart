@@ -5,11 +5,12 @@ import 'package:habits/habits.dart';
 import '../../habits/stat_icon.dart';
 import '../../ui/holz.dart';
 import '../../ui/palette.dart';
+import '../../ui/schrift.dart';
 import '../copy_text.dart';
 
 /// **Was die angelegte Ausrüstung zusammen bringt** (AktivesBrett,
 /// 30.11.2026): unter der Figur, über dem Set — je Wert Zeichen, Name und
-/// Zahl, zwei Spalten. Die vier Kampfwerte stehen immer da, Mana,
+/// Zahl rechtsbündig, zwei Spalten. Die vier Kampfwerte stehen immer da, Mana,
 /// Regeneration und Abklingzeit, sobald etwas sie bringt.
 ///
 /// Rechnet nichts: [Loadout.bonus] summiert, [CopyText.summe] beschriftet.
@@ -85,7 +86,9 @@ class _Zelle extends StatelessWidget {
         children: <Widget>[
           GetrageneWerte.zeichen(zeile.wert),
           const SizedBox(width: 6),
-          Flexible(
+          // Der Name nimmt den Platz, die Zahl steht rechts am Rand der
+          // Spalte — so stehen die Zahlen untereinander (AktivesBrett).
+          Expanded(
             child: Text(
               zeile.label,
               maxLines: 1,
@@ -96,7 +99,9 @@ class _Zelle extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             zeile.zahlText,
+            textAlign: TextAlign.right,
             style: const TextStyle(
+              fontFeatures: Schrift.tabelle,
               fontSize: 13,
               fontWeight: FontWeight.bold,
               color: Palette.text,
