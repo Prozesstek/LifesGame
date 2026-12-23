@@ -70,6 +70,50 @@ kein Haustier), **nicht gespielt, nicht am Handy.** action_combat 425.
 
 ---
 
+## 23.12.2026, zuletzt: die Horden wachsen mit der Etage
+
+Frederik: „kriegen wir es hin, dass die Gegnerhorden in den Dungeons
+gerade bei steigendem Level mehr werden?“
+[ADR-0107](../decisions/0107-horden.md).
+
+| Etage | Gegner vor dem Boss, vorher / jetzt |
+|---|---|
+| 1 | 20 / 20 |
+| 10 | 28 / 39 |
+| 20 | 28 / rund 51 |
+| 30 | 37 / rund 80 |
+| 40 | 42 / 105 |
+
+Die Neuen sind Nahkämpfer und stehen in Trupps; der Einzelne ist dafür
+weicher und schlägt schwächer, Beute, Kugeln und Ultimate-Ladung je
+Gegner sinken im selben Maß. Siegquoten des Bots, Laufzeit und Funde
+bleiben damit fast gleich (`pit_sim horde`, neu). Voll ist ein Raum ab
+etwa Etage 38 (das 2,5-Fache).
+
+**Ohne Rückfrage entschieden:** alle Zahlen; der **Tagesdungeon bleibt
+ohne Horden**, weil seine sieben Sätze auf die alte Karte eingemessen
+sind.
+
+**Danach** (Frederik: „in ‚natürlicher‘ Anordnung … wie bei Path of Exile
+oder Diablo“): **Gegner stehen in losen Trupps**, je Lauf neu gewürfelt,
+neben der Mitte ihres Feldes und mit verschiedener Blickrichtung
+([ADR-0108](../decisions/0108-gegner-in-trupps.md)); auch im Tagesdungeon.
+Der ist nachgestellt (Bot, 40 Läufe, ohne Form 35 bis 70 %, in Form 98 %
+und mehr): Montag und Dienstag Etage 11 statt 12, Samstag 11 statt 13,
+Sonntag 12 statt 13.
+
+**Gefunden dabei:** Der Bot schoss mit Bogen endlos in Mauerecken, bis die
+Uhr ablief. Behoben; **die niedrigen Quoten mit Kurzbogen vom 13.12.
+galten dem Bot, nicht dem Spiel**: Tag 14 gewinnt auf Etage 2 bis 6 jeden
+Lauf, Tag 30 bis Etage 8. Ein Held von Tag 0 ist nicht neu gemessen.
+
+**Offen:** Wie es sich anfühlt, hat niemand gespielt, und ob das Handy
+mit über hundert Figuren flüssig bleibt, ist nicht gemessen (am Rechner
+höchstens 2 ms je Schritt der Logik, ohne Bild). action_combat 439, App
+1240.
+
+---
+
 ## 23.12.2026, danach: Sieg und Niederlage im Dungeon
 
 Frederik: „den Sieg / Niederlage beim Dungeon geiler machen“. In vier

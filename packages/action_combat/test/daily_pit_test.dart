@@ -48,7 +48,7 @@ void main() {
       expect(level.boss, BossKind.sumpftroll);
       expect('${level.width}x${level.height}', '32x48');
       expect(level.spawns, hasLength(31));
-      expect(pruefsumme(karte(level)), 332647367);
+      expect(pruefsumme(karte(level)), 943546221);
     });
 
     test('Karte, Besetzung und Wächter kommen aus dem Datum', () {
@@ -247,7 +247,7 @@ void main() {
       final stage = PitStage(satz.stage);
       final seed = DailyPit.seedFor(tag);
       final welt = ActionWorld(
-        level: LevelBuilder.build(stage: stage, seed: seed),
+        level: LevelBuilder.build(stage: stage, seed: seed, horde: false),
         heroStats: const ActionStats(
           attack: 400,
           maxHp: 99999,
@@ -268,7 +268,7 @@ void main() {
       final stage = PitStage(DailyPit.loadoutFor(tag).stage);
       final seed = DailyPit.seedFor(tag);
       final welt = ActionWorld(
-        level: LevelBuilder.build(stage: stage, seed: seed),
+        level: LevelBuilder.build(stage: stage, seed: seed, horde: false),
         heroStats: const ActionStats(
           attack: 1,
           maxHp: 1,

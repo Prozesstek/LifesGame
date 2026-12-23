@@ -13,6 +13,7 @@
 //     dart run tool/pit_sim.dart mana     # nur: bremst Mana?
 //     dart run tool/pit_sim.dart faehigkeiten   # nur: je Fähigkeit
 //     dart run tool/pit_sim.dart ausruestung    # nur: je Kraft (ADR-0077)
+//     dart run tool/pit_sim.dart horde          # nur: mit und ohne Horde (ADR-0107)
 //     dart run tool/pit_sim.dart beute          # nur: Funde je Lauf (ADR-0083)
 
 import 'package:abilities/abilities.dart';
@@ -42,6 +43,11 @@ void main(List<String> args) {
   // Skalierung, 08.11.2026).
   if (args.isNotEmpty && args.first == 'skalierung') {
     _skalierung(args.length > 1 ? int.parse(args[1]) : 12);
+    return;
+  }
+  // `horde` vergleicht jede Etage mit und ohne Horde (ADR-0107).
+  if (args.isNotEmpty && args.first == 'horde') {
+    _horde(args.length > 1 ? int.parse(args[1]) : 24);
     return;
   }
   // `beute` zählt nur, wie viel in einem Lauf fällt (ADR-0083).
@@ -344,6 +350,96 @@ void _skalierung(int laeufe) {
 /// Steinhaut und Blütentau, je Ebene. Gezählt wird, was **fällt** — der
 /// Bot läuft keinem Fund nach, er sammelt nur ein, was ihm vor die Füße
 /// fällt. Ein Mensch, der hinläuft, kommt auf die erste Spalte.
+void _horde(int laeufe) {
+  const drei = <String>['funkenstoss', 'steinhaut', 'bluetentau'];
+  final bogen = _Spalte(_statsNach(14), 'basic_attack', drei);
+  final monat = _Spalte(_statsNach(30), 'basic_attack', drei);
+  _Spalte voll(int level) => _Spalte(
+    _statsNach(60, bonus: _bestesGear(), mitSeltenheit: true, level: level),
+    _besteWaffe(),
+    drei,
+    _legendaereKraefte(),
+  );
+  final spalten = <(String, _Spalte, List<int>)>[
+    ('Tag 14+F', bogen, <int>[2, 4, 6]),
+    ('Tag 30+F', monat, <int>[6, 8, 10]),
+    ('Level 30', voll(30), <int>[18, 22, 26, 28]),
+    ('Level 50', voll(LevelCurve.maxLevel), <int>[32, 36, 40]),
+  ];
+  print('Mit und ohne Horde — $laeufe Läufe je Feld, jeweils ohne / mit\n');
+  print(
+    '  Held       Etage   Gegner      Siege          Zeit abgelaufen   '
+    'Sekunden im Sieg   Funde',
+  );
+  for (final (name, spalte, etagen) in spalten) {
+    for (final etage in etagen) {
+      final ohne = _hordenLauf(etage, spalte, laeufe, horde: false);
+      final mit = _hordenLauf(etage, spalte, laeufe, horde: true);
+      String paar(num Function(_HordenZahl z) was, [String einheit = '']) =>
+          '${was(ohne).round()}$einheit / ${was(mit).round()}$einheit';
+      print(
+        '  ${name.padRight(10)} ${'$etage'.padLeft(5)}   '
+        '${paar((z) => z.gegner).padRight(10)}  '
+        '${paar((z) => z.siege, ' %').padRight(14)} '
+        '${paar((z) => z.uhr, ' %').padRight(17)} '
+        '${paar((z) => z.sekunden).padRight(18)} '
+        '${ohne.funde.toStringAsFixed(1)} / ${mit.funde.toStringAsFixed(1)}',
+      );
+    }
+  }
+}
+
+typedef _HordenZahl = ({
+  double gegner,
+  double siege,
+  double uhr,
+  double sekunden,
+  double funde,
+});
+
+_HordenZahl _hordenLauf(
+  int etage,
+  _Spalte spalte,
+  int laeufe, {
+  required bool horde,
+}) {
+  var gegner = 0;
+  var siege = 0;
+  var uhr = 0;
+  var sekunden = 0.0;
+  var funde = 0;
+  for (var seed = 0; seed < laeufe; seed++) {
+    final stage = PitStage(etage);
+    final welt = ActionWorld(
+      level: LevelBuilder.build(stage: stage, seed: seed, horde: horde),
+      heroStats: spalte.stats,
+      stage: stage,
+      abilityIds: spalte.abilities,
+      weaponMoveId: spalte.weapon,
+      modifiers: spalte.modifiers,
+      dropsItems: true,
+      seed: seed,
+    );
+    gegner += welt.level.trashCount;
+    PitBot.play(welt);
+    if (welt.isWon) {
+      siege++;
+      sekunden += welt.elapsed;
+      funde += welt.itemsDropped;
+    } else if (welt.elapsed >= stage.timeLimitSeconds) {
+      uhr++;
+    }
+  }
+  return (
+    gegner: gegner / laeufe,
+    siege: siege * 100 / laeufe,
+    uhr: uhr * 100 / laeufe,
+    sekunden: siege == 0 ? 0 : sekunden / siege,
+    funde: siege == 0 ? 0 : funde / siege,
+  );
+}
+
+/// Wie viel in einem Lauf fällt (ADR-0083).
 void _beute(int laeufe) {
   final stats = _statsNach(30);
   const plaetze = <String>['funkenstoss', 'steinhaut', 'bluetentau'];

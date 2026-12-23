@@ -115,7 +115,7 @@ _Ergebnis _spiele(DailyLoadout satz, int stufe, ActionStats held, int laeufe) {
     final seed = 1000 + i;
     final stage = PitStage(stufe);
     final welt = ActionWorld(
-      level: LevelBuilder.build(stage: stage, seed: seed),
+      level: LevelBuilder.build(stage: stage, seed: seed, horde: false),
       heroStats: held,
       stage: stage,
       abilityIds: satz.abilityIds,

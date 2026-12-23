@@ -111,7 +111,7 @@ durch die Grube ersetzt und gelöscht.
 | `packages/achievements/lib/src/catalog.dart` | die **35 Meilensteine und 8 Entdeckungen** samt Bedingungen — „Erste Seite“ bringt jedem Funkenstoß ([ADR-0079](docs/decisions/0079-der-mentor.md)), je Gebiet drei Titel bei 10, 25 und 50 ([ADR-0085](docs/decisions/0085-skills-je-gebiet.md)), jeder mit der Id seines Gebiets (`skillAreaId`, für die Farbe) | nur Dart-SDK |
 | `packages/achievements/lib/src/rewards.dart` | was eine Stufe einbringt — Erfahrung, Gold, Ruhm | nur Dart-SDK |
 | `packages/achievements/lib/src/stats.dart` | die Zahlen, die hereingereicht werden — **jede darf nur steigen** | nur Dart-SDK |
-| `packages/action_combat/` | **die Grube — der Kampf des Spiels** ([ADR-0039](docs/decisions/0039-die-grube-ersetzt-den-rundenkampf.md)), Echtzeit, reines Dart, 415 Tests | nur Dart-SDK |
+| `packages/action_combat/` | **die Grube — der Kampf des Spiels** ([ADR-0039](docs/decisions/0039-die-grube-ersetzt-den-rundenkampf.md)), Echtzeit, reines Dart, 439 Tests | nur Dart-SDK |
 | `packages/action_combat/lib/src/ladder.dart` | wie weit jemand gekommen ist, und was eine Stufe einbringt | nur Dart-SDK |
 | `packages/action_combat/lib/src/bestiarium.dart` | **wie oft welche Art und welcher Wächter fiel** — die Gegner der Sammlung, in Stufen (1, 10, 100; Wächter 1, 5, 25), gespeichert in der Reihe ([ADR-0080](docs/decisions/0080-die-sammlung.md)) | nur Dart-SDK |
 | `packages/action_combat/lib/src/balance.dart` | alle Stellschrauben der Grube, Fähigkeiten und Stufen eingeschlossen | nur Dart-SDK |
@@ -131,6 +131,8 @@ durch die Grube ersetzt und gelöscht.
 | `packages/action_combat/lib/src/stage.dart` | die **hundert Stufen** — wie aus einer Stufe ein Faktor wird; die Zahlen gelten für 1 und 30, darüber im selben Schritt weiter ([ADR-0075](docs/decisions/0075-hundert-ebenen.md)) | nur Dart-SDK |
 | `packages/action_combat/lib/src/room_catalog.dart` | die **Räume**, aus denen jede Grube gesteckt wird — hier wird geschrieben | nur Dart-SDK |
 | `packages/action_combat/lib/src/level_builder.dart` | steckt die Räume gesät zu einer Grube zusammen, würfelt Wächter und Besetzung | nur Dart-SDK |
+| `packages/action_combat/lib/src/horde.dart` | **die Horde** ([ADR-0107](docs/decisions/0107-horden.md)): je tiefer die Etage, desto voller ein Raum — Nahkämpfer in Trupps, der Einzelne dafür weicher (`Level.hordeFactor`); die Tagesgrube baut ohne sie | nur Dart-SDK |
+| `packages/action_combat/lib/src/aufstellung.dart` | **wer in einem Raum wo steht** ([ADR-0108](docs/decisions/0108-gegner-in-trupps.md)): lose Trupps, je Lauf gewürfelt — der Katalog sagt nur noch, **wer** da ist und wo Wände stehen | nur Dart-SDK |
 | `packages/action_combat/lib/src/cast.dart` | die **Besetzung** einer Grube: welche Arten in diesem Lauf die Rollen spielen ([ADR-0063](docs/decisions/0063-besetzung-in-rollen.md)) | nur Dart-SDK |
 | `packages/action_combat/lib/src/enemies.dart` | was Kreischpilz, Sporenpilz, Wächterauge und Schleim **tun** — und die Werte der fünf neuen Arten | nur Dart-SDK |
 | `packages/action_combat/lib/src/level_catalog.dart` | die feste Halle des Prototyps, nur noch im Entwicklermodus | nur Dart-SDK |
@@ -393,13 +395,14 @@ dart run tool/pit_sim.dart mana        # nur: wie oft ein Platz am Mana hängt
 dart run tool/pit_sim.dart faehigkeiten  # nur: was jede Fähigkeit einzeln trägt
 dart run tool/pit_sim.dart ausruestung   # nur: was jede Kraft der Ausrüstung trägt
 dart run tool/pit_sim.dart beute         # nur: wie viel Ausrüstung je Lauf fällt
+dart run tool/pit_sim.dart horde         # nur: jede Etage mit und ohne Horde (ADR-0107)
 dart run tool/pit_sim.dart skalierung    # nur: Körper mit Klinge gegen Geist mit Stab (ADR-0100)
 dart run tool/runway_sim.dart          # wann einem fleissigen Spieler was ausgeht
 dart run tool/tagesgrube_sim.dart      # die sieben Sätze der Tagesgrube, je Stufe
 
 # Die Grube allein, ohne Flutter
 cd packages/action_combat
-dart test                              # 415 Tests
+dart test                              # 439 Tests
 dart run example/headless_run.dart     # eine Halle ohne Bildschirm
 
 # Gewohnheiten allein, ohne Flutter
@@ -542,7 +545,7 @@ schreiben in **Rollen**, die Besetzung sagt, wer sie spielt:
 
 **Das Fussvolk bleibt immer dabei**: Eine Grube nur aus blinden Grimlocks
 liesse sich bis zum Wächter durchschleichen, und der zahlt den ganzen
-Topf. Die Besetzung **ersetzt, sie stellt nicht dazu**, und sie hat
+Topf. Die Besetzung **ersetzt, sie stellt nicht dazu** (dazu stellt nur die Horde, ADR-0107), und sie hat
 eigene Würfel, damit sie die Karte nicht verschiebt (`cast_test.dart`).
 `PitCast.classic` lässt jeden Raum, wie er geschrieben ist. Eine neue Art
 braucht: einen Eintrag in `EnemyKind` mit ihrem Grund, ein Zeichen in

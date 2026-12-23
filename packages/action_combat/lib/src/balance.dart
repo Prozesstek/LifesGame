@@ -613,6 +613,33 @@ abstract final class ActionBalance {
   static const int stageBaseRooms = 3;
   static const int stageExtraRooms = 2;
 
+  // --- Die Horde (ADR-0107) ---
+
+  /// Wie viel voller ein Raum auf Stufe 30 ist als auf Stufe 1 — linear
+  /// mit der Stufe, auf Stufe 1 wie im Katalog.
+  static const double hordeGrowth = 1.2;
+
+  /// Mehr als das wird es nie: Ein Raum hat 140 Felder, und jede Figur
+  /// kostet am Handy Rechenzeit.
+  static const double hordeMax = 2.5;
+
+  /// Wie viel weicher und zahmer der Einzelne wird, wenn die Horde
+  /// wächst: Leben und Angriff mal `Horde ^ -Exponent`. Bei 1 trüge die
+  /// Horde zusammen so viel wie vorher der Raum. Gemessen mit
+  /// `dart run tool/pit_sim.dart horde`.
+  static const double hordeHpExponent = 1;
+  static const double hordeAttackExponent = 0.6;
+
+  // --- Die Aufstellung (ADR-0108) ---
+
+  /// Wie weit ein Gegner höchstens neben der Mitte seines Feldes
+  /// anfängt, je Achse. Ein Feld ist [tileSize] breit.
+  static const double spawnJitter = 12;
+
+  /// Dasselbe zu einer Wand hin: Der breiteste, der verschoben wird, hat
+  /// einen Radius von 11.
+  static const double spawnJitterAtWall = 5;
+
   // --- Die Tagesgrube (ADR-0072) ---
 
   /// **Der Einheitsheld.** In die Tagesgrube gehen alle mit denselben

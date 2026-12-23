@@ -66,13 +66,13 @@ abstract final class DailyPit {
     DailyLoadout(
       weaponMoveId: 'basic_attack',
       abilityIds: <String>['funkenstoss', 'steinhaut', 'bluetentau'],
-      stage: 12,
+      stage: 11,
     ),
     // Dienstag: mitten hinein — der Zweihänder trifft alle.
     DailyLoadout(
       weaponMoveId: 'greatsword_cleave',
       abilityIds: <String>['klingenwirbel', 'wurzelgriff', 'mend'],
-      stage: 12,
+      stage: 11,
     ),
     // Mittwoch: auf Abstand.
     DailyLoadout(
@@ -96,13 +96,13 @@ abstract final class DailyPit {
     DailyLoadout(
       weaponMoveId: 'mace_bash',
       abilityIds: <String>['heavy_attack', 'vulkanbruch', 'steinhaut'],
-      stage: 13,
+      stage: 11,
     ),
     // Sonntag: das Seltene — Sonnenklinge und Sternenfall.
     DailyLoadout(
       weaponMoveId: 'sunblade_flare',
       abilityIds: <String>['sternenfall', 'zeitdehnung', 'bluetentau'],
-      stage: 13,
+      stage: 12,
     ),
   ];
 
@@ -135,7 +135,7 @@ abstract final class DailyPit {
     final stage = PitStage(satz.stage);
     final seed = seedFor(dayNumber);
     return ActionWorld(
-      level: LevelBuilder.build(stage: stage, seed: seed),
+      level: LevelBuilder.build(stage: stage, seed: seed, horde: false),
       heroStats: PitPower.dailyHero(inForm: inForm),
       stage: stage,
       abilityIds: satz.abilityIds,

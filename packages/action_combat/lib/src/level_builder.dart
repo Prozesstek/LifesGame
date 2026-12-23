@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
+import 'aufstellung.dart';
 import 'balance.dart';
 import 'cast.dart';
 import 'entity.dart';
+import 'horde.dart';
 import 'level.dart';
 import 'room_catalog.dart';
 import 'stage.dart';
@@ -18,7 +20,8 @@ import 'stage.dart';
 /// 1. Ein Raster aus [gridColumns] × [gridRows] Zellen.
 /// 2. Ein Pfad durch das Raster, der keine Zelle zweimal betritt: Start,
 ///    [PitStage.roomCount] Räume, der Wächter.
-/// 3. In jede Zelle des Pfads ein Raum, zwischen Nachbarn ein Gang von
+/// 3. In jede Zelle des Pfads ein Raum, seine Gegner in losen Trupps
+///    ([Aufstellung], ADR-0108), zwischen Nachbarn ein Gang von
 ///    zwei Feldern Breite — von Mitte zu Mitte, damit er immer ankommt.
 /// 4. Wo der Gang den Rand des Wächterraums kreuzt, liegt ein Tor. Es
 ///    schliesst sich hinter dem Helden, bis der Wächter fällt.
@@ -36,15 +39,23 @@ abstract final class LevelBuilder {
 
   /// [boss] legt den Wächter fest, [cast] die Besetzung; ohne Angabe
   /// werden beide aus [seed] gewürfelt ([bossFor], [PitCast.forSeed]).
+  ///
+  /// Ohne [horde] bleibt jeder Raum so voll wie im Katalog — so baut die
+  /// Tagesgrube, deren Sätze darauf eingemessen sind (ADR-0107).
   static Level build({
     required PitStage stage,
     required int seed,
     BossKind? boss,
     PitCast? cast,
+    bool horde = true,
   }) {
     final rng = math.Random(seed);
     final besetzung = cast ?? PitCast.forSeed(seed);
     final platzWuerfel = PitCast.diceFor(seed);
+    final hordenWuerfel = Horde.diceFor(seed);
+    final platzierer = Aufstellung.diceFor(seed);
+    var vorgesehen = 0;
+    var dazu = 0;
     final pfad = _path(rng, stage.roomCount + 2);
 
     const breite = gridColumns * cellWidth;
@@ -55,16 +66,24 @@ abstract final class LevelBuilder {
     );
 
     for (var i = 0; i < pfad.length; i++) {
-      final raum = i == 0
-          ? RoomCatalog.startRoom
-          : i == pfad.length - 1
-              ? _pick(rng, RoomCatalog.bossRooms)
-              : _besetzt(
-                  platzWuerfel,
-                  _mitTroll(rng, _pick(rng, RoomCatalog.rooms), stage),
-                  besetzung,
-                );
-      _stamp(feld, raum, pfad[i]);
+      if (i == 0 || i == pfad.length - 1) {
+        final raum =
+            i == 0 ? RoomCatalog.startRoom : _pick(rng, RoomCatalog.bossRooms);
+        _stamp(feld, raum, pfad[i]);
+        continue;
+      }
+      final roh = _mitTroll(rng, _pick(rng, RoomCatalog.rooms), stage);
+      final neue =
+          horde ? Horde.dazuFor(hordenWuerfel, roh, stage) : const <String>[];
+      vorgesehen += roh.join().replaceAll(RegExp('[.#]'), '').length;
+      dazu += neue.length;
+      final gestellt = Aufstellung.stelle(platzierer, roh, neue);
+      final raum = _besetzt(platzWuerfel, gestellt, besetzung);
+      _stamp(
+        feld,
+        <String>[for (final z in raum) z.replaceAll(Horde.fussvolk, 'e')],
+        pfad[i],
+      );
     }
 
     for (var i = 1; i < pfad.length; i++) {
@@ -80,6 +99,8 @@ abstract final class LevelBuilder {
       _crop(feld, pfad),
       boss: boss ?? bossFor(seed),
       rooms: _areas(pfad),
+      streuung: platzierer,
+      hordeFactor: vorgesehen == 0 ? 1 : (vorgesehen + dazu) / vorgesehen,
     );
   }
 
@@ -162,8 +183,8 @@ abstract final class LevelBuilder {
   /// Troll an die Stelle eines Fussvolks.
   ///
   /// **Er ersetzt, statt dazuzukommen:** Die Zahl der Gegner hängt so
-  /// weiter nur an den Räumen, und ein Raum mit Troll ist härter, nicht
-  /// voller. Ein Raum, der schon einen hat, bekommt keinen zweiten.
+  /// weiter nur an Räumen und Horde ([Horde]), und ein Raum mit Troll ist
+  /// härter, nicht voller. Ein Raum, der schon einen hat, bekommt keinen zweiten.
   static List<String> _mitTroll(
     math.Random rng,
     List<String> raum,

@@ -78,6 +78,13 @@ class PitStage {
     return ActionBalance.stageBaseRooms + extra;
   }
 
+  /// Wie viel voller ein Raum ist als im Katalog (ADR-0107): 1 auf
+  /// Stufe 1, nie mehr als [ActionBalance.hordeMax].
+  double get hordeFactor => math.min(
+        ActionBalance.hordeMax,
+        1 + ActionBalance.hordeGrowth * progress,
+      );
+
   /// Wie viele Sekunden ein Lauf auf dieser Stufe hat.
   double get timeLimitSeconds =>
       ActionBalance.timeBaseSeconds +
