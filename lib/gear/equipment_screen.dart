@@ -505,6 +505,9 @@ class _Anziehpuppe extends StatelessWidget {
   /// ihrem Raster von 8 Pixeln gepixelt (56 × 127), hart vergrößert.
   static const String silhouette = 'assets/UI/Silhouette.png';
 
+  /// Breite zu Höhe des Bildes.
+  static const double silhouettenSeiten = 56 / 127;
+
   /// Wie viel seiner Spalte ein Platz einnimmt.
   static const double platzAnteil = 0.82;
 
@@ -533,12 +536,17 @@ class _Anziehpuppe extends StatelessWidget {
                   child: SizedBox(
                     key: figurKey,
                     height: gesamt,
+                    // Ein Viertel breiter als das Bild (AktivesBrett: „einen
+                    // ticken breiter“).
+                    width: gesamt * silhouettenSeiten * 1.25,
                     child: Image.asset(
                       silhouette,
                       key: const Key('silhouette'),
-                      fit: BoxFit.fitHeight,
+                      fit: BoxFit.fill,
                       filterQuality: FilterQuality.none,
-                      opacity: const AlwaysStoppedAnimation<double>(0.9),
+                      // Etwas heller, damit er sich vom dunklen Saal abhebt.
+                      color: const Color(0x4DB8C8E0),
+                      colorBlendMode: BlendMode.srcATop,
                     ),
                   ),
                 ),
