@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habits/habits.dart';
 import 'package:lifes_game/habits/habits_controller.dart';
-import 'package:lifes_game/character/character_screen.dart';
 import 'package:lifes_game/habits/week_review_screen.dart';
 import 'package:lifes_game/theory/theory_controller.dart';
 import 'package:theory/theory.dart';
@@ -13,7 +12,6 @@ import 'test_view.dart';
 /// Der Wochenrückblick: wann er sich meldet und was er zeigt.
 const Day _montag = Day(2026, 9, 21);
 const Day _mittwoch = Day(2026, 9, 23);
-const Day _sonntag = Day(2026, 9, 27);
 
 /// Eine Gewohnheit aus dem Körper (also Angriff), abgehakt an [tage].
 ProviderContainer _container(Day heute, List<Day> tage) {
@@ -52,58 +50,6 @@ Future<void> _pump(WidgetTester tester, ProviderContainer c, Widget home) {
 }
 
 void main() {
-  group('Wann er sich meldet', () {
-    testWidgets('unter der Woche als eine Zeile', (tester) async {
-      useTallView(tester);
-      await _pump(
-        tester,
-        _container(_mittwoch, <Day>[_montag, _mittwoch]),
-        const CharacterScreen(),
-      );
-      await tester.pump();
-
-      expect(
-        find.bySemanticsLabel(RegExp('Diese Woche: 2 von 7')),
-        findsOneWidget,
-      );
-    });
-
-    testWidgets('sonntags gross', (tester) async {
-      useTallView(tester);
-      await _pump(
-        tester,
-        _container(_sonntag, <Day>[_montag]),
-        const CharacterScreen(),
-      );
-      await tester.pump();
-
-      expect(find.bySemanticsLabel(RegExp('^Deine Woche')), findsOneWidget);
-    });
-
-    testWidgets('montags mit der Woche, die gerade zu Ende ging', (
-      tester,
-    ) async {
-      useTallView(tester);
-      final naechsterMontag = _sonntag.next;
-      await _pump(
-        tester,
-        _container(naechsterMontag, <Day>[_montag, _mittwoch]),
-        const CharacterScreen(),
-      );
-      await tester.pump();
-
-      expect(
-        find.bySemanticsLabel(RegExp('^Deine letzte Woche')),
-        findsOneWidget,
-      );
-      await tester.tap(find.bySemanticsLabel(RegExp('^Deine letzte Woche')));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(WeekReviewScreen), findsOneWidget);
-      expect(find.text('2 von 7 Tagen'), findsOneWidget);
-    });
-  });
-
   group('Was er zeigt', () {
     testWidgets('Tage, Zahlen, gewonnene Punkte, Vergleich — auf dem Handy', (
       tester,

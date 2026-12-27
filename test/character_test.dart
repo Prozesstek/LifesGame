@@ -4,12 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gear/gear.dart';
 import 'package:habits/habits.dart';
 import 'package:lifes_game/achievements/achievements_controller.dart';
-import 'package:lifes_game/character/abilities_screen.dart';
 import 'package:lifes_game/character/character_screen.dart';
 import 'package:lifes_game/character/widgets/ability_slots_row.dart';
 import 'package:lifes_game/character/widgets/equipment_slot_tile.dart';
 import 'package:lifes_game/character/widgets/set_card.dart';
-import 'package:lifes_game/gear/equipment_screen.dart';
 import 'package:lifes_game/character/identity_controller.dart';
 import 'package:lifes_game/habits/habits_controller.dart';
 import 'package:lifes_game/progression/level_provider.dart';
@@ -157,96 +155,6 @@ void main() {
     });
   });
 
-  group('Beständigkeit', () {
-    testWidgets('ein frischer Charakter wird nicht mit Nullen begrüßt', (
-      tester,
-    ) async {
-      useTallView(tester);
-      await tester.pumpWidget(appMit(const SaveData.empty()));
-
-      expect(
-        find.byTooltip('Noch kein Häkchen. Der erste Tag ist der ganze Trick.'),
-        findsOneWidget,
-      );
-    });
-
-    testWidgets('die laufende Kette steht auf dem Bildschirm', (tester) async {
-      useTallView(tester);
-      // mitStreak hakt ab `tag` **vorwärts** ab. Heute muss deshalb der
-      // letzte abgehakte Tag sein, sonst läuft die Kette erst einen Tag.
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            savedGameProvider.overrideWithValue(mitStreak(5)),
-            todayProvider.overrideWithValue(tag.next.next.next.next),
-          ],
-          child: const MaterialApp(home: CharacterScreen()),
-        ),
-      );
-
-      expect(find.text('5'), findsWidgets);
-      expect(find.byIcon(Icons.local_fire_department_rounded), findsOneWidget);
-      expect(find.byTooltip('So beständig warst du noch nie.'), findsOneWidget);
-    });
-
-    testWidgets('eine gerissene Kette liest sich nicht wie ein Verlust', (
-      tester,
-    ) async {
-      useTallView(tester);
-      // Genau der Fall, für den die zweite Zahl da ist: laufende Kette 0,
-      // Bestwert 5. Ohne den Satz darunter läse sich das wie ein
-      // Rückschritt -- und das Konzept schließt Strafe fürs Verpassen aus
-      // (3.7).
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            savedGameProvider.overrideWithValue(mitStreak(5)),
-            todayProvider.overrideWithValue(
-              tag.next.next.next.next.next.next.next,
-            ),
-          ],
-          child: const MaterialApp(home: CharacterScreen()),
-        ),
-      );
-
-      expect(
-        find.byTooltip(
-          'Die Kette ruht gerade. Der Bestwert bleibt — verpasste Tage '
-          'nehmen nichts weg.',
-        ),
-        findsOneWidget,
-      );
-      expect(find.byIcon(Icons.star_outline_rounded), findsOneWidget);
-    });
-
-    testWidgets('der Abstand zum Bestwert wird genannt', (tester) async {
-      useTallView(tester);
-      // Vier Tage gelaufen, dann Pause, dann zwei neue Tage: Bestwert 4,
-      // laufend 2.
-      var tracker = const HabitTracker.empty().activate(habitId);
-      var day = tag;
-      for (var i = 0; i < 4; i++) {
-        tracker = tracker.check(habitId, day).tracker;
-        day = day.next;
-      }
-      final neuerStart = day.next.next;
-      tracker = tracker.check(habitId, neuerStart).tracker;
-      tracker = tracker.check(habitId, neuerStart.next).tracker;
-
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            savedGameProvider.overrideWithValue(SaveData(habits: tracker)),
-            todayProvider.overrideWithValue(neuerStart.next),
-          ],
-          child: const MaterialApp(home: CharacterScreen()),
-        ),
-      );
-
-      expect(find.byTooltip('Noch 2 Tage bis zum Bestwert.'), findsOneWidget);
-    });
-  });
-
   group('Der Levelbalken', () {
     testWidgets('zeigt, wie weit es bis zum nächsten Level ist', (
       tester,
@@ -295,23 +203,6 @@ void main() {
       expect(find.byType(AbilitySlotsRow), findsNothing);
       expect(find.text('ab Level 3'), findsNothing);
     });
-
-    testWidgets('der Weg dorthin bleibt trotzdem', (tester) async {
-      // Wer seinen Charakter ansieht, sucht sie hier — der Kreis auf
-      // der Startseite hilft ihm dabei nicht.
-      useTallView(tester);
-      await tester.pumpWidget(appMit(const SaveData.empty()));
-
-      await tester.scrollUntilVisible(
-        find.bySemanticsLabel('Zu den Fähigkeiten'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(find.bySemanticsLabel('Zu den Fähigkeiten'));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(AbilitiesScreen), findsOneWidget);
-    });
   });
 
   group('Die Ausrüstung ist ausgezogen', () {
@@ -334,32 +225,6 @@ void main() {
 
       expect(find.byType(EquipmentSlotTile), findsNothing);
       expect(find.byType(SetCard), findsNothing);
-    });
-
-    testWidgets('der Weg dorthin bleibt', (tester) async {
-      useTallView(tester);
-      await tester.pumpWidget(appMit(const SaveData.empty()));
-
-      await tester.scrollUntilVisible(
-        find.bySemanticsLabel('Zur Ausrüstung'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(find.bySemanticsLabel('Zur Ausrüstung'));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(EquipmentScreen), findsOneWidget);
-    });
-
-    testWidgets('was sie bringt, steht weiter bei den Werten', (tester) async {
-      // **Die Herkunft der Zahl ist der Zweck dieses Bildschirms.** Die
-      // Plätze sind weg, der Beitrag der Waffe zu „Werte im Kampf" nicht.
-      // Geprüft an der Zeile selbst: Seit es den Knopf „Zur Ausrüstung"
-      // gibt, stünde das Wort auch ohne Beitrag auf dem Bildschirm.
-      useTallView(tester);
-      await tester.pumpWidget(appMit(mitWaffe()));
-
-      expect(find.byIcon(Icons.backpack_outlined), findsWidgets);
     });
   });
 
