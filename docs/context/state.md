@@ -12,7 +12,19 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 23.12.2026 · Frederik
+**Zuletzt aktualisiert:** 28.12.2026 · AktivesBrett
+
+---
+
+## 28.12.2026: der Goblin ersetzt den Ork
+
+AktivesBrett, mit einer KI-Vorlage: aus dem Fußvolk „ein neues model …
+erstmal der goblin, animationen kommen gleich“. `assets/Grube/Goblin.png`:
+auf dem Raster der Vorlage (8 Pixel) gepixelt, ohne Umriss, gespiegelt, ein
+Bild in 68 × 68, verkleinert auf 0,65 und weich (`GrubeFiguren.fussvolk`).
+Laufen, Schlagen, Zucken und Fallen spielen bis zu den Animationen das
+eine Bild. Die Streifen des Orks liegen weiter im Ordner. **Woher die
+Vorlage stammt, ist offen** (Gemini). Nicht gespielt, nicht am Handy.
 
 ---
 

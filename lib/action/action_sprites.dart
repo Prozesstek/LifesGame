@@ -238,21 +238,20 @@ abstract final class GrubeFiguren {
   static Figure heldMit(PitWeapon waffe) =>
       bogenZuege.contains(waffe.moveId) ? heldBogen : held;
 
-  /// Der Ork — breiter als der Held, steht bei (55, 57).
+  /// **Der Goblin** (28.12.2026, AktivesBrett): KI-Vorlage von Gemini auf
+  /// ihrem Raster von 8 Pixeln gepixelt, ohne Umriss dazu, gespiegelt, damit
+  /// er nach rechts schaut. Ein Bild in einem Rahmen von 68 × 68, die Füsse
+  /// bei (34, 68); Animationen folgen. Ersetzt den Ork, dessen Streifen
+  /// (`Orc_*.png`) weiter im Ordner liegen. Verkleinert und weich wie der
+  /// Ritter.
   static const Figure fussvolk = Figure(
-    strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Orc_Idle.png', 6, fps: 8),
-      Pose.walk: SpriteStrip('Orc_Walk.png', 8, fps: 12),
-      Pose.attack: SpriteStrip('Orc_Attack01.png', 6, fps: 12),
-      Pose.attack2: SpriteStrip('Orc_Attack02.png', 6, fps: 12),
-      Pose.hurt: SpriteStrip('Orc_Hurt.png', 4, fps: 16),
-      Pose.death: SpriteStrip('Orc_Death.png', 4, fps: 8),
-    },
-    frameSize: 100,
-    footX: 55,
-    footY: 57,
-    topY: 42,
-    scale: 2,
+    strips: <Pose, SpriteStrip>{Pose.idle: SpriteStrip('Goblin.png', 1)},
+    frameSize: 68,
+    footX: 34,
+    footY: 67,
+    topY: 2,
+    scale: 0.65,
+    smooth: true,
   );
 
   /// Das Blutauge schwebt: vier Bilder, 16 × 16. Es schiesst, also hält
