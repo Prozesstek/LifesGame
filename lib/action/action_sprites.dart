@@ -461,16 +461,28 @@ abstract final class GrubeFiguren {
     smooth: true,
   );
 
-  /// Der Kreischpilz — der Shrieker Mushroom, schmal und unscheinbar.
+  /// **Der Kreischpilz** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Stehen (30 Bilder: er schreit stumm, der Hut wiegt, Sporen steigen)
+  /// und Schrei (30: die Augen glühen auf, ein Lichtblitz bricht aus ihm,
+  /// Schallwellen laufen nach aussen) — auf ihrem Raster gepixelt (gut 2,6
+  /// Pixel), der schwarze Grund samt Schein entfernt, die dunklen Wurzeln
+  /// behalten, ohne Umriss dazu. Rahmen 241 × 241, weil die Wellen weit
+  /// über den Pilz reichen; Füße bei (117,5, 233). Der Schrei beginnt, wenn
+  /// er den Helden bemerkt (`ActionGame`, `EnemyNoticed`), und der Blitz
+  /// kommt nach 1,25 s, knapp vor dem Schrei der Welt (1,6 s). Ersetzt
+  /// `ShriekerMushroom.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure kreischer = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('ShriekerMushroom.png', 4, fps: 5),
+      Pose.idle: SpriteStrip('Kreischpilz_Idle.png', 30, fps: 10),
+      Pose.attack: SpriteStrip('Kreischpilz_Schrei.png', 30, fps: 8),
+      Pose.attack2: SpriteStrip('Kreischpilz_Schrei.png', 30, fps: 8),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 3,
-    scale: 3,
+    frameSize: 241,
+    footX: 117.5,
+    footY: 233,
+    topY: 121,
+    scale: 0.38,
+    smooth: true,
   );
 
   /// Der Sporenpilz — der Fungal Myconid mit dem rosa Hut.

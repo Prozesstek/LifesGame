@@ -16,6 +16,21 @@
 
 ---
 
+## 28.12.2026: der Kreischpilz
+
+AktivesBrett, mit zwei GIFs von Gemini: der **Kreischpilz** steht (30 Bilder:
+stummer Schrei, der Hut wiegt, Sporen steigen) und schreit (30: die Augen
+glühen auf, ein Lichtblitz bricht aus ihm, Schallwellen laufen nach außen);
+`Kreischpilz_Idle.png`, `Kreischpilz_Schrei.png`, je 241 × 241, weil die
+Wellen weit über den Pilz reichen. Auf ihrem Raster gepixelt (gut 2,6 Pixel),
+der schwarze Grund samt Schein entfernt, die dunklen Wurzeln behalten, ohne
+Umriss. **Der Schrei beginnt, wenn er den Helden bemerkt** (`EnemyNoticed`
+in `ActionGame`), der Blitz kommt nach 1,25 s, knapp vor dem Schrei der Welt
+(1,6 s). `ShriekerMushroom.png` liegt weiter im Ordner. **Woher die Vorlagen
+stammen:** Gemini. Nicht gespielt, nicht am Handy.
+
+---
+
 ## 28.12.2026: der Grimlock
 
 AktivesBrett, mit drei GIFs von Gemini: der **Grimlock** steht (23 Bilder),
