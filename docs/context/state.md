@@ -16,6 +16,21 @@
 
 ---
 
+## 28.12.2026: der Schleim
+
+AktivesBrett, mit zwei GIFs von Gemini: der **Schleim** wabbelt im Stehen
+(20 Bilder, beim Laufen dieselben, schneller — AktivesBrett: „passt gut, wenn
+der einfach so nach oben und unten hüpft“) und beißt (30: nach vorn schnellen,
+Schleim spucken, flach zusammenfallen, zurück); `Schleim_Idle.png`,
+`Schleim_Biss.png`, je 144 × 144, Füße bei (44, 120). Auf ihrem Raster
+gepixelt (gut 4,5 Pixel), Karo und Saum entfernt, Glanzlichter lila, ohne
+Umriss, gespiegelt. Im Biss springt er im Bild ein Stück nach vorn, steht im
+Spiel aber still. Der Schleimling bleibt der Ochre Jelly. `DeathSlime.png`
+liegt weiter im Ordner. **Woher die Vorlagen stammen:** Gemini. Nicht
+gespielt, nicht am Handy.
+
+---
+
 ## 28.12.2026: der Redcap
 
 AktivesBrett, mit drei GIFs von Gemini: der **Kobold** ist jetzt ein Redcap

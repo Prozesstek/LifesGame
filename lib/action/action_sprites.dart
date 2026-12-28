@@ -390,17 +390,28 @@ abstract final class GrubeFiguren {
   // --- Die Gegner der Besetzung (ADR-0062), alle aus demselben Paket:
   // 16 × 16, vier Bilder, ein Streifen für alles. ---
 
-  /// Der Schleim — der Death Slime. Flach: Sein Kopf beginnt erst auf
-  /// halber Höhe des Bildes.
+  /// **Der Schleim** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Stehen (20 Bilder, er wabbelt auf und ab; auch beim Laufen, nur
+  /// schneller) und Biss (30: ausholen, nach vorn schnellen, Schleim spucken,
+  /// flach zusammenfallen, zurückziehen) — auf ihrem Raster gepixelt (gut
+  /// 4,5 Pixel), Karo und heller Saum entfernt, Glanzlichter lila, ohne
+  /// Umriss dazu; gespiegelt. Rahmen 144 × 144, Füße bei (44, 120): Der Biss
+  /// schnellt nach rechts aus dem Platz und kommt zurück. Er dauert 1,25 s,
+  /// knapp die Pause zwischen zwei Bissen (1,4 s). Ersetzt `DeathSlime.png`
+  /// aus dem Paket (liegt weiter im Ordner).
   static const Figure schleim = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('DeathSlime.png', 4, fps: 6),
+      Pose.idle: SpriteStrip('Schleim_Idle.png', 20, fps: 12),
+      Pose.walk: SpriteStrip('Schleim_Idle.png', 20, fps: 20),
+      Pose.attack: SpriteStrip('Schleim_Biss.png', 30, fps: 24),
+      Pose.attack2: SpriteStrip('Schleim_Biss.png', 30, fps: 24),
     },
-    frameSize: 16,
-    footX: 8,
-    footY: 16,
-    topY: 6,
-    scale: 3,
+    frameSize: 144,
+    footX: 44,
+    footY: 120,
+    topY: 65,
+    scale: 0.6,
+    smooth: true,
   );
 
   /// Der Schleimling — der Ochre Jelly, gelb und kleiner. Man soll
