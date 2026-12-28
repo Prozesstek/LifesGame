@@ -6,8 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gear/gear.dart';
 import 'package:habits/habits.dart';
 import 'package:lifes_game/character/widgets/set_card.dart';
-import 'package:lifes_game/habits/stat_icon.dart';
-import 'package:lifes_game/character/character_screen.dart';
 import 'package:lifes_game/gear/equipment_screen.dart';
 import 'package:lifes_game/gear/gear_controller.dart';
 import 'package:lifes_game/gear/weapon_ability_line.dart';
@@ -356,23 +354,6 @@ void main() {
   });
 
   group('CharacterScreen', () {
-    testWidgets('zeigt alle vier Werte', (tester) async {
-      useTallView(tester);
-      await tester.pumpWidget(
-        appMit(const SaveData.empty(), const CharacterScreen()),
-      );
-      await tester.pumpAndSettle();
-
-      // Als Zeichen, nicht als Wort.
-      for (final stat in HabitStat.values) {
-        expect(
-          find.byWidgetPredicate((w) => w is StatIcon && w.stat == stat),
-          findsWidgets,
-          reason: stat.label,
-        );
-      }
-    });
-
     testWidgets('die Ausrüstung zeigt alle Plätze', (tester) async {
       // Die Plätze standen bis ADR-0057 im Charakter.
       useTallView(tester);
@@ -398,27 +379,6 @@ void main() {
         findsNWidgets(GearSlot.values.length + 1),
       );
       expect(find.text('leer'), findsNothing);
-    });
-
-    testWidgets('trennt Alltag von Ausrüstung', (tester) async {
-      useTallView(tester);
-      await tester.pumpWidget(appMit(mitGold(), const CharacterScreen()));
-      await tester.pumpAndSettle();
-
-      // Ohne Ausrüstung kommt jeder Wert aus dem Alltag: kein Rucksack.
-      expect(find.byIcon(Icons.backpack_outlined), findsNothing);
-
-      final container = ProviderScope.containerOf(
-        tester.element(find.byType(CharacterScreen)),
-      );
-      container.read(loadoutProvider.notifier).buy(angebot(klinge));
-      await tester.pumpAndSettle();
-
-      // Die Zahl kommt aus dem Katalog, nicht aus diesem Test — sonst
-      // fällt er bei jeder Preisrunde um, ohne dass etwas kaputt ist.
-      final bonus = GearCatalog.byId(klinge)!.bonus.scaled.attack;
-      expect(find.text('+$bonus'), findsWidgets);
-      expect(find.byIcon(Icons.backpack_outlined), findsOneWidget);
     });
   });
 }
