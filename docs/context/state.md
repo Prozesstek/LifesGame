@@ -25,8 +25,11 @@ Schleim spucken, flach zusammenfallen, zurück); `Schleim_Idle.png`,
 `Schleim_Biss.png`, je 144 × 144, Füße bei (44, 120). Auf ihrem Raster
 gepixelt (gut 4,5 Pixel), Karo und Saum entfernt, Glanzlichter lila, ohne
 Umriss, gespiegelt. Im Biss springt er im Bild ein Stück nach vorn, steht im
-Spiel aber still. Der Schleimling bleibt der Ochre Jelly. `DeathSlime.png`
-liegt weiter im Ordner. **Woher die Vorlagen stammen:** Gemini. Nicht
+Spiel aber still. `DeathSlime.png` liegt weiter im Ordner. **Danach der
+Schleimling**, gelb mit roten Augen, ebenso aus zwei GIFs: Stehen (22 Bilder,
+auch beim Laufen) und Biss (30, ohne den Schleim aus dem Maul, AktivesBrett);
+`Schleimling_Idle.png`, `Schleimling_Biss.png`, je 144 × 144, Füße bei
+(56, 112), kleiner als der Schleim. `OchreJelly.png` liegt weiter im Ordner. **Woher die Vorlagen stammen:** Gemini. Nicht
 gespielt, nicht am Handy.
 
 ---

@@ -414,17 +414,27 @@ abstract final class GrubeFiguren {
     smooth: true,
   );
 
-  /// Der Schleimling — der Ochre Jelly, gelb und kleiner. Man soll
-  /// sehen, dass er aus dem grünen kam und nicht derselbe ist.
+  /// **Der Schleimling** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Stehen (22 Bilder, er wabbelt; auch beim Laufen, nur schneller) und
+  /// Biss (30: ducken, nach vorn schnellen, Maul auf, zurück; ohne den
+  /// Schleim, der im GIF aus dem Maul lief) — auf ihrem Raster gepixelt (gut
+  /// 4,5 Pixel), Karo und Saum entfernt, ohne Umriss dazu; gespiegelt. Gelb
+  /// und kleiner als der Schleim: Man soll sehen, dass er aus ihm kam und
+  /// nicht derselbe ist. Rahmen 144 × 144, Füße bei (56, 112). Ersetzt
+  /// `OchreJelly.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure schleimling = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('OchreJelly.png', 4, fps: 9),
+      Pose.idle: SpriteStrip('Schleimling_Idle.png', 22, fps: 14),
+      Pose.walk: SpriteStrip('Schleimling_Idle.png', 22, fps: 22),
+      Pose.attack: SpriteStrip('Schleimling_Biss.png', 30, fps: 30),
+      Pose.attack2: SpriteStrip('Schleimling_Biss.png', 30, fps: 30),
     },
-    frameSize: 16,
-    footX: 8,
-    footY: 16,
-    topY: 7,
-    scale: 2,
+    frameSize: 144,
+    footX: 56,
+    footY: 112,
+    topY: 55,
+    scale: 0.4,
+    smooth: true,
   );
 
   /// Der Grimlock — grau, mit Knochenkeule. Etwas grösser als der Ork:
