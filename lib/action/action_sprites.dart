@@ -344,17 +344,29 @@ abstract final class GrubeFiguren {
     scale: 2,
   );
 
-  /// Der Troll — der Stone Troll aus dem Paket. Grau und breit, damit er
-  /// nicht mit dem rosa Wächter verwechselt wird; eine Stufe kleiner.
+  /// **Der Troll** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
+  /// Stehen, Laufen (langsam und schwer), Hieb mit der Keule — auf ihrem
+  /// Raster gepixelt (je GIF ein anderes, 3,2 bis 3,6 Pixel, so gewählt, dass
+  /// er überall gleich groß ist), Geminis gemaltes Karo entfernt, ohne Umriss
+  /// dazu; gespiegelt, damit er nach rechts schaut. Rahmen 145 × 145, alle
+  /// drei auf denselben Füssen bei (43, 139). Stehen 30 Bilder, Laufen ein
+  /// Schritt mit beiden Beinen (17), Hieb ausholen, aufschlagen, aufrichten
+  /// (30, Aufschlag bei Bild 18; 1,5 s, zwischen zwei Schlägen liegen 2 s).
+  /// Ersetzt den Stone Troll aus dem Paket (`StoneTroll.png` liegt weiter
+  /// im Ordner). Verkleinert und weich wie der Ritter.
   static const Figure brocken = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('StoneTroll.png', 4, fps: 5),
+      Pose.idle: SpriteStrip('Troll_Idle.png', 30, fps: 10),
+      Pose.walk: SpriteStrip('Troll_Lauf.png', 17, fps: 12),
+      Pose.attack: SpriteStrip('Troll_Hieb.png', 30, fps: 20),
+      Pose.attack2: SpriteStrip('Troll_Hieb.png', 30, fps: 20),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 0,
-    scale: 4,
+    frameSize: 145,
+    footX: 43,
+    footY: 139,
+    topY: 53,
+    scale: 0.8,
+    smooth: true,
   );
 
   // --- Die Gegner der Besetzung (ADR-0062), alle aus demselben Paket:
