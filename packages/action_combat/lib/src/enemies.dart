@@ -116,6 +116,7 @@ extension _Besetzung on ActionWorld {
           targetId: ziel.id,
           at: ziel.position,
           amount: ziel.hp - vorher,
+          healerId: pilz.id,
         ),
       );
       geheilt = true;
@@ -152,6 +153,7 @@ extension _Besetzung on ActionWorld {
     auge.aim = (_hero.position - auge.position).normalized;
     auge.windupTotal = ActionBalance.strahlerWindup;
     auge.windupLeft = ActionBalance.strahlerWindup;
+    _events.add(BeamCharging(id: auge.id));
   }
 
   void _fireBeam(ActionEntity auge) {

@@ -9,7 +9,20 @@ import 'package:flutter/services.dart';
 import 'waffe_in_der_hand.dart';
 
 /// Was eine Figur gerade tut — und damit, welcher Streifen läuft.
-enum Pose { idle, walk, attack, attack2, hurt, death }
+enum Pose {
+  idle,
+  walk,
+  attack,
+  attack2,
+  hurt,
+  death,
+
+  /// Die Angriffe eines Wächters, die eine eigene Animation haben —
+  /// bisher nur der Zyklop: Felswurf, Bodenstoss, Ansturm.
+  wurf,
+  stoss,
+  ansturm,
+}
 
 /// Ein Streifen gleich grosser Bilder nebeneinander, von links nach rechts.
 class SpriteStrip {
@@ -287,17 +300,35 @@ abstract final class GrubeFiguren {
     hover: 3,
   );
 
-  /// Der Zyklop — derselbe Stil wie das Auge, aber viermal so gross wie
-  /// das Fussvolk. Der Wächter soll man von weitem erkennen.
+  /// **Der Zyklop** (28.12.2026, AktivesBrett): fünf GIFs von Gemini —
+  /// Stehen, Laufen, Felswurf (bückt sich, reisst den Fels hoch, lässt ihn
+  /// bei Bild 23 los), Bodenstoss (das Auge glüht, Fäuste hoch, Schlag in
+  /// den Boden bei Bild 22, Staub) und Ansturm (rennt mit Staubwolke) —
+  /// auf ihrem Raster gepixelt (gut 2,8 Pixel), die Feuerfarben eigens in
+  /// der Palette, damit Auge und Glut nicht zu Haut werden; Karo und Saum
+  /// entfernt, ohne Umriss, gespiegelt. Der Fels fliegt nach dem Loslassen
+  /// als eigenes Bild weiter ([fels]). Bodenstoss und Ansturm beginnen mit
+  /// ihrer Ankündigung, der Wurf mit `BossThrowStarted`. Der Nahkampf hat
+  /// ein sechstes GIF, den **Schlag** (Faust mit Feuer und Funkenstern,
+  /// ohne die ersten 6 Bilder, damit der Aufprall nach gut 0,3 s kommt;
+  /// das Weiss im Feuer gelb-orange). Rahmen 238 × 238, Füsse bei
+  /// (115, 232). Ersetzt `CrushingCyclops.png` (liegt weiter im Ordner).
   static const Figure endgegner = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('CrushingCyclops.png', 4, fps: 5),
+      Pose.idle: SpriteStrip('Zyklop_Idle.png', 30, fps: 10),
+      Pose.walk: SpriteStrip('Zyklop_Lauf.png', 30, fps: 18),
+      Pose.attack: SpriteStrip('Zyklop_Schlag.png', 24, fps: 24),
+      Pose.attack2: SpriteStrip('Zyklop_Schlag.png', 24, fps: 24),
+      Pose.wurf: SpriteStrip('Zyklop_Wurf.png', 30, fps: 20),
+      Pose.stoss: SpriteStrip('Zyklop_Stoss.png', 30, fps: 20),
+      Pose.ansturm: SpriteStrip('Zyklop_Ansturm.png', 30, fps: 21),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 0,
-    scale: 5,
+    frameSize: 238,
+    footX: 115,
+    footY: 232,
+    topY: 119,
+    scale: 0.7,
+    smooth: true,
   );
 
   /// Der Zweikopf — der Humongous Ettin aus dem Paket (ADR-0062). So
@@ -485,29 +516,55 @@ abstract final class GrubeFiguren {
     smooth: true,
   );
 
-  /// Der Sporenpilz — der Fungal Myconid mit dem rosa Hut.
+  /// **Der Sporenpilz** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
+  /// Stehen (30 Bilder, er wiegt sich, die Krallen erhoben), Laufen (30, er
+  /// stapft auf seinen Wurzelfüssen) und Angriff (30: ausholen, ein türkiser
+  /// Bogen, eine Sporenwolke, die zerstäubt) — auf ihrem Raster gepixelt
+  /// (gut 3 Pixel), Karo entfernt, ohne Umriss dazu; gespiegelt. Er schlägt
+  /// nicht, er heilt — dafür ein viertes GIF, **Heilen** (30: Arme hoch, der
+  /// Hut leuchtet, eine Heilwolke hüllt ihn ein; ihr Weiss minzgrün und
+  /// halb durchsichtig, die Kugeln darin deckender). Es läuft, wenn er
+  /// einen anderen heilt (`EnemyHealed.healerId`), der Geheilte leuchtet
+  /// dabei grün auf (`ActionGame._heilBlitze`). Der Angriff liegt ungenutzt
+  /// im Ordner. Rahmen 189 × 189, Füsse bei (87, 183). Ersetzt
+  /// `FungalMyconid.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure heiler = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('FungalMyconid.png', 4, fps: 5),
+      Pose.idle: SpriteStrip('Sporenpilz_Idle.png', 30, fps: 12),
+      Pose.walk: SpriteStrip('Sporenpilz_Lauf.png', 30, fps: 20),
+      Pose.attack: SpriteStrip('Sporenpilz_Heilen.png', 30, fps: 15),
+      Pose.attack2: SpriteStrip('Sporenpilz_Heilen.png', 30, fps: 15),
     },
-    frameSize: 16,
-    footX: 8,
-    footY: 16,
-    topY: 0,
-    scale: 3,
+    frameSize: 189,
+    footX: 87,
+    footY: 183,
+    topY: 92,
+    scale: 0.48,
+    smooth: true,
   );
 
-  /// Das Wächterauge — der Ocular Watcher. Grösser als das Blutauge und
-  /// mit rotem Mantel: Wer beide kennt, hält sie nicht für dasselbe.
+  /// **Das Wächterauge** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Schweben (30 Bilder: Stiele und Tentakel winden sich, das grosse Auge
+  /// blinzelt; auch beim Fliegen, schneller) und Strahl (30: es glüht auf,
+  /// eine Feuerexplosion bricht aus dem Auge, verglimmt) — auf ihrem Raster
+  /// gepixelt (gut 3,7 Pixel), Karo und heller Saum entfernt, ohne Umriss
+  /// dazu; gespiegelt. Der Strahl beginnt, wenn es zu zielen anfängt
+  /// (`BeamCharging`), die Explosion kommt mit dem Strahl der Welt (0,9 s).
+  /// Rahmen 87 × 87, Füsse bei (39, 82). Ersetzt `OcularWatcher.png` aus dem Paket
+  /// (liegt weiter im Ordner).
   static const Figure strahler = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('OcularWatcher.png', 4, fps: 6),
+      Pose.idle: SpriteStrip('Waechterauge_Idle.png', 30, fps: 12),
+      Pose.walk: SpriteStrip('Waechterauge_Idle.png', 30, fps: 18),
+      Pose.attack: SpriteStrip('Waechterauge_Strahl.png', 30, fps: 15),
+      Pose.attack2: SpriteStrip('Waechterauge_Strahl.png', 30, fps: 15),
     },
-    frameSize: 16,
-    footX: 8,
-    footY: 16,
-    topY: 1,
-    scale: 3,
+    frameSize: 87,
+    footX: 39,
+    footY: 82,
+    topY: 8,
+    scale: 0.62,
+    smooth: true,
   );
 
   /// **Die Fledermaus** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
@@ -538,6 +595,10 @@ abstract final class GrubeFiguren {
   /// Der Stein — Frederiks Zeichnung, 256 × 256. Aus ihm sind die Wände
   /// der Grube gebaut, und der Wächter wirft ihn.
   static const String stein = 'Stein.png';
+
+  /// Der Fels des Zyklopen (28.12.2026), aus seiner Wurf-Animation
+  /// geschnitten, 45 × 43 — so fliegt, was er losgelassen hat, weiter.
+  static const String fels = 'Zyklop_Fels.png';
 
   /// Der Pfeil des Bogens (13.12.2026, AktivesBrett): KI-Vorlage auf
   /// ihrem Raster gepixelt, 80 × 14, Spitze nach rechts.
@@ -661,6 +722,7 @@ abstract final class GrubeFiguren {
     for (final figure in all)
       for (final strip in figure.strips.values) strip.file,
     stein,
+    fels,
     pfeil,
     crit,
     drache,
@@ -673,7 +735,12 @@ abstract final class GrubeFiguren {
 extension PoseTiming on Pose {
   /// Schläge und Treffer laufen einmal durch, alles andere in Schleife.
   bool get playsOnce =>
-      this == Pose.attack || this == Pose.attack2 || this == Pose.hurt;
+      this == Pose.attack ||
+      this == Pose.attack2 ||
+      this == Pose.hurt ||
+      this == Pose.wurf ||
+      this == Pose.stoss ||
+      this == Pose.ansturm;
 }
 
 /// Welche Pose gilt — eine Regel, eine Stelle.
@@ -877,6 +944,28 @@ class GrubeBilder {
     canvas.restore();
   }
 
+  /// Zeichnet den Fels des Zyklopen in [dst], um [rotation] gedreht.
+  /// Fehlt das Bild, `false` — dann zeichnet der Aufrufer den Stein.
+  bool drawFels(Canvas canvas, Rect dst, {double rotation = 0}) {
+    final image = _images[GrubeFiguren.fels];
+    if (image == null) return false;
+    canvas.save();
+    canvas.translate(dst.center.dx, dst.center.dy);
+    canvas.rotate(rotation);
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Rect.fromCenter(
+        center: Offset.zero,
+        width: dst.width,
+        height: dst.height,
+      ),
+      _weich,
+    );
+    canvas.restore();
+    return true;
+  }
+
   /// Zeichnet ein Bild der Figur so, dass ihre Füsse auf [foot] stehen.
   void draw(
     Canvas canvas, {
@@ -889,6 +978,7 @@ class GrubeBilder {
     double opacity = 1,
     double sizeFactor = 1,
     double flash = 0,
+    Color flashColor = const Color(0xFFFFFFFF),
     ui.Image? waffe,
     String? waffenZug,
   }) {
@@ -949,7 +1039,8 @@ class GrubeBilder {
     canvas.drawImageRect(image, src, dst, paint);
     zeichneWaffe(vorn: true);
 
-    // Ein Treffer blitzt weiss auf — nur die Figur, nicht ihr Rahmen.
+    // Ein Treffer blitzt weiss auf, eine Heilung grün — nur die Figur,
+    // nicht ihr Rahmen.
     if (flash > 0) {
       canvas.drawImageRect(
         image,
@@ -958,7 +1049,7 @@ class GrubeBilder {
         Paint()
           ..filterQuality = guete
           ..colorFilter = ColorFilter.mode(
-            Color.fromRGBO(255, 255, 255, flash.clamp(0.0, 1.0)),
+            flashColor.withValues(alpha: flash.clamp(0.0, 1.0)),
             BlendMode.srcATop,
           ),
       );

@@ -141,6 +141,12 @@ class ActionGame extends Game {
   /// die Simulation weiss nichts davon und soll es nicht.
   final Map<int, double> _flashes = <int, double>{};
 
+  /// Wer gerade geheilt wurde, leuchtet kurz grün auf — wie ein Treffer
+  /// weiss, nur länger: Man soll sehen, welchen Gegner der Sporenpilz
+  /// gerade wieder aufgefüllt hat.
+  final Map<int, double> _heilBlitze = <int, double>{};
+  static const double _heilBlitzZeit = 0.35;
+
   bool _endeGemeldet = false;
 
   /// Die Bilder der Figuren — `null`, solange sie laden oder wenn sie
@@ -336,6 +342,7 @@ class ActionGame extends Game {
             _flecken.fallen(event.at, event.kind);
           }
           _flashes.remove(event.id);
+          _heilBlitze.remove(event.id);
           _leichen.add(
             FallenFigure(
               figure: _figurFuer(event.kind),
@@ -375,6 +382,13 @@ class ActionGame extends Game {
             _popups.add(DamagePopup.forHeal(event.amount, event.at));
           }
         case EnemyHealed():
+          _heilBlitze[event.targetId] = _heilBlitzZeit;
+          // Der Sporenpilz hebt die Arme und hüllt sich in Sporen — einmal
+          // je Heilung, auch wenn sie mehrere trifft.
+          final heiler = _figuren[event.healerId];
+          if (heiler != null && heiler.pose != Pose.attack) {
+            heiler.swing(Pose.attack);
+          }
           // Dieselbe grüne Zahl wie beim Helden — über einem Gegner sagt
           // sie: Hier wächst nach, was du abträgst. Such den Pilz.
           if (event.amount > 0) {
@@ -382,6 +396,14 @@ class ActionGame extends Game {
           }
         case EnemyScreamed():
           _bursts.add(Burst.scream(event.at, event.radius));
+        case BossThrowStarted(:final id):
+          // Der Zyklop bückt sich nach dem Fels; er fliegt, wenn er ihn
+          // im Bild loslässt.
+          _figuren[id]?.swing(Pose.wurf);
+        case BeamCharging(:final id):
+          // Das Wächterauge lädt: Sein Bild glüht auf und platzt im Moment
+          // des Strahls.
+          _figuren[id]?.swing(Pose.attack);
         case BeamFired():
           _strahlen.add(BeamFlash(from: event.from, to: event.to));
         case BossSlammed():
@@ -453,6 +475,7 @@ class ActionGame extends Game {
       _bursts.add(Burst.aufstieg(sim.heroView.position));
     }
 
+    _wachterHoltAus();
     final angekuendigt = sim.telegraphs.length;
     if (angekuendigt > _angekuendigt) {
       _klaenge.melde(SoundEffect.ankuendigung);
@@ -491,6 +514,10 @@ class ActionGame extends Game {
     _flashes.removeWhere((_, rest) => rest - dt <= 0);
     for (final id in _flashes.keys.toList()) {
       _flashes[id] = _flashes[id]! - dt;
+    }
+    _heilBlitze.removeWhere((_, rest) => rest - dt <= 0);
+    for (final id in _heilBlitze.keys.toList()) {
+      _heilBlitze[id] = _heilBlitze[id]! - dt;
     }
 
     // **Nicht aus einem Bau heraus.** Flame ruft `update(0)`, sobald das
@@ -630,12 +657,36 @@ class ActionGame extends Game {
     }
   }
 
+  /// Kündigt der Wächter Bodenstoss oder Ansturm an, spielt seine Figur
+  /// den Angriff — sofern sie ihn hat (bisher nur der Zyklop).
+  void _wachterHoltAus() {
+    final boss = sim.bossView;
+    if (boss == null) return;
+    final zustand = _figuren[boss.id];
+    if (zustand == null) return;
+    for (final zone in sim.telegraphs) {
+      final pose = switch (zone.move) {
+        BossMove.bodenstoss => Pose.stoss,
+        BossMove.ansturm => Pose.ansturm,
+        _ => null,
+      };
+      if (pose == null || !zustand.figure.has(pose)) continue;
+      if (zustand.pose == pose || zone.progress > 0.5) continue;
+      zustand.swing(pose);
+    }
+  }
+
   // --- Kamera ---
 
   /// Der Held in der Mitte, aber nie über den Rand der Halle hinaus.
   ///
   /// Ohne das Festhalten am Rand sieht man in jedem Raum am Rand die
   /// Hälfte des Bildes schwarz, und die Halle wirkt kleiner, als sie ist.
+  ///
+  /// **Oben gilt das nicht** (28.12.2026, AktivesBrett): Dort liegen Leben,
+  /// Mana und Karte über dem Spielfeld. Hielt die Kamera am oberen Rand
+  /// fest, lief der Held darunter und war nicht mehr zu sehen. Jetzt geht
+  /// das Bild mit, und er bleibt in der Mitte.
   Vec2 _cameraOffset(Vec2 hero) {
     final breite = sim.level.worldWidth;
     final hoehe = sim.level.worldHeight;
@@ -649,7 +700,7 @@ class ActionGame extends Game {
       x = (size.x - breite) / 2;
     }
     if (hoehe > size.y) {
-      y = y.clamp(size.y - hoehe, 0);
+      y = math.max(y, size.y - hoehe);
     } else {
       y = (size.y - hoehe) / 2;
     }
@@ -856,6 +907,7 @@ class ActionGame extends Game {
       );
 
       final blitz = _flashes[view.id] ?? 0;
+      final heilung = _heilBlitze[view.id] ?? 0;
       // Unsichtbar heisst im Bild: kaum noch da (ADR-0074).
       final unsichtbar = view.faction == Faction.held && sim.isVanished;
       bilder.draw(
@@ -866,7 +918,10 @@ class ActionGame extends Game {
         foot: fuss,
         faceLeft: zustand.facesLeft,
         loop: !zustand.pose.playsOnce,
-        flash: blitz > 0 ? (blitz / Burst.flashTime) * 0.8 : 0,
+        flash: blitz > 0
+            ? (blitz / Burst.flashTime) * 0.8
+            : (heilung > 0 ? (heilung / _heilBlitzZeit) * 0.7 : 0),
+        flashColor: blitz > 0 ? Colors.white : Palette.successOnDark,
         opacity: unsichtbar ? 0.3 : 1,
         waffe: view.faction == Faction.held
             ? bilder.waffe(sim.weapon.moveId)
@@ -1327,6 +1382,18 @@ class ActionGame extends Game {
         final weg =
             shot.position.x * shot.direction.x +
             shot.position.y * shot.direction.y;
+        // Der Fels aus der Hand des Zyklopen (28.12.2026), sonst der Stein.
+        if (bilder.drawFels(
+          canvas,
+          Rect.fromCenter(
+            center: Offset(shot.position.x, shot.position.y),
+            width: seite,
+            height: seite,
+          ),
+          rotation: weg / shot.radius,
+        )) {
+          continue;
+        }
         bilder.drawStone(
           canvas,
           Rect.fromCenter(

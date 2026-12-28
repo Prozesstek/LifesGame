@@ -114,6 +114,10 @@ class _BossState {
   /// weniger heisst: Es steht keiner aus.
   double secondThrowIn = 0;
 
+  /// Wie lange der Zyklop noch ausholt, bevor sein Fels fliegt. Null oder
+  /// weniger heisst: Er holt nicht aus.
+  double throwIn = 0;
+
   bool get isCharging => chargeLeft > 0;
 
   /// Wie weit die laufende Ankündigung ist, 0 bis 1.
@@ -142,6 +146,12 @@ extension _BossBrain on ActionWorld {
 
     if (zustand.isCharging) {
       _bossCharge(boss, zustand, takt);
+      return;
+    }
+
+    if (zustand.throwIn > 0) {
+      zustand.throwIn -= takt;
+      if (zustand.throwIn <= 0) _bossThrow(boss, meldet: false);
       return;
     }
 
@@ -199,7 +209,10 @@ extension _BossBrain on ActionWorld {
 
     if (_darfWerfen(zustand, lage)) {
       zustand.throwCooldown = ActionBalance.bossThrowCooldown;
-      _bossThrow(boss);
+      // Er holt aus, der Fels fliegt erst danach — und zielt dann neu.
+      zustand.throwIn = ActionBalance.zyklopThrowWindup;
+      boss.facing = (_hero.position - boss.position).normalized;
+      _events.add(BossThrowStarted(id: boss.id));
       return true;
     }
     return false;
@@ -408,25 +421,48 @@ extension _BossBrain on ActionWorld {
   }
 
   /// Ein Felsbrocken auf den Helden.
+  ///
+  /// [meldet] sagt dem Bild, dass ausgeholt wird — beim Zyklopen nicht,
+  /// der hat schon ausgeholt ([BossThrowStarted]).
   void _bossThrow(
     ActionEntity boss, {
     double power = ActionBalance.bossThrowPower,
+    bool meldet = true,
   }) {
-    final richtung = (_hero.position - boss.position).normalized;
-    boss.facing = richtung;
-    _events.add(
-      AttackSwung(
-        attackerId: boss.id,
-        faction: Faction.gegner,
-        from: boss.position,
-        direction: richtung,
-      ),
-    );
+    // Der Zyklop hat ausgeholt: Der Fels kommt aus seiner Hand, auf der
+    // Seite, zu der er beim Ausholen geschaut hat — sonst aus der Mitte.
+    var start = boss.position;
+    if (!meldet) {
+      final seite = boss.facing.x < 0 ? -1.0 : 1.0;
+      final hand = boss.position +
+          Vec2(
+            seite * ActionBalance.zyklopThrowHandX,
+            ActionBalance.zyklopThrowHandY,
+          );
+      const groesse = ActionBalance.tileSize;
+      final inWand = level.isWallAt(
+        (hand.x / groesse).floor(),
+        (hand.y / groesse).floor(),
+      );
+      if (!inWand) start = hand;
+    }
+    final richtung = (_hero.position - start).normalized;
+    if (meldet) boss.facing = richtung;
+    if (meldet) {
+      _events.add(
+        AttackSwung(
+          attackerId: boss.id,
+          faction: Faction.gegner,
+          from: boss.position,
+          direction: richtung,
+        ),
+      );
+    }
     _projectiles.add(
       Projectile(
         id: _nextId++,
         faction: Faction.gegner,
-        position: boss.position,
+        position: start,
         velocity: richtung * ActionBalance.bossBoulderSpeed,
         damage: (boss.attack * power).round(),
         radius: ActionBalance.bossBoulderRadius,

@@ -16,6 +16,79 @@
 
 ---
 
+## 28.12.2026: im Entwicklermodus zum Boss springen
+
+AktivesBrett: „etwas im dev menü wie ich mich in einen boss raum teleportiere
+und dabei den boss im raum auswählen kann“. In der Werkbank der Grube
+(`GrubeWerkbank`, Knopf oben in der Leiste, nur Dev-Stand) steht jetzt „Zum Boss
+springen“ mit den vier Wächtern: Der Held landet hinter dem Tor im
+Wächterraum, nah am Tor und mindestens vier Felder vom Wächter, und der
+gewählte wird der Wächter dieser Halle (`Level.withBoss`). Das Tor fällt im
+nächsten Schritt zu, der Auftritt läuft wie im Spiel
+(`EntwicklerWerkzeug.devZumWaechter`). Geht nur, solange das Tor offen ist.
+action_combat 441.
+
+---
+
+## 28.12.2026: der Zyklop, und sein Fels fliegt
+
+AktivesBrett, mit fünf GIFs von Gemini: der **Zyklop** (der erste Boss mit
+eigenen Animationen) steht, läuft, wirft, stößt und stürmt; `Zyklop_Idle`,
+`_Lauf`, `_Wurf`, `_Stoss`, `_Ansturm`, je 238 × 238, Füße bei (115, 232).
+Auf ihrem Raster gepixelt (gut 2,8 Pixel), **die Feuerfarben eigens in der
+Palette**, sonst wurden Auge und Glut zu Hautbeige (AktivesBrett: „das Feuer um
+das Auge und das Auge besser“). Bodenstoß und Ansturm laufen mit ihrer
+Ankündigung, der Nahkampf nimmt den Bodenstoß, schneller; dafür hat `Pose`
+drei neue Werte (`wurf`, `stoss`, `ansturm`).
+
+**Der Fels fliegt aus seiner Hand weiter**: aus der Wurf-Animation geschnitten
+(`Zyklop_Fels.png`), im Bild nach dem Loslassen entfernt, als Geschoss gedreht
+gezeichnet — auch für den Wurf des Zweikopfs. **Er fliegt aus der Hand los** (AktivesBrett: „der stein ist mit der animation nicht richtig angepasst“, danach „fliegt sehr merkwürdig“): gemessen in Bild 23, 48 Punkte vor und 52 über seiner Mitte (`ActionBalance.zyklopThrowHandX/Y`), und von dort gerade auf den Helden — in der Welt, nicht nur im Bild; steckt die Hand in einer Wand, aus der Mitte. **Dazu ein eigener Schlag** (`Zyklop_Schlag.png`, 24 Bilder: Faust mit Feuer und Funkenstern, das Weiß gelb-orange) für den Nahkampf statt des schnellen Bodenstoßes. **Dafür holt der Zyklop jetzt
+aus** (`ActionBalance.zyklopThrowWindup`, 1,1 s, Ereignis `BossThrowStarted`):
+Bis dahin flog der Fels sofort. Er steht dabei still und zielt beim Loslassen
+neu. **Ohne Rückfrage entschieden** (die Frage stand offen), **`pit_sim` nicht
+gelaufen** — der Zyklop ist damit etwas leichter. `CrushingCyclops.png` liegt
+weiter im Ordner. **Woher die Vorlagen stammen:** Gemini. Nicht gespielt.
+
+---
+
+## 28.12.2026: das Wächterauge
+
+AktivesBrett, mit zwei GIFs von Gemini: das **Wächterauge** schwebt (30 Bilder:
+Stiele und Tentakel winden sich, das große Auge blinzelt; auch beim Fliegen)
+und schießt (30: es glüht auf, eine Feuerexplosion bricht aus dem Auge);
+`Waechterauge_Idle.png`, `Waechterauge_Strahl.png`, je 87 × 87, Füße bei
+(39, 82). Auf ihrem Raster gepixelt (gut 3,7 Pixel), Karo und heller Saum
+entfernt, die Mitte der Explosion gefüllt, ohne Umriss, gespiegelt. **Der
+Strahl beginnt beim Zielen** — dafür gibt es das Ereignis `BeamCharging`; die
+Explosion kommt mit dem Strahl (0,9 s). `OcularWatcher.png` liegt weiter im
+Ordner. **Woher die Vorlagen stammen:** Gemini. Nicht gespielt, nicht am Handy.
+
+---
+
+## 28.12.2026: der Sporenpilz, und die Kamera geht oben mit
+
+AktivesBrett, mit drei GIFs von Gemini: der **Sporenpilz** (violetter Hut mit
+türkisen Flecken) steht (30 Bilder), läuft (30) und bläst Sporen (30: ausholen,
+türkiser Bogen, Sporenwolke); `Sporenpilz_Idle.png`, `Sporenpilz_Lauf.png`,
+`Sporenpilz_Angriff.png`, je 189 × 189, Füße bei (87, 183). Auf ihrem Raster
+gepixelt (gut 3 Pixel), Karo entfernt, ohne Umriss, gespiegelt. **Er schlägt
+nicht, er heilt** — der Angriff läuft, wenn er heilt; dafür trägt
+`EnemyHealed` jetzt `healerId`. `FungalMyconid.png` liegt weiter im Ordner.
+**Danach eine eigene Heil-Animation** (`Sporenpilz_Heilen.png`, 30 Bilder: Arme
+hoch, Heilwolke, ihr Weiß minzgrün und halb durchsichtig, AktivesBrett); der
+Sporen-Angriff liegt seitdem ungenutzt im Ordner. **Wer geheilt wird, leuchtet
+0,35 s grün auf** (wie der weiße Treffer-Blitz, `flashColor` in
+`GrubeBilder.draw`).
+
+**Die Kamera geht oben mit** (AktivesBrett): Am oberen Rand der Grube hielt
+sie fest, und der Held lief unter Leben, Mana und Karte. Jetzt bleibt er in
+der Mitte, darüber ist leerer Grund (`ActionGame._cameraOffset`). Unten und
+an den Seiten hält sie weiter am Rand. **Woher die Vorlagen stammen:** Gemini.
+Nicht gespielt, nicht am Handy.
+
+---
+
 ## 28.12.2026: der Kreischpilz
 
 AktivesBrett, mit zwei GIFs von Gemini: der **Kreischpilz** steht (30 Bilder:

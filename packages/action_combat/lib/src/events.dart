@@ -188,11 +188,31 @@ class EnemyHealed extends ActionEvent {
     required this.targetId,
     required this.at,
     required this.amount,
+    this.healerId,
   });
 
   final int targetId;
+
+  /// Der Sporenpilz, der geheilt hat — damit das Bild ihn ausholen lässt.
+  final int? healerId;
   final Vec2 at;
   final int amount;
+}
+
+/// Der Zyklop holt zum Felswurf aus — der Fels fliegt nach
+/// [ActionBalance.zyklopThrowWindup]. Nur fürs Bild.
+class BossThrowStarted extends ActionEvent {
+  const BossThrowStarted({required this.id});
+
+  final int id;
+}
+
+/// Ein Wächterauge beginnt zu zielen — gleich kommt sein Strahl
+/// ([BeamFired]). Nur fürs Bild: Es holt dabei aus.
+class BeamCharging extends ActionEvent {
+  const BeamCharging({required this.id});
+
+  final int id;
 }
 
 /// Ein Wächterauge hat seinen Strahl abgefeuert — von [from] nach [to].

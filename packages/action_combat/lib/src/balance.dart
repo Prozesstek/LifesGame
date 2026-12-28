@@ -360,6 +360,17 @@ abstract final class ActionBalance {
   /// Wann nach dem Bemerken der erste Wurf kommt.
   static const double bossFirstThrow = 0.5;
 
+  /// Wie lange der Zyklop ausholt, bevor der Fels fliegt (28.12.2026,
+  /// AktivesBrett): Er bückt sich, reisst ihn hoch und lässt ihn los — im
+  /// Bild bei Bild 23 von 30. Solange steht er still.
+  static const double zyklopThrowWindup = 1.1;
+
+  /// Wo der Fels des Zyklopen losfliegt: aus der Hand, so wie sie im Bild
+  /// steht (Bild 23 des Wurfs) — vor ihm und über seiner Mitte, Blick
+  /// nach rechts. Von dort fliegt er gerade auf den Helden.
+  static const double zyklopThrowHandX = 48;
+  static const double zyklopThrowHandY = -52;
+
   /// Ab welchem Abstand er wirft statt zu laufen — näher dran stampft er.
   static const double bossThrowMinRange = 110;
 

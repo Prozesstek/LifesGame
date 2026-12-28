@@ -190,12 +190,16 @@ void main() {
       // Sie teilen sich den Radius (`ActionBalance.bossRadius`). Ein
       // Bild, das grösser wäre als sein Kreis, liesse sich dort treffen,
       // wo nichts ist.
-      final hoehen = <double>{
+      // Gemessen wird, was zu sehen ist, nicht der Rahmen: Der Zyklop
+      // (28.12.2026) liegt in einem grossen Rahmen, weil sein Staub weit
+      // reicht. Ein paar Punkte Spiel bleiben, wie schon zwischen den alten.
+      final hoehen = <double>[
         for (final boss in BossKind.values)
-          GrubeFiguren.forBoss(boss).frameSize *
-              GrubeFiguren.forBoss(boss).scale,
-      };
-      expect(hoehen, hasLength(1));
+          GrubeFiguren.forBoss(boss).visibleHeight,
+      ];
+      for (final hoehe in hoehen) {
+        expect(hoehe, closeTo(80, 6));
+      }
     });
 
     test('die Füsse liegen im Bild, der Kopf darüber', () {

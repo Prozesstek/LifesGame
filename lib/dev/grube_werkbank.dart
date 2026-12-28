@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:gear/gear.dart';
 
 import '../action/action_game.dart';
+import '../action/boss_text.dart';
 import '../action/gegner_text.dart';
 import '../action/pit_beute.dart';
 import '../gear/widgets/rarity_badge.dart';
@@ -28,6 +29,9 @@ abstract final class GrubeWerkbank {
 
   static Key gegnerKey(EnemyKind kind) =>
       ValueKey<String>('werkbank-gegner-${kind.name}');
+
+  static Key bossKey(BossKind kind) =>
+      ValueKey<String>('werkbank-boss-${kind.name}');
 
   /// Wen man beschwören kann: jede Art ausser dem Wächter, der in seinen
   /// Raum gehört, und dem Helden.
@@ -102,9 +106,37 @@ abstract final class GrubeWerkbank {
                     ),
                 ],
               ),
+              const SizedBox(height: 14),
+              const _Titel('Zum Boss springen'),
+              if (game.sim.devKannZumWaechter)
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: <Widget>[
+                    for (final kind in BossKind.values)
+                      ActionChip(
+                        key: bossKey(kind),
+                        label: Text(
+                          BossText.nameOf(kind),
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        onPressed: () {
+                          if (game.sim.devZumWaechter(kind)) {
+                            Navigator.of(context).pop();
+                          }
+                        },
+                      ),
+                  ],
+                )
+              else
+                const Text(
+                  'Hier gibt es keinen Bossraum, oder das Tor ist schon zu.',
+                  style: TextStyle(fontSize: 11, color: Palette.textDim),
+                ),
               const SizedBox(height: 10),
               const Text(
-                'Gegner erscheinen zwei, drei Felder in Blickrichtung. '
+                'Gegner erscheinen zwei, drei Felder in Blickrichtung; '
+                'beim Sprung zum Boss fällt das Tor hinter dir zu. '
                 'Der Lauf steht still, bis das Blatt zu ist.',
                 style: TextStyle(fontSize: 11, color: Palette.textDim),
               ),

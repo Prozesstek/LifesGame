@@ -25,6 +25,7 @@ ActionWorld _welt() => ActionWorld(
     );
 
 void main() {
+  zumWaechterTests();
   group('Gegner beschwören', () {
     test('setzt einen Gegner der Art vor den Helden', () {
       final welt = _welt();
@@ -97,6 +98,41 @@ void main() {
       expect(welt.devLegeFund(), 1);
       expect(welt.devLegeFund(), 2);
       expect(welt.itemsDropped, 2);
+    });
+  });
+}
+
+/// Eine gebaute Grube mit Tor und Wächterraum.
+ActionWorld _grube() => ActionWorld(
+      level: LevelBuilder.build(stage: PitStage(12), seed: 7),
+      heroStats: ActionStats.gereift,
+      stage: PitStage(12),
+    );
+
+void zumWaechterTests() {
+  group('Zum Boss springen', () {
+    test('setzt den Helden in den Wächterraum, das Tor fällt zu', () {
+      for (final kind in BossKind.values) {
+        final welt = _grube();
+        expect(welt.devKannZumWaechter, isTrue);
+        expect(welt.devZumWaechter(kind), isTrue);
+        expect(welt.bossKind, kind);
+
+        var schritte = 0;
+        while (!welt.level.gatesClosed && schritte < 10) {
+          welt.step(Vec2.zero);
+          schritte++;
+        }
+        expect(welt.level.gatesClosed, isTrue, reason: '$kind');
+        expect(welt.devKannZumWaechter, isFalse);
+        expect(welt.devZumWaechter(kind), isFalse);
+      }
+    });
+
+    test('in einer Halle ohne Tor geht es nicht', () {
+      final welt = _welt();
+      expect(welt.devKannZumWaechter, isFalse);
+      expect(welt.devZumWaechter(BossKind.slaad), isFalse);
     });
   });
 }
