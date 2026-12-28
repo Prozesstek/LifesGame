@@ -375,6 +375,12 @@ class ActionGame extends Game {
             _popups.add(DamagePopup.forHeal(event.amount, event.at));
           }
         case EnemyHealed():
+          // Der Sporenpilz holt aus und bläst seine Sporen — einmal je
+          // Heilung, auch wenn sie mehrere trifft.
+          final heiler = _figuren[event.healerId];
+          if (heiler != null && heiler.pose != Pose.attack) {
+            heiler.swing(Pose.attack);
+          }
           // Dieselbe grüne Zahl wie beim Helden — über einem Gegner sagt
           // sie: Hier wächst nach, was du abträgst. Such den Pilz.
           if (event.amount > 0) {
@@ -636,6 +642,11 @@ class ActionGame extends Game {
   ///
   /// Ohne das Festhalten am Rand sieht man in jedem Raum am Rand die
   /// Hälfte des Bildes schwarz, und die Halle wirkt kleiner, als sie ist.
+  ///
+  /// **Oben gilt das nicht** (28.12.2026, AktivesBrett): Dort liegen Leben,
+  /// Mana und Karte über dem Spielfeld. Hielt die Kamera am oberen Rand
+  /// fest, lief der Held darunter und war nicht mehr zu sehen. Jetzt geht
+  /// das Bild mit, und er bleibt in der Mitte.
   Vec2 _cameraOffset(Vec2 hero) {
     final breite = sim.level.worldWidth;
     final hoehe = sim.level.worldHeight;
@@ -649,7 +660,7 @@ class ActionGame extends Game {
       x = (size.x - breite) / 2;
     }
     if (hoehe > size.y) {
-      y = y.clamp(size.y - hoehe, 0);
+      y = math.max(y, size.y - hoehe);
     } else {
       y = (size.y - hoehe) / 2;
     }

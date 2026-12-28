@@ -16,6 +16,24 @@
 
 ---
 
+## 28.12.2026: der Sporenpilz, und die Kamera geht oben mit
+
+AktivesBrett, mit drei GIFs von Gemini: der **Sporenpilz** (violetter Hut mit
+türkisen Flecken) steht (30 Bilder), läuft (30) und bläst Sporen (30: ausholen,
+türkiser Bogen, Sporenwolke); `Sporenpilz_Idle.png`, `Sporenpilz_Lauf.png`,
+`Sporenpilz_Angriff.png`, je 189 × 189, Füße bei (87, 183). Auf ihrem Raster
+gepixelt (gut 3 Pixel), Karo entfernt, ohne Umriss, gespiegelt. **Er schlägt
+nicht, er heilt** — der Angriff läuft, wenn er heilt; dafür trägt
+`EnemyHealed` jetzt `healerId`. `FungalMyconid.png` liegt weiter im Ordner.
+
+**Die Kamera geht oben mit** (AktivesBrett): Am oberen Rand der Grube hielt
+sie fest, und der Held lief unter Leben, Mana und Karte. Jetzt bleibt er in
+der Mitte, darüber ist leerer Grund (`ActionGame._cameraOffset`). Unten und
+an den Seiten hält sie weiter am Rand. **Woher die Vorlagen stammen:** Gemini.
+Nicht gespielt, nicht am Handy.
+
+---
+
 ## 28.12.2026: der Kreischpilz
 
 AktivesBrett, mit zwei GIFs von Gemini: der **Kreischpilz** steht (30 Bilder:

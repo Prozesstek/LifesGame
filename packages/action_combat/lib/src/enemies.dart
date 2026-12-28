@@ -116,6 +116,7 @@ extension _Besetzung on ActionWorld {
           targetId: ziel.id,
           at: ziel.position,
           amount: ziel.hp - vorher,
+          healerId: pilz.id,
         ),
       );
       geheilt = true;

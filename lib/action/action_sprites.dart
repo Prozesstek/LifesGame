@@ -485,16 +485,27 @@ abstract final class GrubeFiguren {
     smooth: true,
   );
 
-  /// Der Sporenpilz — der Fungal Myconid mit dem rosa Hut.
+  /// **Der Sporenpilz** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
+  /// Stehen (30 Bilder, er wiegt sich, die Krallen erhoben), Laufen (30, er
+  /// stapft auf seinen Wurzelfüssen) und Angriff (30: ausholen, ein türkiser
+  /// Bogen, eine Sporenwolke, die zerstäubt) — auf ihrem Raster gepixelt
+  /// (gut 3 Pixel), Karo entfernt, ohne Umriss dazu; gespiegelt. Er schlägt
+  /// nicht, er heilt: Der Angriff läuft, wenn er einen anderen heilt
+  /// (`EnemyHealed.healerId`). Rahmen 189 × 189, Füsse bei (87, 183).
+  /// Ersetzt `FungalMyconid.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure heiler = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('FungalMyconid.png', 4, fps: 5),
+      Pose.idle: SpriteStrip('Sporenpilz_Idle.png', 30, fps: 12),
+      Pose.walk: SpriteStrip('Sporenpilz_Lauf.png', 30, fps: 20),
+      Pose.attack: SpriteStrip('Sporenpilz_Angriff.png', 30, fps: 20),
+      Pose.attack2: SpriteStrip('Sporenpilz_Angriff.png', 30, fps: 20),
     },
-    frameSize: 16,
-    footX: 8,
-    footY: 16,
-    topY: 0,
-    scale: 3,
+    frameSize: 189,
+    footX: 87,
+    footY: 183,
+    topY: 92,
+    scale: 0.48,
+    smooth: true,
   );
 
   /// Das Wächterauge — der Ocular Watcher. Grösser als das Blutauge und

@@ -188,9 +188,13 @@ class EnemyHealed extends ActionEvent {
     required this.targetId,
     required this.at,
     required this.amount,
+    this.healerId,
   });
 
   final int targetId;
+
+  /// Der Sporenpilz, der geheilt hat — damit das Bild ihn ausholen lässt.
+  final int? healerId;
   final Vec2 at;
   final int amount;
 }
