@@ -12,9 +12,58 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 27.12.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 28.12.2026 · AktivesBrett
 
 ---
+
+## 28.12.2026: Blutauge und neue Fledermaus
+
+AktivesBrett, mit Vorlagen von Gemini: Der **Schütze** ist jetzt ein Blutauge
+mit Flügeln — Fliegen (27 Bilder, auch beim Laufen) und Schuss (25, der
+Feuerball kommt bei Bild 9, also gut 0,4 s nach dem Abschuss im Spiel);
+`Auge_Flug.png`, `Auge_Schuss.png`, je 150 × 150. Rauch und Weißes des
+Schusses entfernt, der Blitz in der Pupille rot. Die **Fledermaus** flattert (13 Bilder)
+und beißt (24, ohne die rote Sichel und den Rauch des GIFs; wo die Sichel
+über ihr lag, fehlen sechs Bilder); `Fledermaus_Idle.png`,
+`Fledermaus_Biss.png`, je 150 × 150. Beide
+gespiegelt, ohne Umriss, so groß wie vorher. `BloodshotEye.png` und
+`Fledermaus.png` liegen weiter im Ordner. **Woher die Vorlagen stammen:**
+Gemini. Nicht gespielt, nicht am Handy.
+
+---
+
+## 28.12.2026: ein neuer Troll
+
+AktivesBrett, wie beim Goblin: drei GIFs von Gemini für den **Troll** —
+Stehen (30 Bilder), Laufen langsam und schwer (17, ein Schritt mit beiden
+Beinen), Hieb mit der Keule (30, Aufschlag bei Bild 18). Jede GIF hatte ein
+anderes Raster (3,2 bis 3,6 Pixel); gewählt so, dass er in allen dreien
+gleich groß ist (79 Bildpunkte hoch). Karo entfernt, ohne Umriss,
+gespiegelt; `Troll_Idle.png`, `Troll_Lauf.png`, `Troll_Hieb.png`, je
+145 × 145, Füße bei (43, 139), auf 0,8 verkleinert — im Bild etwa so groß wie
+der Stone Troll davor. Der Hieb dauert 1,5 s, zwischen zwei Schlägen liegen
+2 s. `StoneTroll.png` liegt weiter im Ordner. **Woher die Vorlagen stammen:**
+Gemini. Nicht gespielt, nicht am Handy.
+
+---
+
+## 28.12.2026: der Goblin ersetzt den Ork
+
+AktivesBrett, mit KI-Vorlagen von Gemini: aus dem Fußvolk wird ein Goblin,
+mit drei Animationen — **Stehen** (30 Bilder), **Laufen** (21, ein Schritt
+mit beiden Beinen), **Hieb** (20, ausholen und zustechen).
+
+| Was | Wie |
+|---|---|
+| **Pixeln** | auf dem Raster der GIFs (gut 3 Pixel je Bildpunkt), dieselbe Größe wie das Standbild; Geminis **gemaltes Karo** als Hintergrund herausgenommen, heller Saum entfernt, ohne Umriss dazu |
+| **Klinge** | im Hieb und im Laufen grau in fünf Stufen statt weiß und grün (AktivesBrett); im Stehen noch hell |
+| **Streifen** | `Goblin_Idle.png`, `Goblin_Lauf.png`, `Goblin_Hieb.png`, je 105 × 105, gespiegelt, alle auf denselben Füßen (42, 99) |
+| **Tempo** | Stehen 10, Laufen 18, Hieb 24 Bilder je Sekunde — der Hieb dauert 0,83 s, zwischen zwei Schlägen liegen 1,3 s |
+
+Zucken und Fallen spielen das Stehen. Die Streifen des Orks liegen weiter im
+Ordner. Der Hieb beginnt, wenn der Schlag schon trifft; der Stich im Bild
+kommt knapp eine halbe Sekunde später. **Woher die Vorlagen stammen:**
+Gemini, Bedingungen vor dem Store klären. Nicht gespielt, nicht am Handy.
 
 ## 27.12.2026: der Charakter aufgeräumt
 

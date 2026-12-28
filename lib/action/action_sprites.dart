@@ -238,34 +238,53 @@ abstract final class GrubeFiguren {
   static Figure heldMit(PitWeapon waffe) =>
       bogenZuege.contains(waffe.moveId) ? heldBogen : held;
 
-  /// Der Ork — breiter als der Held, steht bei (55, 57).
+  /// **Der Goblin** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
+  /// Stehen, Laufen, Hieb — auf ihrem Raster gepixelt (gut 3 Pixel je
+  /// Bildpunkt), Geminis gemaltes Karo entfernt, ohne Umriss dazu, die Klinge
+  /// grau statt weiß und grün; gespiegelt, damit er nach rechts schaut.
+  /// Rahmen 105 × 105, alle drei auf denselben Füssen bei (42, 99). Stehen
+  /// 30 Bilder, Laufen ein Schritt mit beiden Beinen (21), Hieb einmal
+  /// ausholen und zustechen (20, passt in die 1,3 s zwischen zwei Schlägen).
+  /// Zucken und Fallen spielen das Stehen. Ersetzt den Ork, dessen Streifen
+  /// (`Orc_*.png`) weiter im Ordner liegen. Verkleinert und weich wie der
+  /// Ritter.
   static const Figure fussvolk = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Orc_Idle.png', 6, fps: 8),
-      Pose.walk: SpriteStrip('Orc_Walk.png', 8, fps: 12),
-      Pose.attack: SpriteStrip('Orc_Attack01.png', 6, fps: 12),
-      Pose.attack2: SpriteStrip('Orc_Attack02.png', 6, fps: 12),
-      Pose.hurt: SpriteStrip('Orc_Hurt.png', 4, fps: 16),
-      Pose.death: SpriteStrip('Orc_Death.png', 4, fps: 8),
+      Pose.idle: SpriteStrip('Goblin_Idle.png', 30, fps: 10),
+      Pose.walk: SpriteStrip('Goblin_Lauf.png', 21, fps: 18),
+      Pose.attack: SpriteStrip('Goblin_Hieb.png', 20, fps: 24),
+      Pose.attack2: SpriteStrip('Goblin_Hieb.png', 20, fps: 24),
     },
-    frameSize: 100,
-    footX: 55,
-    footY: 57,
-    topY: 42,
-    scale: 2,
+    frameSize: 105,
+    footX: 42,
+    footY: 99,
+    topY: 31,
+    scale: 0.65,
+    smooth: true,
   );
 
-  /// Das Blutauge schwebt: vier Bilder, 16 × 16. Es schiesst, also hält
-  /// es Abstand — ein Auge liest sich sofort als „sieht dich von weitem".
+  /// **Das Blutauge** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Fliegen (27 Bilder, ein Flügelschlag) und Schuss (25 Bilder, der
+  /// Feuerball fliegt bei Bild 9 heraus) — auf ihrem Raster gepixelt (3,2
+  /// und 3,45 Pixel, damit es in beiden gleich groß ist), Karo und Rauch
+  /// entfernt, ohne Umriss dazu; gespiegelt, damit es nach rechts schaut.
+  /// Rahmen 150 × 150, die Augenmitte in beiden bei (50, 70), rechts Platz
+  /// für das Feuer. Es schwebt, also spielt Fliegen auch beim Laufen.
+  /// Ersetzt `BloodshotEye.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure schuetze = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('BloodshotEye.png', 4, fps: 6),
+      Pose.idle: SpriteStrip('Auge_Flug.png', 27, fps: 12),
+      Pose.walk: SpriteStrip('Auge_Flug.png', 27, fps: 16),
+      Pose.attack: SpriteStrip('Auge_Schuss.png', 25, fps: 20),
+      Pose.attack2: SpriteStrip('Auge_Schuss.png', 25, fps: 20),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 4,
-    scale: 3,
+    frameSize: 150,
+    footX: 50,
+    footY: 109,
+    topY: 26,
+    scale: 0.45,
+    smooth: true,
+    hover: 3,
   );
 
   /// Der Zyklop — derselbe Stil wie das Auge, aber viermal so gross wie
@@ -336,17 +355,29 @@ abstract final class GrubeFiguren {
     scale: 2,
   );
 
-  /// Der Troll — der Stone Troll aus dem Paket. Grau und breit, damit er
-  /// nicht mit dem rosa Wächter verwechselt wird; eine Stufe kleiner.
+  /// **Der Troll** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
+  /// Stehen, Laufen (langsam und schwer), Hieb mit der Keule — auf ihrem
+  /// Raster gepixelt (je GIF ein anderes, 3,2 bis 3,6 Pixel, so gewählt, dass
+  /// er überall gleich groß ist), Geminis gemaltes Karo entfernt, ohne Umriss
+  /// dazu; gespiegelt, damit er nach rechts schaut. Rahmen 145 × 145, alle
+  /// drei auf denselben Füssen bei (43, 139). Stehen 30 Bilder, Laufen ein
+  /// Schritt mit beiden Beinen (17), Hieb ausholen, aufschlagen, aufrichten
+  /// (30, Aufschlag bei Bild 18; 1,5 s, zwischen zwei Schlägen liegen 2 s).
+  /// Ersetzt den Stone Troll aus dem Paket (`StoneTroll.png` liegt weiter
+  /// im Ordner). Verkleinert und weich wie der Ritter.
   static const Figure brocken = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('StoneTroll.png', 4, fps: 5),
+      Pose.idle: SpriteStrip('Troll_Idle.png', 30, fps: 10),
+      Pose.walk: SpriteStrip('Troll_Lauf.png', 17, fps: 12),
+      Pose.attack: SpriteStrip('Troll_Hieb.png', 30, fps: 20),
+      Pose.attack2: SpriteStrip('Troll_Hieb.png', 30, fps: 20),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 0,
-    scale: 4,
+    frameSize: 145,
+    footX: 43,
+    footY: 139,
+    topY: 53,
+    scale: 0.8,
+    smooth: true,
   );
 
   // --- Die Gegner der Besetzung (ADR-0062), alle aus demselben Paket:
@@ -428,15 +459,27 @@ abstract final class GrubeFiguren {
     scale: 3,
   );
 
-  /// Die Fledermaus — Frederiks eigene Zeichnung, ein Bild, 256 × 256.
-  /// Sie schwebt über ihrem Schatten und wippt dabei.
+  /// **Die Fledermaus** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Flattern (13 Bilder, ein Flügelschlag, auch beim Fliegen) und Biss (24
+  /// Bilder: ausholen, Augen glühen, zustoßen, zurück) — auf ihrem Raster
+  /// von 4 Pixeln gepixelt, Karo, Rauch und die rote Sichel des Bisses
+  /// entfernt (wo die Sichel über ihr lag, fehlen sechs Bilder), ohne
+  /// Umriss dazu; gespiegelt, damit sie nach rechts schaut. Rahmen
+  /// 150 × 150, beide auf denselben Füßen bei (75, 110). Sie schwebt über
+  /// ihrem Schatten und wippt dabei. Ersetzt Frederiks Zeichnung
+  /// (`Fledermaus.png` liegt weiter im Ordner).
   static const Figure fledermaus = Figure(
-    strips: <Pose, SpriteStrip>{Pose.idle: SpriteStrip('Fledermaus.png', 1)},
-    frameSize: 256,
-    footX: 130,
-    footY: 256,
-    topY: 32,
-    scale: 0.16,
+    strips: <Pose, SpriteStrip>{
+      Pose.idle: SpriteStrip('Fledermaus_Idle.png', 13, fps: 13),
+      Pose.walk: SpriteStrip('Fledermaus_Idle.png', 13, fps: 18),
+      Pose.attack: SpriteStrip('Fledermaus_Biss.png', 24, fps: 20),
+      Pose.attack2: SpriteStrip('Fledermaus_Biss.png', 24, fps: 20),
+    },
+    frameSize: 150,
+    footX: 75,
+    footY: 110,
+    topY: 44,
+    scale: 0.55,
     smooth: true,
     hover: 4,
   );
