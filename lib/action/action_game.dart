@@ -1373,7 +1373,40 @@ class ActionGame extends Game {
     );
   }
 
+  /// Wo ein Fels des Zyklopen im Bild losflog, als Abstand zu seiner
+  /// Bahn, und wann. **Nur Bild:** Getroffen wird auf der Bahn der Welt.
+  final Map<int, ({Offset abstand, double seit})> _felsStart =
+      <int, ({Offset abstand, double seit})>{};
+
+  /// Der Fels kommt aus der Hand, nicht aus der Mitte des Zyklopen: Beim
+  /// ersten Bild merkt er sich den Abstand zur Hand und baut ihn über
+  /// [GrubeFiguren.felsGleitet] ab.
+  Offset _felsVersatz(ProjectileView shot) {
+    final schon = _felsStart[shot.id];
+    if (schon == null) {
+      final boss = sim.bossView;
+      final zustand = boss == null ? null : _figuren[boss.id];
+      if (boss == null || zustand == null || sim.bossKind != BossKind.zyklop) {
+        _felsStart[shot.id] = (abstand: Offset.zero, seit: sim.elapsed);
+        return Offset.zero;
+      }
+      final hand = GrubeFiguren.felsAusDerHand;
+      final fuss = _fussVon(boss.position, boss.radius);
+      final start =
+          fuss +
+          Offset(zustand.facesLeft ? -hand.dx : hand.dx, hand.dy) -
+          Offset(shot.position.x, shot.position.y);
+      _felsStart[shot.id] = (abstand: start, seit: sim.elapsed);
+      return start;
+    }
+    final t = (sim.elapsed - schon.seit) / GrubeFiguren.felsGleitet;
+    if (t >= 1) return Offset.zero;
+    return schon.abstand * (1 - t);
+  }
+
   void _drawProjectiles(Canvas canvas, GrubeBilder? bilder) {
+    final da = <int>{for (final shot in sim.projectiles) shot.id};
+    _felsStart.removeWhere((id, _) => !da.contains(id));
     for (final shot in sim.projectiles) {
       // Der Felswurf ist Frederiks Stein, und er rollt: Der Winkel folgt
       // dem Weg entlang der Flugrichtung, geteilt durch den Radius.
@@ -1383,10 +1416,11 @@ class ActionGame extends Game {
             shot.position.x * shot.direction.x +
             shot.position.y * shot.direction.y;
         // Der Fels aus der Hand des Zyklopen (28.12.2026), sonst der Stein.
+        final versatz = _felsVersatz(shot);
         if (bilder.drawFels(
           canvas,
           Rect.fromCenter(
-            center: Offset(shot.position.x, shot.position.y),
+            center: Offset(shot.position.x, shot.position.y) + versatz,
             width: seite,
             height: seite,
           ),

@@ -43,7 +43,7 @@ drei neue Werte (`wurf`, `stoss`, `ansturm`).
 
 **Der Fels fliegt aus seiner Hand weiter**: aus der Wurf-Animation geschnitten
 (`Zyklop_Fels.png`), im Bild nach dem Loslassen entfernt, als Geschoss gedreht
-gezeichnet — auch für den Wurf des Zweikopfs. **Dafür holt der Zyklop jetzt
+gezeichnet — auch für den Wurf des Zweikopfs. **Er fliegt im Bild aus der Hand los** (AktivesBrett: „der stein ist mit der animation nicht richtig angepasst“): gemessen in Bild 23, 48 Punkte vor und 70 über den Füßen (`GrubeFiguren.felsAusDerHand`), von dort gleitet er in 0,35 s in seine Bahn. Nur Bild — getroffen wird auf der Bahn der Welt. **Dafür holt der Zyklop jetzt
 aus** (`ActionBalance.zyklopThrowWindup`, 1,1 s, Ereignis `BossThrowStarted`):
 Bis dahin flog der Fels sofort. Er steht dabei still und zielt beim Loslassen
 neu. **Ohne Rückfrage entschieden** (die Frage stand offen), **`pit_sim` nicht

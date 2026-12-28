@@ -598,6 +598,14 @@ abstract final class GrubeFiguren {
   /// geschnitten, 45 × 43 — so fliegt, was er losgelassen hat, weiter.
   static const String fels = 'Zyklop_Fels.png';
 
+  /// Wo der Fels die Hand des Zyklopen verlässt — gemessen im Wurf, Bild
+  /// 23, als Abstand von seinen Füssen in Punkten der Grube, Blick nach
+  /// rechts. Von dort fliegt er im Bild los und gleitet in seine Bahn.
+  static const Offset felsAusDerHand = Offset(48, -70);
+
+  /// Wie lange er dafür braucht, in Sekunden.
+  static const double felsGleitet = 0.35;
+
   /// Der Pfeil des Bogens (13.12.2026, AktivesBrett): KI-Vorlage auf
   /// ihrem Raster gepixelt, 80 × 14, Spitze nach rechts.
   static const String pfeil = 'Pfeil.png';
