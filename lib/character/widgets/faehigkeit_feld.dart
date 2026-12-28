@@ -36,6 +36,7 @@ class FaehigkeitFeld extends StatelessWidget {
     this.ecken = const <Widget>[],
     this.golden = false,
     this.groesse,
+    this.ohneHolz = false,
     super.key,
   });
 
@@ -43,6 +44,12 @@ class FaehigkeitFeld extends StatelessWidget {
   /// fragt nach seiner Breite, und ein `LayoutBuilder` kann darauf nicht
   /// antworten). Ohne sie füllt das Feld seinen Platz.
   final Size? groesse;
+
+  /// Nur der Rahmen der Seltenheit, ohne Holz darum — im Siegerblatt
+  /// (Frederik, 23.12.2026).
+  final bool ohneHolz;
+
+  double get _holz => ohneHolz ? 0 : holz;
 
   /// Das Bild, gebaut für die Kantenlänge, die im Rahmen frei ist.
   final Widget Function(double seite) bild;
@@ -85,7 +92,7 @@ class FaehigkeitFeld extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (groesse case final Size feste) {
-      final innen = (Offset.zero & feste).deflate(holz);
+      final innen = (Offset.zero & feste).deflate(_holz);
       final seite = math.min(
         innen.width - 2 * randBreite - 6,
         innen.height - 2 * randBreite - 5 - untenHoehe,
@@ -131,20 +138,22 @@ class FaehigkeitFeld extends StatelessWidget {
       _Vorlage(pfad: pfad, farbe: farbe, pixel: rahmenPixel);
 
   Widget _feld(Size platz, Widget bildFlaeche) {
-    final innenRect = (Offset.zero & platz).deflate(holz);
+    final innenRect = (Offset.zero & platz).deflate(_holz);
     final alsBild = _alsBild;
     return Stack(
       clipBehavior: Clip.none,
       children: <Widget>[
         Positioned.fill(
-          child: CustomPaint(
-            painter: golden
-                ? _GoldRahmen(breite: holz, mitte: innen)
-                : GehrungsMaler(
-                    pixel: holz / GehrungsMaler.breite,
-                    mitte: innen,
-                  ),
-          ),
+          child: ohneHolz
+              ? ColoredBox(color: innen)
+              : CustomPaint(
+                  painter: golden
+                      ? _GoldRahmen(breite: holz, mitte: innen)
+                      : GehrungsMaler(
+                          pixel: holz / GehrungsMaler.breite,
+                          mitte: innen,
+                        ),
+                ),
         ),
         Positioned.fromRect(
           rect: innenRect,

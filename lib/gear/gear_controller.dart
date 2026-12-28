@@ -180,6 +180,8 @@ final dailyOffersProvider = Provider<List<GearCopy>>((ref) {
   final offers = DailyShop.offersFor(
     tag,
     highestRung: ref.watch(ladderProvider).highestDefeated,
+    // Der Laden wächst mit dem Charakter (ADR-0109).
+    heroLevel: ref.watch(playerLevelProvider).level,
   );
   // **Im Rundgang hält der Laden etwas Bezahlbares bereit** (07.11.2026).
   return ref.watch(ersterStartProvider).schritt == Schritt.laden

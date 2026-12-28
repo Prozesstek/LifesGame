@@ -18,6 +18,7 @@ import 'package:lifes_game/save/save_data.dart';
 import 'package:lifes_game/save/save_providers.dart';
 import 'package:lifes_game/theory/skill_tree_screen.dart';
 
+import 'lauf_ende_helfer.dart';
 import 'test_view.dart';
 
 /// Der erste Lauf (ADR-0069): Die Grube erklärt sich mit zwei Zeichen,
@@ -299,7 +300,7 @@ void main() {
         tester.widget<PitRunView>(find.byType(PitRunView)).game;
 
     /// Lässt die Uhr ablaufen: Der Held steht, bis der Lauf verloren ist,
-    /// und das Blatt „Niederlage“ ist weggetippt.
+    /// und das Blatt „Niederlage“ steht da.
     Future<void> verliere(WidgetTester tester) async {
       final game = spielVon(tester);
       for (var i = 0; i < 20000 && !game.sim.isOver; i++) {
@@ -308,13 +309,8 @@ void main() {
       expect(game.sim.isOver, isTrue);
       expect(game.sim.isWon, isFalse);
 
-      await tester.pump();
-      await tester.pump();
+      await bisZumBlatt(tester);
       expect(find.byType(LaufErgebnis), findsOneWidget);
-      await tester.pump(const Duration(seconds: 3));
-      await tester.tap(find.byKey(LaufErgebnis.weiterKey));
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
     }
 
     testWidgets('ein neuer Stand bekommt die Zeichen', (tester) async {
@@ -337,16 +333,19 @@ void main() {
       expect(find.byType(LaufZeichenView), findsNothing);
     });
 
-    testWidgets('nach einer Niederlage führt das Buch in die Theorie', (
+    testWidgets('nach einer Niederlage führt ein Tipp in die Theorie', (
       tester,
     ) async {
       await hinab(tester);
       await verliere(tester);
 
       expect(find.text('Nochmal'), findsOneWidget);
-      expect(find.byKey(PitScreen.lesenKey), findsOneWidget);
+      expect(
+        find.byKey(LaufErgebnis.tippKey(StaerkerWeg.baum)),
+        findsOneWidget,
+      );
 
-      await tester.tap(find.byKey(PitScreen.lesenKey));
+      await tester.tap(find.byKey(LaufErgebnis.tippKey(StaerkerWeg.baum)));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
 
@@ -364,9 +363,7 @@ void main() {
       for (var i = 0; i < 20000 && !game.sim.isOver; i++) {
         game.update(0.05);
       }
-      await tester.pump();
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 3));
+      await bisZumBlatt(tester);
 
       final tipp = find.byKey(LaufErgebnis.tippKey(StaerkerWeg.gewohnheiten));
       expect(tipp, findsOneWidget);
@@ -385,7 +382,7 @@ void main() {
 
       await tester.tap(find.text('Nochmal'));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(seconds: 1));
 
       final zweiter = spielVon(tester).zeichen;
       expect(zweiter, isNotNull);
@@ -402,7 +399,7 @@ void main() {
       await verliere(tester);
 
       expect(find.text('Nochmal'), findsOneWidget);
-      expect(find.byKey(PitScreen.lesenKey), findsNothing);
+      expect(find.byKey(LaufErgebnis.buchKey), findsNothing);
     });
   });
 }

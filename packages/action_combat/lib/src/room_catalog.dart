@@ -15,6 +15,9 @@
 /// | `t` | Troll — gross, zäh; setzt meist der Zufallsbau |
 /// | `f` | Fledermaus — beisst und flattert davon |
 ///
+/// **Von den Gegnern zählt nur, wer da ist, nicht wo** (ADR-0108): Ihre
+/// Plätze würfelt `Aufstellung` je Lauf neu.
+///
 /// **Zwei Regeln, die ein Raum einhalten muss**, und die
 /// `level_builder_test.dart` über hunderte gebaute Gruben prüft:
 ///

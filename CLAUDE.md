@@ -90,12 +90,13 @@ durch die Grube ersetzt und gelöscht.
 | `packages/habits/lib/src/statistik.dart` | **die Statistik** ([ADR-0087](docs/decisions/0087-die-statistik.md)): Woche, Monat, Jahr, Gesamt; Quote **erledigt durch fällig nach dem Plan, der damals galt**, Vergleich mit den gleichen Tagen davor, Abschnitte für Balken und Kurve, Wochentage, Mengen, Rekorde, Jahresrückblick (`StatRechnung`) | nur Dart-SDK |
 | `packages/habits/lib/src/streak_freeze.dart` | das **Streak-Eis** und wie viele es davon gibt | nur Dart-SDK |
 | `packages/habits/example/curve_sim.dart` | 90 Tage Ertrag und Werte durchspielen | nur Dart-SDK |
-| `packages/gear/` | Ausrüstung, Preise, Inventar aus **Exemplaren**, Tagesladen, Beute samt **Kaskade** (ADR-0083), **Vergleich und Schloss**, reines Dart, 146 Tests | nur Dart-SDK |
+| `packages/gear/` | Ausrüstung, Preise, Inventar aus **Exemplaren**, Tagesladen, Beute samt **Kaskade** (ADR-0083), **Vergleich und Schloss**, reines Dart, 166 Tests | nur Dart-SDK |
 | `packages/gear/lib/src/catalog.dart` | die Ausrüstungsstücke selbst | nur Dart-SDK |
 | `packages/gear/lib/src/prices.dart` | alle Preise | nur Dart-SDK |
 | `packages/gear/lib/src/set_catalog.dart` | die **fünf Sets** und ihre Wirkung — drei offene, dazu die verdienten **Vampir** ([ADR-0077](docs/decisions/0077-ausruestung-mit-kraeften.md)) und **Drache** (10.12.2026) | nur Dart-SDK |
 | `packages/gear/lib/src/gates.dart` | ab welcher Sprosse Episch und Legendär kaufbar sind | nur Dart-SDK |
 | `packages/gear/lib/src/rolls.dart` | **wie gewürfelt wird**: Werte 85–115 %, Seltenheit je Stufe, der Tagesladen, die Beute ([ADR-0048](docs/decisions/0048-exemplare-tagesladen-und-beute.md)); im Rundgang des Tutorials **ein Angebot für höchstens 70** (`DailyShop.mitMentorAngebot`) | nur Dart-SDK |
+| `packages/gear/lib/src/item_level.dart` | **das Itemlevel** ([ADR-0109](docs/decisions/0109-itemlevel.md)): die Etage, nie höher als das Charakterlevel, 3 % je Level | nur Dart-SDK |
 | `packages/gear/lib/src/copy.dart` | ein **Exemplar**: Katalogstück plus gespeicherte Werte | nur Dart-SDK |
 | `lib/gear/copy_text.dart` | wie ein Exemplar sich beschreibt — Werte **untereinander**, mit Unterschied zum Getragenen in Klammern (`CopyText.lines`) | Flutter |
 | `lib/gear/widgets/copy_stats.dart` | zeigt das: eine Zeile je Wert, „(+2)“ grün, „(−3)“ rot — Laden, Inventar, Beute, Charakter | Flutter |
@@ -111,7 +112,7 @@ durch die Grube ersetzt und gelöscht.
 | `packages/achievements/lib/src/catalog.dart` | die **35 Meilensteine und 8 Entdeckungen** samt Bedingungen — „Erste Seite“ bringt jedem Funkenstoß ([ADR-0079](docs/decisions/0079-der-mentor.md)), je Gebiet drei Titel bei 10, 25 und 50 ([ADR-0085](docs/decisions/0085-skills-je-gebiet.md)), jeder mit der Id seines Gebiets (`skillAreaId`, für die Farbe) | nur Dart-SDK |
 | `packages/achievements/lib/src/rewards.dart` | was eine Stufe einbringt — Erfahrung, Gold, Ruhm | nur Dart-SDK |
 | `packages/achievements/lib/src/stats.dart` | die Zahlen, die hereingereicht werden — **jede darf nur steigen** | nur Dart-SDK |
-| `packages/action_combat/` | **die Grube — der Kampf des Spiels** ([ADR-0039](docs/decisions/0039-die-grube-ersetzt-den-rundenkampf.md)), Echtzeit, reines Dart, 415 Tests | nur Dart-SDK |
+| `packages/action_combat/` | **die Grube — der Kampf des Spiels** ([ADR-0039](docs/decisions/0039-die-grube-ersetzt-den-rundenkampf.md)), Echtzeit, reines Dart, 439 Tests | nur Dart-SDK |
 | `packages/action_combat/lib/src/ladder.dart` | wie weit jemand gekommen ist, und was eine Stufe einbringt | nur Dart-SDK |
 | `packages/action_combat/lib/src/bestiarium.dart` | **wie oft welche Art und welcher Wächter fiel** — die Gegner der Sammlung, in Stufen (1, 10, 100; Wächter 1, 5, 25), gespeichert in der Reihe ([ADR-0080](docs/decisions/0080-die-sammlung.md)) | nur Dart-SDK |
 | `packages/action_combat/lib/src/balance.dart` | alle Stellschrauben der Grube, Fähigkeiten und Stufen eingeschlossen | nur Dart-SDK |
@@ -131,6 +132,8 @@ durch die Grube ersetzt und gelöscht.
 | `packages/action_combat/lib/src/stage.dart` | die **hundert Stufen** — wie aus einer Stufe ein Faktor wird; die Zahlen gelten für 1 und 30, darüber im selben Schritt weiter ([ADR-0075](docs/decisions/0075-hundert-ebenen.md)) | nur Dart-SDK |
 | `packages/action_combat/lib/src/room_catalog.dart` | die **Räume**, aus denen jede Grube gesteckt wird — hier wird geschrieben | nur Dart-SDK |
 | `packages/action_combat/lib/src/level_builder.dart` | steckt die Räume gesät zu einer Grube zusammen, würfelt Wächter und Besetzung | nur Dart-SDK |
+| `packages/action_combat/lib/src/horde.dart` | **die Horde** ([ADR-0107](docs/decisions/0107-horden.md)): je tiefer die Etage, desto voller ein Raum — Nahkämpfer in Trupps, der Einzelne dafür weicher (`Level.hordeFactor`); die Tagesgrube baut ohne sie | nur Dart-SDK |
+| `packages/action_combat/lib/src/aufstellung.dart` | **wer in einem Raum wo steht** ([ADR-0108](docs/decisions/0108-gegner-in-trupps.md)): lose Trupps, je Lauf gewürfelt — der Katalog sagt nur noch, **wer** da ist und wo Wände stehen | nur Dart-SDK |
 | `packages/action_combat/lib/src/cast.dart` | die **Besetzung** einer Grube: welche Arten in diesem Lauf die Rollen spielen ([ADR-0063](docs/decisions/0063-besetzung-in-rollen.md)) | nur Dart-SDK |
 | `packages/action_combat/lib/src/enemies.dart` | was Kreischpilz, Sporenpilz, Wächterauge und Schleim **tun** — und die Werte der fünf neuen Arten | nur Dart-SDK |
 | `packages/action_combat/lib/src/level_catalog.dart` | die feste Halle des Prototyps, nur noch im Entwicklermodus | nur Dart-SDK |
@@ -149,7 +152,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/action/staerker_werden_provider.dart` | trägt die Zahlen dafür zusammen, **rechnet nichts** | Flutter |
 | `lib/action/beute_bild.dart` | zeichnet Münzen und Funken | Flutter |
 | `lib/action/beute_anzeige.dart` | die Kasse oben, der Erfahrungsbalken unten, das Level in der Mitte, wenn es mitten im Lauf steigt | Flutter |
-| `lib/action/kampfgefuehl.dart` | **wie laut das Bild auf die Welt antwortet**: Trefferstopp, Beben, roter Rand bei wenig Leben, und wie dicht Klänge folgen dürfen — reine Rechnung, ändert keine Zahl des Kampfes | Flutter |
+| `lib/action/kampfgefuehl.dart` | **wie laut das Bild auf die Welt antwortet**: Trefferstopp, Zeitlupe beim Fall des Bosses, Beben, roter Rand bei wenig Leben, und wie dicht Klänge folgen dürfen — reine Rechnung, ändert keine Zahl des Kampfes | Flutter |
 | `lib/action/minimap.dart` | die **Karte oben links** — was gesehen ist, bleibt aufgedeckt; der Boden als fertiges Bild, neu gemalt nur bei neuen Feldern; nur Darstellung | Flutter |
 | `lib/action/hero_power.dart` | womit der Held in die Grube geht — Werte, Level, Seltenheit, **eine Stelle** | Flutter |
 | `lib/action/neue_arten_bild.dart` | wie Falle, Begleiter, Haken-Faden, Eis, Stillstand und die Kerben des Wächters im Bild stehen — **nur Darstellung** | Flutter |
@@ -184,7 +187,7 @@ durch die Grube ersetzt und gelöscht.
 | `tool/pit_sim.dart` | prüft die **Grube**: Stufe für Stufe gegen den echten Werte-Pfad, bis keine Spalte mehr gewinnt | nur Dart-SDK |
 | `tool/tagesgrube_sim.dart` | misst die **sieben Sätze der Tagesgrube**: auf welcher Stufe jeder gleich schwer ist, ohne Form und in Form | nur Dart-SDK |
 | `lib/main.dart` | App-Shell, Theme, lädt den Spielstand vor `runApp` | Flutter |
-| `lib/einstellungen/` | **die Einstellungen** (13.11.2026): Lautstärke und Fähigkeiten links oder rechts — **gehören dem Gerät**, eigener Schlüssel in `shared_preferences` (`EinstellungenInPrefs`), nicht im Spielstand; geöffnet nur über das Zahnrad auf der Startseite (`EinstellungenScreen`) | Flutter |
+| `lib/einstellungen/` | **die Einstellungen** (13.11.2026): Lautstärke und Fähigkeiten links oder rechts — **gehören dem Gerät**, eigener Schlüssel in `shared_preferences` (`EinstellungenInPrefs`), nicht im Spielstand; geöffnet über das Zahnrad (`ZahnradKnopf`) auf der Startseite und **mitten im Kampf**, dann steht der Lauf still (`LaufZahnrad` in `lib/action/`; ohne Entwicklermodus, `EinstellungenScreen(imLauf:)`) | Flutter |
 | `lib/feedback/` | **Feedback der Testphase** ([ADR-0101](docs/decisions/0101-feedback-an-discord.md)): die Sprechblase oben rechts über jeder Seite (`FeedbackHuelle`, im `builder` von `MaterialApp`), **die nach links ausweicht, wenn sie etwas verdeckt** (`BlasenPlatz`), das Blatt mit Kategorie, Text und Screenshot (`FeedbackBlatt`), der Versand hinter einer Naht (`FeedbackDienst`, heute `DiscordFeedbackDienst`); die Webhook-URL kommt aus `feedback.json` (gitignored) per `--dart-define-from-file` | Flutter |
 | `lib/home/home_screen.dart` | Startbildschirm **vor dem Berg** (`assets/UI/Berg.jpg`): **acht** Kreise in zwei Holzrahmen — oben vier samt der Statistik (ADR-0087), unten vier, **alle gleich groß und gleich verteilt** (19.11.2026) —, dazwischen Statusleiste und „Heute“ ([ADR-0058](docs/decisions/0058-figur-in-die-ausruestung.md)); **die Kreise kommen nach und nach** (`Aufgedeckt`) | Flutter |
 | `lib/home/widgets/berg_himmel.dart` | **der Berg lebt** (16.11.2026): hinter der Startseite ziehen Wolken, am Gipfel rieselt Schnee, das Licht folgt der Uhr (`Tageslicht`, eine Tabelle) — nachts Sterne und Mond; alles auf dem Raster des Bildes, in eigener Ebene, höchstens 20 Bilder je Sekunde; **nur Darstellung**, in Tests still (`BergHimmel.lebt`), die Uhr überschreibbar (`BergHimmel.uhr`) | Flutter |
@@ -251,7 +254,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/gear/shop_screen.dart` | der Laden: **nur kaufen**, **neun Angebote am Tag** (eins je Platz, drei gewürfelte, 22.11.2026) — Besessenes steht in der Ausrüstung (Issue #88); **ein gemaltes Bild** (21.11.2026): oben links die Tafel, rechts der Händler, darunter sein Tresen mit neun Fächern — ein Tipp auf ein Fach schreibt es auf die Tafel, dort steht „Kaufen“; im Rundgang zeigt der Mentor auf das Angebot für ihn | Flutter |
 | `lib/gear/widgets/laden_bild.dart` | **wo im Ladenbild was liegt** — Bild samt Tresen (`assets/UI/Laden.jpg`, 432 × 608, **beginnt ganz oben**), die Tafel darin, wo der Tresen beginnt (`tresenOben`), dazu die Pfosten, mit denen die App ihn nach unten weiterführt; wer das Bild tauscht, misst hier neu | Flutter |
 | `lib/gear/widgets/laden_tafel.dart` | **die Tafel**: Bild, Name, Seltenheit, Wurf, Werte gegen das Getragene, Kampf, „Kaufen“ oder warum nicht — feste Größe, rollt innen; rechnet nichts (`Loadout.blockFor`) | Flutter |
-| `lib/gear/widgets/laden_fach.dart` | **ein Fach im Tresen**, alle neun gleich groß: **der Holzrahmen der App** (`GehrungsMaler`), darin das Stück im Rand seiner Seltenheit — **im Laden 3 statt 2 Punkte dick** —, Name und Preis, weiße Winkel, wenn es auf der Tafel steht, das Zeichen der Sammlung | Flutter |
+| `lib/gear/widgets/laden_fach.dart` | **ein Fach im Tresen**, alle neun gleich groß: **der Holzrahmen der App** (`GehrungsMaler`), darin das Stück im Rand seiner Seltenheit — **im Laden 3 statt 2 Punkte dick** —, Name und Preis, weiße Winkel, wenn es auf der Tafel steht | Flutter |
 | `lib/gear/equipment_screen.dart` | **die Ausrüstung** ([ADR-0057](docs/decisions/0057-ausruestung-bekommt-einen-eigenen-bereich.md)): acht Plätze samt zweitem Ring ([ADR-0105](docs/decisions/0105-zwei-ringe.md)), darunter die Werte des Angelegten und das Set, darunter **der Rucksack** — jedes Exemplar eine Kachel mit Pfeil und Schloss, in vier Ordnungen, Aufräumen je Seltenheit ([ADR-0081](docs/decisions/0081-der-rucksack-und-das-schloss.md)); **gewechselt wird per Ziehen**; im Rundgang zeigt der Mentor aufs Sperren | Flutter |
 | `lib/gear/widgets/gear_sheet.dart` | das Blatt eines Stücks: **nur das angetippte Exemplar** (26.10.), seine Werte **mit dem Unterschied zum Getragenen je Wert**, „Qualität“ beim Namen, **„Fähigkeit“ in ganzen Sätzen, bei Waffen rechts neben dem Bild ihrer Fähigkeit** (`itemKampf` in `weapon_ability_line.dart`), **Fähigkeit und Set zum Aufklappen** (`BlattKlappe`; die Fähigkeit ist gleich offen), darunter Knöpfe nebeneinander, ganz unten der Verkauf (13.11.2026); **Angelegtes hat keinen Verkaufen-Knopf** — `Loadout.sellAll` verkauft es nie | Flutter |
 | `lib/gear/gear_grouping.dart` | wie der Katalog geordnet wird: A–Z, Platz, Seltenheit, Set; reine Rechnung | Flutter |
@@ -260,9 +263,10 @@ durch die Grube ersetzt und gelöscht.
 | `lib/gear/widgets/verkauf_leiste.dart` | Auswahl an/aus — **der Knopf ein Beutel voller Münzen** (`assets/UI/Verkaufen.png`) und „Verkaufen“ mit Anzahl und Gold | Flutter |
 | `lib/character/character_screen.dart` | Kopf, Beständigkeit, Werte mit Herkunft, Wege zu Ausrüstung und Fähigkeiten | Flutter |
 | `lib/character/widgets/consistency_card.dart` | die Streak-Zahlen und der Satz darunter | Flutter |
-| `lib/character/abilities_screen.dart` | **die Fähigkeiten** ([ADR-0049](docs/decisions/0049-faehigkeiten-bekommen-einen-eigenen-bereich.md)): vier Plätze, darunter **nur die eigenen** ([ADR-0082](docs/decisions/0082-nur-eigene-faehigkeiten.md)), **ein Raster ohne Überschriften** in drei Ordnungen; **Platz antippen, dann eine Fähigkeit** — oder ziehen | Flutter |
+| `lib/character/abilities_screen.dart` | **die Fähigkeiten** ([ADR-0049](docs/decisions/0049-faehigkeiten-bekommen-einen-eigenen-bereich.md)): vier Plätze, darunter **nur die eigenen** ([ADR-0082](docs/decisions/0082-nur-eigene-faehigkeiten.md)), **ein Raster ohne Überschriften** in drei Ordnungen; **ein Tipp zeigt das Blatt, auch auf einem belegten Platz** (dort „Tauschen“); leeren Platz antippen, dann eine Fähigkeit — oder ziehen | Flutter |
 | `lib/character/faehigkeit_ordnung.dart` | wie die eigenen Fähigkeiten geordnet stehen: Seltenheit, A bis Z, Art — reine Rechnung | Flutter |
 | `lib/character/widgets/ability_sheet.dart` | das Blatt mit **allen** Werten — es kann auch gesperrte, aufgerufen wird es seit ADR-0082 nur für eigene | Flutter |
+| `lib/character/widgets/ability_werte.dart` | **die Werte darin** (23.12.2026): Schaden groß und als nackte Zahl, Mana, Abklingzeit und Weite als Kacheln, jede Wirkung mit Zeichen — `WerteZeichen`, **eine Tabelle** über die Namen aus `pit_text.dart` | Flutter |
 | `lib/character/widgets/ability_slots_row.dart` | die vier Fähigkeitsplätze — zeigt nur, wählt nicht | Flutter |
 | `lib/character/widgets/ultimate_platz.dart` | der Platz der Ultimate und ihr **goldener Doppelrand** (`UltimateRand`) — eine Stelle für Platz, Kachel und Blatt | Flutter |
 | `lib/character/abilities_controller.dart` | Riverpod-Brücke Fähigkeiten ↔ UI, **enthält keine Regeln** | Flutter |
@@ -286,7 +290,7 @@ durch die Grube ersetzt und gelöscht.
 | `tool/pixel/app_icon.js` | legt es in alle Größen: Android klassisch und adaptiv in zwei Ebenen (`ic_launcher_background`/`_foreground`, ohne Rahmen, Vordergrund auf 88 % — **die Form des Launchers schneidet**, `--vorschau` zeigt Squircle und Kreis), Web, Favicon, 512 für den Store (`docs/store/`) | Node |
 | `tool/sprite_verpixeln.py` | **macht aus einem Bild der KI ein Sprite**: freistellen, auf 64 × 64 verkleinern, Farben zusammenlegen, Umriss (ohne um die Sehne), abgelegt als 256 × 256 — die Bilder kommen aus ComfyUI mit SDXL und der LoRA `pixel-art-xl`, **ComfyUI liegt nicht im Repo** | Python |
 | `tool/faehigkeit_icons.py` | **zeichnet** die zwölf Bilder zu AktivesBretts Fähigkeiten nach `assets/Faehigkeiten/` — aus Formen, nicht aus dem Raven-Paket (nur Standardbibliothek) | Python |
-| `tool/kampf_klaenge.py` | **rechnet** die zehn Klänge der Grube nach `assets/Sound/` — Platzhalter, die dem Projekt gehören (nur Standardbibliothek) | Python |
+| `tool/kampf_klaenge.py` | **rechnet** die zwölf Klänge der Grube nach `assets/Sound/` — Platzhalter, die dem Projekt gehören (nur Standardbibliothek) | Python |
 | `tool/haekchen_klaenge.py` | **rechnet** die **Tonleiter des Tages**: fünf Stufen, der Akkord, wenn der Tag geschafft ist, das Fauchen der Flamme, die Glocken, wenn die große Flamme einen Tag höher tickt (`KetteSteigt`) — mit den Helfern aus `kampf_klaenge.py` | Python |
 | `tool/lern_klaenge.py` | **rechnet** den Klang einer **falschen Antwort** — zwei weiche Schläge abwärts, die nicht strafen — und das **Rascheln beim Umblättern** | Python |
 | `lib/dev/dev_screen.dart` | Entwicklermodus, **nur im Debug-Build** | Flutter |
@@ -302,7 +306,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/ui/konfetti.dart` | das Konfetti, wenn der Tag geschafft ist — gesät, reine Rechnung | Flutter |
 | `lib/ui/muenz_bild.dart` | wie eine fliegende Münze und ein Funke aussehen — **eine Stelle** für den Goldregen der Grube und das Häkchen | Flutter |
 | `lib/ui/sprung.dart` | **wie etwas aufspringt** — eine gedämpfte Feder für Häkchen und Flamme | Flutter |
-| `lib/ui/spaeter_laden.dart` | **ein Bildschirm, der erst beim ersten Öffnen geladen wird** (`oeffneGeladen`): Grube, Tagesgrube, Statistik, Prototyp, Dorf — Flame und fl_chart liegen damit nicht im Startpaket der Web-Fassung; **wartet beim Dungeon auch auf die Bilder** (`vorbereiten`) und zeigt dabei den Ladebildschirm, wenn es länger als einen Augenblick dauert | Flutter |
+| `lib/ui/spaeter_laden.dart` | **ein Bildschirm, der erst beim ersten Öffnen geladen wird** (`oeffneGeladen`; die Statistik holt `LaedtVoraus` schon im Hintergrund, ohne Ladebildschirm): Grube, Tagesgrube, Statistik, Prototyp, Dorf — Flame und fl_chart liegen damit nicht im Startpaket der Web-Fassung; **wartet beim Dungeon auch auf die Bilder** (`vorbereiten`) und zeigt dabei den Ladebildschirm, wenn es länger als einen Augenblick dauert | Flutter |
 | `lib/ui/ladebildschirm.dart` | **der Ladebildschirm** (Issue #135): die eigene Figur läuft, Holzbalken, ein Tipp aus `LadeTipps` — **dieselben Tipps stehen in `web/index.html`**, wo derselbe Bildschirm den Start der Web-Fassung überbrückt (`web/flutter_bootstrap.js` meldet die Stufen) | Flutter |
 | `lib/action/grube_vorladen.dart` | **alle Bilder des Dungeons, bevor der Lauf beginnt** (`grubeVorladen`, gleichzeitig statt nacheinander) — sonst laufen Würfel durch die Grube | Flutter |
 | `lib/ui/druck.dart` | **jeder Knopf gibt nach** — `Druck` für Eigenes, `Druck.builder` im Theme | Flutter |
@@ -336,7 +340,11 @@ durch die Grube ersetzt und gelöscht.
 | `lib/combat/widgets/tagesform_kreis.dart` | die **Tagesform als Blitz**, der sich mit jedem Häkchen auflädt; Tipp zeigt, was sie bringt | Flutter |
 | `lib/combat/move_icon.dart` | welches Bild zu einer Fähigkeit oder Waffe gehört | Flutter |
 | `lib/gear/gear_icon.dart` | welches Bild zu einem Ausrüstungsstück gehört | Flutter |
-| `lib/combat/widgets/lauf_ergebnis.dart` | das Blatt am Ende eines Laufs: „Sieg“ grün oder „Niederlage“ rot, Ebene und Zeit, XP und Gold gleiten herein, die Funde — **nach einer Niederlage statt dessen drei Tipps**, jeder ein Knopf in seinen Bereich (ADR-0084) —, zuletzt „Weiter“ | Flutter |
+| `lib/combat/widgets/lauf_ende.dart` | **der Moment am Ende eines Laufs** (23.12.2026, `zeigeLaufEnde`), Dungeon und Tagesdungeon: beim Sieg knallt das Wort in Gold herein, die eigene Figur steht in drehenden Strahlen; bei der Niederlage weicht die Farbe, das Wort blendet in Blutrot ein; danach das Blatt darüber; ein Tipp überspringt; in Tests still (`LaufEnde.lebt`) | Flutter |
+| `lib/combat/widgets/lauf_wort.dart` | das Wort „Sieg“ in Gold oder „Niederlage“ in Blutrot — **eine Stelle** für Moment und Blatt | Flutter |
+| `lib/combat/widgets/lauf_blatt.dart` | die Hülle beider Blätter: so hoch wie ihr Inhalt, der rollt, **die Knöpfe bleiben stehen** | Flutter |
+| `lib/combat/widgets/lauf_balken.dart` | die Balken im Blatt: Level nach einem Sieg, **was der Boss noch hatte** nach einer Niederlage (`LaufWeite`; ohne Boss die Gefallenen) | Flutter |
+| `lib/combat/widgets/lauf_ergebnis.dart` | das Blatt am Ende eines Laufs: Etage und Zeit, XP und Gold zählen hoch, Level-Balken, die Funde — **nach einer Niederlage statt dessen der Boss-Balken und drei Tipps**, jeder ein Knopf in seinen Bereich (ADR-0084) —, zuletzt das Haus zur Startseite (`LaufKnopfZeile`) und **ein** großer Knopf: die nächste Etage (nicht im Tutorial), „Nochmal“ oder „Weiter“ (`LaufWahl`) | Flutter |
 | `lib/combat/widgets/siegerblatt_funde.dart` | **die Funde im Siegerblatt** (ADR-0083): drehen sich nacheinander um, **das Seltenste zuletzt**, Pfeil gegen das Getragene, Tipp öffnet das Blatt, Häkchen verkaufen | Flutter |
 | `lib/theory/theory_controller.dart` | Riverpod-Brücke Inhalt ↔ UI, **enthält keine Regeln** | Flutter |
 | `lib/theory/skill_tree_screen.dart` | vier Gebiete zum Wischen, Kopfzeile — **immer offen**, schlägt den Weg der Grundlagen vor; **solange die erste Seite fehlt, steht statt des Baums der Einstieg**: drei Seiten (`einstiegVorschlaegeProvider`) und „Baum selbst erkunden“ | Flutter |
@@ -380,7 +388,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1219 Tests
+flutter test             # 1249 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation
@@ -389,13 +397,15 @@ dart run tool/pit_sim.dart mana        # nur: wie oft ein Platz am Mana hängt
 dart run tool/pit_sim.dart faehigkeiten  # nur: was jede Fähigkeit einzeln trägt
 dart run tool/pit_sim.dart ausruestung   # nur: was jede Kraft der Ausrüstung trägt
 dart run tool/pit_sim.dart beute         # nur: wie viel Ausrüstung je Lauf fällt
+dart run tool/pit_sim.dart itemlevel     # nur: was das Itemlevel trägt (ADR-0109)
+dart run tool/pit_sim.dart horde         # nur: jede Etage mit und ohne Horde (ADR-0107)
 dart run tool/pit_sim.dart skalierung    # nur: Körper mit Klinge gegen Geist mit Stab (ADR-0100)
 dart run tool/runway_sim.dart          # wann einem fleissigen Spieler was ausgeht
 dart run tool/tagesgrube_sim.dart      # die sieben Sätze der Tagesgrube, je Stufe
 
 # Die Grube allein, ohne Flutter
 cd packages/action_combat
-dart test                              # 415 Tests
+dart test                              # 439 Tests
 dart run example/headless_run.dart     # eine Halle ohne Bildschirm
 
 # Gewohnheiten allein, ohne Flutter
@@ -406,7 +416,7 @@ dart run example/curve_sim.dart        # 90 Tage Ertrag und Werte
 # Theorie, Levelkurve, Ausrüstung allein, ohne Flutter
 cd packages/theory      ; dart test    # 223 Tests, prüft auch den Inhalt
 cd packages/progression ; dart test    # 58 Tests
-cd packages/gear        ; dart test    # 146 Tests, prüft Preise, Sets, Würfel, Laden, Beute, Vergleich, Schloss und Übernahme
+cd packages/gear        ; dart test    # 166 Tests, prüft Preise, Sets, Würfel, Laden, Beute, Vergleich, Schloss und Übernahme
 cd packages/abilities   ; dart test    # 43 Tests
 cd packages/identity    ; dart test    # 25 Tests, prüft nur noch den Wortlaut
 cd packages/achievements; dart test    # 25 Tests, prüft den ganzen Katalog
@@ -538,7 +548,7 @@ schreiben in **Rollen**, die Besetzung sagt, wer sie spielt:
 
 **Das Fussvolk bleibt immer dabei**: Eine Grube nur aus blinden Grimlocks
 liesse sich bis zum Wächter durchschleichen, und der zahlt den ganzen
-Topf. Die Besetzung **ersetzt, sie stellt nicht dazu**, und sie hat
+Topf. Die Besetzung **ersetzt, sie stellt nicht dazu** (dazu stellt nur die Horde, ADR-0107), und sie hat
 eigene Würfel, damit sie die Karte nicht verschiebt (`cast_test.dart`).
 `PitCast.classic` lässt jeden Raum, wie er geschrieben ist. Eine neue Art
 braucht: einen Eintrag in `EnemyKind` mit ihrem Grund, ein Zeichen in
@@ -866,8 +876,11 @@ sammelt ein**, was am Ende noch liegt, ist weg — und **seit
 [ADR-0084](docs/decisions/0084-die-niederlage-nimmt.md) behält nur ein
 Sieg das Eingesammelte**; nach einer Niederlage fliegt es im Bild mit
 weg. **Schlüssel gibt es seit
-[ADR-0106](docs/decisions/0106-keine-schluessel.md) nicht mehr.** Die
-Tagesgrube wirft nichts.
+[ADR-0106](docs/decisions/0106-keine-schluessel.md) nicht mehr.** In der
+Tagesgrube fällt nichts, **ein Sieg dort bringt ein Stück**
+(`GearLoot.daily`, ADR-0109).
+Wer am Itemlevel dreht, lässt `dart run tool/pit_sim.dart itemlevel`
+laufen.
 Wer an der Kaskade dreht, lässt `dart run tool/pit_sim.dart beute` und
 `tool/runway_sim.dart` laufen.
 
@@ -875,8 +888,10 @@ Wer an der Kaskade dreht, lässt `dart run tool/pit_sim.dart beute` und
 |---|---|
 | Was steht zum Verkauf? | `dailyOffersProvider` → `DailyShop.offersFor` |
 | Was fällt in der Grube? | erst `ActionBalance.itemDropChance` (ob), dann `GearLoot.cascade` (Platz, Seltenheit, Stück) |
+| Welches Level hat ein Stück? | `ItemLevel.forStage` — kleinere Zahl aus Etage und Charakterlevel; im Laden aus der tiefsten geschafften Etage (ADR-0109) |
+| Was bringt „In Form“ bei der Beute? | `GearRolls.formLuck` — jeder vierte Fund eine Seltenheit höher |
 | Was ist Ausschuss? | `Loadout.junkOf(seltenheit)` — nicht getragen, **nicht gesperrt** und nicht besser als das Getragene; seit ADR-0081 ohne Ausnahmen, dafür gibt es das Schloss |
-| Ist es besser? | `Loadout.vergleiche` — erst die Seltenheit, dann die Summe der Werte; ein leerer Platz macht alles besser |
+| Ist es besser? | `Loadout.vergleiche` — bei gleicher Seltenheit die Summe der Werte, sonst wiegt eine Seltenheit wie zehn Itemlevel (ADR-0109); ein leerer Platz macht alles besser |
 
 **Verkauf bringt ein Viertel**, egal ob gekauft oder erbeutet
 (`GearPrices.refundShare`); bei der Hälfte wäre Beute eine Goldquelle
@@ -1003,8 +1018,8 @@ Häkchen weitertippen, nehmen `hinweisGesehen` aus
 **Die Grube erklärt sich, bis die erste Stufe geschafft ist**
 ([ADR-0069](docs/decisions/0069-die-grube-erklaert-sich-im-ersten-lauf.md)): ein
 Geister-Steuerkreuz, das mit dem ersten Schritt geht, und die Waffe in
-zwei drehenden Pfeilen beim ersten Schlag. Nach einer Niederlage steht
-neben „Nochmal“ das Buch und führt in die Theorie. Was ein Lauf davon
+zwei drehenden Pfeilen beim ersten Schlag. Nach einer Niederlage führt
+ein Tipp oder, wenn keiner dorthin zeigt, das Buch in die Theorie. Was ein Lauf davon
 zeigt, steht in `LaufZeichen`; `ActionGame` meldet nur Weg und Schlag.
 **Ein neues Zeichen nimmt keinen Tipp an und hat keinen eigenen Takt** —
 es liegt über dem Steuerkreuz und läuft aus `ActionWorld.elapsed`.
@@ -1053,7 +1068,8 @@ mit in den vier Kurven.
 
 **Seit [ADR-0072](docs/decisions/0072-die-tagesgrube.md) gibt es einen
 Kampf des Tages: die Tagesgrube** — dieselbe Grube für alle, ein Versuch
-am Tag, und sie zahlt **nur Ruhm**. Die vier Stufen des Tages aus
+am Tag, und sie zahlt Ruhm und seit ADR-0109 für einen Sieg ein Stück
+Ausrüstung, **weder Erfahrung noch Gold**. Die vier Stufen des Tages aus
 ADR-0040 gibt es nicht mehr; eine geschaffte Stufe zahlt nichts, an
 keinem Tag. Was ein Stand mit Dailies verdient hat, bleibt als Historie
 in `LadderProgress` und zählt weiter (`dailies_test.dart`), sonst fiele

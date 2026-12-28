@@ -1,12 +1,15 @@
 import 'package:action_combat/action_combat.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gear/gear.dart';
 
 import '../../gear/widgets/rarity_badge.dart';
+import '../../progression/level_provider.dart';
 import '../../ui/druck.dart';
 import '../../ui/gehrung.dart';
 import '../../ui/holz.dart';
 import '../../ui/palette.dart';
+import '../daily_pit_controller.dart';
 
 /// **Was auf der nächsten Etage fällt** (AktivesBrett, 13.11.2026): ein
 /// Knopf im Eingang, der je Seltenheit die Chance zeigt — für Gegner und
@@ -15,7 +18,7 @@ import '../../ui/palette.dart';
 ///
 /// **Rechnet nichts**: die Anteile aus `GearRolls.chancesFor`, die
 /// Chance auf einen Fund aus `ActionBalance`.
-class DropchancenKnopf extends StatelessWidget {
+class DropchancenKnopf extends ConsumerWidget {
   const DropchancenKnopf({required this.etage, super.key});
 
   final int etage;
@@ -23,7 +26,9 @@ class DropchancenKnopf extends StatelessWidget {
   static const Key knopfKey = ValueKey<String>('dropchancen');
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final inForm = ref.watch(dailyConditionProvider) == DailyCondition.inForm;
+    final heroLevel = ref.watch(playerLevelProvider).level;
     return Semantics(
       button: true,
       label: 'Dropchancen auf Etage $etage',
@@ -34,7 +39,11 @@ class DropchancenKnopf extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: () => showDialog<void>(
             context: context,
-            builder: (_) => DropchancenDialog(etage: etage),
+            builder: (_) => DropchancenDialog(
+              etage: etage,
+              itemLevel: ItemLevel.forStage(etage, heroLevel: heroLevel),
+              inForm: inForm,
+            ),
           ),
           child: const Padding(
             padding: EdgeInsets.all(6),
@@ -65,9 +74,20 @@ class DropchancenKnopf extends StatelessWidget {
 }
 
 class DropchancenDialog extends StatelessWidget {
-  const DropchancenDialog({required this.etage, super.key});
+  const DropchancenDialog({
+    required this.etage,
+    required this.itemLevel,
+    required this.inForm,
+    super.key,
+  });
 
   final int etage;
+
+  /// Welches Level die Funde haben (ADR-0109).
+  final int itemLevel;
+
+  /// Ob es gerade in Form hinabginge — dann ist manches seltener.
+  final bool inForm;
 
   static String _prozent(double anteil) {
     final p = anteil * 100;
@@ -76,8 +96,8 @@ class DropchancenDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gegner = GearRolls.chancesFor(etage);
-    final boss = GearRolls.chancesFor(etage, boss: true);
+    final gegner = GearRolls.chancesFor(etage, inForm: inForm);
+    final boss = GearRolls.chancesFor(etage, boss: true, inForm: inForm);
     const kopf = TextStyle(fontSize: 12, color: Palette.textDim);
 
     return HolzDialog(
@@ -134,6 +154,10 @@ class DropchancenDialog extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
+              'Alles hier hat Level $itemLevel. '
+              '${inForm ? 'Du bist in Form' : 'Bist du in Form'}, '
+              '${inForm ? 'also ist' : 'ist'} jeder vierte Fund eine '
+              'Seltenheit höher.\n\n'
               'Jeder Gegner lässt mit '
               '${_prozent(ActionBalance.itemDropChance)} etwas fallen, '
               'Troll und Grimlock mit '

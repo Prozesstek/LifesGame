@@ -12,6 +12,7 @@
 /// ihm hängt.
 library;
 
+export 'src/aufstellung.dart';
 export 'src/balance.dart';
 export 'src/bestiarium.dart';
 export 'src/bot.dart';
@@ -21,6 +22,7 @@ export 'src/entity.dart';
 export 'src/events.dart';
 export 'src/flow_field.dart';
 export 'src/health_orb.dart';
+export 'src/horde.dart';
 export 'src/ladder.dart';
 export 'src/level.dart';
 export 'src/level_builder.dart';

@@ -666,10 +666,14 @@ class ExemplarKachel extends StatelessWidget {
     this.ausgewaehlt,
     this.neu = false,
     this.groesse,
+    this.ohneHolz = false,
     super.key,
   });
 
   final GearCopy copy;
+
+  /// Ohne den Holzrahmen — `FaehigkeitFeld.ohneHolz`.
+  final bool ohneHolz;
 
   /// Eine feste Größe, wo vorab gemessen wird (das Siegerblatt liegt in
   /// einem Dialog). Ohne sie füllt die Kachel ihre Zelle.
@@ -732,12 +736,27 @@ class ExemplarKachel extends StatelessWidget {
       return PixelArt(assetPath: pfad, side: seite, fallback: ersatz);
     }
 
+    // Ein einzelnes langes Wort wird kleiner, statt mitten darin
+    // umzubrechen.
+    final name = Text(
+      item.name,
+      textAlign: TextAlign.center,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: 11,
+        height: 1.1,
+        fontWeight: FontWeight.bold,
+        color: RarityBadge.colorOf(item.rarity),
+      ),
+    );
+
     return Opacity(
       opacity: ausgeblendet ? 0.3 : 1,
       child: Semantics(
         button: true,
         label:
-            '${item.name}, $wort als das Getragene'
+            '${item.name}, Level ${copy.level}, $wort als das Getragene'
             '${gesperrt ? ', gesperrt' : ''}'
             '${ausgewaehlt == true ? ', ausgewählt' : ''}',
         excludeSemantics: true,
@@ -747,23 +766,17 @@ class ExemplarKachel extends StatelessWidget {
             child: FaehigkeitFeld(
               bild: bild,
               groesse: groesse,
+              ohneHolz: ohneHolz,
               farbe: RarityBadge.rahmenOf(item.rarity),
-              unten: Text(
-                item.name,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11,
-                  height: 1.1,
-                  fontWeight: FontWeight.bold,
-                  color: RarityBadge.colorOf(item.rarity),
-                ),
-              ),
+              unten: item.name.contains(' ')
+                  ? name
+                  : FittedBox(fit: BoxFit.scaleDown, child: name),
               ecken: <Widget>[
+                // Ohne Holz läge der Pfeil unten auf dem Namen.
                 Positioned(
-                  left: 3,
-                  bottom: 3,
+                  left: ohneHolz ? 5 : 3,
+                  top: ohneHolz ? 5 : null,
+                  bottom: ohneHolz ? null : 3,
                   child: Icon(
                     zeichen,
                     key: ValueKey<String>('pfeil-${vergleich.name}'),
@@ -778,16 +791,24 @@ class ExemplarKachel extends StatelessWidget {
                     child: ZielPunkt(key: neuKey, groesse: 12),
                   ),
                 if (gesperrt)
-                  const Positioned(
-                    left: 3,
-                    top: 3,
-                    child: Icon(
+                  Positioned(
+                    left: ohneHolz ? 6 : 3,
+                    top: ohneHolz ? 22 : 3,
+                    child: const Icon(
                       Icons.lock,
                       key: ValueKey<String>('gesperrt'),
                       size: 14,
                       color: Palette.gold,
                     ),
                   ),
+                // Das Itemlevel (ADR-0109), unten am Bild über dem Namen.
+                Positioned(
+                  right: ohneHolz ? 6 : FaehigkeitFeld.holz + 6,
+                  bottom:
+                      FaehigkeitFeld.untenHoehe +
+                      (ohneHolz ? 8 : FaehigkeitFeld.holz + 8),
+                  child: _LevelMarke(level: copy.level),
+                ),
                 if (ausgewaehlt case final bool an when !gesperrt)
                   Positioned(
                     right: 2,
@@ -803,6 +824,35 @@ class ExemplarKachel extends StatelessWidget {
                   ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Das Itemlevel als kleine dunkle Marke in der Ecke einer Kachel.
+class _LevelMarke extends StatelessWidget {
+  const _LevelMarke({required this.level});
+
+  final int level;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Palette.background,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+        child: Text(
+          '$level',
+          style: const TextStyle(
+            fontSize: 10,
+            height: 1.1,
+            fontWeight: FontWeight.bold,
+            color: Palette.textOnDark,
           ),
         ),
       ),

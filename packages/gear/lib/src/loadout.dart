@@ -3,6 +3,7 @@ import 'copy.dart';
 import 'gates.dart';
 import 'gear_set.dart';
 import 'item.dart';
+import 'item_level.dart';
 import 'prices.dart';
 import 'set_catalog.dart';
 
@@ -374,14 +375,7 @@ class Loadout {
   /// Rechnung: `paid` wird auf null gesetzt.
   Loadout addFree(GearCopy copy) {
     if (copy.item == null || hasAcquired(copy.uid)) return this;
-    return _add(
-      GearCopy(
-        uid: copy.uid,
-        itemId: copy.itemId,
-        bonus: copy.bonus,
-        paid: 0,
-      ),
-    );
+    return _add(copy.withPaid(0));
   }
 
   Loadout _add(GearCopy copy) {
@@ -463,16 +457,28 @@ class Loadout {
     final a = equippedCopyIn(GearSlot.ring);
     final b = zweiterRing;
     if (a == null || b == null) return null;
-    return _staerker(b, a) ? a : b;
+    return staerker(b, a) ? a : b;
   }
 
-  /// Ob [a] besser ist als [b]: erst die Seltenheit, dann die Summe.
-  static bool _staerker(GearCopy a, GearCopy b) {
-    final stufe = (a.item?.rarity.index ?? 0).compareTo(
-      b.item?.rarity.index ?? 0,
+  /// Ob [a] besser ist als [b] — die Regel von [vergleiche], auch für
+  /// zwei Stücke, von denen keines getragen wird.
+  static bool staerker(GearCopy a, GearCopy b) => _messe(a, b) > 0;
+
+  /// Über null, wenn [a] besser ist; null, wenn beide gleich sind.
+  ///
+  /// Bei gleicher Seltenheit zählt die Summe der Werte, das Level steckt
+  /// darin. **Bei verschiedener wiegt eine Seltenheit so viel wie
+  /// [ItemLevel.levelsPerRarity] Level** (ADR-0109) — sonst bliebe ein
+  /// ungewöhnliches Stück von Etage 3 für immer „besser“ als ein
+  /// gewöhnliches von Etage 30. Bei Gleichstand gewinnt das seltenere.
+  static int _messe(GearCopy a, GearCopy b) {
+    final ra = a.item?.rarity.index ?? 0;
+    final rb = b.item?.rarity.index ?? 0;
+    if (ra == rb) return a.bonus.total.compareTo(b.bonus.total);
+    final wiegt = (a.level + ra * ItemLevel.levelsPerRarity).compareTo(
+      b.level + rb * ItemLevel.levelsPerRarity,
     );
-    if (stufe != 0) return stufe > 0;
-    return a.bonus.total > b.bonus.total;
+    return wiegt != 0 ? wiegt : ra.compareTo(rb);
   }
 
   /// Wie [copy] gegen das steht, was auf seinem Platz getragen wird.
@@ -480,16 +486,11 @@ class Loadout {
     final item = copy.item;
     if (item != null && isEquipped(copy.uid)) return GearVergleich.gleich;
     final getragen = item == null ? null : vergleichsStueck(item.slot);
-    final getragenItem = getragen?.item;
-    if (item == null || getragen == null || getragenItem == null) {
+    if (item == null || getragen?.item == null || getragen == null) {
       return GearVergleich.besser;
     }
     if (getragen.uid == copy.uid) return GearVergleich.gleich;
-    final stufe = item.rarity.index.compareTo(getragenItem.rarity.index);
-    if (stufe != 0) {
-      return stufe > 0 ? GearVergleich.besser : GearVergleich.schlechter;
-    }
-    final werte = copy.bonus.total.compareTo(getragen.bonus.total);
+    final werte = _messe(copy, getragen);
     if (werte == 0) return GearVergleich.gleich;
     return werte > 0 ? GearVergleich.besser : GearVergleich.schlechter;
   }

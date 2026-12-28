@@ -225,35 +225,6 @@ void main() {
       child: const MaterialApp(home: ShopScreen()),
     );
 
-    testWidgets('was schon in der Sammlung steht, trägt ihr Zeichen', (
-      tester,
-    ) async {
-      // Frederik, 20.10.: Im Laden soll stehen, ob man das Stück schon
-      // einmal hatte — auch verkauft zählt es (ADR-0080).
-      useTallView(tester);
-      await tester.pumpWidget(app(stand()));
-      await tester.pumpAndSettle();
-      expect(find.byKey(LadenFach.gesammeltKey), findsNothing);
-
-      final erstes = tester
-          .widget<LadenFach>(find.byType(LadenFach).first)
-          .angebot;
-      final schonGehabt = const Loadout.empty()
-          .addFree(angebot(erstes.itemId))
-          .sell('test-${erstes.itemId}');
-      await tester.pumpWidget(app(stand(loadout: schonGehabt)));
-      await tester.pumpAndSettle();
-
-      expect(
-        find.descendant(
-          of: find.byType(LadenFach).first,
-          matching: find.byKey(LadenFach.gesammeltKey),
-        ),
-        findsOneWidget,
-      );
-      expect(find.byKey(LadenFach.gesammeltKey), findsOneWidget);
-    });
-
     testWidgets('heute: neun Angebote', (tester) async {
       // Seit dem 30.11.2026 auf gewürfelten Plätzen, nicht eins je Platz.
       useTallView(tester);

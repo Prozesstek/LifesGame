@@ -2,6 +2,7 @@ import 'catalog.dart';
 import 'copy.dart';
 import 'gates.dart';
 import 'item.dart';
+import 'item_level.dart';
 
 /// Wie gewürfelt wird: Werte, Seltenheit, der Tagesladen und die Beute
 /// des Wächters (ADR-0048). **Alle Stellschrauben dazu stehen hier.**
@@ -20,7 +21,37 @@ abstract final class GearRolls {
   /// `rolls_test.dart` hält beides fest.
   ///
   /// Die Zahlen sind ein Anfang, nicht gemessen.
+  ///
+  /// Unter [GearGates.legendaryRung] geht es weiter (ADR-0109); bis dahin
+  /// blieb ab Etage 20 alles gleich, obwohl es hundert gibt.
   static Map<GearRarity, int> weightsFor(int stage) {
+    if (stage >= 60) {
+      return const <GearRarity, int>{
+        GearRarity.common: 8,
+        GearRarity.uncommon: 22,
+        GearRarity.rare: 31,
+        GearRarity.epic: 26,
+        GearRarity.legendary: 13,
+      };
+    }
+    if (stage >= 40) {
+      return const <GearRarity, int>{
+        GearRarity.common: 11,
+        GearRarity.uncommon: 27,
+        GearRarity.rare: 30,
+        GearRarity.epic: 22,
+        GearRarity.legendary: 10,
+      };
+    }
+    if (stage >= 30) {
+      return const <GearRarity, int>{
+        GearRarity.common: 15,
+        GearRarity.uncommon: 31,
+        GearRarity.rare: 28,
+        GearRarity.epic: 19,
+        GearRarity.legendary: 7,
+      };
+    }
     if (stage >= GearGates.legendaryRung) {
       return const <GearRarity, int>{
         GearRarity.common: 20,
@@ -46,9 +77,14 @@ abstract final class GearRolls {
   }
 
   /// Würfelt die Werte eines Exemplars: jeden einzeln, zwischen
-  /// [rollMin] und [rollMax] des Katalogwerts im Kampfmassstab.
-  static GearBonus rollBonus(GearItem item, GearDice dice) {
-    final katalog = item.bonus.scaled;
+  /// [rollMin] und [rollMax] des Katalogwerts im Kampfmassstab, auf dem
+  /// Itemlevel [level].
+  static GearBonus rollBonus(
+    GearItem item,
+    GearDice dice, {
+    int level = ItemLevel.min,
+  }) {
+    final katalog = item.bonus.scaledAt(level);
     int wurf(int wert) {
       if (wert == 0) return 0;
       final anteil = rollMin + (rollMax - rollMin) * dice.next();
@@ -130,17 +166,29 @@ abstract final class GearRolls {
     return slotWeights.keys.first;
   }
 
+  /// Wie oft ein Fund eine Seltenheit höher ausfällt, wer **in Form**
+  /// hinabsteigt (ADR-0109): So lohnt sich Abhaken auch für die Beute.
+  static const double formLuck = 0.25;
+
   /// Wie wahrscheinlich jede Seltenheit auf [stage] ist, als Anteil von 1
   /// — für die Anzeige im Eingang (13.11.2026). Beim [boss] eine Stufe
   /// höher ([oneUp]), wie `GearLoot.cascade` würfelt; dieselbe Stelle,
   /// damit Anzeige und Wurf nie auseinanderlaufen.
-  static Map<GearRarity, double> chancesFor(int stage, {bool boss = false}) {
+  static Map<GearRarity, double> chancesFor(
+    int stage, {
+    bool boss = false,
+    bool inForm = false,
+  }) {
+    final glueck = inForm ? formLuck : 0.0;
     final gewichte = weightsFor(stage);
     final summe = gewichte.values.fold<int>(0, (a, b) => a + b);
     final ergebnis = <GearRarity, double>{};
     for (final MapEntry(key: rarity, value: gewicht) in gewichte.entries) {
       final ziel = boss ? oneUp(rarity, stage) : rarity;
-      ergebnis[ziel] = (ergebnis[ziel] ?? 0) + gewicht / summe;
+      final hoeher = oneUp(ziel, stage);
+      final anteil = gewicht / summe;
+      ergebnis[ziel] = (ergebnis[ziel] ?? 0) + anteil * (1 - glueck);
+      ergebnis[hoeher] = (ergebnis[hoeher] ?? 0) + anteil * glueck;
     }
     return <GearRarity, double>{
       for (final r in GearRarity.values)
@@ -178,10 +226,18 @@ abstract final class DailyShop {
 
   /// [dayIndex] zählt die Tage seit dem 1.1.1970 — so rechnet auch die
   /// Tagestruhe. [highestRung] ist die tiefste geschaffte Stufe.
-  static List<GearCopy> offersFor(int dayIndex, {required int highestRung}) {
+  ///
+  /// [heroLevel] begrenzt das Itemlevel der Angebote (ADR-0109) — der
+  /// Laden wächst mit, zum selben Preis.
+  static List<GearCopy> offersFor(
+    int dayIndex, {
+    required int highestRung,
+    int heroLevel = ItemLevel.min,
+  }) {
+    final level = ItemLevel.forStage(highestRung, heroLevel: heroLevel);
     final angebote = <GearCopy>[];
     for (var n = 0; n < anzahl; n++) {
-      angebote.add(_angebot(dayIndex, n, highestRung, angebote));
+      angebote.add(_angebot(dayIndex, n, highestRung, level, angebote));
     }
     return List<GearCopy>.unmodifiable(angebote);
   }
@@ -192,6 +248,7 @@ abstract final class DailyShop {
     int dayIndex,
     int n,
     int highestRung,
+    int level,
     List<GearCopy> schon,
   ) {
     final dice = GearDice(dayIndex * 37 + n * 104729 + 9001);
@@ -206,7 +263,8 @@ abstract final class DailyShop {
     return GearCopy(
       uid: 'laden-$dayIndex-$n',
       itemId: item.id,
-      bonus: GearRolls.rollBonus(item, dice),
+      level: level,
+      bonus: GearRolls.rollBonus(item, dice, level: level),
       paid: item.price,
     );
   }
@@ -293,24 +351,63 @@ abstract final class GearLoot {
   /// [rarity] ersetzt die dritte Stufe — **nur für den Entwicklermodus**,
   /// der einen Fund einer bestimmten Seltenheit beschwört. Gewürfelt wird
   /// trotzdem, damit Platz und Werte dieselben Würfe nehmen.
+  ///
+  /// [heroLevel] begrenzt das Itemlevel (ADR-0109), [inForm] hebt manchen
+  /// Fund um eine Seltenheit ([GearRolls.formLuck]).
   static GearCopy cascade({
     required int stage,
     required int run,
     required int nth,
+    int heroLevel = ItemLevel.min,
     bool boss = false,
+    bool inForm = false,
     GearRarity? rarity,
   }) {
     final dice = GearDice(run * 31 + stage * 7727 + nth * 104729 + 11);
     final slot = GearRolls.rollSlot(dice);
-    final gewuerfelt = GearRolls.rollRarity(stage, dice);
-    final seltenheit =
-        rarity ?? (boss ? GearRolls.oneUp(gewuerfelt, stage) : gewuerfelt);
-    final item = GearRolls.pick(slot, seltenheit, dice);
+    var gewuerfelt = GearRolls.rollRarity(stage, dice);
+    if (boss) gewuerfelt = GearRolls.oneUp(gewuerfelt, stage);
+    // Nur in Form ein Wurf mehr — sonst bleibt jeder Lauf, wie er war.
+    if (inForm && dice.next() < GearRolls.formLuck) {
+      gewuerfelt = GearRolls.oneUp(gewuerfelt, stage);
+    }
+    final item = GearRolls.pick(slot, rarity ?? gewuerfelt, dice);
+    final level = ItemLevel.forStage(stage, heroLevel: heroLevel);
     return GearCopy(
       uid: 'beute-$stage-r$run-$nth',
       itemId: item.id,
-      bonus: GearRolls.rollBonus(item, dice),
+      level: level,
+      bonus: GearRolls.rollBonus(item, dice, level: level),
       paid: 0,
+    );
+  }
+
+  /// **Das Stück für einen Sieg im Tagesdungeon** (ADR-0109), eins je Tag.
+  ///
+  /// Gewürfelt wird auf der **eigenen** tiefsten Etage [highestRung], nicht
+  /// auf der des Tagesdungeons — die ist für alle gleich, das Stück ist
+  /// für den eigenen Helden. Die Uid hängt nur am Tag, also gibt es auch
+  /// auf Umwegen kein zweites.
+  static GearCopy daily({
+    required int dayIndex,
+    required int highestRung,
+    required int heroLevel,
+    bool inForm = false,
+  }) {
+    final stage = highestRung < 1 ? 1 : highestRung;
+    final fund = cascade(
+      stage: stage,
+      run: dayIndex * 53 + 17,
+      nth: 1,
+      heroLevel: heroLevel,
+      inForm: inForm,
+    );
+    return GearCopy(
+      uid: 'beute-tagesdungeon-$dayIndex',
+      itemId: fund.itemId,
+      bonus: fund.bonus,
+      paid: 0,
+      level: fund.level,
     );
   }
 }

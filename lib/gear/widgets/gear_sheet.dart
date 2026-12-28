@@ -239,7 +239,7 @@ class GearSheet extends ConsumerWidget {
       GearCopy(uid: '', itemId: item.id, bonus: item.bonus.scaled, paid: 0);
 }
 
-/// „Qualität 108 %" beim Namen — golden, wenn der Wurf gut ist; ein Tipp
+/// „Level 12 · Qualität 108 %" beim Namen — golden, wenn der Wurf gut ist; ein Tipp
 /// sagt, was das heisst.
 class _Qualitaet extends StatelessWidget {
   const _Qualitaet({required this.copy});
@@ -252,8 +252,9 @@ class _Qualitaet extends StatelessWidget {
     return Tooltip(
       triggerMode: TooltipTriggerMode.tap,
       message:
-          'Jedes Exemplar würfelt seine Werte: 85 bis 115 % des Stücks im '
-          'Katalog.',
+          'Je tiefer die Etage, desto höher das Level und die Werte — nie '
+          'über deinem eigenen Level. Die Qualität ist gewürfelt, 85 bis '
+          '115 %.',
       child: Text(
         CopyText.qualitaet(copy),
         style: TextStyle(

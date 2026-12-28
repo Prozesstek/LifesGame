@@ -1,4 +1,5 @@
 import 'dart:collection';
+import 'dart:math' as math;
 
 import 'balance.dart';
 import 'entity.dart';
@@ -9,11 +10,19 @@ enum Tile { wand, boden }
 
 /// Wo ein Gegner anfängt.
 class Spawn {
-  const Spawn({required this.kind, required this.tileX, required this.tileY});
+  const Spawn({
+    required this.kind,
+    required this.tileX,
+    required this.tileY,
+    this.versatz = Vec2.zero,
+  });
 
   final EnemyKind kind;
   final int tileX;
   final int tileY;
+
+  /// Wie weit neben der Mitte des Feldes er steht (ADR-0108).
+  final Vec2 versatz;
 }
 
 /// Ein Raum der Grube als Rechteck in Feldern (ADR-0072).
@@ -64,6 +73,7 @@ class Level {
     required this.rooms,
     required Set<int> gates,
     required this.gatesClosed,
+    required this.hordeFactor,
     Set<int> rocks = const <int>{},
   })  : _gates = gates,
         _rocks = rocks;
@@ -97,6 +107,9 @@ class Level {
   /// Zyklop — so bleiben handgeschriebene Hallen und Tests, was sie waren;
   /// gewürfelt wird nur in `LevelBuilder`.
   ///
+  /// Mit [streuung] steht niemand genau in der Mitte seines Feldes
+  /// (ADR-0108) — ausser Troll und Wächter, die füllen es aus.
+  ///
   /// [rooms] sagt, wo die Räume liegen, in der Reihenfolge des Wegs. Eine
   /// handgeschriebene Halle hat keine.
   factory Level.parse(
@@ -104,6 +117,8 @@ class Level {
     List<String> rows, {
     BossKind boss = BossKind.zyklop,
     List<RoomArea> rooms = const <RoomArea>[],
+    double hordeFactor = 1,
+    math.Random? streuung,
   }) {
     if (rows.isEmpty) throw ArgumentError('Die Halle "$name" ist leer.');
 
@@ -151,11 +166,16 @@ class Level {
       name: name,
       tiles: List<List<Tile>>.unmodifiable(tiles),
       heroStart: start,
-      spawns: List<Spawn>.unmodifiable(spawns),
+      spawns: List<Spawn>.unmodifiable(
+        streuung == null
+            ? spawns
+            : spawns.map((s) => _verstreut(s, tiles, streuung)).toList(),
+      ),
       boss: boss,
       rooms: List<RoomArea>.unmodifiable(rooms),
       gates: Set<int>.unmodifiable(gates),
       gatesClosed: false,
+      hordeFactor: hordeFactor,
     );
   }
 
@@ -193,6 +213,11 @@ class Level {
 
   /// Welcher Wächter hier wartet (ADR-0062).
   final BossKind boss;
+
+  /// Wie viel mal so viele Gegner vor dem Wächter stehen, wie die Räume
+  /// im Katalog vorsehen (ADR-0107). 1 in jeder Halle ohne Horde — dann
+  /// ist auch der Einzelne so stark wie immer.
+  final double hordeFactor;
 
   /// Die Räume in der Reihenfolge des Wegs: der Start, die Räume davor,
   /// zuletzt der des Wächters (ADR-0072). Leer in einer Halle, die nicht
@@ -234,6 +259,7 @@ class Level {
       rooms: rooms,
       gates: _gates,
       gatesClosed: closed,
+      hordeFactor: hordeFactor,
       rocks: _rocks,
     );
   }
@@ -263,6 +289,7 @@ class Level {
       rooms: rooms,
       gates: _gates,
       gatesClosed: gatesClosed,
+      hordeFactor: hordeFactor,
       rocks: Set<int>.unmodifiable(<int>{
         for (final k in _rocks)
           if (k != key) k,
@@ -327,7 +354,42 @@ class Level {
     return Vec2(tileX * size + size / 2, tileY * size + size / 2);
   }
 
-  Vec2 centerOfSpawn(Spawn spawn) => _centerOf(spawn.tileX, spawn.tileY);
+  /// Wo [spawn] anfängt: die Mitte seines Feldes samt Versatz.
+  Vec2 centerOfSpawn(Spawn spawn) =>
+      _centerOf(spawn.tileX, spawn.tileY) + spawn.versatz;
+
+  /// Schiebt [s] aus der Mitte seines Feldes, zur Wand hin nur so weit,
+  /// dass er nicht in ihr steckt.
+  static Spawn _verstreut(
+    Spawn s,
+    List<List<Tile>> tiles,
+    math.Random wuerfel,
+  ) {
+    if (s.kind == EnemyKind.endgegner || s.kind == EnemyKind.brocken) return s;
+    bool wand(int dx, int dy) {
+      final x = s.tileX + dx;
+      final y = s.tileY + dy;
+      if (y < 0 || y >= tiles.length || x < 0 || x >= tiles[y].length) {
+        return true;
+      }
+      return tiles[y][x] == Tile.wand;
+    }
+
+    double wurf() => (wuerfel.nextDouble() * 2 - 1) * ActionBalance.spawnJitter;
+    const amRand = ActionBalance.spawnJitterAtWall;
+    var x = wurf();
+    var y = wurf();
+    final dx = x < 0 ? -1 : 1;
+    final dy = y < 0 ? -1 : 1;
+    if (wand(dx, 0) || wand(dx, dy)) x = x.clamp(-amRand, amRand);
+    if (wand(0, dy) || wand(dx, dy)) y = y.clamp(-amRand, amRand);
+    return Spawn(
+      kind: s.kind,
+      tileX: s.tileX,
+      tileY: s.tileY,
+      versatz: Vec2(x, y),
+    );
+  }
 
   /// Was an dieser Halle nicht stimmt. Leer heisst: sie trägt.
   ///

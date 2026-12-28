@@ -50,14 +50,14 @@ void main() {
     });
 
     test('jede neue Wirkung steht mit einer Zeile darin', () {
-      // Mindestens eine Zeile mehr als Art, Kosten und Zielen — sonst
+      // Mindestens eine Zeile mehr als Art und Kosten — sonst
       // verschwiege das Blatt, was die Fähigkeit tut.
       for (final id in <String>[...zehn, 'bestform', 'rueckspulen']) {
         final ability = pitAbilityOf(id)!;
         final stats = pitAbilityStats(ability);
         final grundzeilen = ability.isPassive
             ? 1
-            : (ability.isUltimate ? 3 : 4);
+            : (ability.isUltimate ? 2 : 3);
         expect(stats.length, greaterThan(grundzeilen), reason: id);
       }
     });

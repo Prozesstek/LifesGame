@@ -23,7 +23,6 @@ class LadenFach extends StatelessWidget {
     required this.angebot,
     required this.block,
     required this.gewaehlt,
-    required this.gesammelt,
     required this.onTap,
     super.key,
   });
@@ -36,12 +35,7 @@ class LadenFach extends StatelessWidget {
   /// Ob es gerade auf der Tafel steht: dann weiße Winkel um den Rahmen.
   final bool gewaehlt;
 
-  /// Ob man das Stück schon einmal hatte (die Sammlung, ADR-0080).
-  final bool gesammelt;
   final VoidCallback onTap;
-
-  /// Das Zeichen der Sammlung, damit Tests es finden.
-  static const Key gesammeltKey = ValueKey<String>('schon-gesammelt');
 
   /// Wie blass ein Stück steht, das man nicht kaufen kann.
   static const double ausserReichweite = 0.4;
@@ -154,17 +148,6 @@ class LadenFach extends StatelessWidget {
                 rect: planke,
                 child: Center(child: _preis(gekauft, blass, planke.height)),
               ),
-              if (gesammelt)
-                const Positioned(
-                  left: 2,
-                  top: 2,
-                  child: Icon(
-                    Icons.collections_bookmark,
-                    key: gesammeltKey,
-                    size: 14,
-                    color: Palette.goldOnDark,
-                  ),
-                ),
               if (gewaehlt)
                 const Positioned.fill(
                   child: IgnorePointer(child: CustomPaint(painter: _Winkel())),

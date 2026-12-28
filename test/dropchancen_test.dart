@@ -31,6 +31,7 @@ void main() {
     expect(find.text('25 %'), findsOneWidget);
     expect(find.text('5 %'), findsOneWidget);
     expect(find.text('30 %'), findsOneWidget);
+    expect(find.textContaining('Alles hier hat Level 1.'), findsOneWidget);
     // Was es hier nicht gibt, steht als Strich da.
     expect(find.text('—'), findsNWidgets(5));
   });

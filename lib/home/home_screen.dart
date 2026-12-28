@@ -7,6 +7,7 @@ import '../character/character_screen.dart';
 import '../dev/dev_controller.dart';
 import '../dev/dev_screen.dart';
 import '../einstellungen/einstellungen_screen.dart';
+import '../einstellungen/zahnrad_knopf.dart';
 import '../combat/ladder_screen.dart';
 import '../gear/shop_screen.dart';
 import '../habits/habits_controller.dart';
@@ -286,15 +287,21 @@ class HomeScreen extends ConsumerWidget {
                         level: LevelExtra.statistik.level,
                         aktiv: start.bereichGesperrt(Bereich.statistik),
                         rund: true,
-                        child: HubCircle(
-                          icon: Icons.insights,
-                          label: 'Statistik',
-                          image: HubCircleImage.plain,
-                          symbol: BereichZeichen.statistik,
-                          onTap: () => oeffneGeladen<void>(
-                            context,
-                            laden: statistik.loadLibrary,
-                            bauen: () => statistik.StatistikScreen(),
+                        child: LaedtVoraus(
+                          laden: start.bereichGesperrt(Bereich.statistik)
+                              ? null
+                              : statistik.loadLibrary,
+                          child: HubCircle(
+                            icon: Icons.insights,
+                            label: 'Statistik',
+                            image: HubCircleImage.plain,
+                            symbol: BereichZeichen.statistik,
+                            onTap: () => oeffneGeladen<void>(
+                              context,
+                              laden: statistik.loadLibrary,
+                              bauen: () => statistik.StatistikScreen(),
+                              ladebildschirm: false,
+                            ),
                           ),
                         ),
                       ),
@@ -328,7 +335,18 @@ class HomeScreen extends ConsumerWidget {
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              const _ZahnradKnopf(),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 4),
+                                child: ZahnradKnopf(
+                                  key: HomeScreen.einstellungenKey,
+                                  onTap: () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          const EinstellungenScreen(),
+                                    ),
+                                  ),
+                                ),
+                              ),
                               const SizedBox(width: 6),
                               Expanded(
                                 child: EinblendLeiste(
@@ -729,51 +747,6 @@ class EinblendLeiste extends StatelessWidget {
 /// Er sitzt bewusst abseits der fünf Bereiche und ist kleiner als sie:
 /// Der Entwicklermodus ist kein Teil des Spiels, sondern ein Werkzeug —
 /// und er arbeitet auf einem eigenen Spielstand (ADR-0021).
-/// **Das Zahnrad zu den Einstellungen** (13.11.2026) — klein, links über
-/// „Heute“, auf dem Berg. Der einzige Weg hinein.
-class _ZahnradKnopf extends StatelessWidget {
-  const _ZahnradKnopf();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 4),
-      child: Semantics(
-        button: true,
-        label: 'Einstellungen',
-        child: Druck(
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              key: HomeScreen.einstellungenKey,
-              customBorder: const CircleBorder(),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const EinstellungenScreen(),
-                ),
-              ),
-              child: Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  color: Palette.background.withValues(alpha: 0.75),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Palette.goldOnDark),
-                ),
-                child: const Icon(
-                  Icons.settings,
-                  size: 19,
-                  color: Palette.goldOnDark,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _DevKnopf extends ConsumerWidget {
   const _DevKnopf();
 

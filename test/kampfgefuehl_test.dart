@@ -18,6 +18,24 @@ class _Mitschrift implements SoundPlayer {
 const double _bild = 1 / 60;
 
 void main() {
+  group('Zeitlupe', () {
+    test('bremst nur, solange sie läuft, und läuft von selbst aus', () {
+      final lupe = Zeitlupe();
+      expect(lupe.zeit(0.1), 0.1);
+
+      lupe.ausloesen();
+      expect(lupe.zeit(0.1), closeTo(0.1 * Zeitlupe.tempo, 1e-9));
+      expect(lupe.zeit(0), 0);
+      expect(lupe.laeuft, isTrue);
+
+      // Endet sie mitten in einem Bild, zählt der Rest wieder voll.
+      const rest = Zeitlupe.dauer - 0.1;
+      expect(lupe.zeit(rest + 0.2), closeTo(rest * Zeitlupe.tempo + 0.2, 1e-9));
+      expect(lupe.laeuft, isFalse);
+      expect(lupe.zeit(0.1), 0.1);
+    });
+  });
+
   group('Trefferstopp', () {
     test('hält die Welt fünfzig Millisekunden an', () {
       final stopp = Trefferstopp()..ausloesen();

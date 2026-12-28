@@ -414,7 +414,7 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
     );
     final steuer = ref.read(chosenAbilitiesProvider.notifier);
     switch (pick) {
-      case null || LegeAuf():
+      case null || LegeAuf() || TauschePlatz():
         return;
       case LegeUltimate():
         steuer.chooseUltimate(ability.moveId);
@@ -423,8 +423,8 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
     }
   }
 
-  /// Der Platz, für den gerade gewählt wird, oder null (Issue #138):
-  /// Platz antippen, dann eine Fähigkeit.
+  /// Der Platz, für den gerade gewählt wird, oder null (Issue #138): ein
+  /// leerer Platz angetippt oder „Tauschen“ im Blatt, dann eine Fähigkeit.
   int? _waehlt;
 
   /// Wie das Raster geordnet ist. Gehört zur Ansicht, nicht zum
@@ -486,15 +486,29 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
       return;
     }
 
-    // **Platz antippen, dann eine Fähigkeit** (Issue #138). Ein zweiter
-    // Tipp auf denselben Platz bricht ab. Was ein belegter Platz kann,
-    // zeigt das Blatt seiner Fähigkeit unten im Raster.
+    // **Leerer Platz antippen, dann eine Fähigkeit** (Issue #138). Ein
+    // zweiter Tipp auf denselben Platz bricht ab.
     if (_waehlt == slot) {
       setState(() => _waehlt = null);
       return;
     }
     final chosen = ref.read(chosenAbilitiesProvider);
     final level = ref.read(playerLevelProvider).level;
+    // **Ein belegter Platz zeigt, was darauf liegt** (Frederik,
+    // 23.12.2026); getauscht wird aus dem Blatt.
+    final belegt = chosen.at(slot - 2);
+    final ability = belegt == null ? null : AbilityCatalog.byMoveId(belegt);
+    if (ability != null) {
+      if (_waehlt != null) setState(() => _waehlt = null);
+      await _zeigeFaehigkeit(
+        context,
+        ref,
+        ability: ability,
+        unlocked: offen.contains(ability.moveId),
+        attack: attack,
+      );
+      return;
+    }
     final nimmt = slot - 2 < _belegung(chosen, level).length;
     if (offen.isEmpty || !nimmt) {
       ScaffoldMessenger.of(context)
@@ -544,6 +558,9 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
         werte: attack,
       ),
       freiePlaetze: _belegung(chosen, level),
+      kannTauschen: ref
+          .read(unlockedAbilitiesProvider)
+          .any((a) => a.moveId != ability.moveId),
     );
 
     switch (pick) {
@@ -553,6 +570,10 @@ class _AbilitiesScreenState extends ConsumerState<AbilitiesScreen> {
         ref
             .read(chosenAbilitiesProvider.notifier)
             .choose(freeIndex, ability.moveId);
+      case TauschePlatz():
+        if (aktuell == null || !mounted) return;
+        HapticFeedback.selectionClick();
+        setState(() => _waehlt = aktuell + 2);
       case RaeumePlatz():
         if (aktuell != null) {
           ref.read(chosenAbilitiesProvider.notifier).clear(aktuell);

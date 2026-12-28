@@ -204,11 +204,6 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                             angebot: angebot,
                             block: blockFor(angebot),
                             gewaehlt: angebot.uid == gewaehlt.uid,
-                            // Ob es schon in der Sammlung steht: je besessen,
-                            // auch verkauft.
-                            gesammelt: loadout.everOwnedIds.contains(
-                              angebot.itemId,
-                            ),
                             onTap: () =>
                                 setState(() => _gewaehlt = angebot.uid),
                           ),

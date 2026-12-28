@@ -61,7 +61,7 @@ extension _ItemDrops on ActionWorld {
           gefallen.kind == EnemyKind.grimlock;
       final chance = zaeh
           ? ActionBalance.itemDropChanceTough
-          : ActionBalance.itemDropChance;
+          : _hordenChance(ActionBalance.itemDropChance);
       if (_lootRng.nextDouble() >= chance) return;
     }
 
