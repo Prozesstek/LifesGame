@@ -308,15 +308,17 @@ abstract final class GrubeFiguren {
   /// der Palette, damit Auge und Glut nicht zu Haut werden; Karo und Saum
   /// entfernt, ohne Umriss, gespiegelt. Der Fels fliegt nach dem Loslassen
   /// als eigenes Bild weiter ([fels]). Bodenstoss und Ansturm beginnen mit
-  /// ihrer Ankündigung, der Wurf mit `BossThrowStarted`; der Nahkampf
-  /// nimmt den Bodenstoss, schneller. Rahmen 238 × 238, Füsse bei
+  /// ihrer Ankündigung, der Wurf mit `BossThrowStarted`. Der Nahkampf hat
+  /// ein sechstes GIF, den **Schlag** (Faust mit Feuer und Funkenstern,
+  /// ohne die ersten 6 Bilder, damit der Aufprall nach gut 0,3 s kommt;
+  /// das Weiss im Feuer gelb-orange). Rahmen 238 × 238, Füsse bei
   /// (115, 232). Ersetzt `CrushingCyclops.png` (liegt weiter im Ordner).
   static const Figure endgegner = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Zyklop_Idle.png', 30, fps: 10),
       Pose.walk: SpriteStrip('Zyklop_Lauf.png', 30, fps: 18),
-      Pose.attack: SpriteStrip('Zyklop_Stoss.png', 30, fps: 26),
-      Pose.attack2: SpriteStrip('Zyklop_Stoss.png', 30, fps: 26),
+      Pose.attack: SpriteStrip('Zyklop_Schlag.png', 24, fps: 24),
+      Pose.attack2: SpriteStrip('Zyklop_Schlag.png', 24, fps: 24),
       Pose.wurf: SpriteStrip('Zyklop_Wurf.png', 30, fps: 20),
       Pose.stoss: SpriteStrip('Zyklop_Stoss.png', 30, fps: 20),
       Pose.ansturm: SpriteStrip('Zyklop_Ansturm.png', 30, fps: 21),
@@ -597,14 +599,6 @@ abstract final class GrubeFiguren {
   /// Der Fels des Zyklopen (28.12.2026), aus seiner Wurf-Animation
   /// geschnitten, 45 × 43 — so fliegt, was er losgelassen hat, weiter.
   static const String fels = 'Zyklop_Fels.png';
-
-  /// Wo der Fels die Hand des Zyklopen verlässt — gemessen im Wurf, Bild
-  /// 23, als Abstand von seinen Füssen in Punkten der Grube, Blick nach
-  /// rechts. Von dort fliegt er im Bild los und gleitet in seine Bahn.
-  static const Offset felsAusDerHand = Offset(48, -70);
-
-  /// Wie lange er dafür braucht, in Sekunden.
-  static const double felsGleitet = 0.35;
 
   /// Der Pfeil des Bogens (13.12.2026, AktivesBrett): KI-Vorlage auf
   /// ihrem Raster gepixelt, 80 × 14, Spitze nach rechts.

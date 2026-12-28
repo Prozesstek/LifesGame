@@ -365,6 +365,12 @@ abstract final class ActionBalance {
   /// Bild bei Bild 23 von 30. Solange steht er still.
   static const double zyklopThrowWindup = 1.1;
 
+  /// Wo der Fels des Zyklopen losfliegt: aus der Hand, so wie sie im Bild
+  /// steht (Bild 23 des Wurfs) — vor ihm und über seiner Mitte, Blick
+  /// nach rechts. Von dort fliegt er gerade auf den Helden.
+  static const double zyklopThrowHandX = 48;
+  static const double zyklopThrowHandY = -52;
+
   /// Ab welchem Abstand er wirft statt zu laufen — näher dran stampft er.
   static const double bossThrowMinRange = 110;
 

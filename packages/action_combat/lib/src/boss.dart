@@ -429,8 +429,25 @@ extension _BossBrain on ActionWorld {
     double power = ActionBalance.bossThrowPower,
     bool meldet = true,
   }) {
-    final richtung = (_hero.position - boss.position).normalized;
-    boss.facing = richtung;
+    // Der Zyklop hat ausgeholt: Der Fels kommt aus seiner Hand, auf der
+    // Seite, zu der er beim Ausholen geschaut hat — sonst aus der Mitte.
+    var start = boss.position;
+    if (!meldet) {
+      final seite = boss.facing.x < 0 ? -1.0 : 1.0;
+      final hand = boss.position +
+          Vec2(
+            seite * ActionBalance.zyklopThrowHandX,
+            ActionBalance.zyklopThrowHandY,
+          );
+      const groesse = ActionBalance.tileSize;
+      final inWand = level.isWallAt(
+        (hand.x / groesse).floor(),
+        (hand.y / groesse).floor(),
+      );
+      if (!inWand) start = hand;
+    }
+    final richtung = (_hero.position - start).normalized;
+    if (meldet) boss.facing = richtung;
     if (meldet) {
       _events.add(
         AttackSwung(
@@ -445,7 +462,7 @@ extension _BossBrain on ActionWorld {
       Projectile(
         id: _nextId++,
         faction: Faction.gegner,
-        position: boss.position,
+        position: start,
         velocity: richtung * ActionBalance.bossBoulderSpeed,
         damage: (boss.attack * power).round(),
         radius: ActionBalance.bossBoulderRadius,
