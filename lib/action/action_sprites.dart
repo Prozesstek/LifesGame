@@ -512,17 +512,28 @@ abstract final class GrubeFiguren {
     smooth: true,
   );
 
-  /// Das Wächterauge — der Ocular Watcher. Grösser als das Blutauge und
-  /// mit rotem Mantel: Wer beide kennt, hält sie nicht für dasselbe.
+  /// **Das Wächterauge** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Schweben (30 Bilder: Stiele und Tentakel winden sich, das grosse Auge
+  /// blinzelt; auch beim Fliegen, schneller) und Strahl (30: es glüht auf,
+  /// eine Feuerexplosion bricht aus dem Auge, verglimmt) — auf ihrem Raster
+  /// gepixelt (gut 3,7 Pixel), Karo und heller Saum entfernt, ohne Umriss
+  /// dazu; gespiegelt. Der Strahl beginnt, wenn es zu zielen anfängt
+  /// (`BeamCharging`), die Explosion kommt mit dem Strahl der Welt (0,9 s).
+  /// Rahmen 87 × 87, Füsse bei (39, 82). Ersetzt `OcularWatcher.png` aus dem Paket
+  /// (liegt weiter im Ordner).
   static const Figure strahler = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('OcularWatcher.png', 4, fps: 6),
+      Pose.idle: SpriteStrip('Waechterauge_Idle.png', 30, fps: 12),
+      Pose.walk: SpriteStrip('Waechterauge_Idle.png', 30, fps: 18),
+      Pose.attack: SpriteStrip('Waechterauge_Strahl.png', 30, fps: 15),
+      Pose.attack2: SpriteStrip('Waechterauge_Strahl.png', 30, fps: 15),
     },
-    frameSize: 16,
-    footX: 8,
-    footY: 16,
-    topY: 1,
-    scale: 3,
+    frameSize: 87,
+    footX: 39,
+    footY: 82,
+    topY: 8,
+    scale: 0.62,
+    smooth: true,
   );
 
   /// **Die Fledermaus** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —

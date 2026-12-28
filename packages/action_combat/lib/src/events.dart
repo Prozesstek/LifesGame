@@ -199,6 +199,14 @@ class EnemyHealed extends ActionEvent {
   final int amount;
 }
 
+/// Ein Wächterauge beginnt zu zielen — gleich kommt sein Strahl
+/// ([BeamFired]). Nur fürs Bild: Es holt dabei aus.
+class BeamCharging extends ActionEvent {
+  const BeamCharging({required this.id});
+
+  final int id;
+}
+
 /// Ein Wächterauge hat seinen Strahl abgefeuert — von [from] nach [to].
 /// Ob er getroffen hat, sagt ein [HitLanded] daneben.
 class BeamFired extends ActionEvent {

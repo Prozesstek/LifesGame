@@ -396,6 +396,10 @@ class ActionGame extends Game {
           }
         case EnemyScreamed():
           _bursts.add(Burst.scream(event.at, event.radius));
+        case BeamCharging(:final id):
+          // Das Wächterauge lädt: Sein Bild glüht auf und platzt im Moment
+          // des Strahls.
+          _figuren[id]?.swing(Pose.attack);
         case BeamFired():
           _strahlen.add(BeamFlash(from: event.from, to: event.to));
         case BossSlammed():

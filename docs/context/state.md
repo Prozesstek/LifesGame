@@ -16,6 +16,20 @@
 
 ---
 
+## 28.12.2026: das Wächterauge
+
+AktivesBrett, mit zwei GIFs von Gemini: das **Wächterauge** schwebt (30 Bilder:
+Stiele und Tentakel winden sich, das große Auge blinzelt; auch beim Fliegen)
+und schießt (30: es glüht auf, eine Feuerexplosion bricht aus dem Auge);
+`Waechterauge_Idle.png`, `Waechterauge_Strahl.png`, je 87 × 87, Füße bei
+(39, 82). Auf ihrem Raster gepixelt (gut 3,7 Pixel), Karo und heller Saum
+entfernt, die Mitte der Explosion gefüllt, ohne Umriss, gespiegelt. **Der
+Strahl beginnt beim Zielen** — dafür gibt es das Ereignis `BeamCharging`; die
+Explosion kommt mit dem Strahl (0,9 s). `OcularWatcher.png` liegt weiter im
+Ordner. **Woher die Vorlagen stammen:** Gemini. Nicht gespielt, nicht am Handy.
+
+---
+
 ## 28.12.2026: der Sporenpilz, und die Kamera geht oben mit
 
 AktivesBrett, mit drei GIFs von Gemini: der **Sporenpilz** (violetter Hut mit
