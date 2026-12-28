@@ -16,6 +16,20 @@
 
 ---
 
+## 28.12.2026: im Entwicklermodus zum Boss springen
+
+AktivesBrett: „etwas im dev menü wie ich mich in einen boss raum teleportiere
+und dabei den boss im raum auswählen kann“. In der Werkbank der Grube
+(`GrubeWerkbank`, Knopf oben in der Leiste, nur Dev-Stand) steht jetzt „Zum Boss
+springen“ mit den vier Wächtern: Der Held landet hinter dem Tor im
+Wächterraum, nah am Tor und mindestens vier Felder vom Wächter, und der
+gewählte wird der Wächter dieser Halle (`Level.withBoss`). Das Tor fällt im
+nächsten Schritt zu, der Auftritt läuft wie im Spiel
+(`EntwicklerWerkzeug.devZumWaechter`). Geht nur, solange das Tor offen ist.
+action_combat 441.
+
+---
+
 ## 28.12.2026: der Zyklop, und sein Fels fliegt
 
 AktivesBrett, mit fünf GIFs von Gemini: der **Zyklop** (der erste Boss mit

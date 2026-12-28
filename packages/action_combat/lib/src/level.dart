@@ -264,6 +264,24 @@ class Level {
     );
   }
 
+  /// Dieselbe Halle mit einem anderen Wächter — nur für den
+  /// Entwicklermodus (`EntwicklerWerkzeug.devZumWaechter`).
+  Level withBoss(BossKind other) {
+    if (other == boss) return this;
+    return Level._(
+      name: name,
+      tiles: tiles,
+      heroStart: heroStart,
+      spawns: spawns,
+      boss: other,
+      rooms: rooms,
+      gates: _gates,
+      gatesClosed: gatesClosed,
+      hordeFactor: hordeFactor,
+      rocks: _rocks,
+    );
+  }
+
   /// Die Felder, auf denen gerade ein Fels liegt (ADR-0073, Steinschlag).
   final Set<int> _rocks;
 
