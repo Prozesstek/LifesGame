@@ -16,6 +16,19 @@
 
 ---
 
+## 28.12.2026: der Grimlock
+
+AktivesBrett, mit drei GIFs von Gemini: der **Grimlock** steht (23 Bilder),
+läuft (21, ein Schritt) und schlägt (30: Keule über den Kopf, grauer Schwung
+auf den Boden); `Grimlock_Idle.png`, `Grimlock_Lauf.png`, `Grimlock_Hieb.png`,
+je 128 × 128, Füße bei (56, 120). Auf ihrem Raster gepixelt (gut 4,5 Pixel),
+Karo und weiße Flecken entfernt, die Lücke unter dem Arm durchsichtig (auf
+AktivesBretts Wunsch), ohne Umriss, gespiegelt; etwa so groß wie vorher. Der
+Hieb dauert 1,25 s. `BlindedGrimlock.png` liegt weiter im Ordner. **Woher die
+Vorlagen stammen:** Gemini. Nicht gespielt, nicht am Handy.
+
+---
+
 ## 28.12.2026: der Schleim
 
 AktivesBrett, mit zwei GIFs von Gemini: der **Schleim** wabbelt im Stehen

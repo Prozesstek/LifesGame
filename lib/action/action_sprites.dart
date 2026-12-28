@@ -437,17 +437,28 @@ abstract final class GrubeFiguren {
     smooth: true,
   );
 
-  /// Der Grimlock — grau, mit Knochenkeule. Etwas grösser als der Ork:
-  /// Er schlägt härter, und das soll man ihm ansehen.
+  /// **Der Grimlock** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
+  /// Stehen (23 Bilder), Laufen (21, ein Schritt mit beiden Beinen), Hieb
+  /// (30: Keule über den Kopf, Schlag mit grauem Schwung auf den Boden) —
+  /// auf ihrem Raster gepixelt (gut 4,5 Pixel), Karo und weiße Flecken
+  /// entfernt, die Lücke unter dem Arm durchsichtig, ohne Umriss dazu;
+  /// gespiegelt. Etwas grösser als der Goblin: Er schlägt härter, und das
+  /// soll man ihm ansehen. Rahmen 128 × 128, Füße bei (56, 120). Der Hieb
+  /// dauert 1,25 s, knapp die Pause zwischen zwei Schlägen (1,5 s). Ersetzt
+  /// `BlindedGrimlock.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure grimlock = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('BlindedGrimlock.png', 4, fps: 6),
+      Pose.idle: SpriteStrip('Grimlock_Idle.png', 23, fps: 10),
+      Pose.walk: SpriteStrip('Grimlock_Lauf.png', 21, fps: 16),
+      Pose.attack: SpriteStrip('Grimlock_Hieb.png', 30, fps: 24),
+      Pose.attack2: SpriteStrip('Grimlock_Hieb.png', 30, fps: 24),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 2,
-    scale: 3,
+    frameSize: 128,
+    footX: 56,
+    footY: 120,
+    topY: 49,
+    scale: 0.62,
+    smooth: true,
   );
 
   /// Der Kreischpilz — der Shrieker Mushroom, schmal und unscheinbar.
