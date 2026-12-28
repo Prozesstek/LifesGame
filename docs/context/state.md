@@ -65,6 +65,23 @@ Ordner. Der Hieb beginnt, wenn der Schlag schon trifft; der Stich im Bild
 kommt knapp eine halbe Sekunde später. **Woher die Vorlagen stammen:**
 Gemini, Bedingungen vor dem Store klären. Nicht gespielt, nicht am Handy.
 
+## 27.12.2026: der Charakter aufgeräumt
+
+AktivesBrett, mit zwei Screenshots: „bei character das kann alles raus“. Im
+Charakter stehen nur noch Name und Titel, Errungenschaften und die Skills.
+
+| Weg | Wo es noch steht |
+|---|---|
+| Kette (aktuell, Bestwert, Häkchen) | nirgends mehr; `ConsistencyCard` gelöscht |
+| Wochenkarte | sonntags am Lagerfeuer |
+| Werte im Kampf und je Wert mit Herkunft | die Werte des Angelegten in der Ausrüstung; die Herkunft aus dem Alltag nirgends mehr |
+| die drei Planken (Ausrüstung, Laden, Fähigkeiten) | über die Kreise der Startseite |
+| **Spielstand als Text sichern** | **in den Einstellungen** (Zahnrad auf der Startseite) |
+
+**Ohne Rückfrage entschieden:** Das Sichern ist umgezogen statt gelöscht — es
+ist der einzige Weg, einen Stand zu retten (ADR-0054). Sieben Tests auf die
+entfernten Teile sind gelöscht. App 1216, **nicht am Handy**.
+
 ---
 
 ## 23.12.2026: die Ausrüstung wie in Diablo

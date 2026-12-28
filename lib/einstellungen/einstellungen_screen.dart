@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../audio/sound_effects.dart';
 import '../dev/dev_controller.dart';
 import '../dev/dev_screen.dart';
+import '../save/widgets/save_transfer_card.dart';
 import '../ui/holz.dart';
 import '../ui/palette.dart';
 import '../ui/schild_leiste.dart';
@@ -114,6 +115,14 @@ class EinstellungenScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
+                // Den Stand als Text sichern (ADR-0054) — seit dem
+                // 27.12.2026 hier statt im Charakter; nicht mitten im
+                // Kampf, sonst tauschte ein Einfügen den Stand unter dem
+                // laufenden Lauf aus.
+                if (!imLauf) ...<Widget>[
+                  const SizedBox(height: 16),
+                  const SaveTransferCard(),
+                ],
                 if (devModeAvailable && !imLauf) ...<Widget>[
                   const SizedBox(height: 16),
                   const _Entwicklermodus(),
