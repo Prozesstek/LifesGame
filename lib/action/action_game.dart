@@ -345,8 +345,14 @@ class ActionGame extends Game {
           );
           _figuren.remove(event.id);
         case OrbDropped():
-        case EnemyNoticed():
           break;
+        case EnemyNoticed(:final id):
+          // Der Kreischpilz holt Luft, sobald er den Helden bemerkt: Sein
+          // Schrei läuft als Bild, bis die Welt schreit.
+          final pilz = _figuren[id];
+          if (pilz != null && identical(pilz.figure, GrubeFiguren.kreischer)) {
+            pilz.swing(Pose.attack);
+          }
         case OrbCollected():
           if (event.healed > 0) {
             _popups.add(DamagePopup.forHeal(event.healed, event.at));

@@ -339,20 +339,27 @@ abstract final class GrubeFiguren {
     scale: 5,
   );
 
-  /// Der Kobold — der Red Cap aus dem Paket. Kleiner als der Ork, damit
-  /// man ihn im Rudel als das erkennt, was er ist: viele, schnell, schwach.
-  ///
-  /// Eine Fledermaus war gewünscht; das Paket hat keine. Kommt eine, ist
-  /// es eine Zeile hier.
+  /// **Der Redcap** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
+  /// Stehen (21 Bilder), Laufen (22, ein Schritt mit beiden Beinen), Hieb
+  /// (30: ausholen, Messer über den Kopf, Schlag mit grau-rotem Schwung) —
+  /// auf ihrem Raster gepixelt (gut 4,5 Pixel), Karo, weiße Flecken und die
+  /// Lücke im Mützenzipfel bereinigt, ohne Umriss dazu; gespiegelt, damit er
+  /// nach rechts schaut. Rahmen 120 × 120, alle drei auf denselben Füßen bei
+  /// (50, 112). Der Hieb dauert 0,83 s, so lang wie die Pause zwischen zwei
+  /// Schlägen. Ersetzt `RedCap.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure flink = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('RedCap.png', 4, fps: 10),
+      Pose.idle: SpriteStrip('Redcap_Idle.png', 21, fps: 10),
+      Pose.walk: SpriteStrip('Redcap_Lauf.png', 22, fps: 24),
+      Pose.attack: SpriteStrip('Redcap_Hieb.png', 30, fps: 36),
+      Pose.attack2: SpriteStrip('Redcap_Hieb.png', 30, fps: 36),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 2,
-    scale: 2,
+    frameSize: 120,
+    footX: 50,
+    footY: 112,
+    topY: 46,
+    scale: 0.45,
+    smooth: true,
   );
 
   /// **Der Troll** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
@@ -383,55 +390,99 @@ abstract final class GrubeFiguren {
   // --- Die Gegner der Besetzung (ADR-0062), alle aus demselben Paket:
   // 16 × 16, vier Bilder, ein Streifen für alles. ---
 
-  /// Der Schleim — der Death Slime. Flach: Sein Kopf beginnt erst auf
-  /// halber Höhe des Bildes.
+  /// **Der Schleim** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Stehen (20 Bilder, er wabbelt auf und ab; auch beim Laufen, nur
+  /// schneller) und Biss (30: ausholen, nach vorn schnellen, Schleim spucken,
+  /// flach zusammenfallen, zurückziehen) — auf ihrem Raster gepixelt (gut
+  /// 4,5 Pixel), Karo und heller Saum entfernt, Glanzlichter lila, ohne
+  /// Umriss dazu; gespiegelt. Rahmen 144 × 144, Füße bei (44, 120): Der Biss
+  /// schnellt nach rechts aus dem Platz und kommt zurück. Er dauert 1,25 s,
+  /// knapp die Pause zwischen zwei Bissen (1,4 s). Ersetzt `DeathSlime.png`
+  /// aus dem Paket (liegt weiter im Ordner).
   static const Figure schleim = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('DeathSlime.png', 4, fps: 6),
+      Pose.idle: SpriteStrip('Schleim_Idle.png', 20, fps: 12),
+      Pose.walk: SpriteStrip('Schleim_Idle.png', 20, fps: 20),
+      Pose.attack: SpriteStrip('Schleim_Biss.png', 30, fps: 24),
+      Pose.attack2: SpriteStrip('Schleim_Biss.png', 30, fps: 24),
     },
-    frameSize: 16,
-    footX: 8,
-    footY: 16,
-    topY: 6,
-    scale: 3,
+    frameSize: 144,
+    footX: 44,
+    footY: 120,
+    topY: 65,
+    scale: 0.6,
+    smooth: true,
   );
 
-  /// Der Schleimling — der Ochre Jelly, gelb und kleiner. Man soll
-  /// sehen, dass er aus dem grünen kam und nicht derselbe ist.
+  /// **Der Schleimling** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Stehen (22 Bilder, er wabbelt; auch beim Laufen, nur schneller) und
+  /// Biss (30: ducken, nach vorn schnellen, Maul auf, zurück; ohne den
+  /// Schleim, der im GIF aus dem Maul lief) — auf ihrem Raster gepixelt (gut
+  /// 4,5 Pixel), Karo und Saum entfernt, ohne Umriss dazu; gespiegelt. Gelb
+  /// und kleiner als der Schleim: Man soll sehen, dass er aus ihm kam und
+  /// nicht derselbe ist. Rahmen 144 × 144, Füße bei (56, 112). Ersetzt
+  /// `OchreJelly.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure schleimling = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('OchreJelly.png', 4, fps: 9),
+      Pose.idle: SpriteStrip('Schleimling_Idle.png', 22, fps: 14),
+      Pose.walk: SpriteStrip('Schleimling_Idle.png', 22, fps: 22),
+      Pose.attack: SpriteStrip('Schleimling_Biss.png', 30, fps: 30),
+      Pose.attack2: SpriteStrip('Schleimling_Biss.png', 30, fps: 30),
     },
-    frameSize: 16,
-    footX: 8,
-    footY: 16,
-    topY: 7,
-    scale: 2,
+    frameSize: 144,
+    footX: 56,
+    footY: 112,
+    topY: 55,
+    scale: 0.4,
+    smooth: true,
   );
 
-  /// Der Grimlock — grau, mit Knochenkeule. Etwas grösser als der Ork:
-  /// Er schlägt härter, und das soll man ihm ansehen.
+  /// **Der Grimlock** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
+  /// Stehen (23 Bilder), Laufen (21, ein Schritt mit beiden Beinen), Hieb
+  /// (30: Keule über den Kopf, Schlag mit grauem Schwung auf den Boden) —
+  /// auf ihrem Raster gepixelt (gut 4,5 Pixel), Karo und weiße Flecken
+  /// entfernt, die Lücke unter dem Arm durchsichtig, ohne Umriss dazu;
+  /// gespiegelt. Etwas grösser als der Goblin: Er schlägt härter, und das
+  /// soll man ihm ansehen. Rahmen 128 × 128, Füße bei (56, 120). Der Hieb
+  /// dauert 1,25 s, knapp die Pause zwischen zwei Schlägen (1,5 s). Ersetzt
+  /// `BlindedGrimlock.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure grimlock = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('BlindedGrimlock.png', 4, fps: 6),
+      Pose.idle: SpriteStrip('Grimlock_Idle.png', 23, fps: 10),
+      Pose.walk: SpriteStrip('Grimlock_Lauf.png', 21, fps: 16),
+      Pose.attack: SpriteStrip('Grimlock_Hieb.png', 30, fps: 24),
+      Pose.attack2: SpriteStrip('Grimlock_Hieb.png', 30, fps: 24),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 2,
-    scale: 3,
+    frameSize: 128,
+    footX: 56,
+    footY: 120,
+    topY: 49,
+    scale: 0.62,
+    smooth: true,
   );
 
-  /// Der Kreischpilz — der Shrieker Mushroom, schmal und unscheinbar.
+  /// **Der Kreischpilz** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Stehen (30 Bilder: er schreit stumm, der Hut wiegt, Sporen steigen)
+  /// und Schrei (30: die Augen glühen auf, ein Lichtblitz bricht aus ihm,
+  /// Schallwellen laufen nach aussen) — auf ihrem Raster gepixelt (gut 2,6
+  /// Pixel), der schwarze Grund samt Schein entfernt, die dunklen Wurzeln
+  /// behalten, ohne Umriss dazu. Rahmen 241 × 241, weil die Wellen weit
+  /// über den Pilz reichen; Füße bei (117,5, 233). Der Schrei beginnt, wenn
+  /// er den Helden bemerkt (`ActionGame`, `EnemyNoticed`), und der Blitz
+  /// kommt nach 1,25 s, knapp vor dem Schrei der Welt (1,6 s). Ersetzt
+  /// `ShriekerMushroom.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure kreischer = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('ShriekerMushroom.png', 4, fps: 5),
+      Pose.idle: SpriteStrip('Kreischpilz_Idle.png', 30, fps: 10),
+      Pose.attack: SpriteStrip('Kreischpilz_Schrei.png', 30, fps: 8),
+      Pose.attack2: SpriteStrip('Kreischpilz_Schrei.png', 30, fps: 8),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 3,
-    scale: 3,
+    frameSize: 241,
+    footX: 117.5,
+    footY: 233,
+    topY: 121,
+    scale: 0.38,
+    smooth: true,
   );
 
   /// Der Sporenpilz — der Fungal Myconid mit dem rosa Hut.

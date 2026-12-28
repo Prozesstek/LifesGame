@@ -16,6 +16,66 @@
 
 ---
 
+## 28.12.2026: der Kreischpilz
+
+AktivesBrett, mit zwei GIFs von Gemini: der **Kreischpilz** steht (30 Bilder:
+stummer Schrei, der Hut wiegt, Sporen steigen) und schreit (30: die Augen
+glühen auf, ein Lichtblitz bricht aus ihm, Schallwellen laufen nach außen);
+`Kreischpilz_Idle.png`, `Kreischpilz_Schrei.png`, je 241 × 241, weil die
+Wellen weit über den Pilz reichen. Auf ihrem Raster gepixelt (gut 2,6 Pixel),
+der schwarze Grund samt Schein entfernt, die dunklen Wurzeln behalten, ohne
+Umriss. **Der Schrei beginnt, wenn er den Helden bemerkt** (`EnemyNoticed`
+in `ActionGame`), der Blitz kommt nach 1,25 s, knapp vor dem Schrei der Welt
+(1,6 s). `ShriekerMushroom.png` liegt weiter im Ordner. **Woher die Vorlagen
+stammen:** Gemini. Nicht gespielt, nicht am Handy.
+
+---
+
+## 28.12.2026: der Grimlock
+
+AktivesBrett, mit drei GIFs von Gemini: der **Grimlock** steht (23 Bilder),
+läuft (21, ein Schritt) und schlägt (30: Keule über den Kopf, grauer Schwung
+auf den Boden); `Grimlock_Idle.png`, `Grimlock_Lauf.png`, `Grimlock_Hieb.png`,
+je 128 × 128, Füße bei (56, 120). Auf ihrem Raster gepixelt (gut 4,5 Pixel),
+Karo und weiße Flecken entfernt, die Lücke unter dem Arm durchsichtig (auf
+AktivesBretts Wunsch), ohne Umriss, gespiegelt; etwa so groß wie vorher. Der
+Hieb dauert 1,25 s. `BlindedGrimlock.png` liegt weiter im Ordner. **Woher die
+Vorlagen stammen:** Gemini. Nicht gespielt, nicht am Handy.
+
+---
+
+## 28.12.2026: der Schleim
+
+AktivesBrett, mit zwei GIFs von Gemini: der **Schleim** wabbelt im Stehen
+(20 Bilder, beim Laufen dieselben, schneller — AktivesBrett: „passt gut, wenn
+der einfach so nach oben und unten hüpft“) und beißt (30: nach vorn schnellen,
+Schleim spucken, flach zusammenfallen, zurück); `Schleim_Idle.png`,
+`Schleim_Biss.png`, je 144 × 144, Füße bei (44, 120). Auf ihrem Raster
+gepixelt (gut 4,5 Pixel), Karo und Saum entfernt, Glanzlichter lila, ohne
+Umriss, gespiegelt. Im Biss springt er im Bild ein Stück nach vorn, steht im
+Spiel aber still. `DeathSlime.png` liegt weiter im Ordner. **Danach der
+Schleimling**, gelb mit roten Augen, ebenso aus zwei GIFs: Stehen (22 Bilder,
+auch beim Laufen) und Biss (30, ohne den Schleim aus dem Maul, AktivesBrett);
+`Schleimling_Idle.png`, `Schleimling_Biss.png`, je 144 × 144, Füße bei
+(56, 112), kleiner als der Schleim. `OchreJelly.png` liegt weiter im Ordner. **Woher die Vorlagen stammen:** Gemini. Nicht
+gespielt, nicht am Handy.
+
+---
+
+## 28.12.2026: der Redcap
+
+AktivesBrett, mit drei GIFs von Gemini: der **Kobold** ist jetzt ein Redcap
+mit Stehen (21 Bilder), Laufen (22) und Hieb (30, mit grau-rotem Schwung);
+`Redcap_Idle.png`, `Redcap_Lauf.png`, `Redcap_Hieb.png`, je 120 × 120, Füße
+bei (50, 112). Auf ihrem Raster gepixelt (gut 4,5 Pixel), Karo und weiße
+Flecken entfernt, die Lücke im Mützenzipfel gefüllt, ohne Umriss,
+gespiegelt; im Bild etwa so groß wie der Red Cap davor. Der Hieb dauert
+0,83 s, so lang wie die Pause zwischen zwei Schlägen. `RedCap.png` liegt
+weiter im Ordner. **Woher die Vorlagen stammen:** Gemini. Nicht gespielt,
+nicht am Handy.
+
+---
+
 ## 28.12.2026: Blutauge und neue Fledermaus
 
 AktivesBrett, mit Vorlagen von Gemini: Der **Schütze** ist jetzt ein Blutauge
