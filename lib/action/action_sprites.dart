@@ -238,18 +238,27 @@ abstract final class GrubeFiguren {
   static Figure heldMit(PitWeapon waffe) =>
       bogenZuege.contains(waffe.moveId) ? heldBogen : held;
 
-  /// **Der Goblin** (28.12.2026, AktivesBrett): KI-Vorlage von Gemini auf
-  /// ihrem Raster von 8 Pixeln gepixelt, ohne Umriss dazu, gespiegelt, damit
-  /// er nach rechts schaut. Ein Bild in einem Rahmen von 68 × 68, die Füsse
-  /// bei (34, 68); Animationen folgen. Ersetzt den Ork, dessen Streifen
+  /// **Der Goblin** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
+  /// Stehen, Laufen, Hieb — auf ihrem Raster gepixelt (gut 3 Pixel je
+  /// Bildpunkt), Geminis gemaltes Karo entfernt, ohne Umriss dazu, die Klinge
+  /// grau statt weiß und grün; gespiegelt, damit er nach rechts schaut.
+  /// Rahmen 105 × 105, alle drei auf denselben Füssen bei (42, 99). Stehen
+  /// 30 Bilder, Laufen ein Schritt mit beiden Beinen (21), Hieb einmal
+  /// ausholen und zustechen (20, passt in die 1,3 s zwischen zwei Schlägen).
+  /// Zucken und Fallen spielen das Stehen. Ersetzt den Ork, dessen Streifen
   /// (`Orc_*.png`) weiter im Ordner liegen. Verkleinert und weich wie der
   /// Ritter.
   static const Figure fussvolk = Figure(
-    strips: <Pose, SpriteStrip>{Pose.idle: SpriteStrip('Goblin.png', 1)},
-    frameSize: 68,
-    footX: 34,
-    footY: 67,
-    topY: 2,
+    strips: <Pose, SpriteStrip>{
+      Pose.idle: SpriteStrip('Goblin_Idle.png', 30, fps: 10),
+      Pose.walk: SpriteStrip('Goblin_Lauf.png', 21, fps: 18),
+      Pose.attack: SpriteStrip('Goblin_Hieb.png', 20, fps: 24),
+      Pose.attack2: SpriteStrip('Goblin_Hieb.png', 20, fps: 24),
+    },
+    frameSize: 105,
+    footX: 42,
+    footY: 99,
+    topY: 31,
     scale: 0.65,
     smooth: true,
   );

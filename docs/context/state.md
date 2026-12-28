@@ -18,13 +18,21 @@
 
 ## 28.12.2026: der Goblin ersetzt den Ork
 
-AktivesBrett, mit einer KI-Vorlage: aus dem Fußvolk „ein neues model …
-erstmal der goblin, animationen kommen gleich“. `assets/Grube/Goblin.png`:
-auf dem Raster der Vorlage (8 Pixel) gepixelt, ohne Umriss, gespiegelt, ein
-Bild in 68 × 68, verkleinert auf 0,65 und weich (`GrubeFiguren.fussvolk`).
-Laufen, Schlagen, Zucken und Fallen spielen bis zu den Animationen das
-eine Bild. Die Streifen des Orks liegen weiter im Ordner. **Woher die
-Vorlage stammt, ist offen** (Gemini). Nicht gespielt, nicht am Handy.
+AktivesBrett, mit KI-Vorlagen von Gemini: aus dem Fußvolk wird ein Goblin,
+mit drei Animationen — **Stehen** (30 Bilder), **Laufen** (21, ein Schritt
+mit beiden Beinen), **Hieb** (20, ausholen und zustechen).
+
+| Was | Wie |
+|---|---|
+| **Pixeln** | auf dem Raster der GIFs (gut 3 Pixel je Bildpunkt), dieselbe Größe wie das Standbild; Geminis **gemaltes Karo** als Hintergrund herausgenommen, heller Saum entfernt, ohne Umriss dazu |
+| **Klinge** | im Hieb und im Laufen grau in fünf Stufen statt weiß und grün (AktivesBrett); im Stehen noch hell |
+| **Streifen** | `Goblin_Idle.png`, `Goblin_Lauf.png`, `Goblin_Hieb.png`, je 105 × 105, gespiegelt, alle auf denselben Füßen (42, 99) |
+| **Tempo** | Stehen 10, Laufen 18, Hieb 24 Bilder je Sekunde — der Hieb dauert 0,83 s, zwischen zwei Schlägen liegen 1,3 s |
+
+Zucken und Fallen spielen das Stehen. Die Streifen des Orks liegen weiter im
+Ordner. Der Hieb beginnt, wenn der Schlag schon trifft; der Stich im Bild
+kommt knapp eine halbe Sekunde später. **Woher die Vorlagen stammen:**
+Gemini, Bedingungen vor dem Store klären. Nicht gespielt, nicht am Handy.
 
 ---
 
