@@ -339,20 +339,27 @@ abstract final class GrubeFiguren {
     scale: 5,
   );
 
-  /// Der Kobold — der Red Cap aus dem Paket. Kleiner als der Ork, damit
-  /// man ihn im Rudel als das erkennt, was er ist: viele, schnell, schwach.
-  ///
-  /// Eine Fledermaus war gewünscht; das Paket hat keine. Kommt eine, ist
-  /// es eine Zeile hier.
+  /// **Der Redcap** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
+  /// Stehen (21 Bilder), Laufen (22, ein Schritt mit beiden Beinen), Hieb
+  /// (30: ausholen, Messer über den Kopf, Schlag mit grau-rotem Schwung) —
+  /// auf ihrem Raster gepixelt (gut 4,5 Pixel), Karo, weiße Flecken und die
+  /// Lücke im Mützenzipfel bereinigt, ohne Umriss dazu; gespiegelt, damit er
+  /// nach rechts schaut. Rahmen 120 × 120, alle drei auf denselben Füßen bei
+  /// (50, 112). Der Hieb dauert 0,83 s, so lang wie die Pause zwischen zwei
+  /// Schlägen. Ersetzt `RedCap.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure flink = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('RedCap.png', 4, fps: 10),
+      Pose.idle: SpriteStrip('Redcap_Idle.png', 21, fps: 10),
+      Pose.walk: SpriteStrip('Redcap_Lauf.png', 22, fps: 24),
+      Pose.attack: SpriteStrip('Redcap_Hieb.png', 30, fps: 36),
+      Pose.attack2: SpriteStrip('Redcap_Hieb.png', 30, fps: 36),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 2,
-    scale: 2,
+    frameSize: 120,
+    footX: 50,
+    footY: 112,
+    topY: 46,
+    scale: 0.45,
+    smooth: true,
   );
 
   /// **Der Troll** (28.12.2026, AktivesBrett): drei GIFs von Gemini —

@@ -16,6 +16,20 @@
 
 ---
 
+## 28.12.2026: der Redcap
+
+AktivesBrett, mit drei GIFs von Gemini: der **Kobold** ist jetzt ein Redcap
+mit Stehen (21 Bilder), Laufen (22) und Hieb (30, mit grau-rotem Schwung);
+`Redcap_Idle.png`, `Redcap_Lauf.png`, `Redcap_Hieb.png`, je 120 × 120, Füße
+bei (50, 112). Auf ihrem Raster gepixelt (gut 4,5 Pixel), Karo und weiße
+Flecken entfernt, die Lücke im Mützenzipfel gefüllt, ohne Umriss,
+gespiegelt; im Bild etwa so groß wie der Red Cap davor. Der Hieb dauert
+0,83 s, so lang wie die Pause zwischen zwei Schlägen. `RedCap.png` liegt
+weiter im Ordner. **Woher die Vorlagen stammen:** Gemini. Nicht gespielt,
+nicht am Handy.
+
+---
+
 ## 28.12.2026: Blutauge und neue Fledermaus
 
 AktivesBrett, mit Vorlagen von Gemini: Der **Schütze** ist jetzt ein Blutauge
