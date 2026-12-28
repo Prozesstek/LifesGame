@@ -459,20 +459,27 @@ abstract final class GrubeFiguren {
     scale: 3,
   );
 
-  /// **Die Fledermaus** (28.12.2026, AktivesBrett): ein Bild von Gemini,
-  /// sauber auf seinem Raster von 8 Pixeln, ohne Umriss dazu; gespiegelt,
-  /// damit sie nach rechts schaut. 90 × 82 im Rahmen 90 × 90. Sie schwebt
-  /// über ihrem Schatten und wippt dabei. Animationen folgen. Ersetzt
-  /// Frederiks Zeichnung (`Fledermaus.png` liegt weiter im Ordner).
+  /// **Die Fledermaus** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Flattern (13 Bilder, ein Flügelschlag, auch beim Fliegen) und Biss (24
+  /// Bilder: ausholen, Augen glühen, zustoßen, zurück) — auf ihrem Raster
+  /// von 4 Pixeln gepixelt, Karo, Rauch und die rote Sichel des Bisses
+  /// entfernt (wo die Sichel über ihr lag, fehlen sechs Bilder), ohne
+  /// Umriss dazu; gespiegelt, damit sie nach rechts schaut. Rahmen
+  /// 150 × 150, beide auf denselben Füßen bei (75, 110). Sie schwebt über
+  /// ihrem Schatten und wippt dabei. Ersetzt Frederiks Zeichnung
+  /// (`Fledermaus.png` liegt weiter im Ordner).
   static const Figure fledermaus = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Fledermaus_Neu.png', 1),
+      Pose.idle: SpriteStrip('Fledermaus_Idle.png', 13, fps: 13),
+      Pose.walk: SpriteStrip('Fledermaus_Idle.png', 13, fps: 18),
+      Pose.attack: SpriteStrip('Fledermaus_Biss.png', 24, fps: 20),
+      Pose.attack2: SpriteStrip('Fledermaus_Biss.png', 24, fps: 20),
     },
-    frameSize: 90,
-    footX: 45,
-    footY: 90,
-    topY: 8,
-    scale: 0.45,
+    frameSize: 150,
+    footX: 75,
+    footY: 110,
+    topY: 44,
+    scale: 0.55,
     smooth: true,
     hover: 4,
   );
