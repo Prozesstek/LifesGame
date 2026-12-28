@@ -263,17 +263,28 @@ abstract final class GrubeFiguren {
     smooth: true,
   );
 
-  /// Das Blutauge schwebt: vier Bilder, 16 × 16. Es schiesst, also hält
-  /// es Abstand — ein Auge liest sich sofort als „sieht dich von weitem".
+  /// **Das Blutauge** (28.12.2026, AktivesBrett): zwei GIFs von Gemini —
+  /// Fliegen (27 Bilder, ein Flügelschlag) und Schuss (25 Bilder, der
+  /// Feuerball fliegt bei Bild 9 heraus) — auf ihrem Raster gepixelt (3,2
+  /// und 3,45 Pixel, damit es in beiden gleich groß ist), Karo und Rauch
+  /// entfernt, ohne Umriss dazu; gespiegelt, damit es nach rechts schaut.
+  /// Rahmen 150 × 150, die Augenmitte in beiden bei (50, 70), rechts Platz
+  /// für das Feuer. Es schwebt, also spielt Fliegen auch beim Laufen.
+  /// Ersetzt `BloodshotEye.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure schuetze = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('BloodshotEye.png', 4, fps: 6),
+      Pose.idle: SpriteStrip('Auge_Flug.png', 27, fps: 12),
+      Pose.walk: SpriteStrip('Auge_Flug.png', 27, fps: 16),
+      Pose.attack: SpriteStrip('Auge_Schuss.png', 25, fps: 20),
+      Pose.attack2: SpriteStrip('Auge_Schuss.png', 25, fps: 20),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 4,
-    scale: 3,
+    frameSize: 150,
+    footX: 50,
+    footY: 109,
+    topY: 26,
+    scale: 0.45,
+    smooth: true,
+    hover: 3,
   );
 
   /// Der Zyklop — derselbe Stil wie das Auge, aber viermal so gross wie
@@ -448,15 +459,20 @@ abstract final class GrubeFiguren {
     scale: 3,
   );
 
-  /// Die Fledermaus — Frederiks eigene Zeichnung, ein Bild, 256 × 256.
-  /// Sie schwebt über ihrem Schatten und wippt dabei.
+  /// **Die Fledermaus** (28.12.2026, AktivesBrett): ein Bild von Gemini,
+  /// sauber auf seinem Raster von 8 Pixeln, ohne Umriss dazu; gespiegelt,
+  /// damit sie nach rechts schaut. 90 × 82 im Rahmen 90 × 90. Sie schwebt
+  /// über ihrem Schatten und wippt dabei. Animationen folgen. Ersetzt
+  /// Frederiks Zeichnung (`Fledermaus.png` liegt weiter im Ordner).
   static const Figure fledermaus = Figure(
-    strips: <Pose, SpriteStrip>{Pose.idle: SpriteStrip('Fledermaus.png', 1)},
-    frameSize: 256,
-    footX: 130,
-    footY: 256,
-    topY: 32,
-    scale: 0.16,
+    strips: <Pose, SpriteStrip>{
+      Pose.idle: SpriteStrip('Fledermaus_Neu.png', 1),
+    },
+    frameSize: 90,
+    footX: 45,
+    footY: 90,
+    topY: 8,
+    scale: 0.45,
     smooth: true,
     hover: 4,
   );

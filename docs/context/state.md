@@ -16,6 +16,20 @@
 
 ---
 
+## 28.12.2026: Blutauge und neue Fledermaus
+
+AktivesBrett, mit Vorlagen von Gemini: Der **Schütze** ist jetzt ein Blutauge
+mit Flügeln — Fliegen (27 Bilder, auch beim Laufen) und Schuss (25, der
+Feuerball kommt bei Bild 9, also gut 0,4 s nach dem Abschuss im Spiel);
+`Auge_Flug.png`, `Auge_Schuss.png`, je 150 × 150. Rauch und Weißes des
+Schusses entfernt, der Blitz in der Pupille rot. Die **Fledermaus** ist ein
+neues Bild (`Fledermaus_Neu.png`, 90 × 90), Animationen folgen. Beide
+gespiegelt, ohne Umriss, so groß wie vorher. `BloodshotEye.png` und
+`Fledermaus.png` liegen weiter im Ordner. **Woher die Vorlagen stammen:**
+Gemini. Nicht gespielt, nicht am Handy.
+
+---
+
 ## 28.12.2026: ein neuer Troll
 
 AktivesBrett, wie beim Goblin: drei GIFs von Gemini für den **Troll** —
