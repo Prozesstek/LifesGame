@@ -25,6 +25,11 @@ türkiser Bogen, Sporenwolke); `Sporenpilz_Idle.png`, `Sporenpilz_Lauf.png`,
 gepixelt (gut 3 Pixel), Karo entfernt, ohne Umriss, gespiegelt. **Er schlägt
 nicht, er heilt** — der Angriff läuft, wenn er heilt; dafür trägt
 `EnemyHealed` jetzt `healerId`. `FungalMyconid.png` liegt weiter im Ordner.
+**Danach eine eigene Heil-Animation** (`Sporenpilz_Heilen.png`, 30 Bilder: Arme
+hoch, Heilwolke, ihr Weiß minzgrün und halb durchsichtig, AktivesBrett); der
+Sporen-Angriff liegt seitdem ungenutzt im Ordner. **Wer geheilt wird, leuchtet
+0,35 s grün auf** (wie der weiße Treffer-Blitz, `flashColor` in
+`GrubeBilder.draw`).
 
 **Die Kamera geht oben mit** (AktivesBrett): Am oberen Rand der Grube hielt
 sie fest, und der Held lief unter Leben, Mana und Karte. Jetzt bleibt er in

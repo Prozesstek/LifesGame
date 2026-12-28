@@ -141,6 +141,12 @@ class ActionGame extends Game {
   /// die Simulation weiss nichts davon und soll es nicht.
   final Map<int, double> _flashes = <int, double>{};
 
+  /// Wer gerade geheilt wurde, leuchtet kurz grün auf — wie ein Treffer
+  /// weiss, nur länger: Man soll sehen, welchen Gegner der Sporenpilz
+  /// gerade wieder aufgefüllt hat.
+  final Map<int, double> _heilBlitze = <int, double>{};
+  static const double _heilBlitzZeit = 0.35;
+
   bool _endeGemeldet = false;
 
   /// Die Bilder der Figuren — `null`, solange sie laden oder wenn sie
@@ -336,6 +342,7 @@ class ActionGame extends Game {
             _flecken.fallen(event.at, event.kind);
           }
           _flashes.remove(event.id);
+          _heilBlitze.remove(event.id);
           _leichen.add(
             FallenFigure(
               figure: _figurFuer(event.kind),
@@ -375,8 +382,9 @@ class ActionGame extends Game {
             _popups.add(DamagePopup.forHeal(event.amount, event.at));
           }
         case EnemyHealed():
-          // Der Sporenpilz holt aus und bläst seine Sporen — einmal je
-          // Heilung, auch wenn sie mehrere trifft.
+          _heilBlitze[event.targetId] = _heilBlitzZeit;
+          // Der Sporenpilz hebt die Arme und hüllt sich in Sporen — einmal
+          // je Heilung, auch wenn sie mehrere trifft.
           final heiler = _figuren[event.healerId];
           if (heiler != null && heiler.pose != Pose.attack) {
             heiler.swing(Pose.attack);
@@ -497,6 +505,10 @@ class ActionGame extends Game {
     _flashes.removeWhere((_, rest) => rest - dt <= 0);
     for (final id in _flashes.keys.toList()) {
       _flashes[id] = _flashes[id]! - dt;
+    }
+    _heilBlitze.removeWhere((_, rest) => rest - dt <= 0);
+    for (final id in _heilBlitze.keys.toList()) {
+      _heilBlitze[id] = _heilBlitze[id]! - dt;
     }
 
     // **Nicht aus einem Bau heraus.** Flame ruft `update(0)`, sobald das
@@ -867,6 +879,7 @@ class ActionGame extends Game {
       );
 
       final blitz = _flashes[view.id] ?? 0;
+      final heilung = _heilBlitze[view.id] ?? 0;
       // Unsichtbar heisst im Bild: kaum noch da (ADR-0074).
       final unsichtbar = view.faction == Faction.held && sim.isVanished;
       bilder.draw(
@@ -877,7 +890,10 @@ class ActionGame extends Game {
         foot: fuss,
         faceLeft: zustand.facesLeft,
         loop: !zustand.pose.playsOnce,
-        flash: blitz > 0 ? (blitz / Burst.flashTime) * 0.8 : 0,
+        flash: blitz > 0
+            ? (blitz / Burst.flashTime) * 0.8
+            : (heilung > 0 ? (heilung / _heilBlitzZeit) * 0.7 : 0),
+        flashColor: blitz > 0 ? Colors.white : Palette.successOnDark,
         opacity: unsichtbar ? 0.3 : 1,
         waffe: view.faction == Faction.held
             ? bilder.waffe(sim.weapon.moveId)

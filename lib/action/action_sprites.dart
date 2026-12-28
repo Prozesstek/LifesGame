@@ -490,15 +490,19 @@ abstract final class GrubeFiguren {
   /// stapft auf seinen Wurzelfüssen) und Angriff (30: ausholen, ein türkiser
   /// Bogen, eine Sporenwolke, die zerstäubt) — auf ihrem Raster gepixelt
   /// (gut 3 Pixel), Karo entfernt, ohne Umriss dazu; gespiegelt. Er schlägt
-  /// nicht, er heilt: Der Angriff läuft, wenn er einen anderen heilt
-  /// (`EnemyHealed.healerId`). Rahmen 189 × 189, Füsse bei (87, 183).
-  /// Ersetzt `FungalMyconid.png` aus dem Paket (liegt weiter im Ordner).
+  /// nicht, er heilt — dafür ein viertes GIF, **Heilen** (30: Arme hoch, der
+  /// Hut leuchtet, eine Heilwolke hüllt ihn ein; ihr Weiss minzgrün und
+  /// halb durchsichtig, die Kugeln darin deckender). Es läuft, wenn er
+  /// einen anderen heilt (`EnemyHealed.healerId`), der Geheilte leuchtet
+  /// dabei grün auf (`ActionGame._heilBlitze`). Der Angriff liegt ungenutzt
+  /// im Ordner. Rahmen 189 × 189, Füsse bei (87, 183). Ersetzt
+  /// `FungalMyconid.png` aus dem Paket (liegt weiter im Ordner).
   static const Figure heiler = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Sporenpilz_Idle.png', 30, fps: 12),
       Pose.walk: SpriteStrip('Sporenpilz_Lauf.png', 30, fps: 20),
-      Pose.attack: SpriteStrip('Sporenpilz_Angriff.png', 30, fps: 20),
-      Pose.attack2: SpriteStrip('Sporenpilz_Angriff.png', 30, fps: 20),
+      Pose.attack: SpriteStrip('Sporenpilz_Heilen.png', 30, fps: 15),
+      Pose.attack2: SpriteStrip('Sporenpilz_Heilen.png', 30, fps: 15),
     },
     frameSize: 189,
     footX: 87,
@@ -900,6 +904,7 @@ class GrubeBilder {
     double opacity = 1,
     double sizeFactor = 1,
     double flash = 0,
+    Color flashColor = const Color(0xFFFFFFFF),
     ui.Image? waffe,
     String? waffenZug,
   }) {
@@ -960,7 +965,8 @@ class GrubeBilder {
     canvas.drawImageRect(image, src, dst, paint);
     zeichneWaffe(vorn: true);
 
-    // Ein Treffer blitzt weiss auf — nur die Figur, nicht ihr Rahmen.
+    // Ein Treffer blitzt weiss auf, eine Heilung grün — nur die Figur,
+    // nicht ihr Rahmen.
     if (flash > 0) {
       canvas.drawImageRect(
         image,
@@ -969,7 +975,7 @@ class GrubeBilder {
         Paint()
           ..filterQuality = guete
           ..colorFilter = ColorFilter.mode(
-            Color.fromRGBO(255, 255, 255, flash.clamp(0.0, 1.0)),
+            flashColor.withValues(alpha: flash.clamp(0.0, 1.0)),
             BlendMode.srcATop,
           ),
       );
