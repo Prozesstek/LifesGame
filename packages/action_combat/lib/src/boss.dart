@@ -114,6 +114,10 @@ class _BossState {
   /// weniger heisst: Es steht keiner aus.
   double secondThrowIn = 0;
 
+  /// Wie lange der Zyklop noch ausholt, bevor sein Fels fliegt. Null oder
+  /// weniger heisst: Er holt nicht aus.
+  double throwIn = 0;
+
   bool get isCharging => chargeLeft > 0;
 
   /// Wie weit die laufende Ankündigung ist, 0 bis 1.
@@ -142,6 +146,12 @@ extension _BossBrain on ActionWorld {
 
     if (zustand.isCharging) {
       _bossCharge(boss, zustand, takt);
+      return;
+    }
+
+    if (zustand.throwIn > 0) {
+      zustand.throwIn -= takt;
+      if (zustand.throwIn <= 0) _bossThrow(boss, meldet: false);
       return;
     }
 
@@ -199,7 +209,10 @@ extension _BossBrain on ActionWorld {
 
     if (_darfWerfen(zustand, lage)) {
       zustand.throwCooldown = ActionBalance.bossThrowCooldown;
-      _bossThrow(boss);
+      // Er holt aus, der Fels fliegt erst danach — und zielt dann neu.
+      zustand.throwIn = ActionBalance.zyklopThrowWindup;
+      boss.facing = (_hero.position - boss.position).normalized;
+      _events.add(BossThrowStarted(id: boss.id));
       return true;
     }
     return false;
@@ -408,20 +421,26 @@ extension _BossBrain on ActionWorld {
   }
 
   /// Ein Felsbrocken auf den Helden.
+  ///
+  /// [meldet] sagt dem Bild, dass ausgeholt wird — beim Zyklopen nicht,
+  /// der hat schon ausgeholt ([BossThrowStarted]).
   void _bossThrow(
     ActionEntity boss, {
     double power = ActionBalance.bossThrowPower,
+    bool meldet = true,
   }) {
     final richtung = (_hero.position - boss.position).normalized;
     boss.facing = richtung;
-    _events.add(
-      AttackSwung(
-        attackerId: boss.id,
-        faction: Faction.gegner,
-        from: boss.position,
-        direction: richtung,
-      ),
-    );
+    if (meldet) {
+      _events.add(
+        AttackSwung(
+          attackerId: boss.id,
+          faction: Faction.gegner,
+          from: boss.position,
+          direction: richtung,
+        ),
+      );
+    }
     _projectiles.add(
       Projectile(
         id: _nextId++,

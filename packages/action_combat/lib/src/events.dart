@@ -199,6 +199,14 @@ class EnemyHealed extends ActionEvent {
   final int amount;
 }
 
+/// Der Zyklop holt zum Felswurf aus — der Fels fliegt nach
+/// [ActionBalance.zyklopThrowWindup]. Nur fürs Bild.
+class BossThrowStarted extends ActionEvent {
+  const BossThrowStarted({required this.id});
+
+  final int id;
+}
+
 /// Ein Wächterauge beginnt zu zielen — gleich kommt sein Strahl
 /// ([BeamFired]). Nur fürs Bild: Es holt dabei aus.
 class BeamCharging extends ActionEvent {

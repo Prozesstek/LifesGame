@@ -16,6 +16,28 @@
 
 ---
 
+## 28.12.2026: der Zyklop, und sein Fels fliegt
+
+AktivesBrett, mit fünf GIFs von Gemini: der **Zyklop** (der erste Boss mit
+eigenen Animationen) steht, läuft, wirft, stößt und stürmt; `Zyklop_Idle`,
+`_Lauf`, `_Wurf`, `_Stoss`, `_Ansturm`, je 238 × 238, Füße bei (115, 232).
+Auf ihrem Raster gepixelt (gut 2,8 Pixel), **die Feuerfarben eigens in der
+Palette**, sonst wurden Auge und Glut zu Hautbeige (AktivesBrett: „das Feuer um
+das Auge und das Auge besser“). Bodenstoß und Ansturm laufen mit ihrer
+Ankündigung, der Nahkampf nimmt den Bodenstoß, schneller; dafür hat `Pose`
+drei neue Werte (`wurf`, `stoss`, `ansturm`).
+
+**Der Fels fliegt aus seiner Hand weiter**: aus der Wurf-Animation geschnitten
+(`Zyklop_Fels.png`), im Bild nach dem Loslassen entfernt, als Geschoss gedreht
+gezeichnet — auch für den Wurf des Zweikopfs. **Dafür holt der Zyklop jetzt
+aus** (`ActionBalance.zyklopThrowWindup`, 1,1 s, Ereignis `BossThrowStarted`):
+Bis dahin flog der Fels sofort. Er steht dabei still und zielt beim Loslassen
+neu. **Ohne Rückfrage entschieden** (die Frage stand offen), **`pit_sim` nicht
+gelaufen** — der Zyklop ist damit etwas leichter. `CrushingCyclops.png` liegt
+weiter im Ordner. **Woher die Vorlagen stammen:** Gemini. Nicht gespielt.
+
+---
+
 ## 28.12.2026: das Wächterauge
 
 AktivesBrett, mit zwei GIFs von Gemini: das **Wächterauge** schwebt (30 Bilder:

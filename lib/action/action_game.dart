@@ -396,6 +396,10 @@ class ActionGame extends Game {
           }
         case EnemyScreamed():
           _bursts.add(Burst.scream(event.at, event.radius));
+        case BossThrowStarted(:final id):
+          // Der Zyklop bückt sich nach dem Fels; er fliegt, wenn er ihn
+          // im Bild loslässt.
+          _figuren[id]?.swing(Pose.wurf);
         case BeamCharging(:final id):
           // Das Wächterauge lädt: Sein Bild glüht auf und platzt im Moment
           // des Strahls.
@@ -471,6 +475,7 @@ class ActionGame extends Game {
       _bursts.add(Burst.aufstieg(sim.heroView.position));
     }
 
+    _wachterHoltAus();
     final angekuendigt = sim.telegraphs.length;
     if (angekuendigt > _angekuendigt) {
       _klaenge.melde(SoundEffect.ankuendigung);
@@ -649,6 +654,25 @@ class ActionGame extends Game {
         flaeche,
         Paint()..shader = ui.Gradient.linear(aussen, innen, farben),
       );
+    }
+  }
+
+  /// Kündigt der Wächter Bodenstoss oder Ansturm an, spielt seine Figur
+  /// den Angriff — sofern sie ihn hat (bisher nur der Zyklop).
+  void _wachterHoltAus() {
+    final boss = sim.bossView;
+    if (boss == null) return;
+    final zustand = _figuren[boss.id];
+    if (zustand == null) return;
+    for (final zone in sim.telegraphs) {
+      final pose = switch (zone.move) {
+        BossMove.bodenstoss => Pose.stoss,
+        BossMove.ansturm => Pose.ansturm,
+        _ => null,
+      };
+      if (pose == null || !zustand.figure.has(pose)) continue;
+      if (zustand.pose == pose || zone.progress > 0.5) continue;
+      zustand.swing(pose);
     }
   }
 
@@ -1358,6 +1382,18 @@ class ActionGame extends Game {
         final weg =
             shot.position.x * shot.direction.x +
             shot.position.y * shot.direction.y;
+        // Der Fels aus der Hand des Zyklopen (28.12.2026), sonst der Stein.
+        if (bilder.drawFels(
+          canvas,
+          Rect.fromCenter(
+            center: Offset(shot.position.x, shot.position.y),
+            width: seite,
+            height: seite,
+          ),
+          rotation: weg / shot.radius,
+        )) {
+          continue;
+        }
         bilder.drawStone(
           canvas,
           Rect.fromCenter(
