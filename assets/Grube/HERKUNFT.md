@@ -38,6 +38,13 @@ Ebenfalls Frederiks Zeichnungen, 256 × 256, nahtlos:
 | `BodenMoos.png` | derselbe Boden mit Moos, auf einzelnen Flecken | 28.09.2026 |
 | `BodenRisse.png` | derselbe Boden mit Rissen, auf einzelnen Flecken | 28.09.2026 |
 
+Diese drei liegen seit dem 29.12.2026 ungenutzt; der Boden sind jetzt acht
+Platten aus Frederiks Vorlage `docs/vorlagen/boden/bodenplatten.jpg`,
+geschnitten mit `tool/bodenplatten.py`, je 110 × 110: `Platte_Glatt`,
+`_Risse`, `_Moos`, `_Rune`, `_Pfuetze`, `_Gras`, `_Geroell`, `_Gitter`.
+`Platte_Gras_Rand` und `Platte_Moos_Rand` rechnet dasselbe Skript daraus.
+**Womit die Vorlage gemacht ist, ist offen.**
+
 Offen: **Quelle und Urheber** als Link nachtragen, damit die Lizenz auch
 für den anderen nachprüfbar ist. Im Paket liegt keine Lizenzdatei.
 
