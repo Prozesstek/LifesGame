@@ -12,7 +12,26 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 28.12.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 29.12.2026 · Frederik
+
+---
+
+## 29.12.2026: Beute im Dungeon wie in Diablo
+
+Frederik: Funde sollen „wirken wie bei Diablo und nicht so flach auf dem Boden
+sein“. Vorher eine flache Kachel mit Umriss, unter dem Dunkel der Grube.
+
+| Was | Wie |
+|---|---|
+| **Fallen** | der Fund springt in einem Bogen aus dem Gegner, dreht sich einmal, kommt mit einem Ring auf und federt nach (`BeuteFlug`) |
+| **Liegen** | das farbige Bild des Platzes statt des Umrisses, mit dunkler Kante für die Dicke, schwebt schräg über seinem Schatten |
+| **Licht** | je seltener, desto mehr: Schein am Boden, Funken, Strahl ab Selten (80), Episch (190), Legendär (420) mit drehendem Strahlenkranz (`BeuteLicht`) |
+| **Dunkel** | Funde liegen jetzt darüber und leuchten auch fern vom Helden |
+
+**Ohne Rückfrage entschieden:** Einsammeln geht erst nach 0,65 statt 0,45 s, sonst
+holte man den Fund aus der Luft. Welches Stück es ist, verrät weiter erst das
+Siegerblatt. Funde liegen jetzt auch vor den Figuren. Als Standbild gerendert,
+**die Bewegung hat niemand gesehen**; `pit_sim` nicht gelaufen.
 
 ---
 

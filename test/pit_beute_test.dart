@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gear/gear.dart';
 import 'package:lifes_game/action/beute_am_boden.dart';
+import 'package:lifes_game/action/beute_licht.dart';
 import 'package:lifes_game/action/pit_beute.dart';
 import 'package:lifes_game/combat/widgets/lauf_ergebnis.dart';
 
@@ -82,6 +83,40 @@ void main() {
     final recorder = ui.PictureRecorder();
     BeuteAmBoden.zeichne(Canvas(recorder), funde, beute, 1.5);
     expect(recorder.endRecording(), isNotNull);
+  });
+
+  group('BeuteFlug', () {
+    BeuteFlug bei(double alter) => BeuteFlug.bei(alter, nth: 1, zeit: 2);
+
+    test('springt aus dem Gegner und kommt an seinem Platz auf', () {
+      expect(bei(0).versatz, isNot(Offset.zero));
+      expect(bei(BeuteFlug.dauer / 2).hoehe, greaterThan(30));
+      expect(bei(BeuteFlug.dauer).hoehe, closeTo(0, 0.01));
+      expect(bei(BeuteFlug.dauer).versatz, Offset.zero);
+    });
+
+    test('springt nirgends von einem Bild zum nächsten', () {
+      for (var t = 0.0; t < 2; t += 0.005) {
+        final schritt = (bei(t + 0.005).hoehe - bei(t).hoehe).abs();
+        expect(schritt, lessThan(3), reason: 'bei $t s');
+      }
+    });
+
+    test('ist aufgekommen, bevor man ihn einsammeln kann', () {
+      expect(
+        BeuteFlug.dauer + BeuteFlug.federn,
+        lessThan(ActionBalance.itemPickupDelay),
+      );
+    });
+  });
+
+  test('je seltener, desto höher der Strahl', () {
+    final hoehen = <double>[
+      for (final r in GearRarity.values) BeuteLicht.of(r).strahlHoehe,
+    ];
+    expect(hoehen, <double>[...hoehen]..sort());
+    expect(hoehen.first, 0);
+    expect(hoehen.last, greaterThan(hoehen[hoehen.length - 2]));
   });
 
   group('Das Ergebnisblatt', () {
