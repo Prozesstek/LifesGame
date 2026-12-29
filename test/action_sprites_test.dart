@@ -4,6 +4,7 @@ import 'package:action_combat/action_combat.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifes_game/action/action_sprites.dart';
+import 'package:lifes_game/action/bodenplatten.dart';
 import 'package:lifes_game/action/boss_text.dart';
 import 'package:lifes_game/action/figure_state.dart';
 
@@ -54,56 +55,61 @@ void main() {
       });
     });
 
-    testWidgets('der Boden ist angemeldet, quadratisch und wird geladen', (
+    testWidgets('jede Bodenplatte ist angemeldet und quadratisch', (
       tester,
     ) async {
-      // Fehlt er, liegt still das Schachbrett da — niemand merkt es.
-      expect(GrubeFiguren.files, contains(GrubeFiguren.boden));
+      // Fehlt eine, liegt still das Schachbrett da — niemand merkt es.
       expect(GrubeFiguren.files, contains(GrubeFiguren.crit));
       await tester.runAsync(() async {
-        final data = await rootBundle.load(
-          '${GrubeFiguren.folder}/${GrubeFiguren.boden}',
-        );
-        final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
-        final image = (await codec.getNextFrame()).image;
-        expect(image.width, image.height);
-        expect(image.width, 256);
-      });
-    });
-
-    testWidgets('Moos und Risse sind angemeldet und so gross wie der Boden', (
-      tester,
-    ) async {
-      // Sonst läge ein Fleck verschoben über den Ziegeln darunter.
-      for (final file in GrubeFiguren.bodenFlecken) {
-        expect(GrubeFiguren.files, contains(file));
-        await tester.runAsync(() async {
-          final data = await rootBundle.load('${GrubeFiguren.folder}/$file');
+        for (final platte in Bodenplatte.values) {
+          expect(GrubeFiguren.files, contains(platte.datei));
+          final data = await rootBundle.load(
+            '${GrubeFiguren.folder}/${platte.datei}',
+          );
           final codec = await ui.instantiateImageCodec(
             data.buffer.asUint8List(),
           );
           final image = (await codec.getNextFrame()).image;
-          expect(image.width, 256, reason: file);
-          expect(image.height, 256, reason: file);
-        });
-      }
+          expect(image.width, Bodenbelag.bildKante, reason: platte.datei);
+          expect(image.height, Bodenbelag.bildKante, reason: platte.datei);
+        }
+      });
     });
 
-    test('die Flecken sind fest gewürfelt und gemischt', () {
-      final zaehler = <String?, int>{};
-      for (var fy = 0; fy < 12; fy++) {
-        for (var fx = 0; fx < 12; fx++) {
-          final file = GrubeFiguren.fleckAt(fx, fy);
-          expect(GrubeFiguren.fleckAt(fx, fy), file);
-          zaehler[file] = (zaehler[file] ?? 0) + 1;
+    testWidgets('jeder Auslauf ist angemeldet und ragt gleich weit über', (
+      tester,
+    ) async {
+      // Sonst säße das Gras verschoben über seiner Platte.
+      const soll = Bodenbelag.bildKante + 2 * Bodenbelag.ueberhang;
+      await tester.runAsync(() async {
+        for (final rand in Bodenplatte.values.map((p) => p.rand).nonNulls) {
+          expect(GrubeFiguren.files, contains(rand));
+          final data = await rootBundle.load('${GrubeFiguren.folder}/$rand');
+          final codec = await ui.instantiateImageCodec(
+            data.buffer.asUint8List(),
+          );
+          final image = (await codec.getNextFrame()).image;
+          expect(image.width, soll, reason: rand);
+          expect(image.height, soll, reason: rand);
         }
-      }
-      // Grundboden überwiegt, beide Abwandlungen kommen vor.
-      expect(zaehler[null], greaterThan(144 ~/ 2));
-      for (final file in GrubeFiguren.bodenFlecken) {
-        expect(zaehler[file], greaterThan(0), reason: file);
-      }
+      });
     });
+
+    test(
+      'die Platten sind fest gewürfelt, alle kommen vor, glatt überwiegt',
+      () {
+        final zaehler = <Bodenplatte, int>{};
+        for (var y = 0; y < 60; y++) {
+          for (var x = 0; x < 60; x++) {
+            final hier = Bodenbelag.an(x, y);
+            expect(Bodenbelag.an(x, y), hier);
+            zaehler[hier.platte] = (zaehler[hier.platte] ?? 0) + 1;
+          }
+        }
+        expect(zaehler.keys.toSet(), Bodenplatte.values.toSet());
+        expect(zaehler[Bodenplatte.glatt], greaterThan(3600 ~/ 2));
+      },
+    );
 
     testWidgets('der Ausschnitt des Steins liegt genau um den Stein', (
       tester,

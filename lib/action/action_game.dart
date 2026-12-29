@@ -738,7 +738,7 @@ class ActionGame extends Game {
     final vonY = ((-kamera.y) / feld).floor() - 1;
     final bisY = ((-kamera.y + size.y) / feld).ceil() + 1;
 
-    // Frederiks Ziegel unter allem; Wände und Tore liegen darüber. Fehlt
+    // Frederiks Platten unter allem; Wände und Tore liegen darüber. Fehlt
     // das Bild noch, bleibt das Schachbrett.
     final gepflastert =
         bilder?.drawFloor(

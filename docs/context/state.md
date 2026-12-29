@@ -16,6 +16,22 @@
 
 ---
 
+## 29.12.2026, danach: neuer Boden im Dungeon
+
+Frederik, mit einem Bild aus acht Platten: „als einzelne Tiles schneiden und
+dann als Boden einbauen“. Geschnitten auf ihr echtes Raster (110 × 110,
+`tool/bodenplatten.py`), je Platte 2 × 2 Felder. Sie liegen in Gegenden aus
+4 × 4 Platten: meist glatter Stein, manche bewachsen (Moos, Gras), manche
+zerfallen (Risse, Geröll); Rune, Pfütze und Gitter selten (`Bodenbelag`).
+**Gras und Moos wachsen in Büscheln über die Nachbarplatten** (`_Rand.png`),
+damit keine Kante gerade ist. Nur Bild: Pfütze und Gitter tun nichts. Gilt auch im Tagesdungeon.
+
+**Ohne Rückfrage entschieden:** Größe und Verteilung. Die alten drei Böden
+(`Boden*.png`) liegen noch da, werden aber nicht mehr geladen. **Woher die
+Vorlage stammt, ist offen.** Im Test gerendert, nicht am Handy.
+
+---
+
 ## 29.12.2026: Beute im Dungeon wie in Diablo
 
 Frederik: Funde sollen „wirken wie bei Diablo und nicht so flach auf dem Boden
