@@ -586,10 +586,6 @@ class ActionGame extends Game {
     _drawZones(canvas);
     _neueArten.drawBoden(canvas, sim);
     _drawOrbs(canvas);
-    final funde = this.funde;
-    if (funde != null) {
-      BeuteAmBoden.zeichne(canvas, sim.itemDrops, funde, sim.elapsed);
-    }
     if (bilder == null) {
       _drawEntities(canvas);
     } else {
@@ -605,6 +601,11 @@ class ActionGame extends Game {
       held: Offset(held.position.x, held.position.y),
       zeit: sim.elapsed,
     );
+    // Beute leuchtet selbst: Unter dem Dunkel wäre sie nur ein Fleck.
+    final gefunden = funde;
+    if (gefunden != null) {
+      BeuteAmBoden.zeichne(canvas, sim.itemDrops, gefunden, sim.elapsed);
+    }
     _neueArten.drawOben(canvas, sim);
     _drawProjectiles(canvas, bilder);
     _drawWard(canvas, held);
@@ -616,7 +617,6 @@ class ActionGame extends Game {
     if (bilder == null) _drawSwings(canvas);
     _drawBursts(canvas);
     BeuteBild.zeichne(canvas, beute);
-    final gefunden = this.funde;
     if (gefunden != null) {
       BeuteAmBoden.zeichneGehende(canvas, beute.gehendeFunde, gefunden);
     }

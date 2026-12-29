@@ -38,9 +38,14 @@ class ItemDropView {
     required this.id,
     required this.nth,
     required this.position,
+    this.alter = 10,
   });
 
   final int id;
+
+  /// Wie lange er schon liegt, in Sekunden — das Bild lässt ihn damit aus
+  /// dem Gegner springen und aufkommen. Ohne Angabe liegt er längst.
+  final double alter;
 
   /// Der wievielte Fund des Laufs — darüber findet die App, was es ist.
   final int nth;

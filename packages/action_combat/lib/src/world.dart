@@ -495,7 +495,12 @@ class ActionWorld {
   List<ItemDropView> get itemDrops => <ItemDropView>[
         for (final fund in _items)
           if (!fund.taken)
-            ItemDropView(id: fund.id, nth: fund.nth, position: fund.position),
+            ItemDropView(
+              id: fund.id,
+              nth: fund.nth,
+              position: fund.position,
+              alter: fund.alter,
+            ),
       ];
 
   /// Die Nummern der eingesammelten Funde, in der Reihenfolge des
