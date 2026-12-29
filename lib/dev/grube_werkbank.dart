@@ -58,6 +58,10 @@ abstract final class GrubeWerkbank {
       // Elf Arten und fünf Seltenheiten passen nicht immer in die halbe
       // Höhe — das Blatt darf wachsen und rollt.
       isScrollControlled: true,
+      // Aber nie ganz: Darüber bleibt Platz, um es zuzutippen.
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+      ),
       builder: (context) => SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
