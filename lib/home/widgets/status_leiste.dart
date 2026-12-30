@@ -35,9 +35,9 @@ import '../../ui/palette.dart';
 /// **Links steht auf der Startseite das Haustier** (24.10.2026), ohne
 /// Rahmen ([links]).
 ///
-/// **Steht auf der Startseite, auf dunklem Leder, und in der Titelzeile des
+/// **Steht auf der Startseite, auf dem dunklen Grund, und in der Titelzeile des
 /// Gewohnheiten-Bildschirms** (ADR-0092).
-/// Dort ist sie [klein], auf Pergament und ohne den Balken des Gebiets: Die
+/// Dort ist sie [klein], auf Stein und ohne den Balken des Gebiets: Die
 /// Funken fliegen dort in die Kacheln der Gebiete.
 class StatusLeiste extends StatelessWidget {
   const StatusLeiste({
@@ -246,7 +246,7 @@ class _KurzesGoldState extends State<KurzesGold>
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                // Die Titelzeile ist Pergament, nicht Leder.
+                // In der Titelzeile steht sie auf Stein, sonst auf dem Grund.
                 color: widget.klein ? Palette.gold : Palette.goldOnDark,
               ),
             ),
@@ -316,7 +316,7 @@ class _RingMaler extends CustomPainter {
       2 * math.pi * anteil,
       false,
       Paint()
-        ..color = Palette.accentOnDark
+        ..color = Palette.erfahrung
         ..style = PaintingStyle.stroke
         ..strokeWidth = LevelRing.breite
         ..strokeCap = StrokeCap.round,

@@ -37,6 +37,8 @@ import 'blatt_klappe.dart';
 import 'rarity_badge.dart';
 import '../../home/erster_start.dart';
 import '../../mentor/zeigefinger.dart';
+import '../../ui/item_glanz.dart';
+import 'werte_tabelle.dart';
 
 /// Zeigt das Blatt zu [item] — mit [exemplar], wenn ein bestimmtes
 /// angetippt wurde.
@@ -108,23 +110,26 @@ class GearSheet extends ConsumerWidget {
                 children: <Widget>[
                   // Das Bild im Rahmen seiner Seltenheit, wie auf der
                   // Kachel, von der man kommt.
-                  Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: Palette.surfaceRaised,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: RarityBadge.rahmenOf(item.rarity),
-                        width: RarityBadge.rahmenBreite,
+                  ItemGlanz(
+                    seltenheit: item.rarity,
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: Palette.surfaceRaised,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: RarityBadge.rahmenOf(item.rarity),
+                          width: RarityBadge.rahmenBreite,
+                        ),
                       ),
+                      child: pfad != null
+                          ? PixelArt(
+                              assetPath: pfad,
+                              side: _bildSeite,
+                              fallback: _ersatz(),
+                            )
+                          : _ersatz(),
                     ),
-                    child: pfad != null
-                        ? PixelArt(
-                            assetPath: pfad,
-                            side: _bildSeite,
-                            fallback: _ersatz(),
-                          )
-                        : _ersatz(),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -180,10 +185,13 @@ class GearSheet extends ConsumerWidget {
               // 100 % — und daneben, um wie viel besser oder schlechter
               // als das Getragene. Den Kasten „Angelegt“ gibt es nicht
               // mehr (13.11.2026), der Unterschied steht in der Zeile.
-              _Werte(
-                zeilen: CopyText.lines(
-                  dieses ?? _katalog(item),
-                  worn: vergleich,
+              Align(
+                alignment: Alignment.centerLeft,
+                child: WerteTabelle(
+                  zeilen: CopyText.lines(
+                    dieses ?? _katalog(item),
+                    worn: vergleich,
+                  ),
                 ),
               ),
               if (kampf != null) _Kampf(item: item, kampf: kampf),
@@ -385,73 +393,6 @@ class _Zeile extends StatelessWidget {
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Die Werte des Exemplars als Tabelle: Name, Zahl und — gegen das
-/// Getragene — der Unterschied, grün besser, rot schlechter.
-///
-/// **So breit wie ihr Inhalt** (AktivesBrett, 13.11.2026: „sehr weit weg
-/// voneinander“): Über die ganze Breite verteilt, stand die Zahl am
-/// rechten Rand, weit vom Namen.
-class _Werte extends StatelessWidget {
-  const _Werte({required this.zeilen});
-
-  final List<StatLine> zeilen;
-
-  static const TextStyle _name = TextStyle(
-    fontSize: 13,
-    color: Palette.textDim,
-  );
-  static const TextStyle _zahl = TextStyle(
-    fontSize: 13,
-    fontWeight: FontWeight.w600,
-    color: Palette.text,
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Table(
-        defaultColumnWidth: const IntrinsicColumnWidth(),
-        defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-        children: <TableRow>[
-          for (final zeile in zeilen)
-            TableRow(
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Text(zeile.label, style: _name),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 16),
-                  child: Text(
-                    zeile.zahlText,
-                    textAlign: TextAlign.right,
-                    style: _zahl,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    zeile.diffZahl,
-                    textAlign: TextAlign.right,
-                    style: _zahl.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: switch (zeile.diff) {
-                        null || 0 => Palette.muted,
-                        > 0 => Palette.success,
-                        _ => Palette.enemy,
-                      },
-                    ),
-                  ),
-                ),
-              ],
-            ),
         ],
       ),
     );

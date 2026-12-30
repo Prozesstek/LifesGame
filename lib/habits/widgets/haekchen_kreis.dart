@@ -147,7 +147,7 @@ class HaekchenSprungMaler extends CustomPainter {
         Paint()
           ..strokeWidth = 2.2
           ..strokeCap = StrokeCap.round
-          ..color = (i.isEven ? Palette.success : Palette.gold).withValues(
+          ..color = (i.isEven ? Palette.success : Palette.magie).withValues(
             alpha: 1 - flug * 0.6,
           ),
       );

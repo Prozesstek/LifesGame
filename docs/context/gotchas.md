@@ -3,6 +3,25 @@
 > Dinge, die überraschend waren oder Zeit gekostet haben. Ein Eintrag hier spart
 > dem anderen im Team denselben Abend. Neueste oben.
 
+## Ein `AlertDialog` nimmt immer die volle Höhe
+
+Er richtet sich in seinem Platz mittig aus (`Align`). Ein Rahmen um den
+Dialog misst deshalb den ganzen Bildschirm, nicht den Kasten in der Mitte
+(30.12.2026, nur in der Vorschau zu sehen, kein Test meldet es).
+
+**Abhilfe:** `TafelUmInhalt` sucht beim Malen die ausgerichtete Fläche und
+legt die Tafel darum. Der Dialog selbst bleibt durchsichtig: Wer
+`backgroundColor` setzt, legt einen Kasten auf die Tafel.
+
+## Zwei `flutter test` auf dieselbe Datei hängen einander auf
+
+Gleichzeitig gestartet schreiben beide denselben Zwischenspeicher unter
+`build/test_cache`. Einer fällt mit „Cannot copy file“ um und **beendet
+sich nicht** (30.12.2026).
+
+**Abhilfe:** je Lauf ein eigenes `--dart-define=TEIL=…`, dann hat jeder
+seinen eigenen Zwischenspeicher — und ein `timeout` davor.
+
 ## Ein weicher Trennstrich bricht um, wird aber nicht gezeichnet
 
 Flutter (3.44, Skia/SkParagraph) behandelt U+00AD als Umbruchstelle —

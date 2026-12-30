@@ -15,6 +15,7 @@ import 'widgets/name_dialog.dart';
 import 'widgets/title_dialog.dart';
 import '../skills/widgets/skill_karte.dart';
 import '../ui/schild_leiste.dart';
+import '../ui/umgebung.dart';
 
 /// Der Charakterbildschirm: Name, Titel, Errungenschaften, Skills.
 ///
@@ -34,50 +35,53 @@ class CharacterScreen extends ConsumerWidget {
     final achievementStats = ref.watch(achievementStatsProvider);
     final earnedTitleIds = ref.watch(earnedTitleIdsProvider);
 
-    return Scaffold(
-      appBar: SchildLeiste(
-        titel: 'Charakter',
-        actions: <Widget>[
-          // Datenschutz, Gesundheit, Lizenzen — nur ein Zeichen, der Text
-          // steht erst im Blatt (ADR-0060, Play Store).
-          IconButton(
-            key: const Key('info-knopf'),
-            icon: const Icon(Icons.info_outline),
-            tooltip: 'Info',
-            onPressed: () => showInfoBlatt(context),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _maxWidth),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-              children: <Widget>[
-                IdentityCard(
-                  identity: identity,
-                  earnedTitleIds: earnedTitleIds,
-                  level: level,
-                  fame: ref.watch(fameProvider),
-                  onEditName: () => _editName(context, ref, identity),
-                  onChooseTitle: () =>
-                      _chooseTitle(context, ref, identity, achievementStats),
-                ),
-                const SizedBox(height: 16),
-                const AchievementsCard(),
-                // Nur sichtbar, wenn wirklich etwas geschenkt wurde. Sonst
-                // stünde auf jedem Charakterbildschirm eine leere Karte
-                // über eine Funktion, die niemand benutzt hat.
-                if (ref.watch(devGrantsProvider).isNotEmpty) ...<Widget>[
+    return Umgebung(
+      ort: Ort.halle,
+      child: Scaffold(
+        appBar: SchildLeiste(
+          titel: 'Charakter',
+          actions: <Widget>[
+            // Datenschutz, Gesundheit, Lizenzen — nur ein Zeichen, der Text
+            // steht erst im Blatt (ADR-0060, Play Store).
+            IconButton(
+              key: const Key('info-knopf'),
+              icon: const Icon(Icons.info_outline),
+              tooltip: 'Info',
+              onPressed: () => showInfoBlatt(context),
+            ),
+          ],
+        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _maxWidth),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+                children: <Widget>[
+                  IdentityCard(
+                    identity: identity,
+                    earnedTitleIds: earnedTitleIds,
+                    level: level,
+                    fame: ref.watch(fameProvider),
+                    onEditName: () => _editName(context, ref, identity),
+                    onChooseTitle: () =>
+                        _chooseTitle(context, ref, identity, achievementStats),
+                  ),
                   const SizedBox(height: 16),
-                  const _DevGrantsCard(),
+                  const AchievementsCard(),
+                  // Nur sichtbar, wenn wirklich etwas geschenkt wurde. Sonst
+                  // stünde auf jedem Charakterbildschirm eine leere Karte
+                  // über eine Funktion, die niemand benutzt hat.
+                  if (ref.watch(devGrantsProvider).isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 16),
+                    const _DevGrantsCard(),
+                  ],
+                  const SizedBox(height: 16),
+                  // **Die Skills vor der Kette** (ADR-0085): Was bleibt,
+                  // steht über dem, was fallen kann.
+                  const SkillKarte(),
                 ],
-                const SizedBox(height: 16),
-                // **Die Skills vor der Kette** (ADR-0085): Was bleibt,
-                // steht über dem, was fallen kann.
-                const SkillKarte(),
-              ],
+              ),
             ),
           ),
         ),

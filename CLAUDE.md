@@ -99,7 +99,7 @@ durch die Grube ersetzt und gelöscht.
 | `packages/gear/lib/src/item_level.dart` | **das Itemlevel** ([ADR-0109](docs/decisions/0109-itemlevel.md)): die Etage, nie höher als das Charakterlevel, 3 % je Level | nur Dart-SDK |
 | `packages/gear/lib/src/copy.dart` | ein **Exemplar**: Katalogstück plus gespeicherte Werte | nur Dart-SDK |
 | `lib/gear/copy_text.dart` | wie ein Exemplar sich beschreibt — Werte **untereinander**, mit Unterschied zum Getragenen in Klammern (`CopyText.lines`) | Flutter |
-| `lib/gear/widgets/copy_stats.dart` | zeigt das: eine Zeile je Wert, „(+2)“ grün, „(−3)“ rot — Laden, Inventar, Beute, Charakter | Flutter |
+| `lib/gear/widgets/werte_tabelle.dart` | **die Werte eines Stücks**: Name, Zahl, Unterschied zum Getragenen, jede Spalte linksbündig — eine Stelle für Blatt, Laden und erste Beute (`CopyStats` hängt nur die Qualität an) | Flutter |
 | `lib/combat/widgets/loot_dialog.dart` | die erste Beute: zeigen, was fiel, der Mentor zeigt auf „Anlegen“ | Flutter |
 | `lib/combat/widgets/loot_reveal.dart` | wie die Truhe aufgeht: aufplatzen in der Farbe der Seltenheit, das Stück springt heraus — **läuft einmal und hält an** | Flutter |
 | `lib/gear/weapon_ability_line.dart` | was eine Waffe an Fähigkeit mitbringt — reine Rechnung | Flutter |
@@ -148,6 +148,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/action/pit_beute.dart` | **was ein Fund ist** (ADR-0083): würfelt beim Fallen mit `GearLoot.cascade` aus Ebene, Startwert des Laufs und Nummer des Fundes — reine Rechnung | Flutter |
 | `lib/action/beute_am_boden.dart` | zeichnet Funde **wie in Diablo** (29.12.2026): springen aus dem Gegner, drehen sich, kommen auf, schweben schräg über ihrem Schatten (`BeuteFlug`, reine Rechnung); das Bild des Platzes (`GearIcons.gruppeFor`), umrandet in der Farbe der Seltenheit; **über dem Dunkel** — nur Darstellung | Flutter |
 | `lib/action/bodenplatten.dart` | **welche der acht Bodenplatten wo liegt**: Gegenden aus Stein, bewachsen oder zerfallen, aus dem Ort gewürfelt (`Bodenbelag.an`); eine Platte geht über 2 × 2 Felder | Flutter |
+| `lib/action/mauer.dart` | **welches Mauerstück wo steht** und was man davon sieht: vorn die Steine, von oben die dunklere Krone (`Mauerteil`); bewachsen und zerfallen, wo es der Boden ist (`Gegend`) — nur Darstellung | Flutter |
 | `lib/action/beute_licht.dart` | **das Licht um einen Fund**, je seltener, desto mehr: Schein am Boden, Funken, Strahl ab Selten, **Säule und Strahlenkranz bei Legendärem**; `BeuteLicht.of`, eine Tabelle | Flutter |
 | `lib/action/beute_regen.dart` | **der Goldregen**: was ein Gegner bringt, fliegt als Münzen und Funken zum Helden, dazu Kasse, Balken und Aufstieg — reine Rechnung, **nur Darstellung dessen, was die Welt schon gezahlt hat**; nach einer Niederlage **nimmt er alles zurück** samt der eingesammelten Funde (`verliere`, [ADR-0084](docs/decisions/0084-die-niederlage-nimmt.md)) | Flutter |
 | `lib/action/staerker_werden.dart` | **drei Tipps nach einer Niederlage** aus dem eigenen Stand — leerer Platz, Besseres im Rucksack, freie Punkte, Häkchen bis In Form, Laden; nie zwei in denselben Bereich — reine Rechnung | Flutter |
@@ -176,7 +177,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/skills/skills.dart` | **die Skills je Gebiet** ([ADR-0085](docs/decisions/0085-skills-je-gebiet.md)): Häkchen, Seiten und Rückfragen eines Gebiets zusammengezählt, dazu das Gesamtlevel — **eine Stelle**, die Errungenschaften rechnen dasselbe | Flutter |
 | `lib/skills/skills_provider.dart` | `skillsProvider`, und welches Gebiet zuletzt abgehakt wurde (`zuletztGebietProvider`, nur Darstellung) | Flutter |
 | `lib/skills/gebiet_zeichen.dart` | das Zeichen eines Gebiets — **das seiner Wurzel im Baum**, keine eigene Tabelle | Flutter |
-| `lib/skills/gebiet_farbe.dart` | **die Farbe eines Gebiets** ([ADR-0090](docs/decisions/0090-jedes-gebiet-eine-farbe.md)): Körper Glut, Geist Blau, Wissenschaft Violett, Gesellschaft Rosa, je für Pergament und Leder — **eine Tabelle** (`GebietFarbe`); dazu, zu welchem Gebiet ein Knoten gehört (`gebietVon`: wo man ihn sieht, sonst sein Zuhause) | Flutter |
+| `lib/skills/gebiet_farbe.dart` | **die Farbe eines Gebiets** ([ADR-0090](docs/decisions/0090-jedes-gebiet-eine-farbe.md)): Körper Glut, Geist Blau, Wissenschaft Violett, Gesellschaft Rosa, je für Stein, den Grund und das Buchpapier — **eine Tabelle** (`GebietFarbe`); dazu, zu welchem Gebiet ein Knoten gehört (`gebietVon`: wo man ihn sieht, sonst sein Zuhause) | Flutter |
 | `lib/skills/skill_text.dart` | der Text zum Teilen: Name, Gesamtlevel, vier Skills, längste Kette — reine Rechnung | Flutter |
 | `lib/skills/widgets/skill_karte.dart` | die Skills im Charakter, **über** der Kette, mit Teilen-Knopf | Flutter |
 | `lib/skills/widgets/skill_abzeichen.dart` | ein Skill als kleine Marke, im Kopf des Baums | Flutter |
@@ -191,7 +192,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/main.dart` | App-Shell, Theme, lädt den Spielstand vor `runApp` | Flutter |
 | `lib/einstellungen/` | **die Einstellungen** (13.11.2026): Lautstärke und Fähigkeiten links oder rechts — **gehören dem Gerät**, eigener Schlüssel in `shared_preferences` (`EinstellungenInPrefs`), nicht im Spielstand; geöffnet über das Zahnrad (`ZahnradKnopf`) auf der Startseite und **mitten im Kampf**, dann steht der Lauf still (`LaufZahnrad` in `lib/action/`; ohne Entwicklermodus, `EinstellungenScreen(imLauf:)`) | Flutter |
 | `lib/feedback/` | **Feedback der Testphase** ([ADR-0101](docs/decisions/0101-feedback-an-discord.md)): die Sprechblase oben rechts über jeder Seite (`FeedbackHuelle`, im `builder` von `MaterialApp`), **die nach links ausweicht, wenn sie etwas verdeckt** (`BlasenPlatz`), das Blatt mit Kategorie, Text und Screenshot (`FeedbackBlatt`), der Versand hinter einer Naht (`FeedbackDienst`, heute `DiscordFeedbackDienst`); die Webhook-URL kommt aus `feedback.json` (gitignored) per `--dart-define-from-file` | Flutter |
-| `lib/home/home_screen.dart` | Startbildschirm **vor dem Berg** (`assets/UI/Berg.jpg`): **acht** Kreise in zwei Holzrahmen — oben vier samt der Statistik (ADR-0087), unten vier, **alle gleich groß und gleich verteilt** (19.11.2026) —, dazwischen Statusleiste und „Heute“ ([ADR-0058](docs/decisions/0058-figur-in-die-ausruestung.md)); **die Kreise kommen nach und nach** (`Aufgedeckt`) | Flutter |
+| `lib/home/home_screen.dart` | Startbildschirm **vor dem Berg** (`assets/UI/Berg.jpg`): **acht** Kreise in zwei Leisten — oben vier samt der Statistik (ADR-0087), unten vier, **alle gleich groß und gleich verteilt** (19.11.2026) —, dazwischen Statusleiste und „Heute“ ([ADR-0058](docs/decisions/0058-figur-in-die-ausruestung.md)); **die Kreise kommen nach und nach** (`Aufgedeckt`) | Flutter |
 | `lib/home/widgets/berg_himmel.dart` | **der Berg lebt** (16.11.2026): hinter der Startseite ziehen Wolken, am Gipfel rieselt Schnee, das Licht folgt der Uhr (`Tageslicht`, eine Tabelle) — nachts Sterne und Mond; alles auf dem Raster des Bildes, in eigener Ebene, höchstens 20 Bilder je Sekunde; **nur Darstellung**, in Tests still (`BergHimmel.lebt`), die Uhr überschreibbar (`BergHimmel.uhr`) | Flutter |
 | `lib/ui/bereich_zeichen.dart` | **das Zeichen jedes Bereichs** im Pixelstil, was Spieler aus RPGs kennen — Quest-Rolle, Buch, gekreuzte Schwerter, Balken, Münzbeutel, Zauberbuch, Harnisch, Silhouette; **eine Tabelle** für Kreise, Tipps nach einer Niederlage und Wege im Charakter | Flutter |
 | `lib/home/erster_start.dart` | **der erste Start**: welcher Kreis wann erscheint, welcher leuchtet und **bei welchem Schritt der Mentor steht** (`Schritt`) — reine Rechnung aus Zahlen, die nur wachsen ([ADR-0068](docs/decisions/0068-erster-start-deckt-die-bereiche-auf.md), [ADR-0079](docs/decisions/0079-der-mentor.md)) | Flutter |
@@ -256,7 +257,8 @@ durch die Grube ersetzt und gelöscht.
 | `lib/gear/shop_screen.dart` | der Laden: **nur kaufen**, **neun Angebote am Tag** (eins je Platz, drei gewürfelte, 22.11.2026) — Besessenes steht in der Ausrüstung (Issue #88); **ein gemaltes Bild** (21.11.2026): oben links die Tafel, rechts der Händler, darunter sein Tresen mit neun Fächern — ein Tipp auf ein Fach schreibt es auf die Tafel, dort steht „Kaufen“; im Rundgang zeigt der Mentor auf das Angebot für ihn | Flutter |
 | `lib/gear/widgets/laden_bild.dart` | **wo im Ladenbild was liegt** — Bild samt Tresen (`assets/UI/Laden.jpg`, 432 × 608, **beginnt ganz oben**), die Tafel darin, wo der Tresen beginnt (`tresenOben`), dazu die Pfosten, mit denen die App ihn nach unten weiterführt; wer das Bild tauscht, misst hier neu | Flutter |
 | `lib/gear/widgets/laden_tafel.dart` | **die Tafel**: Bild, Name, Seltenheit, Wurf, Werte gegen das Getragene, Kampf, „Kaufen“ oder warum nicht — feste Größe, rollt innen; rechnet nichts (`Loadout.blockFor`) | Flutter |
-| `lib/gear/widgets/laden_fach.dart` | **ein Fach im Tresen**, alle neun gleich groß: **der Holzrahmen der App** (`GehrungsMaler`), darin das Stück im Rand seiner Seltenheit — **im Laden 3 statt 2 Punkte dick** —, Name und Preis, weiße Winkel, wenn es auf der Tafel steht | Flutter |
+| `lib/gear/widgets/laden_fach.dart` | **ein Fach im Tresen**, alle neun gleich groß: Holzrahmen, darin das Stück im Rand seiner Seltenheit, Name und Preis, weiße Winkel, wenn es auf der Tafel steht | Flutter |
+| `lib/ui/laden_holz.dart` | **das Holz des Ladens** — die eine Ausnahme von Stein und Metall: Holzrahmen, Knöpfe und die Töne des Schilds (`SchildArt.holz`) | Flutter |
 | `lib/gear/equipment_screen.dart` | **die Ausrüstung** ([ADR-0057](docs/decisions/0057-ausruestung-bekommt-einen-eigenen-bereich.md)): acht Plätze samt zweitem Ring ([ADR-0105](docs/decisions/0105-zwei-ringe.md)), darunter die Werte des Angelegten und das Set, darunter **der Rucksack** — jedes Exemplar eine Kachel mit Pfeil und Schloss, in vier Ordnungen, Aufräumen je Seltenheit ([ADR-0081](docs/decisions/0081-der-rucksack-und-das-schloss.md)); **gewechselt wird per Ziehen**; im Rundgang zeigt der Mentor aufs Sperren | Flutter |
 | `lib/gear/widgets/gear_sheet.dart` | das Blatt eines Stücks: **nur das angetippte Exemplar** (26.10.), seine Werte **mit dem Unterschied zum Getragenen je Wert**, „Qualität“ beim Namen, **„Fähigkeit“ in ganzen Sätzen, bei Waffen rechts neben dem Bild ihrer Fähigkeit** (`itemKampf` in `weapon_ability_line.dart`), **Fähigkeit und Set zum Aufklappen** (`BlattKlappe`; die Fähigkeit ist gleich offen), darunter Knöpfe nebeneinander, ganz unten der Verkauf (13.11.2026); **Angelegtes hat keinen Verkaufen-Knopf** — `Loadout.sellAll` verkauft es nie | Flutter |
 | `lib/gear/gear_grouping.dart` | wie der Katalog geordnet wird: A–Z, Platz, Seltenheit, Set; reine Rechnung | Flutter |
@@ -291,6 +293,7 @@ durch die Grube ersetzt und gelöscht.
 | `tool/pixel/app_icon.px.js` | **das Startsymbol** der App: Wappen mit „LG“ über dem Berg in der Dämmerung, Tannen, Holzschild „LIFES GAME“ im Holzrahmen | pxl |
 | `tool/pixel/app_icon.js` | legt es in alle Größen: Android klassisch und adaptiv in zwei Ebenen (`ic_launcher_background`/`_foreground`, ohne Rahmen, Vordergrund auf 88 % — **die Form des Launchers schneidet**, `--vorschau` zeigt Squircle und Kreis), Web, Favicon, 512 für den Store (`docs/store/`) | Node |
 | `tool/bodenplatten.py` | schneidet die acht Bodenplatten aus `docs/vorlagen/boden/` auf ihr echtes Raster (Python mit Pillow und numpy) | Python |
+| `tool/wandstuecke.py` | schneidet die Mauerstücke, die Krone und die Fackel aus `docs/vorlagen/boden/waende.jpg` (Python mit Pillow und numpy) | Python |
 | `tool/sprite_verpixeln.py` | **macht aus einem Bild der KI ein Sprite**: freistellen, auf 64 × 64 verkleinern, Farben zusammenlegen, Umriss (ohne um die Sehne), abgelegt als 256 × 256 — die Bilder kommen aus ComfyUI mit SDXL und der LoRA `pixel-art-xl`, **ComfyUI liegt nicht im Repo** | Python |
 | `tool/faehigkeit_icons.py` | **zeichnet** die zwölf Bilder zu AktivesBretts Fähigkeiten nach `assets/Faehigkeiten/` — aus Formen, nicht aus dem Raven-Paket (nur Standardbibliothek) | Python |
 | `tool/kampf_klaenge.py` | **rechnet** die zwölf Klänge der Grube nach `assets/Sound/` — Platzhalter, die dem Projekt gehören (nur Standardbibliothek) | Python |
@@ -301,9 +304,14 @@ durch die Grube ersetzt und gelöscht.
 | `lib/dev/grube_werkbank.dart` | **die Werkbank in der Grube**, nur auf dem Dev-Stand: Funde jeder Seltenheit vor den Helden legen, Gegner jeder Art beschwören; der Lauf steht still, solange sie offen ist | Flutter |
 | `lib/dev/save_slot.dart` | echter Stand vs. Dev-Stand | Flutter |
 | `lib/audio/sound_effects.dart` | welcher Klang zu welchem Moment gehört — **eine Tabelle**, in Tests stumm | Flutter |
-| `lib/ui/holz.dart` | Planke, Balken, Knopf, Seil, Rahmen — **über das Theme**, nicht je Knopf; `HolzKarte`, `HolzDialog`, `HolzBlatt` für jede Fläche, `HolzGruppe` um die Kreise der Startseite | Flutter |
-| `lib/ui/holz_teile.dart` | **Planke, Knopf, Seil und Balken, gemalt** (ADR-0099) — dieselben Farben (`HolzTon`, **eine Tabelle**) und Maserung wie der Rahmen; der Knopf dreht gedrückt sein Licht um, der Balken lässt die Rinne für die Füllung frei | Flutter |
-| `lib/ui/gehrung.dart` | **der Rahmen, gemalt auf Gehrung** ([ADR-0099](docs/decisions/0099-rahmen-auf-gehrung.md)): vier Trapeze, Licht von oben links, nichts gedehnt; vier Arten — Holz, Ranken (Theorie, Statistik), Eisen (Dungeon), Messing (Belohnungen); ein Bildschirm sagt seine Art mit `RahmenOrt`, ein Dialog mit `HolzDialog(art:)` | Flutter |
+| `lib/ui/holz.dart` | Knopf, Karte, Dialog, Blatt, Balken — **über das Theme**, nicht je Knopf; `HolzKarte`, `HolzDialog`, `HolzBlatt` für jede Fläche, `HolzGruppe` um die Kreise der Startseite. **Die Namen sind älter als das Aussehen**: Seit [ADR-0110](docs/decisions/0110-stein-und-metall.md) ist alles Stein und Metall; `golden: true` für Belohnungen, `Holz.wichtigerKnopf` für den einen wichtigen Knopf | Flutter |
+| `lib/ui/flaeche.dart` | **Stein und Metall — eine Stelle** ([ADR-0110](docs/decisions/0110-stein-und-metall.md)): `Flaeche.karte`, `knopf`, `form` (abgeschrägte Ecken), `SteinMaler` (Maserung und Runen), `ItemMaler` (Schein in der Farbe der Seltenheit) | Flutter |
+| `lib/ui/umgebung.dart` | **der Ort hinter einem Bildschirm**, der kein gemaltes Bild hat: Steinkreis, Säulenhalle, Sternwarte, Archiv (`Ort`), dazu Nebel und Funken, höchstens zwölf Bilder je Sekunde; gezeichnet in `umgebung_maler.dart`, in Tests still (`Umgebung.lebt`) | Flutter |
+| `lib/ui/tafel_um_inhalt.dart` | legt die Tafel eines Dialogs um das, was zu sehen ist — ein `AlertDialog` nimmt sonst die volle Höhe | Flutter |
+| `lib/ui/item_glanz.dart` | **der Glanz auf Ausrüstung**: ab Selten zieht einmal ein Lichtstreif darüber, Legendäres funkelt; in Tests still (`ItemGlanz.lebt`) | Flutter |
+| `lib/ui/moment_licht.dart` | zwei Momente: `LichtImpuls` (Aufstieg) und `RunenFreigabe` (neue Fähigkeit) — laufen einmal | Flutter |
+| `lib/ui/dauer.dart` | wie lange Bewegungen dauern — vier Stufen, von Antwort bis Feier | Flutter |
+| `lib/action/pit_balken.dart` | Leben und Mana in der Grube: Mana schwappt, verlorenes Leben läuft nach (`BalkenStand`, reine Rechnung) | Flutter |
 | `lib/ui/aufstieg.dart` | **Zahlen steigen dort auf, wo getippt wurde** — der Host merkt sich den Finger; von dort **fliegen Münzen und Funken zur Leiste** (`fliege`) und platzt das **Konfetti** (`konfetti`); **was in der Mitte steht** (`zeigeInDerMitte`), liegt über den Zahlen und unter den Münzen | Flutter |
 | `lib/ui/beute_flug.dart` | **Münzen zur Goldzahl, Funken zum Balken, grüne Funken zum Gebiet** — reine Rechnung; ein Ziel meldet sich mit `FlugZielMarke` an | Flutter |
 | `lib/ui/konfetti.dart` | das Konfetti, wenn der Tag geschafft ist — gesät, reine Rechnung | Flutter |
@@ -313,11 +321,10 @@ durch die Grube ersetzt und gelöscht.
 | `lib/ui/ladebildschirm.dart` | **der Ladebildschirm** (Issue #135): die eigene Figur läuft, Holzbalken, ein Tipp aus `LadeTipps` — **dieselben Tipps stehen in `web/index.html`**, wo derselbe Bildschirm den Start der Web-Fassung überbrückt (`web/flutter_bootstrap.js` meldet die Stufen) | Flutter |
 | `lib/action/grube_vorladen.dart` | **alle Bilder des Dungeons, bevor der Lauf beginnt** (`grubeVorladen`, gleichzeitig statt nacheinander) — sonst laufen Würfel durch die Grube | Flutter |
 | `lib/ui/druck.dart` | **jeder Knopf gibt nach** — `Druck` für Eigenes, `Druck.builder` im Theme | Flutter |
-| `lib/ui/palette.dart` | alle Farben der App — **zwei Untergründe, zwei Sätze** | Flutter |
+| `lib/ui/palette.dart` | alle Farben der App — **Stein, der Grund und das Buchpapier** | Flutter |
 | `lib/ui/level_abzeichen.dart` | das Level als Abzeichen; **welcher Rahmen zu welchem Level gehört** (`LevelRahmen`, je zehn Level einer) | Flutter |
 | `lib/ui/ausgegraut.dart` | wie „noch nicht“ aussieht: eine Stelle für Fähigkeiten und Ausrüstung | Flutter |
-| `lib/ui/tafel_wind.dart` | **ein Windstoß über der Anschlagtafel** (16.11.2026): alle 6 bis 13 s flattern die Zettel kurz an der Reißzwecke, von oben nach unten (`TafelWind.winkel`, reine Rechnung); zwischen zwei Stößen läuft kein Takt, im Stoß dreht sich nur eine fertige Ebene; in Tests still (`TafelWind.weht`) | Flutter |
-| `lib/ui/anschlagtafel.dart` | **die Anschlagtafel**: dunkle Bretter im Holzrahmen, oben ein Schild — gezeichnet auf dem Raster der Bildpunkte; dazu der `Steckbrief` mit Reißzwecke, Risskante und Stempel, der **nur beim Wechsel aufschlägt** — für die Tagesaufgaben und „Heute“ | Flutter |
+| `lib/ui/anschlagtafel.dart` | **die Tafel** für Tagesaufgaben und „Heute“: Steinplatten in einer Karte (`Steckbrief`), links der Streifen des Gebiets, dazu der Stempel, der **nur beim Wechsel aufschlägt** | Flutter |
 | `lib/ui/schild_leiste.dart` | **die Kopfzeile jedes Bereichs** (20.11.2026): ein Holzschild an zwei Eisenketten von oben, Titel hell wie auf den Holzknöpfen — **wächst mit dem Wort**, wird zu eng, wird die Schrift kleiner; schwingt beim Öffnen ein (in Tests still, `SchildLeiste.schwingt`); **die Leiste ist durchsichtig**, ein Hintergrund des Bildschirms liegt also auch hinter dem Schild, **der Inhalt beginnt darunter**. Jeder Bildschirm nimmt `SchildLeiste` statt `AppBar` — außer dem Lesebuch, das keinen Titel hat | Flutter |
 | `lib/ui/schrift.dart` | **die Schrift der App** (21.11.2026): Alegreya Sans, gesetzt im Theme — außer Lernbuch und Titeln; wer mit eigenem `TextPainter` malt, nimmt `Schrift.app` | Flutter |
 | `lib/ui/menue_leiste.dart` | nur noch **die Schrift der Titel** (Cormorant Garamond); die Pergamentleiste vom 19.11. ist seit dem 20.11. das Schild | Flutter |
@@ -325,7 +332,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/ui/halten_und_ziehen.dart` | **Halten und Ziehen** wie beim Deckbau: Zustand eines Platzes, Bild unter dem Finger, Hochrollen, **Aufleuchten** eines freien Platzes (`PlatzLaedtEin`). Eine Stelle für Ausrüstung und Fähigkeiten | Flutter |
 | `lib/habits/stat_icon.dart` | welches **Zeichen** zu welchem Wert gehört — Schwert, Herz, Schild, Tropfen, das Schwert gezeichnet (`StatIcon`); **eine Tabelle** ([ADR-0060](docs/decisions/0060-die-app-geht-ohne-lesen.md)), **in der Farbe seines Gebiets** (ADR-0090) | Flutter |
 | `lib/ui/ruhm_zahl.dart` | Ruhm als Zeichen mit Zahl, überall dasselbe | Flutter |
-| `lib/ui/on_dark.dart` | klammert ein, was auf Leder statt Pergament steht | Flutter |
+| `lib/ui/on_dark.dart` | klammert ein, was auf dem Grund statt auf Stein steht | Flutter |
 | `lib/ui/pixel_art.dart` | eine Zeichnung fester Größe — **und ob hart oder weich skaliert wird** | Flutter |
 | `lib/ui/gold_icon.dart` | die Goldmünze, überall dieselbe | Flutter |
 | `lib/ui/phone_frame.dart` | zeigt die App im Browser in Handygröße — **und auf Tablets**, wo Android das Hochformat seit targetSdk 36 nicht mehr einhält | Flutter |
@@ -391,7 +398,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1249 Tests
+flutter test             # 1245 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation
@@ -1208,14 +1215,20 @@ zu erfinden. Wer an einer abgeleiteten Zahl dreht, lässt
 `flutter test test/dev_mode_test.dart` laufen — dort steht die Zusage, dass
 **ohne** Zuschläge jede Formel unverändert ist.
 
-**Jede Pergamentfläche liegt im Holzrahmen** (`HolzKarte`), jeder
-Dialog in `HolzDialog`, jedes Blatt von unten in `HolzBlatt`. Ein
-`Container` mit `Palette.surface` und runden Ecken ist die Form von vorher
-— stünden beide nebeneinander, sähe man genau den Bruch, den das
-schliesst. Ausgenommen sind Kacheln in Rastern, Knöpfe und Kreise: Zwölf
-Punkte Holz wären dort dicker als der Inhalt. Der Rahmen kostet eine
-Karte 24 Punkte Breite; wer eine Zeile hineinlegt, gibt ihren Texten
-`Flexible` (`gotchas.md`).
+**Die Gestaltung folgt einer Vorgabe von Frederik**:
+[`designphilosophie.md`](docs/vorlagen/designphilosophie.md), Mystical
+Dark Fantasy Pixel Art. Wer etwas Sichtbares baut, liest sie vorher. Ein
+neuer Bildschirm ohne gemaltes Bild liegt in einer `Umgebung`.
+
+**Jede Fläche ist Stein** ([ADR-0110](docs/decisions/0110-stein-und-metall.md)):
+Karten in `HolzKarte`, Dialoge in `HolzDialog`, Blätter von unten in
+`HolzBlatt`; Eigenes nimmt `Flaeche.karte`, Ausrüstung und Fähigkeiten
+`ItemMaler`. Ein `Container` mit runden Ecken fällt daneben auf. **Licht
+heißt etwas**: Eine Karte leuchtet nur, wenn sie wichtig ist, Gold trägt
+nur, was belohnt, und höchstens ein Knopf je Bildschirm. Ein Dialog
+setzt **keine** eigene Hintergrundfarbe, sonst liegt ein Kasten auf der
+Tafel. Wer eine Zeile in eine Karte legt, gibt ihren Texten `Flexible`
+(`gotchas.md`).
 
 **Die App geht ohne Lesen** ([ADR-0060](docs/decisions/0060-die-app-geht-ohne-lesen.md)).
 Auf den Bildschirmen stehen Namen und Zahlen mit ihrem Zeichen, keine
@@ -1236,21 +1249,14 @@ nachgibt. Liegt ein Theme-Knopf in einer Fläche mit `Druck`, kommt er in
 eine `DruckSperre`, sonst sinkt die ganze Fläche mit ihm ein
 (`HabitCheckTile`). `test/druck_test.dart`.
 
-**Die App hat zwei Untergründe, und jede Bedeutung hat für beide einen
-Wert.** Pergamentflächen (`Palette.surface`) liegen auf dunklem Leder
-(`Palette.background`); die Kampfarena und die Baumfläche sind selbst
-dunkel. Schrift darauf ist `text`/`textDim`/`muted` beziehungsweise
-`textOnDark`/`textOnDarkDim`, Bedeutungen sind `accent` und
-`accentOnDark` und so fort. **Die beiden Grundfarben sind aus
-`assets/UI/ButtonBG.png` abgelesen**, nicht gewählt.
-
-Das Theme ist deshalb `Brightness.light`, obwohl der Grund dunkel ist:
-Die Helligkeit entscheidet, welche Farbe ein `Text` **ohne** eigene
-Angabe bekommt, und der steht fast immer auf Pergament. Wo ein Bereich
-auf Leder liegt, klammert `OnDark` ihn ein — sonst entsteht unsichtbarer
-Text, und der meldet sich nie. Wer eine Farbe ändert, lässt
-`flutter test test/palette_test.dart` laufen; dort stehen die
-Kontrastgrenzen als Zusage.
+**Es gibt drei Untergründe**: Stein (`Palette.surface`), den dunkleren
+Grund dahinter (`Palette.background`) und das Buchpapier
+(`Palette.papier`), den einzigen hellen. Schrift ist `text`/`textDim`/
+`muted` auf Stein und `textOnDark`/`textOnDarkDim` auf dem Grund. **Auf
+Papier gelten eigene Farben**: `BuchStil.tinte`, `GebietFarbe.papier`,
+im Buch über `SeitenFarbe.of`; neben dem Buch `SeitenFarbe.hellOf`. Wer
+eine Farbe ändert, lässt `flutter test test/palette_test.dart` laufen;
+dort stehen die Kontrastgrenzen als Zusage.
 
 **Alles Gezeichnete liegt auf 64 × 64 und wird als 256 × 256 abgelegt.**
 Die beiden Zahlen stehen in `PixelArt`; `MoveIcons` und `GearIcons`

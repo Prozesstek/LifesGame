@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../ui/palette.dart';
+import 'pit_balken.dart';
 import 'ability_buttons.dart';
 import 'action_game.dart';
 import 'beute_anzeige.dart';
@@ -248,8 +249,9 @@ class _Hud extends StatelessWidget {
       children: <Widget>[
         PitBar(
           ratio: sim.heroHpRatio,
-          color: Palette.successOnDark,
+          color: Palette.leben,
           label: '${sim.heroHp} / ${sim.heroMaxHp}',
+          zeit: sim.elapsed,
         ),
         // Nur wenn etwas auf den Plätzen liegt: Ohne Fähigkeit ist
         // Mana eine Zahl, die man nicht ausgeben kann.
@@ -259,6 +261,8 @@ class _Hud extends StatelessWidget {
             ratio: sim.manaRatio,
             color: Palette.manaOnDark,
             label: '${sim.mana} / ${sim.maxMana} Mana',
+            zeit: sim.elapsed,
+            schwappt: true,
             height: 10,
           ),
         ],
@@ -456,48 +460,6 @@ class _BossTitle extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-/// Ein Balken mit Beschriftung darauf.
-class PitBar extends StatelessWidget {
-  const PitBar({
-    super.key,
-    required this.ratio,
-    required this.color,
-    required this.label,
-    this.height = 14,
-  });
-
-  final double ratio;
-  final Color color;
-  final String label;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: <Widget>[
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: LinearProgressIndicator(
-            value: ratio,
-            minHeight: height,
-            backgroundColor: Palette.trackOnDark,
-            valueColor: AlwaysStoppedAnimation<Color>(color),
-          ),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: height < 14 ? 8 : 10,
-            fontWeight: FontWeight.bold,
-            color: Palette.textOnDark,
-          ),
-        ),
-      ],
     );
   }
 }

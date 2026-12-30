@@ -169,7 +169,7 @@ class _FeedbackBlattState extends State<FeedbackBlatt> {
                         onSelected: _sendet
                             ? null
                             : (_) => setState(() => _art = art),
-                        selectedColor: Palette.goldOnDark,
+                        selectedColor: Palette.magie,
                         labelStyle: const TextStyle(color: Palette.text),
                         showCheckmark: false,
                       ),
@@ -231,14 +231,12 @@ class _FeedbackBlattState extends State<FeedbackBlatt> {
                                     decoration: BoxDecoration(
                                       color: Palette.background,
                                       shape: BoxShape.circle,
-                                      border: Border.all(
-                                        color: Palette.goldOnDark,
-                                      ),
+                                      border: Border.all(color: Palette.magie),
                                     ),
                                     child: const Icon(
                                       Icons.close,
                                       size: 16,
-                                      color: Palette.goldOnDark,
+                                      color: Palette.magie,
                                     ),
                                   ),
                                 ),

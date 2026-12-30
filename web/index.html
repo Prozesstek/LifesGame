@@ -22,13 +22,13 @@
        zeigt ein Handy den Ladebildschirm in Desktopbreite, winzig. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Habit-Tracker mit rundenbasiertem RPG">
-  <meta name="theme-color" content="#17110A">
+  <meta name="theme-color" content="#101522">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <!-- Bewusst "black" und nicht "black-translucent": Letzteres schiebt den
        Inhalt unter die Statusleiste, und ob jeder Bildschirm das aushaelt,
-       weiss hier niemand. Schwarz passt ohnehin zum Leder (#17110A). -->
+       weiss hier niemand. Schwarz passt ohnehin zur Nacht (#101522). -->
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Lifes Game">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
@@ -76,17 +76,17 @@
     Der Ladebildschirm der Web-Fassung (Issue #135, 07.11.2026). Bis
     Flutter laeuft, vergehen am Handy mehrere Sekunden (Grafik-Engine und
     App, zusammen gut 8 MB); vorher stand dort eine weisse Seite. Jetzt:
-    Lederfarbe, die Grundfigur laeuft, ein Balken, ein Tipp. Im Spiel
+    Nachtblau, die Grundfigur laeuft, ein Balken, ein Tipp. Im Spiel
     selbst zeigt `lib/ui/ladebildschirm.dart` dasselbe, dort mit der
     eigenen Ausruestung -- hier ist der Spielstand noch nicht gelesen.
   -->
   <style>
-    html, body { margin: 0; height: 100%; background: #17110A; }
+    html, body { margin: 0; height: 100%; background: #101522; }
     #lade {
       position: fixed; inset: 0; z-index: 10;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      background: #17110A; transition: opacity 300ms;
+      background: #101522; transition: opacity 300ms;
       font-family: Roboto, "Segoe UI", Arial, sans-serif;
     }
     #lade.weg { opacity: 0; pointer-events: none; }
@@ -108,31 +108,28 @@
     #lade .boden {
       position: absolute; left: 0; right: 0; bottom: 0; height: 18px;
       background:
-        linear-gradient(90deg, #17110A, rgba(23,17,10,0) 25%, rgba(23,17,10,0) 75%, #17110A),
-        linear-gradient(#3A2A17 0 3px, transparent 3px),
-        repeating-linear-gradient(90deg, #241A0E 0 21px, #0B0805 21px 24px);
+        linear-gradient(90deg, #101522, rgba(16,21,34,0) 25%, rgba(16,21,34,0) 75%, #101522),
+        linear-gradient(#4F6C86 0 3px, transparent 3px),
+        repeating-linear-gradient(90deg, #182033 0 21px, #0B101B 21px 24px);
       background-size: 100% 100%, 24px 100%, 24px 100%;
       animation: lade-boden 350ms linear infinite;
     }
     #lade .balken {
-      box-sizing: border-box; width: 240px; height: 24px; margin-top: 32px;
-      border: 2px solid #130505; border-radius: 4px;
-      background: #A8602F; padding: 6px 10px 6px 10px;
-      box-shadow: inset 6px 0 0 #C9A04A, inset -6px 0 0 #C9A04A,
-                  inset 0 2px 0 #DDA05A, inset 0 -2px 0 #5D3A2B;
+      box-sizing: border-box; width: 240px; height: 14px; margin-top: 37px; margin-bottom: 5px;
+      border: 1px solid #3C5068;
+      background: #0B101B; padding: 3px;
     }
     #lade .rinne {
-      height: 100%; background: #2A1810; border-top: 2px solid #130505;
-      box-sizing: border-box; overflow: hidden;
+      height: 100%; overflow: hidden;
     }
     #lade .fuellung {
       height: 100%; width: 5%;
-      background: linear-gradient(#EACC8C 0 33%, #E0B65B 33%);
+      background: linear-gradient(#E2CDA2 0 33%, #D5B77A 33%);
       transition: width 250ms;
     }
     #lade .tipp {
       max-width: 300px; margin: 24px 24px 0; text-align: center;
-      color: #B09B77; font-size: 15px; line-height: 1.4;
+      color: #A3B0C4; font-size: 15px; line-height: 1.4;
     }
     @keyframes lade-schritt {
       0%, 100% { bottom: 12px; } 50% { bottom: 18px; }

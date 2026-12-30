@@ -9,8 +9,8 @@ import '../ui/pulsieren.dart';
 import 'mentor.dart';
 import 'scheinwerfer.dart';
 
-/// Der Mentor mit seinem Satz: Bild links, Text rechts, auf Pergament im
-/// Holzrahmen.
+/// Der Mentor mit seinem Satz: Bild links, Text rechts, auf Stein im
+/// Rahmen.
 ///
 /// **Er schiebt sich herein**, wenn ein neuer Satz kommt, und steht dann
 /// still — keine Bewegung ohne Ende, also nichts, worauf
@@ -28,7 +28,7 @@ class MentorKasten extends StatelessWidget {
   /// Ob unten rechts das Zeichen steht, dass ein Tipp weiterführt.
   final bool weiter;
 
-  /// Ob er im eigenen Holzrahmen steht. In einem Dialog nicht: Der hat
+  /// Ob er im eigenen Rahmen steht. In einem Dialog nicht: Der hat
   /// schon einen, und zwei ineinander wären dicker als der Inhalt.
   final bool gerahmt;
 
@@ -181,7 +181,7 @@ class MentorBild extends StatelessWidget {
       decoration: BoxDecoration(
         color: Palette.backgroundRaised,
         shape: BoxShape.circle,
-        border: Border.all(color: Palette.goldOnDark, width: 2),
+        border: Border.all(color: Palette.metallKante, width: 2),
       ),
       child: ClipOval(
         child: PixelArt(assetPath: Mentor.bild, side: seite, fallback: kopf),
@@ -203,12 +203,12 @@ class _Platzhalter extends StatelessWidget {
       decoration: BoxDecoration(
         color: Palette.backgroundRaised,
         shape: BoxShape.circle,
-        border: Border.all(color: Palette.goldOnDark, width: 2),
+        border: Border.all(color: Palette.metallKante, width: 2),
       ),
       child: Icon(
         Icons.person_rounded,
         size: seite * 0.64,
-        color: Palette.goldOnDark,
+        color: Palette.textOnDark,
       ),
     );
   }

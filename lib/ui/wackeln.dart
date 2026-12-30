@@ -72,7 +72,7 @@ class _WackelnState extends State<Wackeln> with SingleTickerProviderStateMixin {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(widget.radius),
         border: widget.aktiv
-            ? Border.all(color: Palette.goldOnDark, width: 2.5)
+            ? Border.all(color: Palette.magie, width: 2.5)
             : null,
       ),
       child: widget.child,

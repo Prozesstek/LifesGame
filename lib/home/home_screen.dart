@@ -105,7 +105,7 @@ class HomeScreen extends ConsumerWidget {
   static const String hintergrund = BergHimmel.bild;
 
   /// Wie stark das Leder über dem Berg liegt — 0 der Berg in voller
-  /// Farbe, 1 nur Leder. Eine Spur, damit Holz und Pergament davor
+  /// Farbe, 1 nur Leder. Eine Spur, damit Holz und Stein davor
   /// stehen und nicht darin verschwimmen.
   static const double bergSchleier = 0.25;
 
@@ -211,7 +211,7 @@ class HomeScreen extends ConsumerWidget {
         // Der Kasten steht unter Level und Gold, nicht über der Leiste.
         mitKasten: false,
         // **Die Kreise rahmen den Bildschirm** (23.10.2026): oben und
-        // unten je ein Holzrahmen, bündig am Rand; dazwischen Level,
+        // unten je ein Rahmen, bündig am Rand; dazwischen Level,
         // Gold und „Heute“ vor dem Berg.
         child: Column(
           children: <Widget>[
@@ -625,7 +625,7 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-/// Ein Holzrahmen über die ganze Breite, **bündig** am oberen oder
+/// Ein Rahmen über die ganze Breite, **bündig** am oberen oder
 /// unteren Rand (23.10.2026). Hinter Statusleiste und Gestenleiste des
 /// Handys liegt nur Holz; die Kreise rücken davon weg ([SafeArea]).
 class _Leiste extends StatelessWidget {

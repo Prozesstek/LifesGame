@@ -171,7 +171,7 @@ class ContinueReadingTile extends StatelessWidget {
   /// (`VorschlagZeichen`). Ohne Grund das Buch.
   final TheoryVorschlagGrund? grund;
 
-  /// Die Farbe des Gebiets der Seite, auf Leder — nicht unbedingt des
+  /// Die Farbe des Gebiets der Seite, auf dem Grund — nicht unbedingt des
   /// Gebiets, das gerade offen ist: Der Vorschlag kann woanders liegen.
   final Color farbe;
 

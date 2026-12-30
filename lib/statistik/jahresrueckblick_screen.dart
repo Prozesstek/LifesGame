@@ -9,8 +9,8 @@ import '../ui/palette.dart';
 import 'statistik_text.dart';
 import 'widgets/kalender_raster.dart';
 import 'widgets/statistik_karten.dart';
-import '../ui/gehrung.dart';
 import '../ui/schild_leiste.dart';
+import '../ui/umgebung.dart';
 
 /// **Der Jahresrückblick** (ADR-0087): ein Kalenderjahr der Gewohnheiten
 /// in Zahlen, das sich aufbaut wie der Wochenrückblick.
@@ -55,8 +55,8 @@ class JahresrueckblickScreen extends ConsumerWidget {
     var schritt = 0;
     Widget spaeter(Widget kind) => _Spaeter(schritt: schritt++, child: kind);
 
-    return RahmenOrt(
-      art: RahmenArt.ranken,
+    return Umgebung(
+      ort: Ort.sternwarte,
       child: Scaffold(
         appBar: SchildLeiste(titel: '$jahr'),
         body: SafeArea(

@@ -3,8 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'holz_teile.dart';
 import 'menue_leiste.dart';
+import 'flaeche.dart';
+import 'laden_holz.dart';
 import 'palette.dart';
 
 /// **Die Kopfzeile jedes Bereichs: ein Holzschild an zwei Ketten**
@@ -27,6 +28,7 @@ class SchildLeiste extends StatelessWidget implements PreferredSizeWidget {
     this.automaticallyImplyLeading = true,
     this.actions = const <Widget>[],
     this.hintergrund = Colors.transparent,
+    this.art = SchildArt.stahl,
     super.key,
   });
 
@@ -38,6 +40,9 @@ class SchildLeiste extends StatelessWidget implements PreferredSizeWidget {
   /// Was hinter der Leiste liegt — durchsichtig zeigt den Grund des
   /// Bildschirms.
   final Color hintergrund;
+
+  /// Woraus das Schild ist.
+  final SchildArt art;
 
   /// Wie hoch die Zeile der Knöpfe ist.
   static const double hoehe = kToolbarHeight;
@@ -123,6 +128,7 @@ class SchildLeiste extends StatelessWidget implements PreferredSizeWidget {
                       child: HaengeSchild(
                         titel: titel,
                         kettenLaenge: oben + kette,
+                        art: art,
                       ),
                     ),
                   ),
@@ -199,11 +205,13 @@ class HaengeSchild extends StatefulWidget {
   const HaengeSchild({
     required this.titel,
     required this.kettenLaenge,
+    this.art = SchildArt.stahl,
     super.key,
   });
 
   final String titel;
   final double kettenLaenge;
+  final SchildArt art;
 
   /// Höhe des Bretts.
   static const double brett = 52;
@@ -222,10 +230,7 @@ class HaengeSchild extends StatefulWidget {
     height: 1,
     color: Palette.textOnDark,
     letterSpacing: 0.4,
-    shadows: <Shadow>[
-      Shadow(color: Color(0xCC1A0E05), offset: Offset(1, 1)),
-      Shadow(color: Color(0x661A0E05), offset: Offset(1.5, 1.5), blurRadius: 2),
-    ],
+    shadows: Flaeche.schriftSchatten,
   );
 
   @override
@@ -275,7 +280,7 @@ class _HaengeSchildState extends State<HaengeSchild>
     final brett = SizedBox(
       height: HaengeSchild.brett,
       child: CustomPaint(
-        painter: const SchildMaler(),
+        painter: SchildMaler(art: widget.art),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: SchildLeiste.luft),
           child: Center(
@@ -326,14 +331,66 @@ class _HaengeSchildState extends State<HaengeSchild>
   }
 }
 
+/// Woraus ein Schild ist: überall dunkler Stahl, im Laden Holz wie der
+/// gemalte Raum (Frederik, 30.12.2026).
+enum SchildArt {
+  stahl(
+    kante: Color(0xFF080C15),
+    tief: Color(0xFF17202F),
+    schatten: Color(0xFF1E2A3C),
+    platte: Color(0xFF25364A),
+    plattenTief: Color(0xFF22334A),
+    licht: Color(0xFF2B4157),
+    glanz: Color(0xFF4A6C86),
+    oeseHell: Color(0xFF4A6C86),
+    oese: Color(0xFF2B4157),
+    oeseTief: Color(0xFF080C15),
+  ),
+  holz(
+    kante: HolzTon.kante,
+    tief: HolzTon.tief,
+    schatten: HolzTon.schatten,
+    platte: HolzTon.holz,
+    plattenTief: Color(0xFF9C5A2C),
+    licht: HolzTon.licht,
+    glanz: HolzTon.glanz,
+    oeseHell: HolzTon.messingHell,
+    oese: HolzTon.messing,
+    oeseTief: HolzTon.messingTief,
+  );
+
+  const SchildArt({
+    required this.kante,
+    required this.tief,
+    required this.schatten,
+    required this.platte,
+    required this.plattenTief,
+    required this.licht,
+    required this.glanz,
+    required this.oeseHell,
+    required this.oese,
+    required this.oeseTief,
+  });
+
+  final Color kante, tief, schatten, platte, plattenTief, licht, glanz;
+
+  /// Die Ösen, an denen die Ketten hängen.
+  final Color oeseHell, oese, oeseTief;
+}
+
 /// Wo die Ketten am Brett sitzen, vom Rand aus in Bildpunkten.
 const int _kettenEinzug = 9;
 
 /// **Das Brett** — wie die Kartenrahmen: Leisten auf Gehrung mit Licht von
 /// oben links, innen eine ruhige Tafel für die Schrift, oben zwei
-/// Messingösen, an denen die Ketten hängen.
+/// Ösen, an denen die Ketten hängen.
 class SchildMaler extends CustomPainter {
-  const SchildMaler({this.pixel = HaengeSchild.pixel});
+  const SchildMaler({
+    this.pixel = HaengeSchild.pixel,
+    this.art = SchildArt.stahl,
+  });
+
+  final SchildArt art;
 
   final double pixel;
 
@@ -345,15 +402,15 @@ class SchildMaler extends CustomPainter {
     if (math.min(l, r) + math.min(o, u) < 2) return null;
     final rand = math.min(math.min(l, r), math.min(o, u));
     if (rand == 0 || math.min(l, r) + math.min(o, u) == 2) {
-      return HolzTon.kante;
+      return art.kante;
     }
     // Die Ösen der Ketten, im oberen Rahmen.
     for (final kx in <int>[_kettenEinzug, w - 1 - _kettenEinzug]) {
       final dx = x - kx, dy = y - 2;
       if (dx.abs() <= 1 && dy.abs() <= 1) {
-        if (dx == 0 && dy == 0) return HolzTon.kante;
-        if (dx < 0 || dy < 0) return HolzTon.messingHell;
-        return dx > 0 && dy > 0 ? HolzTon.messingTief : HolzTon.messing;
+        if (dx == 0 && dy == 0) return art.kante;
+        if (dx < 0 || dy < 0) return art.oeseHell;
+        return dx > 0 && dy > 0 ? art.oeseTief : art.oese;
       }
     }
     if (rand <= _leiste) {
@@ -361,19 +418,19 @@ class SchildMaler extends CustomPainter {
       final waag = math.min(o, u) <= math.min(l, r);
       final oben = waag ? o <= u : null;
       final links = waag ? null : l <= r;
-      if (oben == true) return rand == 1 ? HolzTon.glanz : HolzTon.licht;
-      if (links == true) return rand == 1 ? HolzTon.licht : HolzTon.holz;
-      if (oben == false) return rand == 1 ? HolzTon.tief : HolzTon.schatten;
-      return rand == 1 ? HolzTon.schatten : HolzTon.holz;
+      if (oben == true) return rand == 1 ? art.glanz : art.licht;
+      if (links == true) return rand == 1 ? art.licht : art.platte;
+      if (oben == false) return rand == 1 ? art.tief : art.schatten;
+      return rand == 1 ? art.schatten : art.platte;
     }
     // Die Fuge zwischen Rahmen und Tafel.
     if (rand == _leiste + 1) {
-      return o == rand || l == rand ? HolzTon.tief : HolzTon.schatten;
+      return o == rand || l == rand ? art.tief : art.schatten;
     }
     // Die Tafel: ruhige Maserung, oben eine Spur heller.
     final f = HolzTon.faser(x, y * 2);
-    if (f > 1.75) return HolzTon.schatten;
-    return y < h * 0.45 ? HolzTon.holz : const Color(0xFF9C5A2C);
+    if (f > 1.75) return art.schatten;
+    return y < h * 0.45 ? art.platte : art.plattenTief;
   }
 
   @override
@@ -385,7 +442,7 @@ class SchildMaler extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(SchildMaler alt) => alt.pixel != pixel;
+  bool shouldRepaint(SchildMaler alt) => alt.pixel != pixel || alt.art != art;
 }
 
 /// **Die Ketten**: zwei Stränge aus Eisengliedern vom oberen Rand bis zu

@@ -5,17 +5,16 @@ import 'package:lifes_game/ui/palette.dart';
 /// Der Balken über dem Helden in der Grube. Gezeichnet wird in Flame und
 /// damit ungeprüft; die Regel für die Farbe steht als Funktion da.
 void main() {
-  test('bei vollem Leben grün', () {
-    expect(ActionGame.heroBarColor(1), Palette.successOnDark);
+  test('Leben ist rot (ADR-0110)', () {
+    expect(ActionGame.heroBarColor(1), Palette.leben);
+    expect(ActionGame.heroBarColor(0.34), Palette.leben);
   });
 
-  test('knapp über einem Drittel noch grün', () {
-    expect(ActionGame.heroBarColor(0.34), Palette.successOnDark);
-  });
-
-  test('ab einem Drittel golden — nie rot, das gehört dem Wächter', () {
-    expect(ActionGame.heroBarColor(ActionGame.lowHpShare), Palette.goldOnDark);
-    expect(ActionGame.heroBarColor(0.05), Palette.goldOnDark);
-    expect(ActionGame.heroBarColor(0.05), isNot(Palette.enemyOnDark));
+  test('ab einem Drittel heller — und nie die Farbe des Wächters', () {
+    expect(ActionGame.heroBarColor(ActionGame.lowHpShare), Palette.lebenKnapp);
+    expect(ActionGame.heroBarColor(0.05), Palette.lebenKnapp);
+    for (final anteil in <double>[1, 0.05]) {
+      expect(ActionGame.heroBarColor(anteil), isNot(Palette.enemyOnDark));
+    }
   });
 }

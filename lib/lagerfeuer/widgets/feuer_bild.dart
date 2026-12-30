@@ -193,10 +193,10 @@ class FeuerMaler extends CustomPainter {
         Radius.circular(dicke / 2),
       );
       canvas
-        ..drawRRect(scheit, Paint()..color = Palette.rahmenHolzDunkel)
+        ..drawRRect(scheit, Paint()..color = const Color(0xFF3B2619))
         ..drawRRect(
           scheit.deflate(dicke * 0.22),
-          Paint()..color = Palette.rahmenHolzHell.withValues(alpha: 0.6),
+          Paint()..color = const Color(0xFF7A5236).withValues(alpha: 0.6),
         )
         ..restore();
     }

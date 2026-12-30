@@ -9,6 +9,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import 'flaeche.dart';
 import 'palette.dart';
 
 /// Wie ein Platz gerade zum gezogenen Stück steht.
@@ -194,13 +195,15 @@ class PlatzLaedtEin extends StatefulWidget {
   const PlatzLaedtEin({
     required this.aktiv,
     required this.child,
-    this.radius = 10,
+    this.rund = false,
     super.key,
   });
 
   final bool aktiv;
   final Widget child;
-  final double radius;
+
+  /// Um einen Kreis statt um eine Platte.
+  final bool rund;
 
   static const Duration takt = Duration(milliseconds: 700);
   static const int mal = 3;
@@ -247,15 +250,17 @@ class _PlatzLaedtEinState extends State<PlatzLaedtEin>
       animation: _takt,
       builder: (context, child) {
         final t = Curves.easeInOut.transform(_takt.value);
+        final kante = BorderSide(
+          color: Palette.accentOnDark.withValues(alpha: t),
+          width: 2.5,
+        );
         return DecoratedBox(
           position: DecorationPosition.foreground,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(widget.radius),
-            border: Border.all(
-              color: Palette.accentOnDark.withValues(alpha: t),
-              width: 2.5,
-            ),
-            boxShadow: <BoxShadow>[
+          decoration: ShapeDecoration(
+            shape: widget.rund
+                ? CircleBorder(side: kante)
+                : Flaeche.form(kante: kante.color, breite: kante.width),
+            shadows: <BoxShadow>[
               BoxShadow(
                 color: Palette.accentOnDark.withValues(alpha: 0.5 * t),
                 blurRadius: 10 * t,

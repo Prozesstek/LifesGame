@@ -17,7 +17,6 @@ import '../tagesgrube_text.dart';
 import 'raumzeile.dart';
 import 'schwerter_zeichen.dart';
 import 'teilen_knopf.dart';
-import '../../ui/gehrung.dart';
 import 'package:progression/progression.dart';
 import '../../progression/widgets/gesperrt_bis_level.dart';
 
@@ -400,9 +399,7 @@ class _OhneFormFrage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HolzDialog(
-      art: RahmenArt.eisen,
       child: AlertDialog(
-        backgroundColor: Palette.surface,
         elevation: 0,
         insetPadding: EdgeInsets.zero,
         shape: const RoundedRectangleBorder(),

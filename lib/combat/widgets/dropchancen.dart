@@ -6,7 +6,6 @@ import 'package:gear/gear.dart';
 import '../../gear/widgets/rarity_badge.dart';
 import '../../progression/level_provider.dart';
 import '../../ui/druck.dart';
-import '../../ui/gehrung.dart';
 import '../../ui/holz.dart';
 import '../../ui/palette.dart';
 import '../daily_pit_controller.dart';
@@ -53,7 +52,7 @@ class DropchancenKnopf extends ConsumerWidget {
                 Icon(
                   Icons.diamond_outlined,
                   size: 24,
-                  color: Palette.goldOnDark,
+                  color: Palette.textOnDark,
                 ),
                 SizedBox(width: 4),
                 Text(
@@ -61,7 +60,7 @@ class DropchancenKnopf extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Palette.goldOnDark,
+                    color: Palette.textOnDark,
                   ),
                 ),
               ],
@@ -101,9 +100,7 @@ class DropchancenDialog extends StatelessWidget {
     const kopf = TextStyle(fontSize: 12, color: Palette.textDim);
 
     return HolzDialog(
-      art: RahmenArt.eisen,
       child: AlertDialog(
-        backgroundColor: Palette.surface,
         scrollable: true,
         title: Text('Beute auf Etage $etage'),
         content: Column(

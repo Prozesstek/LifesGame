@@ -21,6 +21,7 @@ import 'figure_state.dart';
 import 'grube_licht.dart';
 import 'kampfgefuehl.dart';
 import 'neue_arten_bild.dart';
+import 'mauer.dart';
 import 'lauf_zeichen.dart';
 import 'minimap.dart';
 import 'pit_beute.dart';
@@ -582,7 +583,7 @@ class ActionGame extends Game {
     _drawFloor(canvas, kamera, bilder);
     final sichtbar = Rect.fromLTWH(-kamera.x, -kamera.y, size.x, size.y);
     _flecken.zeichne(canvas, sichtbar);
-    _licht.zeichneFackeln(canvas, sichtbar, sim.elapsed);
+    _licht.zeichneFackeln(canvas, sichtbar, sim.elapsed, bilder: bilder);
     _drawZones(canvas);
     _neueArten.drawBoden(canvas, sim);
     _drawOrbs(canvas);
@@ -786,6 +787,10 @@ class ActionGame extends Game {
 
         if (sim.level.gatesClosed && sim.level.isGateAt(x, y)) {
           _drawGate(canvas, rect);
+        } else if (bilder != null &&
+            bilder.hatMauer &&
+            sim.level.tileAt(x, y) == Tile.wand) {
+          _drawMauer(canvas, x, y, bilder);
         } else if (sim.level.isWallAt(x, y) && bilder != null) {
           _drawStoneWall(canvas, rect, bilder);
         } else if (sim.level.isWallAt(x, y)) {
@@ -806,7 +811,74 @@ class ActionGame extends Game {
     }
   }
 
-  /// Ein Wandfeld aus Frederiks Stein, auf dunklem Grund.
+  static final Paint _mauerLicht = Paint()..color = const Color(0x8C8B8371);
+  static final Paint _mauerKante = Paint()..color = const Color(0xCC0B0D14);
+  static final Paint _mauerSchatten = Paint()..color = const Color(0x52000000);
+
+  /// Ein Stück Mauer (`Mauer`): vorn die Steine, von oben die dunklere
+  /// Krone mit einer hellen Kante zum Boden hin — daran sieht man, wo man
+  /// gehen kann. Vor der Mauer liegt ihr Schatten.
+  ///
+  /// Gezeichnet wird Zeile für Zeile von oben, also liegt die Vorderseite
+  /// über der Krone dahinter. Das gibt der Mauer Höhe.
+  void _drawMauer(Canvas canvas, int x, int y, GrubeBilder bilder) {
+    const feld = ActionBalance.tileSize;
+    const kante = 2.0;
+    final level = sim.level;
+    final rect = Rect.fromLTWH(x * feld, y * feld, feld, feld);
+    bool frei(int dx, int dy) {
+      final nx = x + dx, ny = y + dy;
+      return nx >= 0 &&
+          ny >= 0 &&
+          nx < level.width &&
+          ny < level.height &&
+          level.tileAt(nx, ny) != Tile.wand;
+    }
+
+    final front = Mauer.teilAn(level, x, y) == Mauerteil.front;
+    if (front && frei(0, 1)) {
+      canvas
+        ..drawRect(
+          Rect.fromLTWH(rect.left, rect.bottom, feld, 9),
+          _mauerSchatten,
+        )
+        ..drawRect(
+          Rect.fromLTWH(rect.left, rect.bottom, feld, 4),
+          _mauerSchatten,
+        );
+    }
+    bilder.drawMauerKrone(canvas, x, y, feld);
+    if (frei(0, -1)) {
+      canvas
+        ..drawRect(Rect.fromLTWH(rect.left, rect.top, feld, kante), _mauerKante)
+        ..drawRect(
+          Rect.fromLTWH(rect.left, rect.top + kante, feld, kante),
+          _mauerLicht,
+        );
+    }
+    final dick = Mauer.istDick(level, x, y);
+    if (front) bilder.drawMauerFront(canvas, x, y, feld, dick: dick);
+    // Eine dünne Mauer ist etwas höher als ihr Feld.
+    final oben = front && !dick
+        ? rect.bottom - Mauer.duenneHoehe(feld)
+        : rect.top;
+    for (final seite in const <int>[-1, 1]) {
+      if (!frei(seite, 0)) continue;
+      final aussen = seite < 0 ? rect.left : rect.right - kante;
+      canvas.drawRect(
+        Rect.fromLTRB(aussen, oben, aussen + kante, rect.bottom),
+        _mauerKante,
+      );
+      if (front) continue;
+      canvas.drawRect(
+        Rect.fromLTWH(aussen - seite * kante, rect.top, kante, feld),
+        _mauerLicht,
+      );
+    }
+  }
+
+  /// Ein Feld Fels, das der Held gerufen hat, aus Frederiks Stein — und
+  /// die Wand, solange die Mauerstücke noch laden.
   ///
   /// Der Stein steht auf der Unterkante seines Feldes und ragt ein Stück
   /// nach oben hinaus. Gezeichnet wird Zeile für Zeile von oben, also liegt
@@ -1529,11 +1601,10 @@ class ActionGame extends Game {
     );
   }
 
-  /// Grün, und golden, sobald es knapp wird — ab einem Drittel. Rot bleibt
-  /// dem Wächter vorbehalten.
-  static Color heroBarColor(double anteil) {
-    return anteil <= lowHpShare ? Palette.goldOnDark : Palette.successOnDark;
-  }
+  /// Rot wie in jedem Spiel — und heller, sobald es knapp wird, ab einem
+  /// Drittel (ADR-0110).
+  static Color heroBarColor(double anteil) =>
+      anteil <= lowHpShare ? Palette.lebenKnapp : Palette.leben;
 
   /// Ab welchem Anteil der Balken des Helden warnt.
   static const double lowHpShare = 1 / 3;

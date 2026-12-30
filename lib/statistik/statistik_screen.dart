@@ -11,8 +11,8 @@ import 'statistik_text.dart';
 import 'widgets/kalender_raster.dart';
 import 'widgets/statistik_graphen.dart';
 import 'widgets/statistik_karten.dart';
-import '../ui/gehrung.dart';
 import '../ui/schild_leiste.dart';
+import '../ui/umgebung.dart';
 
 /// **Die Statistik** (ADR-0087): wie die Gewohnheiten laufen — als Woche,
 /// Monat, Jahr oder alles seit dem ersten Häkchen, mit Blättern.
@@ -63,10 +63,10 @@ class _StatistikScreenState extends ConsumerState<StatistikScreen> {
       null => StatFarbe.erledigt,
     };
 
-    return RahmenOrt(
-      art: RahmenArt.ranken,
-      child: StatTon(
-        erledigt: ton,
+    return StatTon(
+      erledigt: ton,
+      child: Umgebung(
+        ort: Ort.sternwarte,
         child: Scaffold(
           appBar: SchildLeiste(titel: habit?.name ?? 'Statistik'),
           body: SafeArea(

@@ -145,7 +145,7 @@ class _Wartet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           IconTheme.merge(
-            data: const IconThemeData(color: Palette.goldOnDark),
+            data: const IconThemeData(color: Palette.textOnDark),
             child: zeichen,
           ),
           if (zahl > 1) ...<Widget>[
@@ -155,7 +155,7 @@ class _Wartet extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
-                color: Palette.goldOnDark,
+                color: Palette.textOnDark,
               ),
             ),
           ],

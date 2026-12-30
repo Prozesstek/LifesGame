@@ -23,7 +23,7 @@ class LaufWort extends StatelessWidget {
   /// Die Schriftgröße.
   final double groesse;
 
-  /// Ob es über dem abgedunkelten Dungeon steht statt auf Pergament.
+  /// Ob es über dem abgedunkelten Dungeon steht statt auf Stein.
   final bool aufDunkel;
 
   /// Wo der Lichtstreif im Gold steht, 0 bis 1. An beiden Enden ist er
@@ -32,7 +32,7 @@ class LaufWort extends StatelessWidget {
 
   static const Color _blut = Color(0xFFC4281B);
 
-  /// Das Gold von oben nach unten; auf Pergament dunkler, sonst wäre es
+  /// Das Gold von oben nach unten; auf Stein dunkler, sonst wäre es
   /// kaum zu lesen.
   static const List<Color> _hell = <Color>[
     Color(0xFFFFF6CF),
@@ -41,10 +41,10 @@ class LaufWort extends StatelessWidget {
     Color(0xFFF3C85A),
   ];
   static const List<Color> _dunkel = <Color>[
-    Color(0xFFC98A14),
-    Color(0xFFA66A08),
-    Color(0xFF7A4A04),
-    Color(0xFF9A6208),
+    Color(0xFFFFF0C8),
+    Color(0xFFEBCB82),
+    Color(0xFFB98F45),
+    Color(0xFFE0BC70),
   ];
 
   @override

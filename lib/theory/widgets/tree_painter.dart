@@ -36,7 +36,7 @@ class TreePainter extends CustomPainter {
   /// anzutippen.
   final Set<String> openIds;
 
-  /// Die Farbe des Gebiets, auf Leder.
+  /// Die Farbe des Gebiets, auf dem Grund.
   final Color farbe;
 
   @override

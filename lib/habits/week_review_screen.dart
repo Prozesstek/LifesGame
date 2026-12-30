@@ -7,6 +7,7 @@ import '../ui/holz.dart';
 import '../ui/palette.dart';
 import '../ui/schild_leiste.dart';
 import 'habits_controller.dart';
+import '../ui/umgebung.dart';
 
 /// **Der Wochenrückblick** — was eine Woche gebracht hat, auf einen Blick.
 ///
@@ -30,29 +31,32 @@ class WeekReviewScreen extends ConsumerWidget {
     final vorwoche = tracker.weekOf(woche.start.previous, today: heute);
     final laeuft = !(woche.end < heute);
 
-    return Scaffold(
-      appBar: SchildLeiste(
-        titel: laeuft ? 'Deine Woche' : 'Deine letzte Woche',
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _maxWidth),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-              children: <Widget>[
-                _Tage(woche: woche),
-                const SizedBox(height: 12),
-                _Zahlen(woche: woche),
-                const SizedBox(height: 12),
-                _Staerker(woche: woche),
-                if (woche.chests > 0) ...<Widget>[
+    return Umgebung(
+      ort: Ort.sternwarte,
+      child: Scaffold(
+        appBar: SchildLeiste(
+          titel: laeuft ? 'Deine Woche' : 'Deine letzte Woche',
+        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _maxWidth),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+                children: <Widget>[
+                  _Tage(woche: woche),
                   const SizedBox(height: 12),
-                  _Truhen(woche: woche),
+                  _Zahlen(woche: woche),
+                  const SizedBox(height: 12),
+                  _Staerker(woche: woche),
+                  if (woche.chests > 0) ...<Widget>[
+                    const SizedBox(height: 12),
+                    _Truhen(woche: woche),
+                  ],
+                  const SizedBox(height: 12),
+                  _Vergleich(woche: woche, vorwoche: vorwoche, laeuft: laeuft),
                 ],
-                const SizedBox(height: 12),
-                _Vergleich(woche: woche, vorwoche: vorwoche, laeuft: laeuft),
-              ],
+              ),
             ),
           ),
         ),

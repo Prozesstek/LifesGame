@@ -118,7 +118,7 @@ class UltimatePlatz extends StatelessWidget {
               excludeSemantics: true,
               child: Druck(
                 enabled: offen,
-                // Im selben Holzrahmen wie jede Fähigkeit (29.11.2026):
+                // Im selben Rahmen wie jede Fähigkeit (29.11.2026):
                 // goldener Innenrahmen und ein Stern statt des Steins.
                 child: InkWell(
                   key: const Key('ultimate-platz'),

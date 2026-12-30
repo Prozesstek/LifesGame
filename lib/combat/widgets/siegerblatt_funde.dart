@@ -15,6 +15,7 @@ import '../../gear/widgets/rarity_badge.dart';
 import '../../gear/widgets/verkauf_leiste.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
+import '../../ui/item_glanz.dart';
 
 /// **Die Funde im Siegerblatt** (ADR-0083) — nach AktivesBretts Skizze
 /// zu #136.
@@ -73,7 +74,7 @@ class _SiegerblattFundeState extends ConsumerState<SiegerblattFunde>
   bool _waehlen = false;
   Set<String> _auswahl = <String>{};
 
-  // Ohne Holzrahmen, der Rahmen der Seltenheit reicht. So breit, dass auch auf
+  // Ohne Rahmen, der Rahmen der Seltenheit reicht. So breit, dass auch auf
   // 360 Punkten drei nebeneinander passen.
   static const double _breite = 78;
   static const double _hoehe = 96;
@@ -219,19 +220,22 @@ class _SiegerblattFundeState extends ConsumerState<SiegerblattFunde>
     final winkel = vorne ? math.pi * (drehung - 1) : math.pi * drehung;
     final legendaer = vorne && item.rarity == GearRarity.legendary;
     final inhalt = vorne
-        ? ExemplarKachel(
-            key: ValueKey<String>('fund-${copy.uid}'),
-            copy: copy,
-            groesse: const Size(_breite, _hoehe),
-            ohneHolz: true,
-            vergleich: loadout.vergleiche(copy),
-            gesperrt: loadout.isLocked(copy.uid),
-            // Ein Kreis nur, wo ein Häkchen geht: Was gerade angelegt ist,
-            // lässt sich nicht verkaufen.
-            ausgewaehlt: _waehlen && VerkaufAuswahl.waehlbar(loadout, copy)
-                ? auswahl.contains(copy.uid)
-                : null,
-            onTap: () => _tippe(copy, loadout),
+        ? ItemGlanz(
+            seltenheit: item.rarity,
+            child: ExemplarKachel(
+              key: ValueKey<String>('fund-${copy.uid}'),
+              copy: copy,
+              groesse: const Size(_breite, _hoehe),
+              ohneHolz: true,
+              vergleich: loadout.vergleiche(copy),
+              gesperrt: loadout.isLocked(copy.uid),
+              // Ein Kreis nur, wo ein Häkchen geht: Was gerade angelegt ist,
+              // lässt sich nicht verkaufen.
+              ausgewaehlt: _waehlen && VerkaufAuswahl.waehlbar(loadout, copy)
+                  ? auswahl.contains(copy.uid)
+                  : null,
+              onTap: () => _tippe(copy, loadout),
+            ),
           )
         : _Rueckseite(item: item);
 

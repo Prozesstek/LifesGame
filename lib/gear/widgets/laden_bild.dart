@@ -12,7 +12,7 @@ import 'dart:ui';
 /// **Die Fächer sind nicht im Bild** (AktivesBrett, 21.11.2026: „die Items
 /// sind nicht symmetrisch“): Im gemalten Tresen war die rechte Spalte
 /// schmaler. Die App legt sechs gleich große Fächer darunter, jedes im
-/// Holzrahmen der App (`LadenFach`, 22.11.2026).
+/// Rahmen der App (`LadenFach`, 22.11.2026).
 abstract final class LadenBild {
   static const String pfad = 'assets/UI/Laden.jpg';
 

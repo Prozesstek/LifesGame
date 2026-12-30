@@ -220,7 +220,7 @@ class _Eintrag extends StatelessWidget {
     // Ein Titel der Gebiete trägt die Farbe seines Gebiets (ADR-0090).
     final farbe = switch (SkillArea.tryParse(achievement.skillAreaId)) {
       final SkillArea gebiet => GebietFarbe.pergament(gebiet),
-      null => Palette.accent,
+      null => Palette.gold,
     };
 
     return HolzKarte(

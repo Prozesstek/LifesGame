@@ -191,7 +191,7 @@ abstract final class BlasenPlatz {
   static const int jeReihe = 5;
   static const int reihen = 2;
 
-  /// Was größer ist, gilt als Hintergrund, nicht als Knopf: ein Holzrahmen
+  /// Was größer ist, gilt als Hintergrund, nicht als Knopf: ein Rahmen
   /// über die ganze Breite, ein Bild hinter allem, eine Fläche, die jeden
   /// Tipp nimmt.
   static const double groesster = 160;
@@ -271,12 +271,12 @@ class _Blase extends StatelessWidget {
             customBorder: const CircleBorder(),
             onTap: onTap,
             child: Container(
-              // **Golden und mit Schatten** (11.11.2026): dunkel auf dem
-              // dunklen Holzrahmen hat sie am Handy niemand gesehen.
+              // **Hell und mit Schatten** (11.11.2026): dunkel auf dem
+              // dunklen Rahmen hat sie am Handy niemand gesehen.
               width: BlasenPlatz.seite,
               height: BlasenPlatz.seite,
               decoration: BoxDecoration(
-                color: Palette.goldOnDark,
+                color: Palette.textOnDark,
                 shape: BoxShape.circle,
                 border: Border.all(color: Palette.background, width: 2),
                 boxShadow: const <BoxShadow>[

@@ -10,7 +10,6 @@ import '../ui/holz.dart';
 import 'abilities_controller.dart';
 import 'ability_unlock.dart';
 import 'widgets/ability_unlock_sheet.dart';
-import '../ui/gehrung.dart';
 
 /// Feiert jede Fähigkeit, die seit [before] dazugekommen ist.
 ///
@@ -62,7 +61,7 @@ Future<void> showAbilityUnlocks(
 
     final choice = await showModalBottomSheet<UnlockChoice>(
       context: context,
-      // Die Feier hängt im Holzrahmen; das Blatt selbst ist durchsichtig.
+      // Die Feier hängt in der Tafel; das Blatt selbst ist durchsichtig.
       backgroundColor: Colors.transparent,
       elevation: 0,
       // **So hoch, wie der Rahmen braucht.** Ohne das kappt das Blatt bei
@@ -71,7 +70,7 @@ Future<void> showAbilityUnlocks(
       builder: (_) => SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         child: HolzRahmen(
-          art: RahmenArt.messing,
+          golden: true,
           child: AbilityUnlockSheet(
             ability: ability,
             pit: pit,

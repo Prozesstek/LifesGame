@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:gear/gear.dart';
 
 import '../../ui/druck.dart';
-import '../../ui/gehrung.dart';
 import '../../ui/gold_icon.dart';
+import '../../ui/laden_holz.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
 import '../gear_icon.dart';
@@ -14,8 +14,8 @@ import 'rarity_badge.dart';
 /// **Ein Fach im Tresen des Händlers** (AktivesBrett, 21.11.2026): im
 /// dunklen Inneren das Stück und sein Name, darunter der Preis.
 ///
-/// Der Rahmen ist **derselbe Holzrahmen wie überall** (`GehrungsMaler`,
-/// AktivesBrett, 22.11.2026), gemalt für die Größe, die der Tresen dem
+/// Der Rahmen ist **Holz wie der Laden** (`GehrungsMaler`, AktivesBrett,
+/// 22.11.2026) — nur hier, sonst ist die App Stein (ADR-0110), gemalt für die Größe, die der Tresen dem
 /// Fach gibt. Der Rand der Seltenheit ist hier etwas dicker als sonst
 /// ([seltenheitsRand]).
 class LadenFach extends StatelessWidget {
@@ -93,7 +93,7 @@ class LadenFach extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: <Widget>[
-              // Derselbe Holzrahmen wie überall, innen dunkel.
+              // Der Holzrahmen, innen dunkel.
               const Positioned.fill(
                 child: CustomPaint(painter: GehrungsMaler(mitte: innenFarbe)),
               ),
@@ -126,16 +126,21 @@ class LadenFach extends StatelessWidget {
                       ),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
-                        child: Text(
-                          item.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                            color: RarityBadge.colorOnDarkOf(item.rarity),
-                            shadows: _schatten,
+                        // Ein langer Name wird kleiner, statt abzubrechen.
+                        child: SizedBox(
+                          height: 18,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              item.name,
+                              maxLines: 1,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                color: RarityBadge.colorOnDarkOf(item.rarity),
+                                shadows: _schatten,
+                              ),
+                            ),
                           ),
                         ),
                       ),

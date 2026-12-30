@@ -24,7 +24,7 @@ class SkillAbzeichen extends StatelessWidget {
   final SkillArea area;
   final SkillLevel skill;
 
-  /// Auf Leder statt Pergament — der Kopf des Baums.
+  /// Auf dem Grund statt auf Stein — der Kopf des Baums.
   final bool aufDunkel;
 
   @override

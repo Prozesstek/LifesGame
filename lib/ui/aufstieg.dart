@@ -8,6 +8,7 @@ import 'beute_flug.dart';
 import 'konfetti.dart';
 import 'palette.dart';
 import 'pixel_art.dart';
+import 'flaeche.dart';
 
 /// Eine aufsteigende Zeile, wie über einem gefallenen Gegner in der Grube.
 class AufstiegZeile {
@@ -449,9 +450,7 @@ class _Zeile extends StatelessWidget {
                 icon,
                 size: 18,
                 color: zeile.color,
-                shadows: const <Shadow>[
-                  Shadow(color: Color(0xCC1A0E05), offset: Offset(1, 1)),
-                ],
+                shadows: Flaeche.schriftSchatten,
               ),
             ),
             const TextSpan(text: ' '),
@@ -467,8 +466,8 @@ class _Zeile extends StatelessWidget {
         fontWeight: FontWeight.w900,
         color: zeile.color,
         shadows: const <Shadow>[
-          Shadow(color: Color(0xCC1A0E05), offset: Offset(1, 1)),
-          Shadow(color: Color(0x991A0E05), blurRadius: 3),
+          Shadow(color: Flaeche.tinte, offset: Offset(1, 1)),
+          Shadow(color: Color(0x99060912), blurRadius: 3),
         ],
       ),
     );

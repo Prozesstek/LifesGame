@@ -33,10 +33,10 @@ abstract final class StatIcons {
     HabitStat.klarheit => Icons.auto_awesome,
   };
 
-  /// Auf Pergament.
+  /// Auf Stein.
   static Color colorOf(HabitStat stat) => GebietFarbe.pergament(stat.gebiet);
 
-  /// Auf Leder.
+  /// Auf dem Grund.
   static Color colorOnDarkOf(HabitStat stat) => GebietFarbe.leder(stat.gebiet);
 }
 
@@ -47,7 +47,7 @@ class StatIcon extends StatelessWidget {
   final HabitStat stat;
   final double size;
 
-  /// Auf Leder statt Pergament eine andere Farbe; sonst die der Tabelle.
+  /// Auf dem Grund statt auf Stein eine andere Farbe; sonst die der Tabelle.
   final Color? color;
 
   @override

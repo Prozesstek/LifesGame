@@ -3,21 +3,179 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-import 'holz_teile.dart';
+import 'druck.dart';
+import 'holz.dart';
 
-/// Welcher Rahmen — er sagt, wo man ist.
-enum RahmenArt {
-  /// Alltag: Holz mit Messingecken, Splittern, Astlöchern, Moos.
-  holz,
+/// **Das Holz des Ladens** (Frederik, 30.12.2026: „der Laden kann in der
+/// Holzoptik von vorher bleiben“). Die App ist sonst Stein und Metall
+/// (ADR-0110); im Laden sind Schild, Knöpfe und Fächer aus Holz wie der
+/// gemalte Raum, in dem sie stehen. Übernommen aus ADR-0099.
+abstract final class LadenHolz {
+  /// Legt die Holzknöpfe unter alles, was in [child] steht.
+  static Widget knoepfe({required Widget child}) => Builder(
+    builder: (context) {
+      final thema = Theme.of(context);
+      return Theme(
+        data: thema.copyWith(
+          filledButtonTheme: FilledButtonThemeData(
+            style: Holz.buttonStyle().copyWith(backgroundBuilder: _planke),
+          ),
+          iconButtonTheme: IconButtonThemeData(
+            style: Holz.iconButtonStyle().copyWith(backgroundBuilder: _knopf),
+          ),
+        ),
+        child: child,
+      );
+    },
+  );
 
-  /// Theorie und Bibliothek: dazu Efeu, der aus einer Ecke wächst.
-  ranken,
+  static Widget _planke(
+    BuildContext context,
+    Set<WidgetState> states,
+    Widget? child,
+  ) => _flaeche(states, const PlankenMaler(), child);
 
-  /// Der Dungeon: dunkleres Holz, Eisen und Nieten.
-  eisen,
+  static Widget _knopf(
+    BuildContext context,
+    Set<WidgetState> states,
+    Widget? child,
+  ) => _flaeche(
+    states,
+    KnopfMaler(gedrueckt: states.contains(WidgetState.pressed)),
+    child,
+  );
 
-  /// Belohnungen: Messing-Einlage innen und Ziernägel.
-  messing,
+  static Widget _flaeche(
+    Set<WidgetState> states,
+    CustomPainter maler,
+    Widget? child,
+  ) => DruckSkala(
+    gedrueckt: states.contains(WidgetState.pressed),
+    child: Opacity(
+      opacity: states.contains(WidgetState.disabled) ? 0.45 : 1,
+      child: CustomPaint(painter: maler, child: child),
+    ),
+  );
+}
+
+/// Die Töne des Holzes — auch für das Schild.
+abstract final class HolzTon {
+  static const Color kante = Color(0xFF130505);
+  static const Color tief = Color(0xFF5D3A2B);
+  static const Color schatten = Color(0xFF894D2D);
+  static const Color holz = Color(0xFFA8602F);
+  static const Color licht = Color(0xFFC0803C);
+  static const Color glanz = Color(0xFFDDA05A);
+  static const Color messingHell = Color(0xFFF3DC95);
+  static const Color messing = Color(0xFFC9A04A);
+  static const Color messingTief = Color(0xFF6E5420);
+
+  /// Die Maserung: lange, unregelmäßige Fasern, nie im Takt. Über 1,15 eine
+  /// dunkle Faser, unter −1,45 eine helle.
+  static double faser(int laengs, int quer) =>
+      math.sin(laengs * 0.23 + quer * 2.1) +
+      math.sin(laengs * 0.071 + quer * 5.3);
+}
+
+/// Ein Raster aus Bildpunkten, das sich auf eine Fläche malt.
+abstract class _PixelMaler extends CustomPainter {
+  const _PixelMaler(this.pixel);
+
+  /// Logische Punkte je Bildpunkt.
+  final double pixel;
+
+  /// Die Farbe des Bildpunkts — null lässt ihn frei.
+  Color? farbe(int x, int y, int w, int h);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = (size.width / pixel).round();
+    final h = (size.height / pixel).round();
+    if (w < 4 || h < 4) return;
+    final pw = size.width / w, ph = size.height / h;
+    final pfade = <Color, Path>{};
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        final c = farbe(x, y, w, h);
+        if (c == null) continue;
+        (pfade[c] ??= Path()).addRect(
+          Rect.fromLTWH(x * pw, y * ph, pw + 0.01, ph + 0.01),
+        );
+      }
+    }
+    final p = Paint()..isAntiAlias = false;
+    pfade.forEach((c, pfad) => canvas.drawPath(pfad, p..color = c));
+  }
+}
+
+/// **Die Planke** — Hintergrund jedes Hauptknopfs und des Schilds: ein
+/// Brett mit abgeschrägten Ecken, langer Maserung und je Ende einem
+/// Messingnagel.
+class PlankenMaler extends _PixelMaler {
+  const PlankenMaler({double pixel = 2}) : super(pixel);
+
+  @override
+  Color? farbe(int x, int y, int w, int h) {
+    final l = x, r = w - 1 - x, o = y, u = h - 1 - y;
+    // Abgeschrägte Ecken, zwei Bildpunkte.
+    if (math.min(l, r) + math.min(o, u) < 2) return null;
+    if (l == 0 || r == 0 || o == 0 || u == 0) return HolzTon.kante;
+    if (math.min(l, r) + math.min(o, u) == 2) return HolzTon.kante;
+    // Nägel an beiden Enden, in der Mitte der Höhe.
+    final mitteY = h ~/ 2;
+    for (final nx in <int>[3, w - 5]) {
+      if (x == nx && y == mitteY - 1) return HolzTon.messingHell;
+      if ((x == nx + 1 && y == mitteY - 1) || (x == nx && y == mitteY)) {
+        return HolzTon.messing;
+      }
+      if (x == nx + 1 && y == mitteY) return HolzTon.messingTief;
+    }
+    // Licht oben, Schatten unten, die Enden etwas dunkler.
+    if (o == 1) return HolzTon.glanz;
+    if (u == 1) return HolzTon.tief;
+    if (u == 2) return HolzTon.schatten;
+    if (l == 1 || r == 1) return HolzTon.schatten;
+    // Ruhiger als am Rahmen: Auf einer Planke steht Schrift.
+    final f = HolzTon.faser(x, y);
+    if (f > 1.55) return HolzTon.schatten;
+    if (f < -1.75) return HolzTon.glanz;
+    return y < h / 2 ? HolzTon.licht : HolzTon.holz;
+  }
+
+  @override
+  bool shouldRepaint(PlankenMaler alt) => alt.pixel != pixel;
+}
+
+/// **Der Knopf** — ein Holzklotz mit abgeschrägten Ecken. Gedrückt dreht
+/// sich das Licht um: oben links Schatten, unten rechts Glanz.
+class KnopfMaler extends _PixelMaler {
+  const KnopfMaler({this.gedrueckt = false, double pixel = 3}) : super(pixel);
+
+  final bool gedrueckt;
+
+  @override
+  Color? farbe(int x, int y, int w, int h) {
+    final l = x, r = w - 1 - x, o = y, u = h - 1 - y;
+    if (math.min(l, r) + math.min(o, u) < 2) return null;
+    if (l == 0 || r == 0 || o == 0 || u == 0) return HolzTon.kante;
+    if (math.min(l, r) + math.min(o, u) == 2) return HolzTon.kante;
+    final obenLinks = o == 1 || l == 1;
+    final untenRechts = u == 1 || r == 1;
+    if (obenLinks && !untenRechts) {
+      return gedrueckt ? HolzTon.tief : HolzTon.glanz;
+    }
+    if (untenRechts && !obenLinks) {
+      return gedrueckt ? HolzTon.licht : HolzTon.tief;
+    }
+    if (u == 2 || r == 2) return gedrueckt ? HolzTon.holz : HolzTon.schatten;
+    final f = HolzTon.faser(x * 3, y);
+    if (f > 1.3) return HolzTon.schatten;
+    return gedrueckt ? HolzTon.schatten : HolzTon.holz;
+  }
+
+  @override
+  bool shouldRepaint(KnopfMaler alt) =>
+      alt.gedrueckt != gedrueckt || alt.pixel != pixel;
 }
 
 /// **Der Holzrahmen auf Gehrung** — gemalt, nicht gedehnt.
@@ -25,10 +183,10 @@ enum RahmenArt {
 /// Vier Leisten als Trapeze, die in den Ecken schräg auf 45° aneinander
 /// stoßen, wie bei einem Bilderrahmen. Licht von oben links. Jeder
 /// Bildpunkt wird für die jeweilige Größe ausgerechnet; die Details
-/// (Splitter, Astlöcher, Moos, Ranken) setzt ein Zufall, dessen Startwert
+/// (Splitter, Astlöcher, Moos) setzt ein Zufall, dessen Startwert
 /// aus der Größe kommt — jede Karte anders, aber bei jedem Bild gleich.
 class GehrungsMaler extends CustomPainter {
-  const GehrungsMaler({this.pixel = 1, this.mitte, this.art = RahmenArt.holz});
+  const GehrungsMaler({this.pixel = 1, this.mitte});
 
   /// Logische Punkte je Bildpunkt — 1 für Karten, 2 für Dialoge.
   final double pixel;
@@ -36,34 +194,21 @@ class GehrungsMaler extends CustomPainter {
   /// Womit die Mitte gefüllt wird; null lässt sie frei.
   final Color? mitte;
 
-  final RahmenArt art;
-
   /// Breite einer Leiste in Bildpunkten.
   static const int breite = 12;
 
-  // Das dunklere Holz des Dungeons.
-  static const Color _eTief = Color(0xFF2E211C);
-  static const Color _eSchatten = Color(0xFF4A3329);
-  static const Color _eHolz = Color(0xFF654332);
-  static const Color _eLicht = Color(0xFF7D5640);
-  static const Color _eGlanz = Color(0xFF94694D);
-  // Eisen.
-  static const Color _iHell = Color(0xFFB9B6C0);
-  static const Color _iMitte = Color(0xFF6E6A76);
-  static const Color _iTief = Color(0xFF2E2A33);
-  // Grün für Moos und Ranken.
+  // Grün für das Moos.
   static const Color _gHell = Color(0xFF9AD25E);
   static const Color _gMitte = Color(0xFF4F9440);
   static const Color _gTief = Color(0xFF2C5A2A);
 
-  /// Ausgerechnete Rahmen, je Größe in Bildpunkten und Art — **als kleines
+  /// Ausgerechnete Rahmen, je Größe in Bildpunkten — **als kleines
   /// Bild, ein Bildpunkt ein Pixel** (18.12.2026). Vorher lag jeder Rahmen
   /// als Pfade aus Tausenden Rechtecken da, und die wurden in jedem Bild neu
   /// gerastert: Im Rucksack mit 65 Stücken ruckelte das Rollen, im Browser
   /// am meisten. Jetzt ist ein Rahmen ein `drawImageRect`. Höchstens
   /// [_merkGrenze] Einträge, die ältesten fliegen zuerst.
-  static final Map<(int, int, RahmenArt), ui.Image> _gemerkt =
-      <(int, int, RahmenArt), ui.Image>{};
+  static final Map<(int, int), ui.Image> _gemerkt = <(int, int), ui.Image>{};
   static const int _merkGrenze = 64;
 
   @override
@@ -85,7 +230,7 @@ class GehrungsMaler extends CustomPainter {
         Paint()..color = m,
       );
     }
-    final schluessel = (w, h, art);
+    final schluessel = (w, h);
     final bild = _gemerkt.remove(schluessel) ?? _rechne(w, h);
     _gemerkt[schluessel] = bild;
     if (_gemerkt.length > _merkGrenze) _gemerkt.remove(_gemerkt.keys.first);
@@ -105,20 +250,14 @@ class GehrungsMaler extends CustomPainter {
   static int get gemerkt => _gemerkt.length;
 
   /// Alle Bildpunkte eines Rahmens der Größe [w] × [h]: erst das Holz,
-  /// dann die Details der Art, zuletzt die Eckbeschläge obenauf.
+  /// dann die Details, zuletzt die Eckbeschläge obenauf.
   _Bild _bild(int w, int h) {
     final bild = _Bild(w, h);
     _holzMalen(bild);
-    final zufall = math.Random(w * 7919 + h * 104729 + art.index * 31);
-    if (art == RahmenArt.eisen) {
-      _nieten(bild);
-    } else {
-      _splitter(bild, zufall);
-      _aeste(bild, zufall);
-      _moos(bild, zufall);
-    }
-    if (art == RahmenArt.messing) _einlage(bild);
-    if (art == RahmenArt.ranken) _ranke(bild, zufall);
+    final zufall = math.Random(w * 7919 + h * 104729);
+    _splitter(bild, zufall);
+    _aeste(bild, zufall);
+    _moos(bild, zufall);
     _ecken(bild);
     return bild;
   }
@@ -152,7 +291,6 @@ class GehrungsMaler extends CustomPainter {
   // ---- Grundholz ----------------------------------------------------------
 
   void _holzMalen(_Bild b) {
-    final dunkel = art == RahmenArt.eisen;
     for (var y = 0; y < b.h; y++) {
       for (var x = 0; x < b.w; x++) {
         final l = x, r = b.w - 1 - x, o = y, u = b.h - 1 - y;
@@ -161,12 +299,12 @@ class GehrungsMaler extends CustomPainter {
           if (x < b.w - breite) x = b.w - breite - 1;
           continue;
         }
-        b.setze(x, y, _leiste(l, r, o, u, quer, dunkel));
+        b.setze(x, y, _leiste(l, r, o, u, quer));
       }
     }
   }
 
-  Color _leiste(int l, int r, int o, int u, int quer, bool dunkel) {
+  Color _leiste(int l, int r, int o, int u, int quer) {
     final String seite;
     final int laengs;
     if (o == quer && o <= l && o <= r) {
@@ -183,11 +321,11 @@ class GehrungsMaler extends CustomPainter {
       laengs = o + 11;
     }
     final hell = seite == 'o' || seite == 'l';
-    final glanz = dunkel ? _eGlanz : HolzTon.glanz;
-    final licht = dunkel ? _eLicht : HolzTon.licht;
-    final holz = dunkel ? _eHolz : HolzTon.holz;
-    final schatten = dunkel ? _eSchatten : HolzTon.schatten;
-    final tief = dunkel ? _eTief : HolzTon.tief;
+    final glanz = HolzTon.glanz;
+    final licht = HolzTon.licht;
+    final holz = HolzTon.holz;
+    final schatten = HolzTon.schatten;
+    final tief = HolzTon.tief;
 
     if (quer == 0 || quer == breite - 1) return HolzTon.kante;
     final ecke = math.min(l, r) < breite && math.min(o, u) < breite;
@@ -308,110 +446,12 @@ class GehrungsMaler extends CustomPainter {
     }
   }
 
-  /// Efeu wächst aus der Ecke oben links an beiden Leisten entlang: ein
-  /// Stängel in langen Bögen, Blätter abwechselnd zu beiden Seiten.
-  void _ranke(_Bild b, math.Random z) {
-    for (final seite in <int>[0, 3]) {
-      final lang = (_laenge(b, seite) * 0.5).round();
-      int? vorher;
-      for (var a = 6; a < lang; a++) {
-        final q = (5.5 + 2.2 * math.sin(a * 0.13 + seite)).round();
-        // Lückenlos: springt der Bogen, füllt ein Punkt die Stufe.
-        if (vorher != null && vorher != q) {
-          final (fx, fy) = _auf(b, seite, a, vorher);
-          b.setze(fx, fy, _gTief);
-        }
-        vorher = q;
-        final (x, y) = _auf(b, seite, a, q);
-        b.setze(x, y, _gTief);
-        if (a % 9 != 4) continue;
-        // Ein Blatt, drei Grüntöne, zur Seite geneigt.
-        final r = (a ~/ 9).isEven ? 1 : -1;
-        for (final (dl, dq, c) in <(int, int, Color)>[
-          (0, r, _gMitte),
-          (1, r, _gMitte),
-          (2, r, _gTief),
-          (0, 2 * r, _gHell),
-          (1, 2 * r, _gMitte),
-          (2, 2 * r, _gMitte),
-          (1, 3 * r, _gHell),
-          (-1, r, _gTief),
-        ]) {
-          final (bx, by) = _auf(b, seite, a + dl, q + dq);
-          if (q + dq >= 1 && q + dq <= breite - 2) b.setze(bx, by, c);
-        }
-      }
-    }
-  }
-
-  /// Eine Messing-Einlage innen, entlang der ganzen Kante.
-  void _einlage(_Bild b) {
-    for (var x = breite - 3; x <= b.w - breite + 2; x++) {
-      b.setze(x, breite - 3, HolzTon.messing);
-      b.setze(x, b.h - breite + 2, HolzTon.messingTief);
-    }
-    for (var y = breite - 3; y <= b.h - breite + 2; y++) {
-      b.setze(breite - 3, y, HolzTon.messingHell);
-      b.setze(b.w - breite + 2, y, HolzTon.messingTief);
-    }
-    // Ziernägel, etwa alle 40 Bildpunkte.
-    for (var seite = 0; seite < 4; seite++) {
-      final lang = _laenge(b, seite);
-      final n = math.max(1, (lang - 2 * breite) ~/ 40);
-      for (var i = 1; i <= n; i++) {
-        final a = breite + (lang - 2 * breite) * i ~/ (n + 1);
-        _knopf(
-          b,
-          seite,
-          a,
-          5,
-          HolzTon.messingHell,
-          HolzTon.messing,
-          HolzTon.messingTief,
-        );
-      }
-    }
-  }
-
-  /// Nieten entlang jeder Leiste, etwa alle 24 Bildpunkte.
-  void _nieten(_Bild b) {
-    for (var seite = 0; seite < 4; seite++) {
-      final lang = _laenge(b, seite);
-      final n = math.max(1, (lang - 2 * breite) ~/ 24);
-      for (var i = 1; i <= n; i++) {
-        final a = breite + (lang - 2 * breite) * i ~/ (n + 1);
-        _knopf(b, seite, a, 5, _iHell, _iMitte, _iTief);
-      }
-    }
-  }
-
-  void _knopf(
-    _Bild b,
-    int seite,
-    int a,
-    int q,
-    Color hell,
-    Color mitte,
-    Color tief,
-  ) {
-    for (final (dl, dq, c) in <(int, int, Color)>[
-      (0, 0, hell),
-      (1, 0, mitte),
-      (0, 1, mitte),
-      (1, 1, tief),
-    ]) {
-      final (x, y) = _auf(b, seite, a + dl, q + dq);
-      b.setze(x, y, c);
-    }
-  }
-
-  /// Die Ecken: ein L-förmiger Beschlag über der Fuge, mit zwei Nieten —
-  /// Messing, im Dungeon Eisen.
+  /// Die Ecken: ein L-förmiger Beschlag über der Fuge, mit zwei
+  /// Messingnieten.
   void _ecken(_Bild b) {
-    final eisen = art == RahmenArt.eisen;
-    final hell = eisen ? _iHell : HolzTon.messingHell;
-    final mitte = eisen ? _iMitte : HolzTon.messing;
-    final tief = eisen ? _iTief : HolzTon.messingTief;
+    final hell = HolzTon.messingHell;
+    final mitte = HolzTon.messing;
+    final tief = HolzTon.messingTief;
     // Das L in der Ecke oben links, für die anderen gespiegelt.
     const arm = 11, dick = 4;
     for (final (sx, sy) in <(bool, bool)>[
@@ -454,7 +494,7 @@ class GehrungsMaler extends CustomPainter {
 
   @override
   bool shouldRepaint(GehrungsMaler alt) =>
-      alt.pixel != pixel || alt.mitte != mitte || alt.art != art;
+      alt.pixel != pixel || alt.mitte != mitte;
 }
 
 /// Die Bildpunkte des Rahmens, bevor sie gemalt werden.
@@ -482,22 +522,4 @@ class _Bild {
       if (c != null) tu(i % w, i ~/ w, c);
     }
   }
-}
-
-/// **Welcher Rahmen hier gilt** — ein Bildschirm legt ihn einmal um sich,
-/// jede [HolzKarte] darin fragt hier nach. Ohne gilt [RahmenArt.holz].
-///
-/// Ein Dialog liegt in einer eigenen Route und erbt ihn nicht; dort sagt
-/// `HolzDialog(art: …)`, welcher Rahmen gilt.
-class RahmenOrt extends InheritedWidget {
-  const RahmenOrt({required this.art, required super.child, super.key});
-
-  final RahmenArt art;
-
-  static RahmenArt of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<RahmenOrt>()?.art ??
-      RahmenArt.holz;
-
-  @override
-  bool updateShouldNotify(RahmenOrt alt) => alt.art != art;
 }

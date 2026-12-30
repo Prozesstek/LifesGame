@@ -45,6 +45,12 @@ geschnitten mit `tool/bodenplatten.py`, je 110 × 110: `Platte_Glatt`,
 `Platte_Gras_Rand` und `Platte_Moos_Rand` rechnet dasselbe Skript daraus.
 **Womit die Vorlage gemacht ist, ist offen.**
 
+Die Mauern seit dem 30.12.2026: `Wand_Glatt`, `_Risse`, `_Moos`, `_Runen`,
+`_Nass`, `_Bewuchs`, `_Schutt`, dazu `Wand_Krone` und `Wand_Fackel`,
+geschnitten mit `tool/wandstuecke.py` aus Frederiks Vorlage
+`docs/vorlagen/boden/waende.jpg`. **Mit Gemini erzeugt** (Dateiname);
+ob dessen Bedingungen das erlauben, vor dem Store klären.
+
 Offen: **Quelle und Urheber** als Link nachtragen, damit die Lizenz auch
 für den anderen nachprüfbar ist. Im Paket liegt keine Lizenzdatei.
 
