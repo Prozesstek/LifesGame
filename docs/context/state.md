@@ -24,8 +24,8 @@ spuckt, springt und schlägt; `Schlund_Idle`, `_Spucken`, `_Sprung`,
 (3,4 bis 4,1 Pixel, so gewählt, dass er in allen gleich groß ist),
 **die Augen rot leuchtend nachgemalt** (AktivesBrett: „dass man die augen
 bei allen animationen besser sieht“) — in der Palette gingen sie unter;
-gefunden an den GIFs, verfolgt von Bild zu Bild. Laufen spielt das
-Stehen schneller, der Sprung landet mit seiner Ankündigung (`Pose.sprung`).
+gefunden an den GIFs, verfolgt von Bild zu Bild. Danach ein fünftes GIF
+fürs Laufen (`Schlund_Lauf`, 30 Bilder), der Sprung landet mit seiner Ankündigung (`Pose.sprung`).
 
 **Der Blutball fliegt aus dem Maul** (`Schlund_Ball.png`, aus dem Spucken
 geschnitten, in Flugrichtung gedreht): Dafür holt der Schlund jetzt

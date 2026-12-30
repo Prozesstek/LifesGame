@@ -352,7 +352,7 @@ abstract final class GrubeFiguren {
   /// Stehen, Spucken, Sprung, Schlag, auf ihrem Raster gepixelt (3,4 bis
   /// 4,1 Pixel, so gewählt, dass er überall gleich gross ist), die Augen
   /// leuchtend rot nachgemalt, sonst gingen sie in der Palette unter.
-  /// Laufen spielt das Stehen schneller. Beim **Spucken** ist der Ball
+  /// Dazu ein fünftes GIF fürs **Laufen**. Beim **Spucken** ist der Ball
   /// aus dem Bild genommen: Bild 0–9 holt er aus, dann fliegt
   /// [GrubeFiguren.schlundBall] aus dem Maul. Der **Sprung** landet mit
   /// Bild 16 — so lang wie die Ankündigung; die Höhe kommt zusätzlich aus
@@ -362,7 +362,7 @@ abstract final class GrubeFiguren {
   static const Figure slaad = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Schlund_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Schlund_Idle.png', 30, fps: 18),
+      Pose.walk: SpriteStrip('Schlund_Lauf.png', 30, fps: 15),
       Pose.attack: SpriteStrip('Schlund_Schlag.png', 21, fps: 22),
       Pose.attack2: SpriteStrip('Schlund_Schlag.png', 21, fps: 22),
       Pose.wurf: SpriteStrip('Schlund_Spucken.png', 20, fps: 20),
