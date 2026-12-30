@@ -1529,11 +1529,10 @@ class ActionGame extends Game {
     );
   }
 
-  /// Grün, und golden, sobald es knapp wird — ab einem Drittel. Rot bleibt
-  /// dem Wächter vorbehalten.
-  static Color heroBarColor(double anteil) {
-    return const Color(0xFFD94A45);
-  }
+  /// Rot wie in jedem Spiel — und heller, sobald es knapp wird, ab einem
+  /// Drittel (ADR-0110).
+  static Color heroBarColor(double anteil) =>
+      anteil <= lowHpShare ? Palette.lebenKnapp : Palette.leben;
 
   /// Ab welchem Anteil der Balken des Helden warnt.
   static const double lowHpShare = 1 / 3;

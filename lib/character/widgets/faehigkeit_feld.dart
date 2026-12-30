@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -11,20 +10,19 @@ enum FeldZeichen {
   /// Nichts — ein leerer oder gesperrter Platz.
   keins,
 
-  /// Ein kleiner Edelstein in der Farbe der Seltenheit.
+  /// Nichts Eigenes: Kante und Schein sagen die Seltenheit.
   stein,
 
   /// Ein Stern — die Ultimate, die keine Seltenheit hat.
   stern,
 }
 
-/// **Eine Fähigkeit im Holzrahmen** (29.11.2026, AktivesBretts Skizze):
-/// der Rahmen der App auf Gehrung, darin Pergament mit dem Bild, direkt am
-/// Innenrand ein Rahmen in der Farbe der Seltenheit, oben rechts daran ein
-/// kleiner Stein in derselben Farbe. Unter dem Bild der Name.
+/// **Die Karte eines Stücks oder einer Fähigkeit** (ADR-0110): fast
+/// schwarzer Grund, dahinter Licht in der Farbe der Seltenheit, eine feine
+/// Kante derselben Farbe, unter dem Bild der Name.
 ///
-/// **Eine Stelle** für die Plätze, den Platz der Ultimate und das Raster —
-/// sonst sähen sie verschieden aus.
+/// **Eine Stelle** für die Plätze, den Platz der Ultimate, das Raster und
+/// den Rucksack — sonst sähen sie verschieden aus.
 class FaehigkeitFeld extends StatelessWidget {
   const FaehigkeitFeld({
     required this.bild,
@@ -45,7 +43,7 @@ class FaehigkeitFeld extends StatelessWidget {
   /// antworten). Ohne sie füllt das Feld seinen Platz.
   final Size? groesse;
 
-  /// Nur der Rahmen der Seltenheit, ohne Holz darum — im Siegerblatt
+  /// Ohne Luft um den Inhalt — im Siegerblatt, wo der Platz knapp ist
   /// (Frederik, 23.12.2026).
   final bool ohneHolz;
 
@@ -54,7 +52,7 @@ class FaehigkeitFeld extends StatelessWidget {
   /// Das Bild, gebaut für die Kantenlänge, die im Rahmen frei ist.
   final Widget Function(double seite) bild;
 
-  /// Die Farbe des Innenrahmens und des Steins.
+  /// Die Farbe von Kante und Schein.
   final Color farbe;
 
   /// Was unter dem Bild steht: der Name, oder das Level eines gesperrten
@@ -63,7 +61,7 @@ class FaehigkeitFeld extends StatelessWidget {
 
   final FeldZeichen zeichen;
 
-  /// Wie dick der farbige Innenrahmen ist — beim Ziehen dicker.
+  /// Wie weit der Inhalt von der Kante wegbleibt — beim Ziehen mehr.
   final double randBreite;
 
   /// Der Grund im Rahmen.
@@ -73,22 +71,20 @@ class FaehigkeitFeld extends StatelessWidget {
   /// als `Positioned` im Quadrat des Rahmens.
   final List<Widget> ecken;
 
-  /// **Eine Ultimate glänzt** (29.11.2026): ein Rahmen aus Gold statt
-  /// Holz, in jeder Ecke ein goldener Stein.
+  /// **Eine Ultimate glänzt** (29.11.2026): der einzige kräftige
+  /// Rahmen, aus Gold, in jeder Ecke ein goldener Stein.
   final bool golden;
 
-  /// Die Dicke des farbigen Innenrahmens.
+  /// Der Abstand in Ruhe.
   static const double innenRand = 3;
 
   /// Die Höhe der Zeile mit dem Namen im Rahmen — zwei Zeilen.
   static const double untenHoehe = 28;
 
-  /// Die Breite des Holzes. Etwas schmaler als auf den Karten
-  /// (`GehrungsMaler.breite` = 12), sonst bliebe für das Bild zu wenig.
-  static const double holz = 10;
+  /// Die Luft um den Inhalt, und die Breite des Goldrahmens.
+  static const double holz = 8;
 
-  /// **Der Name steht mit im Rahmen** (29.11.2026), unter dem Bild auf dem
-  /// Pergament.
+  /// **Der Name steht mit im Rahmen** (29.11.2026), unter dem Bild.
   @override
   Widget build(BuildContext context) {
     if (groesse case final Size feste) {
@@ -116,54 +112,33 @@ class FaehigkeitFeld extends StatelessWidget {
     );
   }
 
-  /// **Der Seltenheitsrahmen ist ein Bild** (01.12.2026, AktivesBretts
-  /// Vorlage `docs/vorlagen/rahmen/seltenheit_rahmen.png`, geteilt von
-  /// `tool/seltenheit_rahmen.py`): das Graue in der Farbe der Seltenheit,
-  /// das Farbige darüber, wie es ist. Nur wo ein Stein sitzt — ein leerer
-  /// Platz und die Ultimate bleiben gemalt.
-  bool get _alsBild => false;
-
-  /// Wie groß ein Bildpunkt der Vorlage ist — **etwas größer als im Holz**
-  /// (AktivesBrett, 01.12.2026: „nh ticken größer“), damit Rahmen und Stein
-  /// zu sehen sind. Der Rahmen bleibt dabei innen am Holz.
-  static const double rahmenPixel = 1.25;
-
-  /// Wie breit der Rahmen der Vorlage ist — so weit rückt das Bild ein.
-  static const double _vorlageRand = 4 * rahmenPixel;
-
-  /// Der Rand der Vorlage um den Rahmen: so viele Bildpunkte Holz.
-  static const double _vorlageHolz = 12 * rahmenPixel;
-
-  Widget _vorlage(String pfad, {Color? farbe}) =>
-      _Vorlage(pfad: pfad, farbe: farbe, pixel: rahmenPixel);
+  /// Ob gerade etwas über dem Platz schwebt — dann ist sein Rand dicker.
+  bool get _gehoben => randBreite > innenRand;
 
   Widget _feld(Size platz, Widget bildFlaeche) {
     final innenRect = (Offset.zero & platz).deflate(_holz);
-    final alsBild = _alsBild;
     return Stack(
       clipBehavior: Clip.none,
       children: <Widget>[
         Positioned.fill(
-          child: ohneHolz
-              ? CustomPaint(painter: ItemMaler(farbe))
-              : CustomPaint(
-                  painter: golden
-                      ? _GoldRahmen(breite: holz, mitte: innen)
-                      : ItemMaler(
-                          zeichen == FeldZeichen.keins ? Flaeche.haar : farbe,
-                          gluehen: zeichen != FeldZeichen.keins,
-                        ),
-                ),
+          child: CustomPaint(
+            painter: golden
+                ? _GoldRahmen(breite: holz, mitte: innen)
+                : ItemMaler(
+                    // Ein leerer Platz bleibt still — bis man etwas über
+                    // ihn zieht, dann leuchtet er wie die anderen.
+                    zeichen == FeldZeichen.keins && !_gehoben
+                        ? Palette.haarlinie
+                        : farbe,
+                    gluehen: zeichen != FeldZeichen.keins || _gehoben,
+                    grund: innen == Palette.surface ? null : innen,
+                  ),
+          ),
         ),
         Positioned.fromRect(
           rect: innenRect,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Colors.transparent,
-                width: alsBild ? _vorlageRand : randBreite,
-              ),
-            ),
+          child: Padding(
+            padding: EdgeInsets.all(randBreite),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(3, 3, 3, 2),
               child: Column(
@@ -178,25 +153,9 @@ class FaehigkeitFeld extends StatelessWidget {
             ),
           ),
         ),
-        if (alsBild) ...<Widget>[
-          Positioned.fromRect(
-            rect: innenRect.inflate(_vorlageHolz),
-            child: IgnorePointer(
-              child: _vorlage(
-                'assets/UI/Seltenheit_Rahmen_Grau.png',
-                farbe: farbe,
-              ),
-            ),
-          ),
-          Positioned.fromRect(
-            rect: innenRect.inflate(_vorlageHolz),
-            child: IgnorePointer(
-              child: _vorlage('assets/UI/Seltenheit_Rahmen_Fest.png'),
-            ),
-          ),
-        ] else if (zeichen == FeldZeichen.stern)
+        if (zeichen == FeldZeichen.stern)
           Positioned(
-            // Auf der Ecke des Innenrahmens, halb über dem Holz.
+            // Auf der Ecke des Innenrahmens, halb über dem Rand.
             left: innenRect.right - 8,
             top: innenRect.top - 8,
             child: CustomPaint(
@@ -378,105 +337,4 @@ class _Stein extends CustomPainter {
 
   @override
   bool shouldRepaint(_Stein alt) => alt.farbe != farbe || alt.stern != stern;
-}
-
-/// Ein Bild der Vorlage, **in neun Stücken über das Feld gelegt**: Ecken
-/// und Stein bleiben in ihrer Größe, nur die Leisten dazwischen werden
-/// gedehnt — hart, ohne Glätten. Ein Bildpunkt ist [pixel] Punkte groß.
-class _Vorlage extends StatefulWidget {
-  const _Vorlage({required this.pfad, required this.pixel, this.farbe});
-
-  final String pfad;
-  final double pixel;
-
-  /// Womit das Bild eingefärbt wird (`modulate`); null lässt es, wie es ist.
-  final Color? farbe;
-
-  @override
-  State<_Vorlage> createState() => _VorlageState();
-}
-
-class _VorlageState extends State<_Vorlage> {
-  ImageStream? _strom;
-  late final ImageStreamListener _hoerer = ImageStreamListener((info, _) {
-    if (mounted) setState(() => _bild = info);
-  });
-  ImageInfo? _bild;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _lade();
-  }
-
-  @override
-  void didUpdateWidget(_Vorlage alt) {
-    super.didUpdateWidget(alt);
-    if (alt.pfad != widget.pfad) _lade();
-  }
-
-  void _lade() {
-    final neu = AssetImage(
-      widget.pfad,
-    ).resolve(createLocalImageConfiguration(context));
-    if (neu.key == _strom?.key) return;
-    _strom?.removeListener(_hoerer);
-    _strom = neu..addListener(_hoerer);
-  }
-
-  @override
-  void dispose() {
-    _strom?.removeListener(_hoerer);
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final bild = _bild;
-    if (bild == null) return const SizedBox.expand();
-    return CustomPaint(
-      size: Size.infinite,
-      painter: _NeunStuecke(
-        bild: bild.image,
-        pixel: widget.pixel,
-        farbe: widget.farbe,
-      ),
-    );
-  }
-}
-
-class _NeunStuecke extends CustomPainter {
-  const _NeunStuecke({required this.bild, required this.pixel, this.farbe});
-
-  final ui.Image bild;
-  final double pixel;
-  final Color? farbe;
-
-  /// Wo die Vorlage gedehnt wird — außerhalb liegen Ecken und Stein.
-  static const Rect mitte = Rect.fromLTRB(20, 20, 44, 56);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final farbe = this.farbe;
-    final paint = Paint()
-      ..filterQuality = FilterQuality.none
-      ..isAntiAlias = false;
-    if (farbe != null) {
-      paint.colorFilter = ColorFilter.mode(farbe, BlendMode.modulate);
-    }
-    canvas
-      ..save()
-      ..scale(pixel)
-      ..drawImageNine(
-        bild,
-        mitte,
-        Rect.fromLTWH(0, 0, size.width / pixel, size.height / pixel),
-        paint,
-      )
-      ..restore();
-  }
-
-  @override
-  bool shouldRepaint(_NeunStuecke alt) =>
-      alt.bild != bild || alt.pixel != pixel || alt.farbe != farbe;
 }

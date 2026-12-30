@@ -80,7 +80,7 @@ class ErfahrungsLeiste extends StatelessWidget {
     final stand = regen.stand;
     if (stand == null) return const SizedBox.shrink();
     final leuchten = regen.xpLeuchten;
-    final glut = regen.verloren ? Palette.enemyOnDark : Palette.edelgold;
+    final glut = regen.verloren ? Palette.enemyOnDark : Palette.erfahrung;
     return Semantics(
       label:
           'Level ${stand.level}, '

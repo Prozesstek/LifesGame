@@ -95,7 +95,7 @@ class Ladebildschirm extends ConsumerWidget {
                             duration: const Duration(milliseconds: 250),
                             builder: (context, v, _) => HolzBalken(
                               value: v,
-                              color: Palette.goldOnDark,
+                              color: Palette.edelgold,
                               zoom: 2,
                             ),
                           ),
@@ -210,8 +210,8 @@ class _BodenMaler extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final versatz = t * stein * 2;
     final hell = Paint()..color = Palette.backgroundRaised;
-    final fuge = Paint()..color = const Color(0xFF0B0805);
-    final glanz = Paint()..color = const Color(0xFF3A2A17);
+    final fuge = Paint()..color = Palette.trackOnDark;
+    final glanz = Paint()..color = Palette.metallKante;
     for (var i = -1; i * stein < size.width + stein; i++) {
       final x = i * stein - versatz % stein;
       final rect = Rect.fromLTWH(x, 0, stein - pixel, size.height);
@@ -222,14 +222,14 @@ class _BodenMaler extends CustomPainter {
         fuge,
       );
     }
-    // Rechts und links ins Leder verblassen, damit der Boden nicht wie
+    // Rechts und links ins Dunkel verblassen, damit der Boden nicht wie
     // ein abgeschnittener Streifen aussieht.
     final rand = Paint()
       ..shader = const LinearGradient(
         colors: <Color>[
           Palette.background,
-          Color(0x0017110A),
-          Color(0x0017110A),
+          Color(0x00101522),
+          Color(0x00101522),
           Palette.background,
         ],
         stops: <double>[0, 0.25, 0.75, 1],

@@ -268,7 +268,7 @@ class SammelKachel extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
             side: BorderSide(
-              color: rahmen ?? Palette.rahmenHolzDunkel,
+              color: rahmen ?? Palette.metallKante,
               width: rahmen == null ? 1.5 : 2.5,
             ),
           ),

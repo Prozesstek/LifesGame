@@ -10,7 +10,7 @@ import 'package:lifes_game/ui/ladebildschirm.dart';
 import 'package:lifes_game/ui/pulsieren.dart';
 import 'package:lifes_game/ui/schild_leiste.dart';
 import 'package:lifes_game/ui/spaeter_laden.dart';
-import 'package:lifes_game/ui/tafel_wind.dart';
+import 'package:lifes_game/ui/item_glanz.dart';
 
 /// Läuft vor jeder Testdatei unter `test/`.
 ///
@@ -33,8 +33,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   Pulsieren.pulsiert = false;
   // Das Schild der Kopfzeile schwingt beim Öffnen ein.
   SchildLeiste.schwingt = false;
-  // Der Wind über der Anschlagtafel käme alle paar Sekunden wieder.
-  TafelWind.weht = false;
+  // Funken auf Legendärem stiegen sonst ohne Ende.
+  ItemGlanz.lebt = false;
   // Bilder werden in Widget-Tests nie fertig entpackt; der Ladebildschirm
   // wartete sonst bis zu seiner Grenze, und die Figur liefe endlos.
   SpaeterLaden.vorbereiten = false;

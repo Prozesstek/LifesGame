@@ -5,8 +5,8 @@ import 'package:progression/progression.dart';
 /// Welcher Rahmen um das Level liegt: je zehn Level einer.
 void main() {
   test('je zehn Level ein Rahmen, ab 40 der letzte', () {
-    expect(LevelRahmen.fuer(1), LevelRahmen.holz);
-    expect(LevelRahmen.fuer(9), LevelRahmen.holz);
+    expect(LevelRahmen.fuer(1), LevelRahmen.stahl);
+    expect(LevelRahmen.fuer(9), LevelRahmen.stahl);
     expect(LevelRahmen.fuer(10), LevelRahmen.bronze);
     expect(LevelRahmen.fuer(19), LevelRahmen.bronze);
     expect(LevelRahmen.fuer(20), LevelRahmen.silber);

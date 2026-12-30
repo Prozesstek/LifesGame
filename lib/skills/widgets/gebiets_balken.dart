@@ -32,7 +32,7 @@ import '../skills_provider.dart';
 class GebietsBalken extends ConsumerStatefulWidget {
   const GebietsBalken({this.aufDunkel = false, super.key});
 
-  /// Auf Leder statt Pergament — oben rechts neben dem Level-Ring.
+  /// Auf dem Grund statt auf Stein — oben rechts neben dem Level-Ring.
   final bool aufDunkel;
 
   /// Wie hoch er ist — so hoch wie der Balken darüber.

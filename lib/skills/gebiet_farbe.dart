@@ -9,14 +9,14 @@ import '../ui/palette.dart';
 /// Frederik: „Hinter jedem Theorie-Gebiet eine Farbe … wirklich alles,
 /// was irgendwie mit den Gebieten zu tun hat, wird mit der gleichen
 /// Farbe eingefärbt.“ Die Werte stehen in der [Palette], je einer für
-/// Pergament und einer für Leder; hier steht nur, welches Gebiet welchen
+/// Stein, für den Grund und fürs Buchpapier; hier steht nur, welches Gebiet welchen
 /// trägt.
 ///
 /// Wie `gebietZeichen` gibt es dies **nur einmal**. Stünde die Farbe an
 /// einer zweiten Stelle, sähe Körper im Charakter irgendwann anders aus
 /// als im Baum.
 abstract final class GebietFarbe {
-  /// Für Schrift und Flächen auf Pergament und auf dem Buchpapier.
+  /// Für Schrift und Flächen auf Stein.
   static Color pergament(SkillArea area) => switch (area) {
     SkillArea.koerper => Palette.gebietKoerper,
     SkillArea.geist => Palette.gebietGeist,
@@ -24,7 +24,16 @@ abstract final class GebietFarbe {
     SkillArea.gesellschaft => Palette.gebietGesellschaft,
   };
 
-  /// Für Schrift und Flächen auf Leder: der Baum, die Leiste oben.
+  /// Für Schrift und Flächen auf dem Buchpapier — dem einzigen hellen
+  /// Grund der App (ADR-0110).
+  static Color papier(SkillArea area) => switch (area) {
+    SkillArea.koerper => Palette.gebietKoerperPapier,
+    SkillArea.geist => Palette.gebietGeistPapier,
+    SkillArea.wissenschaft => Palette.gebietWissenschaftPapier,
+    SkillArea.gesellschaft => Palette.gebietGesellschaftPapier,
+  };
+
+  /// Für Schrift und Flächen auf dem Grund: der Baum, die Leiste oben.
   static Color leder(SkillArea area) => switch (area) {
     SkillArea.koerper => Palette.gebietKoerperOnDark,
     SkillArea.geist => Palette.gebietGeistOnDark,

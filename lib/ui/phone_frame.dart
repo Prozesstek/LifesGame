@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'palette.dart';
+
 /// Zeigt die App am Rechner in Handygröße, im Hochformat.
 ///
 /// **Warum das nötig ist.** Das Ziel ist ein Handy im Hochformat, entwickelt
@@ -81,7 +83,7 @@ class PhoneFrame extends StatelessWidget {
           return Directionality(
             textDirection: TextDirection.ltr,
             child: ColoredBox(
-              color: const Color(0xFF0C0803),
+              color: Palette.scheinwerfer,
               child: Center(
                 child: FittedBox(child: _Screen(child: child)),
               ),
@@ -103,7 +105,7 @@ class PhoneFrame extends StatelessWidget {
         return Directionality(
           textDirection: TextDirection.ltr,
           child: ColoredBox(
-            color: const Color(0xFF0C0803),
+            color: Palette.scheinwerfer,
             child: Center(child: _Screen(child: child)),
           ),
         );
@@ -123,7 +125,7 @@ class _Screen extends StatelessWidget {
       width: PhoneFrame.phoneSize.width + PhoneFrame._bezel * 2,
       height: PhoneFrame.phoneSize.height + PhoneFrame._bezel * 2,
       decoration: BoxDecoration(
-        color: const Color(0xFF3A2C1B),
+        color: Palette.metallKante,
         borderRadius: BorderRadius.circular(38),
         boxShadow: const <BoxShadow>[
           BoxShadow(color: Color(0x66000000), blurRadius: 28, spreadRadius: 4),

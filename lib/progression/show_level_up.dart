@@ -15,9 +15,9 @@ import '../theory/widgets/tree_overview.dart';
 import '../ui/druck.dart';
 import '../ui/holz.dart';
 import '../ui/palette.dart';
+import '../ui/moment_licht.dart';
 import 'level_provider.dart';
 import 'level_roadmap.dart';
-import '../ui/gehrung.dart';
 
 /// Das Level vor einer Handlung — **vorher** lesen, danach ist der
 /// Unterschied verschwunden.
@@ -63,7 +63,7 @@ Future<void> showLevelUp(
   final gewaehlt = await showDialog<TheoryStep>(
     context: context,
     builder: (dialog) => HolzDialog(
-      art: RahmenArt.messing,
+      golden: true,
       child: LevelUpSheet(
         levelUp: auf,
         vorschlaege: vorschlaege,
@@ -145,25 +145,28 @@ class LevelUpSheet extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Palette.accent,
+              color: Palette.textDim,
             ),
           ),
           const SizedBox(height: 6),
-          TweenAnimationBuilder<double>(
-            tween: Tween<double>(begin: 0.3, end: 1),
-            duration: const Duration(milliseconds: 800),
-            curve: Curves.elasticOut,
-            builder: (context, s, child) =>
-                Transform.scale(scale: s, child: child),
-            child: TweenAnimationBuilder<int>(
-              tween: IntTween(begin: auf.from, end: auf.to),
-              duration: const Duration(milliseconds: 700),
-              builder: (context, n, _) => Text(
-                'Level $n',
-                style: const TextStyle(
-                  fontSize: 38,
-                  fontWeight: FontWeight.w900,
-                  color: Palette.gold,
+          // **Ein Lichtimpuls hinter der neuen Zahl** (ADR-0110).
+          LichtImpuls(
+            child: TweenAnimationBuilder<double>(
+              tween: Tween<double>(begin: 0.3, end: 1),
+              duration: const Duration(milliseconds: 800),
+              curve: Curves.elasticOut,
+              builder: (context, s, child) =>
+                  Transform.scale(scale: s, child: child),
+              child: TweenAnimationBuilder<int>(
+                tween: IntTween(begin: auf.from, end: auf.to),
+                duration: const Duration(milliseconds: 700),
+                builder: (context, n, _) => Text(
+                  'Level $n',
+                  style: const TextStyle(
+                    fontSize: 38,
+                    fontWeight: FontWeight.w900,
+                    color: Palette.gold,
+                  ),
                 ),
               ),
             ),
@@ -257,7 +260,7 @@ class _Zeile extends StatelessWidget {
 }
 
 /// Ein Vorschlag im Blatt des Aufstiegs: Zeichen des Grundes, Name,
-/// Preis — wie oben im Baum, nur auf Pergament.
+/// Preis — wie oben im Baum, nur auf Stein.
 class _Vorschlag extends StatelessWidget {
   const _Vorschlag({
     required this.vorschlag,

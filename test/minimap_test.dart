@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lifes_game/action/action_game.dart';
 import 'package:lifes_game/audio/sound_effects.dart';
 import 'package:lifes_game/action/minimap.dart';
+import 'package:lifes_game/action/pit_balken.dart';
 import 'package:lifes_game/action/pit_run_view.dart';
 
 /// Die Karte oben links in der Grube.

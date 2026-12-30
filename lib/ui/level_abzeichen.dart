@@ -14,7 +14,7 @@ import 'palette.dart';
 /// Ein eigener Rahmen für eine einzige Stufe wäre einer, den kaum jemand
 /// sieht.
 enum LevelRahmen {
-  holz('Holz', Palette.rahmenHolzHell, Palette.rahmenHolzDunkel, 0),
+  stahl('Stahl', Palette.rahmenStahlHell, Palette.rahmenStahlDunkel, 0),
   bronze('Bronze', Palette.rahmenBronzeHell, Palette.rahmenBronzeDunkel, 2),
   silber('Silber', Palette.rahmenSilberHell, Palette.rahmenSilberDunkel, 4),
   gold('Gold', Palette.rahmenGoldHell, Palette.rahmenGoldDunkel, 6),
@@ -30,7 +30,7 @@ enum LevelRahmen {
   /// Stufe nicht für jemanden, der Farben schlecht unterscheidet.
   final int nieten;
 
-  /// Der Rahmen für [level]: 1–9 Holz, 10–19 Bronze, 20–29 Silber, 30–39
+  /// Der Rahmen für [level]: 1–9 Stahl, 10–19 Bronze, 20–29 Silber, 30–39
   /// Gold, ab 40 Edelstein.
   static LevelRahmen fuer(int level) {
     final stufe = (level ~/ 10).clamp(0, values.length - 1);

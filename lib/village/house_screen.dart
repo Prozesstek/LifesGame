@@ -20,6 +20,7 @@ import '../ui/schrift.dart';
 import 'village_game.dart';
 import 'village_map.dart';
 import 'village_screen.dart';
+import '../ui/flaeche.dart';
 
 /// Was das Haus zeigt — **abgeleitet**, nie gespeichert. Das Haus ist der
 /// Ort, an dem man sieht, was man erreicht hat; die Zahlen dafür gibt es
@@ -301,7 +302,7 @@ void _zahl(Canvas canvas, Rect ding, String text) {
         fontSize: 10,
         fontWeight: FontWeight.bold,
         color: Palette.textOnDark,
-        shadows: <Shadow>[Shadow(color: Color(0xDD1A0E05), blurRadius: 2)],
+        shadows: <Shadow>[Shadow(color: Flaeche.tinte, blurRadius: 2)],
       ),
     ),
     textDirection: TextDirection.ltr,
@@ -320,7 +321,6 @@ class _Titel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: Palette.surface,
       elevation: 0,
       insetPadding: EdgeInsets.zero,
       shape: const RoundedRectangleBorder(),
@@ -377,7 +377,6 @@ class _Schaetze extends StatelessWidget {
         (Icons.ac_unit, '${a.freezesFound} Streak-Eis gefunden'),
     ];
     return AlertDialog(
-      backgroundColor: Palette.surface,
       elevation: 0,
       insetPadding: EdgeInsets.zero,
       shape: const RoundedRectangleBorder(),

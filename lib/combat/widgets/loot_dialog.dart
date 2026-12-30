@@ -11,7 +11,6 @@ import '../../mentor/zeigefinger.dart';
 import '../../ui/holz.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
-import '../../ui/gehrung.dart';
 
 /// Zeigt, was gefallen ist — mit der Truhe, die aufgeht
 /// ([LootReveal]). Gibt `true` zurück, wenn es angelegt werden soll.
@@ -41,9 +40,8 @@ Future<bool> showLoot(
     context: context,
     barrierDismissible: false,
     builder: (dialogContext) => HolzDialog(
-      art: RahmenArt.messing,
+      golden: true,
       child: AlertDialog(
-        backgroundColor: Palette.surface,
         title: Text(headline),
         content: Column(
           mainAxisSize: MainAxisSize.min,

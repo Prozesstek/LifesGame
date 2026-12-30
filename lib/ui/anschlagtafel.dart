@@ -1,30 +1,17 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import 'druck.dart';
 import 'flaeche.dart';
-import 'gehrung.dart';
+import 'halten_und_ziehen.dart';
 import 'holz.dart';
-import 'holz_teile.dart';
 import 'palette.dart';
-import 'tafel_wind.dart';
 
-/// Eine **Anschlagtafel** wie am Gemeindehaus: dunkle Bretter im
-/// Holzrahmen, oben ein Schild (Wunsch vom 23.10.2026: „Dailies als
-/// Tafel … mit so einem dunklen Holzhintergrund und vielleicht den
-/// einzelnen Dailies als Steckbrief“).
+/// **Die Tafel für Aufträge**: eine vertiefte Fläche, darauf Platten —
+/// die Dailies am Lagerfeuer nebeneinander (Steckbriefe) und „Heute“ auf
+/// der Startseite untereinander (Zettel).
 ///
-/// Was darauf hängt, ist ein [Steckbrief] — die Tafel selbst trägt keine
-/// Schrift außer auf dem Schild. Zwei Tafeln gibt es: die Tagesaufgaben
-/// am Lagerfeuer (Steckbriefe nebeneinander) und „Heute“ auf der
-/// Startseite (Zettel untereinander, Frederik: „die Gewohnheiten aber
-/// eigentlich auch“).
-///
-/// **Die Bretter sind gezeichnet**, nicht aus dem UI-Paket: Dort gibt es
-/// nur helles Holz. Gezeichnet wird auf dem Raster der Bildpunkte
-/// ([Holz.pixel]), damit die Tafel neben Rahmen und Planke nicht weich
-/// aussieht.
+/// Bis zum 30.12.2026 waren das Bretter mit angehefteten Zetteln; seit
+/// ADR-0110 liegt hier derselbe Stein wie überall.
 class Anschlagtafel extends StatelessWidget {
   const Anschlagtafel({
     required this.child,
@@ -33,8 +20,8 @@ class Anschlagtafel extends StatelessWidget {
     super.key,
   });
 
-  /// Was auf dem Schild über der Tafel steht — hell auf Holz. **Ohne
-  /// Schild** (null) beginnt die Tafel gleich mit ihren Brettern: „Heute“
+  /// Was auf dem Schild über der Tafel steht. **Ohne
+  /// Schild** (null) beginnt die Tafel gleich mit ihrem Inhalt: „Heute“
   /// braucht seit dem 06.11.2026 keins, zu den Gewohnheiten führt der Kreis.
   final Widget? schild;
 
@@ -43,7 +30,7 @@ class Anschlagtafel extends StatelessWidget {
 
   final Widget child;
 
-  /// Wie weit das Schild über die Oberkante ragt: die halbe Planke.
+  /// Wie weit das Schild über die Oberkante ragt: die Hälfte.
   static const double schildUeberstand = Holz.plankeHoehe / 2;
 
   @override
@@ -55,38 +42,17 @@ class Anschlagtafel extends StatelessWidget {
       children: <Widget>[
         Padding(
           padding: EdgeInsets.only(top: ueberstand),
-          child: CustomPaint(
-            painter: GehrungsMaler(
-              art: RahmenOrt.of(context),
-              mitte: Palette.backgroundRaised,
-            ),
+          child: DecoratedBox(
+            decoration: Flaeche.karte(farbe: Palette.backgroundRaised),
             child: Padding(
-              padding: const EdgeInsets.all(Holz.kartenRand),
-              child: DecoratedBox(
-                position: DecorationPosition.foreground,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.transparent),
-                ),
-                // **Die Bretter in eigener Ebene** (16.11.2026): Flattert
-                // ein Zettel im Wind (`TafelWind`), werden sie nicht neu
-                // gemalt. `passthrough`, sonst schrumpfte der Inhalt
-                // (`gotchas.md`).
-                child: Stack(
-                  fit: StackFit.passthrough,
-                  children: <Widget>[
-                    Padding(
-                      // Oben bleibt die untere Hälfte des Schilds frei.
-                      padding: EdgeInsets.fromLTRB(
-                        6,
-                        schild == null ? 14 : schildUeberstand + 8,
-                        6,
-                        18,
-                      ),
-                      child: child,
-                    ),
-                  ],
-                ),
+              // Oben bleibt die untere Hälfte des Schilds frei.
+              padding: EdgeInsets.fromLTRB(
+                Holz.kartenRand + 6,
+                schild == null ? 18 : schildUeberstand + 16,
+                Holz.kartenRand + 6,
+                20,
               ),
+              child: child,
             ),
           ),
         ),
@@ -111,7 +77,7 @@ class Anschlagtafel extends StatelessWidget {
   }
 }
 
-/// Das Schild über der Tafel: eine Planke, darauf helle Schrift.
+/// Das Schild über der Tafel: eine Metallplatte mit Bronzekante.
 class _Schild extends StatelessWidget {
   const _Schild({required this.child});
 
@@ -119,8 +85,8 @@ class _Schild extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: const PlankenMaler(pixel: Holz.pixel),
+    return DecoratedBox(
+      decoration: Flaeche.knopf(kante: Palette.bronze),
       child: SizedBox(
         height: Holz.plankeHoehe,
         child: Padding(
@@ -132,11 +98,7 @@ class _Schild extends StatelessWidget {
                 color: Palette.textOnDark,
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
-                // Wie auf den Holzknöpfen: ohne Rand verschwimmt helle
-                // Schrift auf der Maserung.
-                shadows: <Shadow>[
-                  Shadow(color: Color(0xCC1A0E05), offset: Offset(1, 1)),
-                ],
+                shadows: Flaeche.schriftSchatten,
               ),
               child: IconTheme.merge(
                 data: const IconThemeData(color: Palette.textOnDark),
@@ -150,151 +112,43 @@ class _Schild extends StatelessWidget {
   }
 }
 
-/// Senkrechte Bretter mit Fugen, Maserung und Nägeln.
+/// Eine Platte auf der [Anschlagtafel].
 ///
-/// **Gesät, nicht zufällig**: Dieselbe Tafel sieht bei jedem Neubau
-/// gleich aus. Die Bretter hängen nur an der Breite.
-class TafelBretter extends CustomPainter {
-  const TafelBretter();
-
-  /// Wie breit ein Brett ungefähr ist, in Bildpunkten.
-  static const int _brett = 22;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const p = Holz.pixel;
-    final pinsel = Paint()..isAntiAlias = false;
-    final spalten = (size.width / p).ceil();
-    final zeilen = (size.height / p).ceil();
-    final wuerfel = math.Random(23);
-
-    // Die Maserung läuft in ganzen Stücken und endet unter dem Rand —
-    // ohne Grenze hinge sie unten aus dem Rahmen.
-    canvas
-      ..clipRect(Offset.zero & size)
-      ..drawRect(Offset.zero & size, pinsel..color = Palette.tafelFuge);
-
-    var x = 0;
-    var nr = 0;
-    while (x < spalten) {
-      final breite = _brett - 3 + wuerfel.nextInt(7);
-      final ende = math.min(x + breite, spalten);
-      final links = x * p;
-      // Ein Bildpunkt bleibt Fuge.
-      final rechts = math.max(links + p, (ende - 1) * p);
-      final farbe = Palette.tafelBretter[nr % Palette.tafelBretter.length];
-
-      canvas
-        ..drawRect(
-          Rect.fromLTRB(links, 0, rechts, size.height),
-          pinsel..color = farbe,
-        )
-        ..drawRect(
-          Rect.fromLTRB(links, 0, links + p, size.height),
-          pinsel..color = Palette.tafelKante,
-        );
-
-      _maserung(canvas, pinsel, wuerfel, x + 2, ende - 3, zeilen);
-      _naegel(canvas, pinsel, size, x, ende);
-
-      x = ende;
-      nr++;
-    }
-  }
-
-  /// Drei Linien je Brett, die stufig hin und her wandern.
-  void _maserung(
-    Canvas canvas,
-    Paint pinsel,
-    math.Random wuerfel,
-    int von,
-    int bis,
-    int zeilen,
-  ) {
-    if (bis <= von) return;
-    const p = Holz.pixel;
-    pinsel.color = Palette.tafelMaserung;
-    for (var linie = 0; linie < 3; linie++) {
-      var spalte = von + wuerfel.nextInt(bis - von + 1);
-      var y = 0;
-      while (y < zeilen) {
-        final lauf = 4 + wuerfel.nextInt(12);
-        canvas.drawRect(Rect.fromLTWH(spalte * p, y * p, p, lauf * p), pinsel);
-        y += lauf;
-        spalte = (spalte + wuerfel.nextInt(3) - 1).clamp(von, bis);
-      }
-    }
-  }
-
-  /// Oben und unten ein Nagel, wo die Querlatte dahinter sitzt.
-  void _naegel(Canvas canvas, Paint pinsel, Size size, int von, int bis) {
-    const p = Holz.pixel;
-    final mitte = (von + (bis - von) ~/ 2 - 1) * p;
-    for (final y in <double>[3 * p, size.height - 5 * p]) {
-      canvas
-        ..drawRect(
-          Rect.fromLTWH(mitte, y, 2 * p, 2 * p),
-          pinsel..color = Palette.nagel,
-        )
-        ..drawRect(
-          Rect.fromLTWH(mitte, y, p, p),
-          pinsel..color = Palette.nagelLicht,
-        );
-    }
-  }
-
-  @override
-  bool shouldRepaint(TafelBretter alt) => false;
-}
-
-/// Ein Blatt an der [Anschlagtafel]: Pergament mit gerissener
-/// Unterkante, oben eine Reißzwecke, leicht schief angeheftet.
-///
-/// Ist es [abgestempelt], liegt ein Stempel darüber. **Er schlägt nur
+/// Ist sie [abgestempelt], liegt ein Stempel darüber. **Er schlägt nur
 /// auf, wenn er gerade dazukommt** — wer die Tafel öffnet, sieht ihn
 /// liegen.
 class Steckbrief extends StatefulWidget {
   const Steckbrief({
     required this.child,
-    this.neigung = 0,
-    this.saat = 0,
     this.abgestempelt = false,
     this.innen = const EdgeInsets.fromLTRB(8, 12, 8, 10),
     this.stempelGroesse = 50,
     this.stempelText,
     this.streifen,
-    this.windVersatz = 0,
     this.mitStempel = true,
+    this.laedtEin = false,
     super.key,
   });
 
   final Widget child;
 
+  /// Ob die Platte kurz aufleuchtet: Sie ist jetzt dran.
+  final bool laedtEin;
+
   /// Ob ein abgestempeltes Blatt den Stempel trägt. Ohne wird nur das
   /// Papier dunkler — wo oben rechts schon etwas steht (19.11.2026).
   final bool mitStempel;
 
-  /// Wie spät ein Windstoß bei diesem Blatt ankommt, 0 bis 1
-  /// (`TafelWind`) — ohne Wind über der Tafel ohne Wirkung.
-  final double windVersatz;
-
-  /// Ein Streifen am linken Rand, bis an den Riss: die Farbe des Gebiets
+  /// Ein Streifen am linken Rand: die Farbe des Gebiets
   /// einer Gewohnheit auf „Heute“ (ADR-0090). Ohne keiner.
   final Color? streifen;
 
   /// Wie breit er ist — derselbe wie auf der Kachel (`GebietStreifen`).
-  static const double streifenBreite = 5;
-
-  /// Wie schief das Blatt hängt, im Bogenmaß.
-  final double neigung;
-
-  /// Woraus die Risskante gewürfelt wird — jedes Blatt reißt anders.
-  final int saat;
+  static const double streifenBreite = 4;
 
   final bool abgestempelt;
 
-  /// Wie weit der Inhalt vom Rand bleibt — unten kommt die Risskante
-  /// dazu.
+  /// Wie weit der Inhalt vom Rand bleibt.
   final EdgeInsets innen;
 
   /// Ein Zettel ist niedriger als ein Steckbrief, sein Stempel kleiner.
@@ -306,15 +160,8 @@ class Steckbrief extends StatefulWidget {
   /// Woran Tests den Stempel finden.
   static const Key stempelKey = ValueKey<String>('steckbrief-stempel');
 
-  /// Wie schief ein Zettel hängt — **aus der Id, nicht aus dem Platz**:
-  /// Ein abgehakter wandert nach unten und soll dabei nicht umkippen.
-  static double neigungFuer(String id) => (id.hashCode % 5 - 2) * 0.005;
-
-  /// Wie groß die Reißzwecke ist; sie ragt zur Hälfte über das Blatt.
-  static const double zwecke = 14;
-
-  /// Wie tief die Risskante höchstens einschneidet.
-  static const double riss = 6;
+  /// Die Luft über einer Platte, damit zwei untereinander nicht kleben.
+  static const double luft = 7;
 
   static const Duration aufschlag = Duration(milliseconds: 280);
 
@@ -360,62 +207,33 @@ class _SteckbriefState extends State<Steckbrief>
 
   @override
   Widget build(BuildContext context) {
-    final papier = widget.abgestempelt
-        ? Palette.surfaceRaised
-        : Palette.surface;
-
-    // **Die Hülle steht immer** (`gotchas.md`), auch ohne Wind: Sonst
-    // baute sich das Blatt neu, und der Stempel schlüge nicht auf.
-    final wind = TafelWind.maybeOf(context) ?? kAlwaysDismissedAnimation;
-    return AnimatedBuilder(
-      animation: wind,
-      // Um die Reißzwecke, nicht um die Mitte.
-      builder: (context, blatt) => Transform.rotate(
-        angle: TafelWind.winkel(wind.value, versatz: widget.windVersatz),
-        alignment: Alignment.topCenter,
-        child: blatt,
-      ),
-      // Eine fertige Ebene: Im Wind dreht sie sich nur, gemalt wird nichts.
-      child: RepaintBoundary(child: _blatt(papier)),
-    );
-  }
-
-  Widget _blatt(Color papier) {
-    return Transform.rotate(
-      angle: 0,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.only(top: Steckbrief.zwecke / 2),
-            child: CustomPaint(
-              painter: _Blatt(
-                saat: widget.saat,
-                farbe: papier,
-                streifen: widget.streifen,
-              ),
-              child: Padding(
-                padding: widget.innen.copyWith(
-                  bottom: widget.innen.bottom + Steckbrief.riss,
-                ),
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: <Widget>[
-                    widget.child,
-                    // **Über dem Bild, nicht über dem Satz**: Abgeholt
-                    // bleibt lesbar, was es war.
-                    if (widget.abgestempelt && widget.mitStempel)
-                      Positioned(
-                        top: -_Stempel.ueberstand,
-                        right: -_Stempel.ueberstand,
-                        child: IgnorePointer(child: _aufschlagend()),
-                      ),
-                  ],
-                ),
-              ),
+    final farbe = widget.abgestempelt ? Palette.surfaceRaised : Palette.surface;
+    return Padding(
+      padding: const EdgeInsets.only(top: Steckbrief.luft),
+      child: PlatzLaedtEin(
+        aktiv: widget.laedtEin,
+        child: CustomPaint(
+          painter: _Platte(farbe: farbe, streifen: widget.streifen),
+          child: Padding(
+            padding: widget.innen.copyWith(
+              bottom: widget.innen.bottom + _Platte.staerke,
+            ),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: <Widget>[
+                widget.child,
+                // **Über dem Bild, nicht über dem Satz**: Abgeholt bleibt
+                // lesbar, was es war.
+                if (widget.abgestempelt && widget.mitStempel)
+                  Positioned(
+                    top: -_Stempel.ueberstand,
+                    right: -_Stempel.ueberstand,
+                    child: IgnorePointer(child: _aufschlagend()),
+                  ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -440,7 +258,7 @@ class _SteckbriefState extends State<Steckbrief>
   }
 }
 
-/// Ein Häkchen im Doppelring, in grüner Tinte, schräg aufgedrückt.
+/// Ein grünes Häkchen im Doppelring, schräg aufgedrückt.
 class _Stempel extends StatelessWidget {
   const _Stempel({required this.seite, this.text, super.key});
 
@@ -480,104 +298,56 @@ class _Stempel extends StatelessWidget {
   }
 }
 
-/// Die Reißzwecke: ein Messingkopf mit Glanz und Schatten.
-class _Zwecke extends StatelessWidget {
-  const _Zwecke();
+/// Die Platte: Schatten, Stein mit Licht von oben, Haarlinie — und links
+/// der Streifen des Gebiets, dessen Farbe ein Stück hineinleuchtet.
+class _Platte extends CustomPainter {
+  const _Platte({required this.farbe, this.streifen});
 
-  @override
-  Widget build(BuildContext context) {
-    return const SizedBox.square(
-      dimension: Steckbrief.zwecke,
-      child: CustomPaint(painter: _ZweckeMaler()),
-    );
-  }
-}
-
-class _ZweckeMaler extends CustomPainter {
-  const _ZweckeMaler();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final mitte = size.center(Offset.zero);
-    final r = size.shortestSide / 2;
-    canvas
-      ..drawCircle(
-        mitte + const Offset(1.5, 2),
-        r,
-        Paint()..color = Palette.blattSchatten,
-      )
-      ..drawCircle(mitte, r, Paint()..color = Palette.messing)
-      ..drawCircle(
-        mitte,
-        r - 0.6,
-        Paint()
-          ..color = Palette.messingSchatten
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2,
-      )
-      ..drawCircle(
-        mitte - Offset(r * 0.3, r * 0.3),
-        r * 0.32,
-        Paint()..color = Palette.messingLicht,
-      );
-  }
-
-  @override
-  bool shouldRepaint(_ZweckeMaler alt) => false;
-}
-
-/// Das Papier: Schatten auf den Brettern, Fläche, ein gedruckter Rand
-/// und eine Unterkante, an der es abgerissen ist.
-class _Blatt extends CustomPainter {
-  const _Blatt({required this.saat, required this.farbe, this.streifen});
-
-  final int saat;
   final Color farbe;
   final Color? streifen;
 
-  /// Wie weit ein Zahn der Risskante reicht.
-  static const double _zahn = 5;
+  /// So weit liegt der Schatten unter der Platte hervor.
+  static const double staerke = 3;
+
+  /// Wie weit die Farbe des Streifens in die Platte leuchtet.
+  static const double _schein = 40;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final rect = Rect.fromLTWH(0, 0, size.width, size.height - 3);
+    final rect = Rect.fromLTWH(0, 0, size.width, size.height - staerke);
     final form = Flaeche.form();
     final umriss = form.getOuterPath(rect);
     canvas
       ..drawPath(
-        umriss.shift(const Offset(0, 3)),
+        umriss.shift(const Offset(0, staerke)),
         Paint()..color = Palette.blattSchatten,
       )
       ..drawPath(
         umriss,
-        Paint()
-          ..shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: <Color>[
-              Color.lerp(farbe, Colors.white, 0.055)!,
-              Color.lerp(farbe, Palette.nacht, 0.2)!,
-            ],
-          ).createShader(rect),
+        Paint()..shader = Flaeche.verlauf(farbe).createShader(rect),
       );
     if (streifen case final Color s) {
+      final schein = Rect.fromLTWH(0, 0, _schein, rect.height);
       canvas
         ..save()
         ..clipPath(umriss)
         ..drawRect(
-          Rect.fromLTWH(0, 0, 40, rect.height),
+          schein,
           Paint()
             ..shader = LinearGradient(
               colors: <Color>[s.withValues(alpha: 0.3), s.withValues(alpha: 0)],
-            ).createShader(Rect.fromLTWH(0, 0, 40, rect.height)),
+            ).createShader(schein),
         )
-        ..drawRect(Rect.fromLTWH(0, 0, 3.5, rect.height), Paint()..color = s)
+        ..drawRect(
+          Rect.fromLTWH(0, 0, Steckbrief.streifenBreite, rect.height),
+          Paint()..color = s,
+        )
         ..restore();
     }
     form.paint(canvas, rect);
   }
 
   @override
-  bool shouldRepaint(_Blatt alt) =>
-      alt.saat != saat || alt.farbe != farbe || alt.streifen != streifen;
+  bool shouldRepaint(_Platte alt) =>
+      alt.farbe != farbe || alt.streifen != streifen;
 }

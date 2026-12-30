@@ -11,7 +11,6 @@ import 'statistik_text.dart';
 import 'widgets/kalender_raster.dart';
 import 'widgets/statistik_graphen.dart';
 import 'widgets/statistik_karten.dart';
-import '../ui/gehrung.dart';
 import '../ui/schild_leiste.dart';
 
 /// **Die Statistik** (ADR-0087): wie die Gewohnheiten laufen — als Woche,
@@ -63,60 +62,56 @@ class _StatistikScreenState extends ConsumerState<StatistikScreen> {
       null => StatFarbe.erledigt,
     };
 
-    return RahmenOrt(
-      art: RahmenArt.ranken,
-      child: StatTon(
-        erledigt: ton,
-        child: Scaffold(
-          appBar: SchildLeiste(titel: habit?.name ?? 'Statistik'),
-          body: SafeArea(
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: _maxWidth),
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-                  children: <Widget>[
-                    if (rueckblick != null &&
-                        rechnung.anfang.year <= rueckblick) ...<Widget>[
-                      _Ankuendigung(jahr: rueckblick),
-                      const SizedBox(height: 12),
-                    ],
-                    _ZeitraumWahl(
-                      gewaehlt: _zeitraum,
-                      onWahl: (z) => setState(() {
-                        _zeitraum = z;
-                        _fenster = null;
-                        _gewaehlt = null;
-                      }),
-                    ),
-                    const SizedBox(height: 6),
-                    _Blaettern(
+    return StatTon(
+      erledigt: ton,
+      child: Scaffold(
+        appBar: SchildLeiste(titel: habit?.name ?? 'Statistik'),
+        body: SafeArea(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _maxWidth),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+                children: <Widget>[
+                  if (rueckblick != null &&
+                      rechnung.anfang.year <= rueckblick) ...<Widget>[
+                    _Ankuendigung(jahr: rueckblick),
+                    const SizedBox(height: 12),
+                  ],
+                  _ZeitraumWahl(
+                    gewaehlt: _zeitraum,
+                    onWahl: (z) => setState(() {
+                      _zeitraum = z;
+                      _fenster = null;
+                      _gewaehlt = null;
+                    }),
+                  ),
+                  const SizedBox(height: 6),
+                  _Blaettern(
+                    fenster: fenster,
+                    davor: fenster.blaetterbar && fenster.von > rechnung.anfang,
+                    danach: fenster.blaetterbar && fenster.bis < heute,
+                    onWechsel: (neu) => setState(() {
+                      _fenster = neu;
+                      _gewaehlt = null;
+                    }),
+                  ),
+                  const SizedBox(height: 8),
+                  Aufbau(
+                    schluessel: fenster,
+                    builder: (context, wert) => _Inhalt(
+                      rechnung: rechnung,
                       fenster: fenster,
-                      davor:
-                          fenster.blaetterbar && fenster.von > rechnung.anfang,
-                      danach: fenster.blaetterbar && fenster.bis < heute,
-                      onWechsel: (neu) => setState(() {
-                        _fenster = neu;
-                        _gewaehlt = null;
-                      }),
-                    ),
-                    const SizedBox(height: 8),
-                    Aufbau(
-                      schluessel: fenster,
-                      builder: (context, wert) => _Inhalt(
-                        rechnung: rechnung,
-                        fenster: fenster,
-                        habit: habit,
-                        gewaehlt: _gewaehlt,
-                        wachsen: wert,
-                        onTag: (tag) => setState(
-                          () => _gewaehlt = _gewaehlt == tag ? null : tag,
-                        ),
+                      habit: habit,
+                      gewaehlt: _gewaehlt,
+                      wachsen: wert,
+                      onTag: (tag) => setState(
+                        () => _gewaehlt = _gewaehlt == tag ? null : tag,
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),

@@ -33,11 +33,6 @@ class DailyQuestsCard extends StatelessWidget {
   final bool Function(DailyQuest quest) isClaimed;
   final void Function(DailyQuest quest) onClaim;
 
-  /// Wie schief die Blätter hängen und wie tief — fest, nicht gewürfelt,
-  /// damit sie bei jedem Neubau gleich hängen.
-  static const List<double> _neigung = <double>[-0.045, 0.03, -0.02];
-  static const List<double> _versatz = <double>[0, 10, 4];
-
   static const double _luecke = 8;
 
   /// Das Zeichen einer Aufgabe — **eine Tabelle** für Steckbrief und
@@ -66,7 +61,7 @@ class DailyQuestsCard extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, platz) {
           // Immer ein Drittel, auch wenn heute nur zwei hängen: Ein
-          // einzelnes Blatt über die ganze Tafel wäre kein Aushang mehr.
+          // einzelne Platte über die ganze Tafel sähe aus wie etwas anderes.
           final breite =
               (platz.maxWidth - (DailyQuests.perDay - 1) * _luecke) /
               DailyQuests.perDay;
@@ -78,18 +73,11 @@ class DailyQuestsCard extends StatelessWidget {
                 if (i > 0) const SizedBox(width: _luecke),
                 SizedBox(
                   width: breite,
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      top: _versatz[i % _versatz.length],
-                    ),
-                    child: _Aufgabe(
-                      key: ValueKey<String>(quests[i].id),
-                      quest: quests[i],
-                      claimed: isClaimed(quests[i]),
-                      onClaim: () => onClaim(quests[i]),
-                      neigung: _neigung[i % _neigung.length],
-                      saat: i,
-                    ),
+                  child: _Aufgabe(
+                    key: ValueKey<String>(quests[i].id),
+                    quest: quests[i],
+                    claimed: isClaimed(quests[i]),
+                    onClaim: () => onClaim(quests[i]),
                   ),
                 ),
               ],
@@ -107,16 +95,12 @@ class _Aufgabe extends StatelessWidget {
     required this.quest,
     required this.claimed,
     required this.onClaim,
-    required this.neigung,
-    required this.saat,
     super.key,
   });
 
   final DailyQuest quest;
   final bool claimed;
   final VoidCallback onClaim;
-  final double neigung;
-  final int saat;
 
   @override
   Widget build(BuildContext context) {
@@ -125,8 +109,6 @@ class _Aufgabe extends StatelessWidget {
     // Der Satz steht immer da, offen wie abgeholt: Ein Zeichen mit
     // Kästchen sagt nicht, was zu tun ist.
     final blatt = Steckbrief(
-      neigung: neigung,
-      saat: saat,
       abgestempelt: claimed,
       stempelText: 'Abgeholt',
       child: Column(
@@ -191,8 +173,8 @@ class _Bild extends StatelessWidget {
     return Container(
       height: 36,
       decoration: BoxDecoration(
-        color: Palette.surfaceRaised,
-        border: Border.all(color: Palette.textDim, width: 1.5),
+        color: Palette.surfaceSunken,
+        border: Border.all(color: Palette.rinnenRand),
       ),
       child: Icon(
         DailyQuestsCard.zeichenOf(kind),

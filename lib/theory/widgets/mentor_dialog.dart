@@ -198,7 +198,7 @@ class _MentorSagt extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      color: SeitenFarbe.of(context),
+                      color: SeitenFarbe.hellOf(context),
                     ),
                   ),
                   const SizedBox(height: 4),

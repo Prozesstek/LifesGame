@@ -6,7 +6,6 @@ import '../audio/sound_effects.dart';
 import '../ui/holz.dart';
 import 'achievements_controller.dart';
 import 'widgets/achievement_unlock_sheet.dart';
-import '../ui/gehrung.dart';
 
 /// Feiert jede Errungenschaft, die seit [before] dazugekommen ist.
 ///
@@ -40,7 +39,7 @@ Future<void> showAchievementUnlocks(
     ref.read(soundPlayerProvider).play(SoundEffect.errungenschaft);
     await showModalBottomSheet<void>(
       context: context,
-      // Die Feier hängt im Holzrahmen; das Blatt selbst ist durchsichtig.
+      // Die Feier hängt in der Tafel; das Blatt selbst ist durchsichtig.
       backgroundColor: Colors.transparent,
       elevation: 0,
       // **So hoch, wie der Rahmen braucht.** Ohne das kappt das Blatt bei
@@ -49,7 +48,7 @@ Future<void> showAchievementUnlocks(
       builder: (_) => SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         child: HolzRahmen(
-          art: RahmenArt.messing,
+          golden: true,
           child: AchievementUnlockSheet(achievement: achievement),
         ),
       ),

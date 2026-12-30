@@ -277,7 +277,7 @@ class _Slot extends StatelessWidget {
           enabled: onTap != null,
           child: InkWell(
             onTap: onTap,
-            // **So groß wie eine Kachel im Raster**, im selben Holzrahmen
+            // **So groß wie eine Kachel im Raster**, im selben Rahmen
             // (29.11.2026): Innenrahmen und Stein sagen die Seltenheit.
             child: AspectRatio(
               aspectRatio: FaehigkeitRahmen.seitenverhaeltnis,

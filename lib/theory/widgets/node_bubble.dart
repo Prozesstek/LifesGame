@@ -45,7 +45,7 @@ class NodeBubble extends StatelessWidget {
   final TheoryNode node;
   final NodeState state;
 
-  /// Die Farbe des Gebiets, auf Leder (26.10.2026). Sie trägt, was
+  /// Die Farbe des Gebiets, auf dem Grund (26.10.2026). Sie trägt, was
   /// erreicht ist — bestanden gefüllt, offen als Rand. **Kaufbar bleibt
   /// gold, Gesperrtes grau**: Das sind Zustände, keine Gebiete.
   ///
@@ -351,7 +351,7 @@ class NodeStateBadge extends StatelessWidget {
   final bool fertig;
   final int cost;
 
-  /// Die Farbe des Gebiets, auf Leder — für bestanden und offen.
+  /// Die Farbe des Gebiets, auf dem Grund — für bestanden und offen.
   final Color farbe;
 
   static const double groesse = 18;

@@ -10,6 +10,8 @@ import '../copy_text.dart';
 import '../gear_icon.dart';
 import '../weapon_ability_line.dart';
 import 'rarity_badge.dart';
+import '../../ui/flaeche.dart';
+import '../../ui/item_glanz.dart';
 
 /// **Die Tafel im Laden** (AktivesBrett, 21.11.2026): was zum angetippten
 /// Angebot zu wissen ist, mit Kreide auf Schiefer — Bild, Name,
@@ -73,23 +75,26 @@ class LadenTafel extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: const Color(0x33000000),
-                  borderRadius: BorderRadius.circular(6),
-                  border: Border.all(
-                    color: RarityBadge.rahmenOf(item.rarity),
-                    width: RarityBadge.rahmenBreite,
+              ItemGlanz(
+                seltenheit: item.rarity,
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: const Color(0x33000000),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(
+                      color: RarityBadge.rahmenOf(item.rarity),
+                      width: RarityBadge.rahmenBreite,
+                    ),
                   ),
+                  child: pfad != null
+                      ? PixelArt(
+                          assetPath: pfad,
+                          side: _bild,
+                          fallback: _ersatz(item),
+                        )
+                      : _ersatz(item),
                 ),
-                child: pfad != null
-                    ? PixelArt(
-                        assetPath: pfad,
-                        side: _bild,
-                        fallback: _ersatz(item),
-                      )
-                    : _ersatz(item),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -240,9 +245,7 @@ class _KaufKnopf extends StatelessWidget {
               fontFamily: Schrift.app,
               fontWeight: FontWeight.bold,
               fontSize: 15,
-              shadows: <Shadow>[
-                Shadow(color: Color(0xCC1A0E05), offset: Offset(1, 1)),
-              ],
+              shadows: Flaeche.schriftSchatten,
             ),
           ),
         ),

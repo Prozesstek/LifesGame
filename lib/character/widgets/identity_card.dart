@@ -126,7 +126,7 @@ class _LevelBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (level.isMaxLevel) {
-      return const HolzBalken(value: 1, color: Palette.gold);
+      return const HolzBalken(value: 1, color: Palette.erfahrung);
     }
 
     // Ein frisches Level steht bei 0 — der Balken muss das aushalten,
@@ -138,7 +138,7 @@ class _LevelBar extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        HolzBalken(value: anteil, color: Palette.gold),
+        HolzBalken(value: anteil, color: Palette.erfahrung),
         const SizedBox(height: 5),
         Text(
           '${level.xpIntoLevel} / ${level.xpForLevel}',
@@ -156,7 +156,7 @@ class _LevelBar extends StatelessWidget {
 ///
 /// **`OutlinedButton.icon` lässt ihn nicht schrumpfen** — Symbol und Text
 /// stehen dort in einer Zeile ohne `Flexible`. Seit die Karte im
-/// Holzrahmen liegt, ist sie 24 Punkte schmaler, und in der halben Breite
+/// Rahmen liegt, ist sie 24 Punkte schmaler, und in der halben Breite
 /// wird „Name ändern" bei grösserer Schrift knapp. Vorbeugend: Zwei Dinge
 /// nebeneinander brauchen `Flexible` (`gotchas.md`).
 class _Knopf extends StatelessWidget {

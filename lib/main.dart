@@ -20,6 +20,7 @@ import 'save/save_store.dart';
 import 'save/save_watcher.dart';
 import 'theory/silbentrennung.dart';
 import 'ui/druck.dart';
+import 'ui/flaeche.dart';
 import 'ui/holz.dart';
 import 'ui/menue_leiste.dart';
 import 'ui/palette.dart';
@@ -262,20 +263,9 @@ class _LifesGameAppState extends State<LifesGameApp> {
     );
   }
 
-  /// **`Brightness.light`, obwohl der Grund dunkel ist.**
-  ///
-  /// Das sieht falsch aus und ist es nicht: Die Helligkeit eines Themes
-  /// entscheidet, welche Farbe Material für Text ohne eigene Angabe
-  /// wählt — und der steht in dieser App fast immer auf einer
-  /// Pergamentfläche, nicht auf dem Leder dahinter. Mit `dark` wäre jeder
-  /// nicht ausdrücklich gefärbte Text weiß auf Beige und damit
-  /// unsichtbar.
-  ///
-  /// Das Leder kommt über [ThemeData.scaffoldBackgroundColor] herein.
-  /// Was direkt darauf steht — die Namen unter den Bereichskreisen, die
-  /// Zahlen im Kampf — färbt sich ausdrücklich mit
-  /// [Palette.textOnDark]; das sind wenige Stellen, und sie sind in
-  /// `palette.dart` benannt.
+  /// Dunkel von Grund auf (ADR-0110): Die Karten sind Schiefer auf Nacht,
+  /// und ein `Text` ohne eigene Farbe steht hell auf beidem. Hell ist nur
+  /// das Buch der Theorie, und das färbt seine Schrift selbst (`BuchStil`).
   static ThemeData theme() {
     final scheme =
         ColorScheme.fromSeed(
@@ -290,7 +280,7 @@ class _LifesGameAppState extends State<LifesGameApp> {
           onSurface: Palette.text,
           surfaceContainerHighest: Palette.surfaceRaised,
           error: Palette.enemy,
-          onError: Palette.surface,
+          onError: Palette.nacht,
           outline: Palette.surfaceRaised,
         );
 
@@ -303,42 +293,33 @@ class _LifesGameAppState extends State<LifesGameApp> {
       scaffoldBackgroundColor: Palette.background,
       useMaterial3: true,
 
-      // Die Kopfzeile ist selbst eine Pergamentfläche. Ohne diese beiden
-      // Zeilen bliebe ihr Titel in der Standardfarbe des Schemas und
-      // stünde je nach Bildschirm hell auf hell.
-      // **Die Menüleiste** (19.11.2026): unten ein Holzbalken, der Titel
-      // in Cormorant Garamond (`lib/ui/menue_leiste.dart`).
-      // **Kopfzeilen sind Holzschilder** (`SchildLeiste`, 20.11.2026); eine
-      // `AppBar`, die es noch gibt (das Lesebuch), liegt durchsichtig auf
-      // dem Grund wie das Schild.
+      // **Kopfzeilen sind Schilder** (`SchildLeiste`); eine `AppBar`, die es
+      // noch gibt (das Lesebuch), liegt durchsichtig auf dem Grund.
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: Palette.textOnDark,
         titleTextStyle: MenueLeiste.titel,
-        // Die Symbole stehen auf dem Holzknopf, nicht auf Pergament —
-        // deshalb hell, auch wenn der Titel daneben Tinte ist.
         iconTheme: IconThemeData(color: Palette.textOnDark),
         actionsIconTheme: IconThemeData(color: Palette.textOnDark),
         elevation: 0,
       ),
 
-      // Blätter und Dialoge sind Pergament wie alles andere. Material
-      // würde sie sonst aus dem Schema tönen und dabei leicht daneben
-      // liegen.
-      // **Hauptknöpfe als Holzplanke, Symbolknöpfe als Holzknopf** — über
-      // das Theme, damit keine der Aufrufstellen es wissen muss
-      // (`lib/ui/holz.dart`).
+      // **Hauptknöpfe und Symbolknöpfe sind Metall** — über das Theme, damit
+      // keine der Aufrufstellen es wissen muss (`lib/ui/holz.dart`).
       filledButtonTheme: FilledButtonThemeData(style: Holz.buttonStyle()),
       iconButtonTheme: IconButtonThemeData(style: Holz.iconButtonStyle()),
-      // **Jeder Knopf gibt nach** (`lib/ui/druck.dart`). Planke und
-      // Holzknopf tun es in ihrem eigenen Hintergrund; die schlichten
+      // **Jeder Knopf gibt nach** (`lib/ui/druck.dart`). Die
+      // Metallknöpfe tun es in ihrem eigenen Hintergrund; die schlichten
       // Knöpfe bekommen nur den Druck.
       textButtonTheme: const TextButtonThemeData(
         style: ButtonStyle(backgroundBuilder: Druck.builder),
       ),
-      outlinedButtonTheme: const OutlinedButtonThemeData(
-        style: ButtonStyle(backgroundBuilder: Druck.builder),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          shape: Flaeche.form(),
+          side: const BorderSide(color: Palette.metallKante),
+        ).copyWith(backgroundBuilder: Druck.builder),
       ),
       dialogTheme: const DialogThemeData(backgroundColor: Palette.surface),
       bottomSheetTheme: const BottomSheetThemeData(
@@ -349,7 +330,11 @@ class _LifesGameAppState extends State<LifesGameApp> {
       // einziges auf dunklem Grund über allem anderen.
       snackBarTheme: const SnackBarThemeData(
         backgroundColor: Palette.backgroundRaised,
-        contentTextStyle: TextStyle(color: Palette.textOnDark),
+        contentTextStyle: TextStyle(
+          // Ohne sie nähme der Streifen die Systemschrift.
+          fontFamily: Schrift.app,
+          color: Palette.textOnDark,
+        ),
       ),
 
       dividerTheme: const DividerThemeData(color: Palette.surfaceRaised),

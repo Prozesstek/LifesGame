@@ -1,58 +1,31 @@
 import 'package:flutter/material.dart';
 
+import 'dauer.dart';
 import 'druck.dart';
 import 'flaeche.dart';
-import 'gehrung.dart';
-import 'holz_teile.dart';
 import 'palette.dart';
 import 'schrift.dart';
+import 'tafel_um_inhalt.dart';
 
-/// Die Holzflächen der Oberfläche: Planke, Knopf, Balken, Seil, Rahmen.
+/// Die Flächen der Oberfläche: Knopf, Balken, Karte, Dialog, Blatt.
 ///
-/// **Seit ADR-0099 alle gemalt, nicht gedehnt** — der Rahmen auf Gehrung
-/// (`lib/ui/gehrung.dart`), die übrigen Teile in `lib/ui/holz_teile.dart`,
-/// mit denselben Farben und derselben Maserung. Hier stehen nur noch ihre
-/// Maße und die Widgets, die sie tragen.
+/// **Seit ADR-0110 aus Stein und Metall.** Stein trägt Inhalt, Metall
+/// drückt man; wie beides aussieht, steht in `lib/ui/flaeche.dart`. Hier
+/// stehen die Widgets, die es tragen, und ihre Maße.
 ///
-/// **Eine Stelle für Pfade und Schnittkanten.** Jedes Teil ist ein
-/// kleines Pixelbild, das per `centerSlice` gedehnt wird: Die Ecken bleiben
-/// scharf, nur die Mitte wächst mit. Wo die Mitte liegt, steht hier als
-/// Rechteck in Bildpunkten des Originals — wer ein Teil austauscht, misst
-/// es neu und ändert genau diese Zahl.
-///
-/// Herkunft: `UIBundleFree` aus Frederiks Download, Stil „Mittelalter"
-/// und „Fantasy" (Entscheidung vom 21.09.2026). Ausgeschnitten, nicht
-/// gemalt — die Glyphen der Knöpfe und die rote Füllung des Balkens sind
-/// entfernt, weil beides der Code zeichnet.
+/// **Die Namen sind älter als das Aussehen.** Bis zum 30.12.2026 war das
+/// alles Holz. Umbenannt wurde nichts: Es wären siebzig Dateien, und das
+/// Design soll sich zur Not in einem Stück zurücknehmen lassen.
 abstract final class Holz {
-  /// Logische Punkte je Bildpunkt. **Ganzzahlig**, sonst werden die
-  /// Pixel ungleich breit.
-  static const double pixel = 2;
+  /// Wie hoch ein Hauptknopf ist.
+  static const double plankeHoehe = 46;
 
-  /// Die Planke ist 23 Bildpunkte hoch, doppelt gezeichnet.
-  static const double plankeHoehe = 23 * pixel;
-
-  /// Wie weit der Inhalt vom Außenrand des Rahmens wegbleibt.
-  static const double rahmenRand = 12 * pixel;
-
-  /// Derselbe Rand um eine Karte — der Rahmen in einfacher statt doppelter
-  /// Größe. Doppelt wären es 24 Punkte Holz um jede Karte, und auf einem
-  /// Handy mit sieben Karten untereinander bliebe für den Inhalt zu wenig.
+  /// Wie weit der Inhalt vom Rand einer Tafel oder Gruppe wegbleibt.
   static const double kartenRand = 12;
 
-  /// Die dunkle Kante zwischen Holz und Pergament — dieselbe wie beim
-  /// hängenden Rahmen, damit beide aus einem Satz wirken.
-  static const Color kante = Color(0xFF3A1F0C);
-
-  /// Das Holz innen in einer [HolzGruppe], bevor das Leder es abdunkelt.
-  static const Color gruppenGrund = Color(0xFF141B2B);
-
-  /// Wie breit diese Kante im hängenden Rahmen ist. Der Inhalt bleibt um
-  /// genau so viel von ihr weg, sonst malt er sie zu.
-  static const double kantenBreite = 2;
-
-  /// Das Seil über dem Rahmen, 61 × 23 Bildpunkte.
-  static const Size seilGroesse = Size(61 * pixel, 23 * pixel);
+  /// Der Wert für „keine Hervorhebung“ bei [HolzKarte.edgeColor]: eine
+  /// Fläche ohne Akzent trägt nur ihre Haarlinie.
+  static const Color kante = Palette.haarlinie;
 
   /// Der Knopf ist 14 × 14 Bildpunkte, dreifach gezeichnet — so groß wie
   /// ein Symbolknopf in der Kopfzeile.
@@ -60,7 +33,7 @@ abstract final class Holz {
 
   /// Hintergrund eines Hauptknopfs — für `ButtonStyle.backgroundBuilder`.
   ///
-  /// So bekommen **alle** `FilledButton`s die Planke über das Theme, statt
+  /// So bekommen **alle** `FilledButton`s die Platte über das Theme, statt
   /// dass jede der zwanzig Stellen einzeln umgebaut wird.
   static Widget buttonBackground(
     BuildContext context,
@@ -69,6 +42,7 @@ abstract final class Holz {
   ) => _knopf(states, child, wichtig: false);
 
   /// Der Knopf einer wichtigen Aktion: dieselbe Platte, goldene Kante.
+  /// **Höchstens einer je Bildschirm** — sonst ist keiner wichtig.
   static Widget wichtigerKnopf(
     BuildContext context,
     Set<WidgetState> states,
@@ -122,9 +96,7 @@ abstract final class Holz {
           fontSize: 15,
           // Helle Schrift auf Holz braucht einen Rand, sonst verschwimmt
           // sie auf den helleren Maserungen.
-          shadows: <Shadow>[
-            Shadow(color: Color(0x99060912), offset: Offset(1, 1)),
-          ],
+          shadows: Flaeche.schriftSchatten,
         ),
       ),
       backgroundBuilder: buttonBackground,
@@ -163,11 +135,11 @@ abstract final class Holz {
   }
 }
 
-/// Ein Balken in der Holzfassung — Leben, Energie, Erfahrung.
+/// Ein Balken — Leben, Mana, Erfahrung.
 ///
-/// Ersetzt `LinearProgressIndicator` dort, wo ein Wert sichtbar sein soll.
-/// Die Fassung malt `BalkenMaler`, die Füllung zeichnet dieses Widget: So
-/// kann derselbe Balken rot, blau oder golden sein.
+/// Ersetzt `LinearProgressIndicator` dort, wo ein Wert sichtbar sein soll:
+/// eine dunkle Rinne im Stein, darin die Füllung mit einem Glanz im
+/// oberen Drittel.
 class HolzBalken extends StatelessWidget {
   const HolzBalken({
     required this.value,
@@ -180,11 +152,16 @@ class HolzBalken extends StatelessWidget {
   final double value;
   final Color color;
 
-  /// 1 oder 2: Der Balken ist 12 Bildpunkte hoch, also 12 oder 24
-  /// Punkte.
+  /// 1 oder 2: 12 oder 24 Punkte hoch, samt der Luft darum.
   final int zoom;
 
-  double get height => BalkenMaler.hoehe * zoom.toDouble();
+  /// Die Luft über und unter der Rinne.
+  static const double _luft = 2.5;
+
+  /// Wie weit die Füllung vom Rand der Rinne wegbleibt.
+  static const double randInnen = 1.5;
+
+  double get height => 12.0 * zoom;
 
   @override
   Widget build(BuildContext context) {
@@ -193,154 +170,114 @@ class HolzBalken extends StatelessWidget {
 
     return SizedBox(
       height: height,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final links = 1.5 * s;
-          final rinne = constraints.maxWidth - links - 1.5 * s;
-          final breite = rinne * anteil;
-          // Die oberste Zeile der Rinne ist ihr dunkler Rand.
-          final oben = 3.8 * s;
-          final hoehe = 4.4 * s;
-
-          return Stack(
-            children: <Widget>[
-              Positioned.fill(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 2.5 * s),
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: Palette.trackOnDark,
-                      border: Border.fromBorderSide(
-                        BorderSide(color: Color(0xFF3C5068)),
-                      ),
-                    ),
-                  ),
-                ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: _luft * s),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            color: Palette.trackOnDark,
+            border: Border.fromBorderSide(
+              BorderSide(color: Palette.rinnenRand),
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(randInnen * s),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: FractionallySizedBox(
+                widthFactor: anteil,
+                heightFactor: 1,
+                child: DecoratedBox(decoration: Flaeche.fuellung(color)),
               ),
-              if (breite > 0)
-                Positioned(
-                  left: links,
-                  top: oben,
-                  width: breite,
-                  height: hoehe,
-                  child: Column(
-                    // Ohne `stretch` wäre jede Fläche null Punkte breit —
-                    // ein `ColoredBox` ohne Kind nimmt nur, was es muss.
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      // Das obere Drittel heller, sonst sähe die Füllung
-                      // flach wie eine Fläche aus dem Code aus.
-                      Expanded(
-                        child: ColoredBox(
-                          color: Color.lerp(color, Colors.white, 0.3)!,
-                        ),
-                      ),
-                      Expanded(flex: 2, child: ColoredBox(color: color)),
-                    ],
-                  ),
-                ),
-            ],
-          );
-        },
+            ),
+          ),
+        ),
       ),
     );
   }
 }
 
-/// Der hängende Holzrahmen für Dialoge und Feiern.
-///
-/// Oben das Seil, darunter der Rahmen, innen Pergament — so bleibt die
-/// Schrift auf dem Untergrund, für den die Palette gemacht ist
-/// ([Palette.surface]).
+/// Die Tafel eines Dialogs: Stein mit einer Bronzekante — oder einer
+/// goldenen, wenn es etwas zu feiern gibt.
 class HolzRahmen extends StatelessWidget {
-  const HolzRahmen({required this.child, this.art = RahmenArt.holz, super.key});
+  const HolzRahmen({required this.child, this.golden = false, super.key});
 
   final Widget child;
 
-  /// Welcher Rahmen — Messing für Belohnungen, Eisen im Dungeon (ADR-0099).
-  final RahmenArt art;
+  /// Eine Belohnung: Aufstieg, Beute, Errungenschaft.
+  final bool golden;
+
+  /// Wie weit der Inhalt vom Rand wegbleibt.
+  static const double rand = 10;
 
   @override
   Widget build(BuildContext context) {
-    final belohnung = art == RahmenArt.messing;
-    return Container(
+    return TafelUmInhalt(
       decoration: Flaeche.karte(
-        betont: belohnung ? Palette.edelgold : Palette.bronze,
+        farbe: Palette.surfaceSheet,
+        betont: golden ? Palette.edelgold : Palette.bronze,
       ),
-      child: CustomPaint(
-        painter: const SteinMaler(),
-        child: Padding(padding: const EdgeInsets.all(10), child: child),
-      ),
+      maler: const SteinMaler(),
+      rand: rand,
+      child: Padding(padding: const EdgeInsets.all(rand), child: child),
     );
   }
 }
 
-/// Eine Karte im Holzrahmen — **die** Fläche für alles, was auf dem Leder
-/// liegt (Wunsch vom 21.09.2026: „um alles so einen Holzrahmen, dass es
-/// einheitlich aussieht").
+/// Eine Karte aus Stein — **die** Fläche für alles, was auf dem dunklen
+/// Grund liegt.
 ///
-/// Derselbe Rahmen wie beim hängenden [HolzRahmen], nur ohne Seil und in
-/// einfacher Größe. Innen Pergament, damit die Schrift auf dem Untergrund
-/// steht, für den die Palette gemacht ist.
+/// **Wer eine Fläche baut, nimmt diese.** Ein `Container` mit
+/// `Palette.surface` und runden Ecken hätte weder die angeschnittenen
+/// Ecken noch das Licht von oben und fiele daneben auf.
 ///
-/// **Wer eine Pergamentfläche baut, nimmt diese.** Ein `Container` mit
-/// `Palette.surface` und runden Ecken ist die Form von vorher; stünden
-/// beide nebeneinander, sähe man genau den Bruch, den diese Klasse
-/// schliesst.
-///
-/// Ausgenommen sind Kacheln in Rastern und Knöpfe (Ladenraster,
-/// Ausrüstungs- und Fähigkeitsplätze, Antworten, Baumknoten): Zwölf Punkte
-/// Holz um eine Kachel von fünfzig wären dicker als ihr Inhalt. Sie liegen
-/// in einer gerahmten Karte oder auf einer gerahmten Fläche.
+/// Ausgenommen sind Kacheln in Rastern (`ItemMaler`), Knöpfe und Kreise.
 class HolzKarte extends StatelessWidget {
   const HolzKarte({
     required this.child,
     this.padding = const EdgeInsets.all(14),
     this.color = Palette.surface,
     this.edgeColor = Holz.kante,
-    this.art,
+    this.golden = false,
     super.key,
   });
 
   final Widget child;
 
-  /// Welcher Rahmen. Ohne Angabe der des Bildschirms (`RahmenOrt`), dort
-  /// ohne Angabe Holz (ADR-0099).
-  final RahmenArt? art;
+  /// Etwas Verdientes: goldene Kante. Eine eigene [edgeColor] geht vor.
+  final bool golden;
 
-  /// Abstand des Inhalts vom Pergamentrand.
+  /// Abstand des Inhalts vom Rand.
   final EdgeInsetsGeometry padding;
 
-  /// Das Pergament. Nur für die wenigen Flächen, die bewusst anders
+  /// Der Ton des Steins. Nur für die wenigen Flächen, die bewusst anders
   /// getönt sind — etwa ein verdienter oder abgehakter Eintrag.
   final Color color;
 
-  /// Die Kante zwischen Holz und Pergament. Eine andere Farbe hebt eine
-  /// Karte hervor — grün, wenn eine Gewohnheit abgehakt ist.
+  /// Eine andere Farbe als [Holz.kante] hebt die Karte hervor: Ihre Kante
+  /// leuchtet dann in dieser Farbe.
   final Color edgeColor;
 
   /// Wie lange ein Wechsel von [color] oder [edgeColor] dauert. Abhaken
   /// soll sichtbar *passieren*, nicht nur umspringen.
-  static const Duration wechsel = Duration(milliseconds: 220);
+  static const Duration wechsel = Dauer.uebergang;
 
   @override
   Widget build(BuildContext context) {
-    // Ein Akzent am Rand leuchtet; sonst trägt die Fläche keinen Rahmen.
-    final betont = edgeColor == Holz.kante ? null : edgeColor;
-    final belohnung = (art ?? RahmenOrt.of(context)) == RahmenArt.messing;
+    final betont = edgeColor != Holz.kante
+        ? edgeColor
+        : golden
+        ? Palette.edelgold
+        : null;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+      padding: const EdgeInsets.all(2),
       child: AnimatedContainer(
         duration: wechsel,
         curve: Curves.easeOut,
         clipBehavior: Clip.antiAlias,
-        decoration: Flaeche.karte(
-          farbe: color,
-          betont: betont ?? (belohnung ? Palette.edelgold : null),
-        ),
-        // **Ein durchsichtiges Material auf dem Pergament.** Listeneinträge
+        decoration: Flaeche.karte(farbe: color, betont: betont),
+        // **Ein durchsichtiges Material auf dem Stein.** Listeneinträge
         // und Knöpfe malen ihre Tipp-Welle auf das nächste Material
-        // darüber; ohne dieses hier läge die Pergamentfarbe dazwischen
+        // darüber; ohne dieses hier läge die Farbe der Karte dazwischen
         // und verdeckte sie. Flutter meldet das bei `ListTile` sogar.
         child: Material(
           type: MaterialType.transparency,
@@ -357,14 +294,8 @@ class HolzKarte extends StatelessWidget {
   }
 }
 
-/// Ein Holzrahmen um eine **Gruppe von Knöpfen** — die Kreise der
-/// Startseite (Wunsch vom 23.10.2026: „damit die zusammenhängender
-/// aussehen“).
-///
-/// Derselbe Rahmen wie bei [HolzKarte], innen aber **kein Pergament**:
-/// Die Mitte des Rahmens ist selbst Holz, und darüber liegt Leder, das
-/// es abdunkelt. Die Namen unter den Kreisen stehen in den Farben für
-/// dunklen Grund.
+/// Der dunkle Streifen hinter einer **Gruppe von Knöpfen** — die Kreise
+/// der Startseite, oben und unten bündig am Rand.
 class HolzGruppe extends StatelessWidget {
   const HolzGruppe({
     required this.child,
@@ -374,13 +305,6 @@ class HolzGruppe extends StatelessWidget {
 
   final Widget child;
   final EdgeInsetsGeometry padding;
-
-  /// Wie stark das Leder das Holz innen abdunkelt — 0 helles Holz, 1
-  /// ganz dunkel.
-  static const double deckung = 0.6;
-
-  /// Was der Rahmen samt Innenabstand oben und unten an Höhe dazugibt.
-  static const double hoeheDazu = 2 * Holz.kartenRand + 12;
 
   @override
   Widget build(BuildContext context) {
@@ -395,7 +319,7 @@ class HolzGruppe extends StatelessWidget {
           ],
         ),
         border: const Border.symmetric(
-          horizontal: BorderSide(color: Flaeche.haar),
+          horizontal: BorderSide(color: Palette.haarlinie),
         ),
       ),
       child: Padding(
@@ -406,20 +330,18 @@ class HolzGruppe extends StatelessWidget {
   }
 }
 
-/// Ein Dialog im hängenden Holzrahmen — für `showDialog`.
+/// Ein Dialog auf einer Steintafel — für `showDialog`.
 ///
-/// Die Hülle, die das Ergebnisblatt schon trug, als eine Stelle: Der
-/// Dialog selbst wird durchsichtig, der Rahmen trägt ihn, innen bleibt
+/// Der Dialog selbst wird durchsichtig, die Tafel trägt ihn, innen bleibt
 /// ein gewöhnlicher [AlertDialog] mit seinen Knöpfen.
 class HolzDialog extends StatelessWidget {
-  const HolzDialog({required this.child, this.art = RahmenArt.holz, super.key});
+  const HolzDialog({required this.child, this.golden = false, super.key});
 
-  /// Welcher Rahmen — ein Dialog erbt den Ort des Bildschirms nicht, er
-  /// sagt ihn selbst (ADR-0099).
-  final RahmenArt art;
+  /// Eine Belohnung: goldene Kante.
+  final bool golden;
 
-  /// Meist ein [AlertDialog]. Er wird auf Pergament gelegt und verliert
-  /// seine eigenen Ecken und seinen Schatten.
+  /// Meist ein [AlertDialog]. Er verliert seine eigenen Ecken und seinen
+  /// Schatten.
   final Widget child;
 
   static const EdgeInsets _abstand = EdgeInsets.symmetric(
@@ -429,28 +351,18 @@ class HolzDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // **Die Höhe begrenzen, bevor der Rahmen sie verliert.** Der hängende
-    // Rahmen ist eine Spalte mit `min` — darin bekäme ein `AlertDialog`
-    // unbegrenzte Höhe. Er misst seine Breite aber über die Höhe seines
-    // Inhalts, und eine Liste darin (Titelwahl) darf das nicht: Flutter
-    // bricht mit „does not support returning intrinsic dimensions" ab.
-    //
     // **Aus dem Platz, nicht aus dem Bildschirm.** `MediaQuery` meldet im
     // Browser das ganze Fenster, `PhoneFrame` zeigt aber nur 844 Punkte
-    // davon — mit der Fenstergrösse lief der Rahmen dort um 256 über.
+    // davon — mit der Fenstergröße lief der Dialog dort um 256 über.
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
       insetPadding: _abstand,
       child: LayoutBuilder(
         builder: (context, platz) {
-          final hoehe =
-              platz.maxHeight -
-              Holz.seilGroesse.height -
-              2 * Holz.rahmenRand -
-              2 * Holz.kantenBreite;
+          final hoehe = platz.maxHeight - 2 * HolzRahmen.rand;
           return HolzRahmen(
-            art: art,
+            golden: golden,
             child: ConstrainedBox(
               constraints: BoxConstraints(maxHeight: hoehe > 0 ? hoehe : 0),
               child: Theme(
@@ -472,10 +384,8 @@ class HolzDialog extends StatelessWidget {
   }
 }
 
-/// Ein Blatt von unten im Holzrahmen — für `showModalBottomSheet` mit
-/// durchsichtigem Hintergrund.
-///
-/// Ohne Seil: Ein Blatt kommt von unten, es hängt nicht.
+/// Ein Blatt von unten — für `showModalBottomSheet` mit durchsichtigem
+/// Hintergrund.
 class HolzBlatt extends StatelessWidget {
   const HolzBlatt({required this.child, super.key});
 
@@ -485,7 +395,11 @@ class HolzBlatt extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-      child: HolzKarte(padding: EdgeInsets.zero, child: child),
+      child: HolzKarte(
+        padding: EdgeInsets.zero,
+        color: Palette.surfaceSheet,
+        child: child,
+      ),
     );
   }
 }

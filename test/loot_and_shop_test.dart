@@ -16,6 +16,7 @@ import 'package:lifes_game/habits/habits_controller.dart';
 import 'package:lifes_game/progression/level_provider.dart';
 import 'package:lifes_game/save/save_data.dart';
 import 'package:lifes_game/save/save_providers.dart';
+import 'package:lifes_game/ui/flaeche.dart';
 import 'package:theory/theory.dart';
 
 import 'gear_helpers.dart';
@@ -238,8 +239,8 @@ void main() {
     testWidgets('jedes Fach trägt Rand und Namen seiner Seltenheit', (
       tester,
     ) async {
-      // Auf dem dunklen Inneren des Fachs: der Name im Ton für dunklen
-      // Grund, der Rand im Rahmenton der Seltenheit.
+      // Dieselbe Karte wie im Rucksack: Kante und Schein im Rahmenton, der
+      // Name im helleren Schriftton.
       useTallView(tester);
       await tester.pumpWidget(app(stand()));
       await tester.pumpAndSettle();
@@ -254,13 +255,15 @@ void main() {
           RarityBadge.colorOnDarkOf(item.rarity),
           reason: item.name,
         );
-        final rand = tester.widget<DecoratedBox>(
-          find.ancestor(of: name, matching: find.byType(DecoratedBox)).first,
-        );
+        final maler = tester
+            .widgetList<CustomPaint>(
+              find.descendant(of: fach, matching: find.byType(CustomPaint)),
+            )
+            .map((p) => p.painter)
+            .whereType<ItemMaler>()
+            .single;
         expect(
-          (rand.decoration as BoxDecoration).border!.top.color.withValues(
-            alpha: 1,
-          ),
+          maler.farbe,
           RarityBadge.rahmenOf(item.rarity),
           reason: item.name,
         );

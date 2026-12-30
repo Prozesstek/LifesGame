@@ -15,9 +15,9 @@ abstract final class MuenzBild {
   static const Color _muenzRand = Color(0xFF9A6D12);
   static const Color _glanz = Color(0xFFFFF6D8);
 
-  /// Der Funke trägt die Farbe der Erfahrung auf Leder, wie der Balken
+  /// Der Funke trägt die Farbe der Erfahrung auf dem Grund, wie der Balken
   /// auf der Startseite.
-  static const Color _funke = Palette.accentOnDark;
+  static const Color _funke = Palette.erfahrung;
   static const Color _funkenKern = Color(0xFFFFE2B8);
 
   /// Wie weit der Kern eines Funkens zum Weiß hin aufgehellt ist.

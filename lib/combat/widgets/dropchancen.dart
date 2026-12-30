@@ -6,7 +6,6 @@ import 'package:gear/gear.dart';
 import '../../gear/widgets/rarity_badge.dart';
 import '../../progression/level_provider.dart';
 import '../../ui/druck.dart';
-import '../../ui/gehrung.dart';
 import '../../ui/holz.dart';
 import '../../ui/palette.dart';
 import '../daily_pit_controller.dart';
@@ -101,9 +100,7 @@ class DropchancenDialog extends StatelessWidget {
     const kopf = TextStyle(fontSize: 12, color: Palette.textDim);
 
     return HolzDialog(
-      art: RahmenArt.eisen,
       child: AlertDialog(
-        backgroundColor: Palette.surface,
         scrollable: true,
         title: Text('Beute auf Etage $etage'),
         content: Column(

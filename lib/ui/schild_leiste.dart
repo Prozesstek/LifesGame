@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'holz_teile.dart';
 import 'menue_leiste.dart';
+import 'flaeche.dart';
 import 'palette.dart';
 
 /// **Die Kopfzeile jedes Bereichs: ein Holzschild an zwei Ketten**
@@ -222,10 +222,7 @@ class HaengeSchild extends StatefulWidget {
     height: 1,
     color: Palette.textOnDark,
     letterSpacing: 0.4,
-    shadows: <Shadow>[
-      Shadow(color: Color(0xCC060912), offset: Offset(1, 1)),
-      Shadow(color: Color(0x66060912), offset: Offset(1.5, 1.5), blurRadius: 2),
-    ],
+    shadows: Flaeche.schriftSchatten,
   );
 
   @override
@@ -326,6 +323,24 @@ class _HaengeSchildState extends State<HaengeSchild>
   }
 }
 
+/// Die Töne des Schilds: Petrol im Licht und im Schatten, Bronze für die
+/// Ösen. Nur hier gebraucht, deshalb nicht in der Palette.
+abstract final class _Ton {
+  static const Color kante = Color(0xFF080C15);
+  static const Color tief = Color(0xFF17202F);
+  static const Color schatten = Color(0xFF1E2A3C);
+  static const Color platte = Color(0xFF25364A);
+  static const Color plattenTief = Color(0xFF22334A);
+  static const Color licht = Color(0xFF2B4157);
+  static const Color glanz = Color(0xFF4A6C86);
+  static const Color bronzeTief = Color(0xFF5E4526);
+
+  /// Feine Schliffspuren: lang, unregelmäßig, nie im Takt.
+  static double schliff(int laengs, int quer) =>
+      math.sin(laengs * 0.23 + quer * 2.1) +
+      math.sin(laengs * 0.071 + quer * 5.3);
+}
+
 /// Wo die Ketten am Brett sitzen, vom Rand aus in Bildpunkten.
 const int _kettenEinzug = 9;
 
@@ -345,15 +360,15 @@ class SchildMaler extends CustomPainter {
     if (math.min(l, r) + math.min(o, u) < 2) return null;
     final rand = math.min(math.min(l, r), math.min(o, u));
     if (rand == 0 || math.min(l, r) + math.min(o, u) == 2) {
-      return HolzTon.kante;
+      return _Ton.kante;
     }
     // Die Ösen der Ketten, im oberen Rahmen.
     for (final kx in <int>[_kettenEinzug, w - 1 - _kettenEinzug]) {
       final dx = x - kx, dy = y - 2;
       if (dx.abs() <= 1 && dy.abs() <= 1) {
-        if (dx == 0 && dy == 0) return HolzTon.kante;
-        if (dx < 0 || dy < 0) return HolzTon.messingHell;
-        return dx > 0 && dy > 0 ? HolzTon.messingTief : HolzTon.messing;
+        if (dx == 0 && dy == 0) return _Ton.kante;
+        if (dx < 0 || dy < 0) return Palette.edelgold;
+        return dx > 0 && dy > 0 ? _Ton.bronzeTief : Palette.bronze;
       }
     }
     if (rand <= _leiste) {
@@ -361,19 +376,19 @@ class SchildMaler extends CustomPainter {
       final waag = math.min(o, u) <= math.min(l, r);
       final oben = waag ? o <= u : null;
       final links = waag ? null : l <= r;
-      if (oben == true) return rand == 1 ? HolzTon.glanz : HolzTon.licht;
-      if (links == true) return rand == 1 ? HolzTon.licht : HolzTon.holz;
-      if (oben == false) return rand == 1 ? HolzTon.tief : HolzTon.schatten;
-      return rand == 1 ? HolzTon.schatten : HolzTon.holz;
+      if (oben == true) return rand == 1 ? _Ton.glanz : _Ton.licht;
+      if (links == true) return rand == 1 ? _Ton.licht : _Ton.platte;
+      if (oben == false) return rand == 1 ? _Ton.tief : _Ton.schatten;
+      return rand == 1 ? _Ton.schatten : _Ton.platte;
     }
     // Die Fuge zwischen Rahmen und Tafel.
     if (rand == _leiste + 1) {
-      return o == rand || l == rand ? HolzTon.tief : HolzTon.schatten;
+      return o == rand || l == rand ? _Ton.tief : _Ton.schatten;
     }
     // Die Tafel: ruhige Maserung, oben eine Spur heller.
-    final f = HolzTon.faser(x, y * 2);
-    if (f > 1.75) return HolzTon.schatten;
-    return y < h * 0.45 ? HolzTon.holz : const Color(0xFF22334A);
+    final f = _Ton.schliff(x, y * 2);
+    if (f > 1.75) return _Ton.schatten;
+    return y < h * 0.45 ? _Ton.platte : _Ton.plattenTief;
   }
 
   @override

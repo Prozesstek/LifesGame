@@ -191,9 +191,7 @@ class LevelFortschritt extends StatelessWidget {
                   child: HolzBalken(
                     value: stand.ratio,
                     zoom: 2,
-                    color: gestiegen
-                        ? Palette.goldOnDark
-                        : Palette.accentOnDark,
+                    color: gestiegen ? Palette.edelgold : Palette.erfahrung,
                   ),
                 ),
               ],

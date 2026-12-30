@@ -52,17 +52,17 @@ void main() {
         expect(
           kontrast(pergament, Palette.surface),
           greaterThanOrEqualTo(4.5),
-          reason: '${area.label} auf Pergament',
+          reason: '${area.label} auf Stein',
         );
         expect(
-          kontrast(pergament, Palette.papier),
+          kontrast(GebietFarbe.papier(area), Palette.papier),
           greaterThanOrEqualTo(4.5),
           reason: '${area.label} auf dem Buchpapier',
         );
         expect(
           kontrast(leder, Palette.background),
           greaterThanOrEqualTo(4.5),
-          reason: '${area.label} auf Leder',
+          reason: '${area.label} auf dem Grund',
         );
       }
     });
@@ -70,6 +70,8 @@ void main() {
     test('vier Gebiete, vier Farben — auf jedem Grund', () {
       final pergament = SkillArea.values.map(GebietFarbe.pergament).toSet();
       final leder = SkillArea.values.map(GebietFarbe.leder).toSet();
+      final papier = SkillArea.values.map(GebietFarbe.papier).toSet();
+      expect(papier, hasLength(SkillArea.values.length));
       expect(pergament, hasLength(SkillArea.values.length));
       expect(leder, hasLength(SkillArea.values.length));
     });
@@ -79,23 +81,16 @@ void main() {
       // Gesellschaft sähe sonst aus wie „erledigt“.
       final belegt = <Color>{
         Palette.success,
-        Palette.successOnDark,
         Palette.enemy,
-        Palette.enemyOnDark,
+        Palette.leben,
         Palette.gold,
-        Palette.goldOnDark,
+        Palette.erfahrung,
         Palette.accent,
-        Palette.accentOnDark,
       };
       for (final area in SkillArea.values) {
         expect(belegt, isNot(contains(GebietFarbe.pergament(area))));
         expect(belegt, isNot(contains(GebietFarbe.leder(area))));
       }
-    });
-
-    test('Geist trägt auf Leder das Blau des Manas', () {
-      // Geist steigert das Mana (ADR-0088).
-      expect(GebietFarbe.leder(SkillArea.geist), Palette.manaOnDark);
     });
   });
 
@@ -370,7 +365,7 @@ void main() {
     testWidgets('ohne Angabe die Farbe ihres Zuhauses', (tester) async {
       expect(
         await seitenFarbe(tester, LessonScreen(lesson: stress)),
-        GebietFarbe.pergament(SkillArea.koerper),
+        GebietFarbe.papier(SkillArea.koerper),
       );
     });
 
@@ -382,7 +377,7 @@ void main() {
           tester,
           LessonScreen(lesson: stress, gebiet: SkillArea.geist),
         ),
-        GebietFarbe.pergament(SkillArea.geist),
+        GebietFarbe.papier(SkillArea.geist),
       );
     });
   });

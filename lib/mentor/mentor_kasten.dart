@@ -9,8 +9,8 @@ import '../ui/pulsieren.dart';
 import 'mentor.dart';
 import 'scheinwerfer.dart';
 
-/// Der Mentor mit seinem Satz: Bild links, Text rechts, auf Pergament im
-/// Holzrahmen.
+/// Der Mentor mit seinem Satz: Bild links, Text rechts, auf Stein im
+/// Rahmen.
 ///
 /// **Er schiebt sich herein**, wenn ein neuer Satz kommt, und steht dann
 /// still — keine Bewegung ohne Ende, also nichts, worauf
@@ -28,7 +28,7 @@ class MentorKasten extends StatelessWidget {
   /// Ob unten rechts das Zeichen steht, dass ein Tipp weiterführt.
   final bool weiter;
 
-  /// Ob er im eigenen Holzrahmen steht. In einem Dialog nicht: Der hat
+  /// Ob er im eigenen Rahmen steht. In einem Dialog nicht: Der hat
   /// schon einen, und zwei ineinander wären dicker als der Inhalt.
   final bool gerahmt;
 

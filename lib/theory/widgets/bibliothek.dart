@@ -7,7 +7,7 @@ import '../../ui/palette.dart';
 /// und hinter jeder Seite, die gelesen wird.
 ///
 /// Füllt den Bildschirm und wird mittig beschnitten; ein Schleier aus
-/// Leder dunkelt sie ab, damit davor Schrift auf Leder lesbar bleibt.
+/// Leder dunkelt sie ab, damit davor Schrift auf dem Grund lesbar bleibt.
 class Bibliothek extends StatelessWidget {
   const Bibliothek({required this.child, this.schleier = 0.45, super.key});
 

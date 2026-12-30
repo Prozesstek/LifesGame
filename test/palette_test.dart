@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lifes_game/theory/widgets/buch_stil.dart';
 import 'package:lifes_game/ui/palette.dart';
 
 /// Ob jede Farbe auf ihrem Untergrund lesbar ist.
@@ -29,15 +30,15 @@ void main() {
   const fuerText = 4.5;
   const fuerFlaechen = 3.0;
 
-  test('auf dem Buchpapier ist die Schrift so lesbar wie auf Pergament', () {
-    // Die Seite im Wissensbaum (23.10.): dieselbe Tinte, hellerer Grund.
-    expect(kontrast(Palette.text, Palette.papier), greaterThanOrEqualTo(7));
-    for (final farbe in <Color>[Palette.textDim, Palette.accent]) {
-      expect(kontrast(farbe, Palette.papier), greaterThanOrEqualTo(fuerText));
-    }
+  test('auf dem Buchpapier steht Tinte, lesbar wie auf Stein', () {
+    expect(kontrast(BuchStil.tinte, Palette.papier), greaterThanOrEqualTo(7));
+    expect(
+      kontrast(Palette.akzentPapier, Palette.papier),
+      greaterThanOrEqualTo(fuerText),
+    );
   });
 
-  group('Auf Pergament', () {
+  group('Auf Stein', () {
     const grund = Palette.surface;
 
     test('der Ertrag ist als große Zahl lesbar und unterscheidbar', () {
@@ -62,9 +63,9 @@ void main() {
       }
     });
 
-    test('helle Schrift auf dem Akzent ebenfalls', () {
+    test('Schrift auf dem Akzent ebenfalls', () {
       // Der aktive Reiter im Laden und der Knopf für eine eigene
-      // Gewohnheit sind gefüllt — dort steht Pergament auf Akzent.
+      // Gewohnheit sind gefüllt — dort steht Schiefer auf Türkis.
       expect(
         kontrast(Palette.surface, Palette.accent),
         greaterThanOrEqualTo(fuerFlaechen),
@@ -84,7 +85,7 @@ void main() {
     });
   });
 
-  group('Auf Leder', () {
+  group('Auf dem Grund', () {
     const grund = Palette.background;
 
     test('Schrift ist gut lesbar', () {
@@ -126,21 +127,47 @@ void main() {
     });
   });
 
-  group('Die beiden Welten bleiben getrennt', () {
-    test('kein Pergamentwert taugt als Schrift auf Leder', () {
-      // Das ist keine Spitzfindigkeit, sondern genau die Verwechslung,
-      // die den Fehler erzeugt: Wer im Kampf `Palette.text` nimmt statt
-      // `Palette.textOnDark`, schreibt mit Tinte auf Leder.
+  group('Vier Lichtstufen (ADR-0110)', () {
+    test('Leben, Gold und Erfahrung sind auf Stein zu unterscheiden', () {
+      for (final farbe in <Color>[
+        Palette.erfahrung,
+        Palette.edelgold,
+        Palette.leben,
+      ]) {
+        expect(
+          kontrast(farbe, Palette.surface),
+          greaterThanOrEqualTo(fuerFlaechen),
+        );
+      }
       expect(
-        kontrast(Palette.text, Palette.background),
-        lessThan(fuerFlaechen),
+        kontrast(Palette.erfahrung, Palette.edelgold),
+        greaterThan(1.4),
+        reason: 'Beide stehen oft nebeneinander.',
       );
     });
 
-    test('und umgekehrt', () {
+    test('helle Schrift ist auf jedem Metall lesbar', () {
+      for (final metall in <Color>[
+        Palette.metallHell,
+        Palette.metallMitte,
+        Palette.metallDunkel,
+        Palette.petrol,
+      ]) {
+        expect(
+          kontrast(Palette.textOnDark, metall),
+          greaterThanOrEqualTo(fuerText),
+        );
+      }
+    });
+
+    test('ein Blatt liegt heller über den Karten', () {
       expect(
-        kontrast(Palette.textOnDark, Palette.surface),
-        lessThan(fuerFlaechen),
+        Palette.surfaceSheet.computeLuminance(),
+        greaterThan(Palette.surface.computeLuminance()),
+      );
+      expect(
+        kontrast(Palette.textDim, Palette.surfaceSheet),
+        greaterThanOrEqualTo(fuerText),
       );
     });
   });

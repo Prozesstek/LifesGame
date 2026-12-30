@@ -37,6 +37,7 @@ import 'blatt_klappe.dart';
 import 'rarity_badge.dart';
 import '../../home/erster_start.dart';
 import '../../mentor/zeigefinger.dart';
+import '../../ui/item_glanz.dart';
 
 /// Zeigt das Blatt zu [item] — mit [exemplar], wenn ein bestimmtes
 /// angetippt wurde.
@@ -108,23 +109,26 @@ class GearSheet extends ConsumerWidget {
                 children: <Widget>[
                   // Das Bild im Rahmen seiner Seltenheit, wie auf der
                   // Kachel, von der man kommt.
-                  Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: Palette.surfaceRaised,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: RarityBadge.rahmenOf(item.rarity),
-                        width: RarityBadge.rahmenBreite,
+                  ItemGlanz(
+                    seltenheit: item.rarity,
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: Palette.surfaceRaised,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: RarityBadge.rahmenOf(item.rarity),
+                          width: RarityBadge.rahmenBreite,
+                        ),
                       ),
+                      child: pfad != null
+                          ? PixelArt(
+                              assetPath: pfad,
+                              side: _bildSeite,
+                              fallback: _ersatz(),
+                            )
+                          : _ersatz(),
                     ),
-                    child: pfad != null
-                        ? PixelArt(
-                            assetPath: pfad,
-                            side: _bildSeite,
-                            fallback: _ersatz(),
-                          )
-                        : _ersatz(),
                   ),
                   const SizedBox(width: 12),
                   Expanded(

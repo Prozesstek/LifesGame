@@ -26,8 +26,8 @@ class Konfetti {
   static const double schwere = 900;
   static const double luft = 2.2;
 
-  /// Die Farben: alles, was im Spiel Freude bedeutet, auf Leder wie auf
-  /// Pergament zu sehen.
+  /// Die Farben: alles, was im Spiel Freude bedeutet, auf dem Grund wie auf
+  /// Stein zu sehen.
   static const List<Color> farben = <Color>[
     Palette.goldOnDark,
     Palette.accentOnDark,

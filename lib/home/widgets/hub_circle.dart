@@ -65,7 +65,7 @@ class HubCircle extends StatelessWidget {
   ///
   /// **Kleiner nur, wenn vier in eine Reihe muessen** (ADR-0057). Vier
   /// Kreise mit ihrem Namen darunter brauchen bei 72 Punkten 352 Punkte
-  /// Breite ([labelWidth]); im Holzrahmen über die ganze Breite bleiben
+  /// Breite ([labelWidth]); in der Tafel über die ganze Breite bleiben
   /// einem Handy 358. Zeichen und Symbol wachsen und schrumpfen mit,
   /// damit der kleine Kreis aussieht wie der grosse.
   final double size;
@@ -78,11 +78,11 @@ class HubCircle extends StatelessWidget {
   /// Breite oder Höhe, was größer ist, **bei allen gleich** (19.11.2026,
   /// Frederik: „exakt angleichen“). Vorher war das Bild gleich groß und
   /// die Figur darin verschieden (62 bis 66 %). 0,61 ist das Größte,
-  /// bei dem die Charakter-Silhouette noch auf dem Pergament bleibt.
+  /// bei dem die Charakter-Silhouette noch auf dem Stein bleibt.
   static const double symbolAnteil = 0.61;
 
   /// Wie weit eine Figur von der Mitte reichen darf, in halben
-  /// Kreisbreiten. Die Pergamentfläche von `ButtonBG.png` endet bei
+  /// Kreisbreiten. Die Steinfläche von `ButtonBG.png` endet bei
   /// 0,875; bis zum 11.11.2026 blieben 0,78, seither knapp davor.
   static const double symbolInnen = 0.85;
 
@@ -173,7 +173,7 @@ class HubCircle extends StatelessWidget {
 
     // Zwei Farben, weil es zwei Untergründe gibt: der schlichte Kreis
     // steht auf dunklem Grund, das Zeichen auf der Zeichnung dagegen auf
-    // Pergament. Ein Wert für beides wäre auf einem der beiden
+    // Stein. Ein Wert für beides wäre auf einem der beiden
     // unlesbar.
     final farbe = isLocked ? Palette.muted : Palette.accent;
 
@@ -203,7 +203,7 @@ class HubCircle extends StatelessWidget {
                         child: IgnorePointer(
                           child: PlatzLaedtEin(
                             aktiv: true,
-                            radius: size,
+                            rund: true,
                             child: const SizedBox.expand(),
                           ),
                         ),
