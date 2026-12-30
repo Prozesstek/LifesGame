@@ -12,7 +12,28 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 28.12.2026 · AktivesBrett
+**Zuletzt aktualisiert:** 30.12.2026 · AktivesBrett
+
+---
+
+## 30.12.2026: der Schlund
+
+AktivesBrett, mit vier GIFs von Gemini: der **Schlund** (Wächter) steht,
+spuckt, springt und schlägt; `Schlund_Idle`, `_Spucken`, `_Sprung`,
+`_Schlag`, je 150 × 150, Füße bei (68, 145). Auf ihrem Raster gepixelt
+(3,4 bis 4,1 Pixel, so gewählt, dass er in allen gleich groß ist),
+**die Augen rot leuchtend nachgemalt** (AktivesBrett: „dass man die augen
+bei allen animationen besser sieht“) — in der Palette gingen sie unter;
+gefunden an den GIFs, verfolgt von Bild zu Bild. Laufen spielt das
+Stehen schneller, der Sprung landet mit seiner Ankündigung (`Pose.sprung`).
+
+**Der Blutball fliegt aus dem Maul** (`Schlund_Ball.png`, aus dem Spucken
+geschnitten, in Flugrichtung gedreht): Dafür holt der Schlund jetzt
+0,5 s aus (`ActionBalance.slaadSpitWindup`, `BossThrowStarted`), bis dahin
+spuckte er sofort; der Ball startet vor ihm über seiner Mitte
+(`slaadSpitMouthX/Y`) und fliegt gerade auf den Helden. **`pit_sim` nicht
+gelaufen.** `CrimsonSlaad.png` liegt weiter im Ordner. **Woher die
+Vorlagen stammen:** Gemini. Nicht gespielt, nicht am Handy.
 
 ---
 

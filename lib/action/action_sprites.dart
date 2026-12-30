@@ -22,6 +22,9 @@ enum Pose {
   wurf,
   stoss,
   ansturm,
+
+  /// Der Sprung des Schlunds.
+  sprung,
 }
 
 /// Ein Streifen gleich grosser Bilder nebeneinander, von links nach rechts.
@@ -345,17 +348,32 @@ abstract final class GrubeFiguren {
     scale: 5,
   );
 
-  /// Der Schlund — der Crimson Slaad. Er springt; die Höhe dazu kommt
-  /// aus der Simulation, nicht aus dem Bild.
+  /// **Der Schlund** (30.12.2026, AktivesBrett): vier GIFs von Gemini —
+  /// Stehen, Spucken, Sprung, Schlag, auf ihrem Raster gepixelt (3,4 bis
+  /// 4,1 Pixel, so gewählt, dass er überall gleich gross ist), die Augen
+  /// leuchtend rot nachgemalt, sonst gingen sie in der Palette unter.
+  /// Laufen spielt das Stehen schneller. Beim **Spucken** ist der Ball
+  /// aus dem Bild genommen: Bild 0–9 holt er aus, dann fliegt
+  /// [GrubeFiguren.schlundBall] aus dem Maul. Der **Sprung** landet mit
+  /// Bild 16 — so lang wie die Ankündigung; die Höhe kommt zusätzlich aus
+  /// der Simulation. Beim **Schlag** fehlen die ersten 9 Bilder, damit der
+  /// Hieb mit dem Treffer kommt. Rahmen 150 × 150, Füsse bei (68, 145).
+  /// Ersetzt `CrimsonSlaad.png` (liegt weiter im Ordner).
   static const Figure slaad = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('CrimsonSlaad.png', 4, fps: 6),
+      Pose.idle: SpriteStrip('Schlund_Idle.png', 30, fps: 10),
+      Pose.walk: SpriteStrip('Schlund_Idle.png', 30, fps: 18),
+      Pose.attack: SpriteStrip('Schlund_Schlag.png', 21, fps: 22),
+      Pose.attack2: SpriteStrip('Schlund_Schlag.png', 21, fps: 22),
+      Pose.wurf: SpriteStrip('Schlund_Spucken.png', 20, fps: 20),
+      Pose.sprung: SpriteStrip('Schlund_Sprung.png', 30, fps: 16),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 1,
-    scale: 5,
+    frameSize: 150,
+    footX: 68,
+    footY: 145,
+    topY: 63,
+    scale: 0.97,
+    smooth: true,
   );
 
   /// Der Sumpftroll — der Swamp Troll, der türkise Bruder des Steintrolls.
@@ -600,6 +618,10 @@ abstract final class GrubeFiguren {
   /// geschnitten, 45 × 43 — so fliegt, was er losgelassen hat, weiter.
   static const String fels = 'Zyklop_Fels.png';
 
+  /// Der Blutball, den der Schlund spuckt — aus seinem Spucken
+  /// geschnitten, Blick nach rechts: vorn der Ball, hinten der Schweif.
+  static const String schlundBall = 'Schlund_Ball.png';
+
   /// Der Pfeil des Bogens (13.12.2026, AktivesBrett): KI-Vorlage auf
   /// ihrem Raster gepixelt, 80 × 14, Spitze nach rechts.
   static const String pfeil = 'Pfeil.png';
@@ -723,6 +745,7 @@ abstract final class GrubeFiguren {
       for (final strip in figure.strips.values) strip.file,
     stein,
     fels,
+    schlundBall,
     pfeil,
     crit,
     drache,
@@ -740,7 +763,8 @@ extension PoseTiming on Pose {
       this == Pose.hurt ||
       this == Pose.wurf ||
       this == Pose.stoss ||
-      this == Pose.ansturm;
+      this == Pose.ansturm ||
+      this == Pose.sprung;
 }
 
 /// Welche Pose gilt — eine Regel, eine Stelle.
@@ -962,6 +986,25 @@ class GrubeBilder {
       ),
       _weich,
     );
+    canvas.restore();
+    return true;
+  }
+
+  /// Zeichnet den Blutball des Schlunds an [mitte], in Flugrichtung
+  /// [richtung] gedreht: Der Ball liegt auf der Stelle des Geschosses, der
+  /// Schweif dahinter.
+  bool drawSchlundBall(Canvas canvas, Offset mitte, Offset richtung) {
+    final image = _images[GrubeFiguren.schlundBall];
+    if (image == null) return false;
+    const massstab = 0.6;
+    final w = image.width.toDouble();
+    final h = image.height.toDouble();
+    canvas.save();
+    canvas.translate(mitte.dx, mitte.dy);
+    canvas.rotate(math.atan2(richtung.dy, richtung.dx));
+    canvas.scale(massstab);
+    // Der Ball sitzt vorn, 16 Bildpunkte vor dem rechten Rand.
+    canvas.drawImage(image, Offset(-(w - 16), -h / 2), _weich);
     canvas.restore();
     return true;
   }
