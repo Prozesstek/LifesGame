@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:action_combat/action_combat.dart';
 import 'package:flutter/material.dart';
 
+import 'action_sprites.dart';
+
 /// **Licht und Dunkel in der Grube** (10.12.2026, Frederik: „mach 1 und 2“).
 ///
 /// Die Grube ist abgedunkelt, hell ist es nur um den Helden und unter den
@@ -53,11 +55,20 @@ class GrubeLicht {
   }
 
   /// Malt die Fackeln selbst, auf der Wand — unter dem Dunkel.
-  void zeichneFackeln(Canvas canvas, Rect sichtbar, double zeit) {
+  void zeichneFackeln(
+    Canvas canvas,
+    Rect sichtbar,
+    double zeit, {
+    GrubeBilder? bilder,
+  }) {
     for (var i = 0; i < fackeln.length; i++) {
       final f = fackeln[i];
       if (!sichtbar.inflate(fackelRadius).contains(f)) continue;
       final fl = flackern(i, zeit);
+      // Frederiks Fackel; ohne Bild die gemalte.
+      if (bilder?.drawFackel(canvas, f, ActionBalance.tileSize, fl) ?? false) {
+        continue;
+      }
       // Halter
       canvas.drawRect(
         Rect.fromCenter(center: f.translate(0, 6), width: 4, height: 10),

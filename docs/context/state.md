@@ -16,6 +16,26 @@
 
 ---
 
+## 30.12.2026, danach: Mauern statt Steine im Dungeon
+
+Frederik, mit einem Bild aus acht Mauerstücken: „das hätte ich gerne als
+wände im dungeon die die steine ersetzen“. Geschnitten auf ihr Raster
+(102 × 94, `tool/wandstuecke.py`), je Stück zwei Felder breit.
+
+| Was | Wie |
+|---|---|
+| **Vorderseite** | wo Boden vor der Wand liegt: alle Reihen, bei dünnen Mauern Deckschicht und zwei Reihen |
+| **Von oben** | eine dunklere Mauerkrone mit heller Kante zum Boden; davor liegt ein Schatten |
+| **Varianten** | Moos und Bewuchs an bewachsenem Boden, Schutt und Risse an zerfallenem, Runen und Nässe selten |
+| **Fackeln** | aus dem Bild geschnitten statt gemalt, nur die Flamme flackert |
+
+Nur Bild: Wege und Wände der Karte sind unverändert, auch im Tagesdungeon.
+Der gerufene Fels ist weiter der alte Stein. **Ohne Rückfrage entschieden:**
+Verteilung und die dunkle Krone. Gerendert auf Etage 3, 12 und 14, nicht
+gespielt.
+
+---
+
 ## 30.12.2026: das neue Design ist gebaut, auf einem eigenen Branch
 
 Frederik: „lass das neue design umbauen. auf einem eigenen branch das wir
@@ -38,7 +58,7 @@ Buch auf Papier, Leben rot, Erfahrung heller als Gold.
 **AktivesBrett hat nicht zugestimmt**; der Holzrahmen im Laden war sein
 Wunsch.
 
-App 1240 (vorher 1249: Tests des Rahmens und des Windes sind weg, neue
+App 1245 (vorher 1249: Tests des Rahmens und des Windes sind weg, neue
 dazu). Rund 30 Bildschirme in 390 × 844 gerendert und angesehen, der
 Web-Build läuft durch.
 
@@ -504,7 +524,7 @@ Eingang des Dungeons führt „Zurück“ des Handys.
 der Systemschrift statt in Alegreya Sans — `Holz.buttonStyle` nannte
 keine. Jetzt schon.
 
-App 1240 (vorher 1228). In 390 × 844 und 360 × 640 gerendert. **Nicht gehört; Die nächste
+App 1245 (vorher 1228). In 390 × 844 und 360 × 640 gerendert. **Nicht gehört; Die nächste
 Etage aus einem echten Sieg heraus ist nicht durchgespielt.**
 AktivesBrett hat es nicht gesehen.
 
@@ -1847,7 +1867,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1240, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1245, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

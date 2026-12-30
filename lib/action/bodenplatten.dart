@@ -25,6 +25,9 @@ enum Bodenplatte {
   ];
 }
 
+/// Wie es an einer Stelle der Grube aussieht, Boden und Mauer zusammen.
+enum Gegend { stein, bewachsen, zerfallen }
+
 /// Welche Platte wo liegt — **nur Darstellung**, reine Rechnung.
 ///
 /// Gestreut wird in **Gegenden** von [gegend] × [gegend] Platten: Die
@@ -85,9 +88,20 @@ abstract final class Bodenbelag {
     return (platte: platte, gespiegelt: wurf.nextBool());
   }
 
-  static Map<Bodenplatte, int> _gegendAn(int gx, int gy) {
+  static Map<Bodenplatte, int> _gegendAn(int gx, int gy) =>
+      switch (_gegend(gx, gy)) {
+        Gegend.stein => _stein,
+        Gegend.bewachsen => _bewachsen,
+        Gegend.zerfallen => _zerfallen,
+      };
+
+  static Gegend _gegend(int gx, int gy) {
     final wurf = math.Random(gx * 6151 + gy * 49157 + 5).nextInt(100);
-    if (wurf < 60) return _stein;
-    return wurf < 82 ? _bewachsen : _zerfallen;
+    if (wurf < 60) return Gegend.stein;
+    return wurf < 82 ? Gegend.bewachsen : Gegend.zerfallen;
   }
+
+  /// In welcher Gegend das **Feld** ([x], [y]) liegt — für die Mauern.
+  static Gegend gegendAnFeld(int x, int y) =>
+      _gegend((x / (felder * gegend)).floor(), (y / (felder * gegend)).floor());
 }

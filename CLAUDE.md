@@ -148,6 +148,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/action/pit_beute.dart` | **was ein Fund ist** (ADR-0083): würfelt beim Fallen mit `GearLoot.cascade` aus Ebene, Startwert des Laufs und Nummer des Fundes — reine Rechnung | Flutter |
 | `lib/action/beute_am_boden.dart` | zeichnet Funde **wie in Diablo** (29.12.2026): springen aus dem Gegner, drehen sich, kommen auf, schweben schräg über ihrem Schatten (`BeuteFlug`, reine Rechnung); das Bild des Platzes (`GearIcons.gruppeFor`), umrandet in der Farbe der Seltenheit; **über dem Dunkel** — nur Darstellung | Flutter |
 | `lib/action/bodenplatten.dart` | **welche der acht Bodenplatten wo liegt**: Gegenden aus Stein, bewachsen oder zerfallen, aus dem Ort gewürfelt (`Bodenbelag.an`); eine Platte geht über 2 × 2 Felder | Flutter |
+| `lib/action/mauer.dart` | **welches Mauerstück wo steht** und was man davon sieht: vorn die Steine, von oben die dunklere Krone (`Mauerteil`); bewachsen und zerfallen, wo es der Boden ist (`Gegend`) — nur Darstellung | Flutter |
 | `lib/action/beute_licht.dart` | **das Licht um einen Fund**, je seltener, desto mehr: Schein am Boden, Funken, Strahl ab Selten, **Säule und Strahlenkranz bei Legendärem**; `BeuteLicht.of`, eine Tabelle | Flutter |
 | `lib/action/beute_regen.dart` | **der Goldregen**: was ein Gegner bringt, fliegt als Münzen und Funken zum Helden, dazu Kasse, Balken und Aufstieg — reine Rechnung, **nur Darstellung dessen, was die Welt schon gezahlt hat**; nach einer Niederlage **nimmt er alles zurück** samt der eingesammelten Funde (`verliere`, [ADR-0084](docs/decisions/0084-die-niederlage-nimmt.md)) | Flutter |
 | `lib/action/staerker_werden.dart` | **drei Tipps nach einer Niederlage** aus dem eigenen Stand — leerer Platz, Besseres im Rucksack, freie Punkte, Häkchen bis In Form, Laden; nie zwei in denselben Bereich — reine Rechnung | Flutter |
@@ -292,6 +293,7 @@ durch die Grube ersetzt und gelöscht.
 | `tool/pixel/app_icon.px.js` | **das Startsymbol** der App: Wappen mit „LG“ über dem Berg in der Dämmerung, Tannen, Holzschild „LIFES GAME“ im Holzrahmen | pxl |
 | `tool/pixel/app_icon.js` | legt es in alle Größen: Android klassisch und adaptiv in zwei Ebenen (`ic_launcher_background`/`_foreground`, ohne Rahmen, Vordergrund auf 88 % — **die Form des Launchers schneidet**, `--vorschau` zeigt Squircle und Kreis), Web, Favicon, 512 für den Store (`docs/store/`) | Node |
 | `tool/bodenplatten.py` | schneidet die acht Bodenplatten aus `docs/vorlagen/boden/` auf ihr echtes Raster (Python mit Pillow und numpy) | Python |
+| `tool/wandstuecke.py` | schneidet die Mauerstücke, die Krone und die Fackel aus `docs/vorlagen/boden/waende.jpg` (Python mit Pillow und numpy) | Python |
 | `tool/sprite_verpixeln.py` | **macht aus einem Bild der KI ein Sprite**: freistellen, auf 64 × 64 verkleinern, Farben zusammenlegen, Umriss (ohne um die Sehne), abgelegt als 256 × 256 — die Bilder kommen aus ComfyUI mit SDXL und der LoRA `pixel-art-xl`, **ComfyUI liegt nicht im Repo** | Python |
 | `tool/faehigkeit_icons.py` | **zeichnet** die zwölf Bilder zu AktivesBretts Fähigkeiten nach `assets/Faehigkeiten/` — aus Formen, nicht aus dem Raven-Paket (nur Standardbibliothek) | Python |
 | `tool/kampf_klaenge.py` | **rechnet** die zwölf Klänge der Grube nach `assets/Sound/` — Platzhalter, die dem Projekt gehören (nur Standardbibliothek) | Python |
@@ -396,7 +398,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1240 Tests
+flutter test             # 1245 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation

@@ -7,6 +7,7 @@ import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
 import 'bodenplatten.dart';
+import 'mauer.dart';
 import 'waffe_in_der_hand.dart';
 
 /// Was eine Figur gerade tut — und damit, welcher Streifen läuft.
@@ -692,6 +693,7 @@ abstract final class GrubeFiguren {
     drache,
     dracheFeuer,
     ...Bodenplatte.dateien,
+    ...Mauer.dateien,
   };
 }
 
@@ -892,7 +894,93 @@ class GrubeBilder {
     );
   }
 
-  /// Zeichnet den Stein in [dst] — als Wandblock oder als Wurf.
+  /// Ob alle Mauerstücke geladen sind — sonst bleiben die Klötze.
+  bool get hatMauer => Mauer.dateien.every((d) => _images[d] != null);
+
+  /// Die Vorderseite der Mauer am Feld ([x], [y]): die linke oder rechte
+  /// Hälfte ihres Stücks. Sie steht auf der Unterkante des Feldes; eine
+  /// dicke Mauer reicht mit allen Reihen über das Feld dahinter, eine
+  /// dünne hat nur Deckschicht und zwei Reihen.
+  void drawMauerFront(
+    Canvas canvas,
+    int x,
+    int y,
+    double feld, {
+    required bool dick,
+  }) {
+    final image = _images[Mauer.dateiAn(x, y)]!;
+    const halb = Mauer.bildBreite / Mauer.felder;
+    final punkt = feld / halb;
+    final links = (x % Mauer.felder) * halb;
+    final unten = (y + 1) * feld;
+
+    // Von [von] bis [bis] in Bildpunkten, die Unterkante bei [fuss].
+    double zeichne(num von, num bis, double fuss) {
+      final hoehe = (bis - von) * punkt;
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTRB(links, von.toDouble(), links + halb, bis.toDouble()),
+        Rect.fromLTWH(x * feld, fuss - hoehe, feld, hoehe),
+        _weich,
+      );
+      return fuss - hoehe;
+    }
+
+    const ganz = 2 * Mauer.luft + Mauer.bildHoehe;
+    final fuss = unten + Mauer.luft * punkt;
+    if (dick) {
+      zeichne(0, ganz, fuss);
+      return;
+    }
+    final mitte = zeichne(Mauer.luft + Mauer.untereReihen, ganz, fuss);
+    zeichne(0, Mauer.luft + Mauer.deckschicht, mitte);
+  }
+
+  /// Die Mauer von oben, an der Welt ausgerichtet.
+  void drawMauerKrone(Canvas canvas, int x, int y, double feld) {
+    const halb = Mauer.bildBreite / Mauer.felder;
+    canvas.drawImageRect(
+      _images[Mauer.krone]!,
+      Rect.fromLTWH(
+        (x % Mauer.felder) * halb,
+        (y % Mauer.felder) * halb,
+        halb,
+        halb,
+      ),
+      Rect.fromLTWH(x * feld, y * feld, feld, feld),
+      _weich,
+    );
+  }
+
+  /// Eine Fackel an der Mauer, ihre Mitte bei [mitte]. Mit [flackern]
+  /// (0,85 bis 1) wird nur die Flamme kürzer. Ohne Bild `false`.
+  bool drawFackel(Canvas canvas, Offset mitte, double feld, double flackern) {
+    final image = _images[Mauer.fackel];
+    if (image == null) return false;
+    final punkt = feld * Mauer.felder / Mauer.bildBreite;
+    final b = image.width.toDouble(), h = image.height.toDouble();
+    final oben = mitte.dy - h * punkt / 2;
+    final links = mitte.dx - b * punkt / 2;
+    const flamme = Mauer.flammenHoehe;
+    final hoch = flamme * punkt * (flackern - 0.85 + 0.75) / 0.9;
+    final trennung = oben + flamme * punkt;
+    canvas
+      ..drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, b, flamme),
+        Rect.fromLTRB(links, trennung - hoch, links + b * punkt, trennung),
+        _weich,
+      )
+      ..drawImageRect(
+        image,
+        Rect.fromLTRB(0, flamme, b, h),
+        Rect.fromLTRB(links, trennung, links + b * punkt, oben + h * punkt),
+        _weich,
+      );
+    return true;
+  }
+
+  /// Zeichnet den Stein in [dst] — als gerufener Fels oder als Wurf.
   ///
   /// [rotation] dreht um die Mitte von [dst]; ein geworfener Brocken
   /// rollt.
