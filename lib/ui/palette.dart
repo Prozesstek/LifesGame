@@ -21,6 +21,9 @@ import 'package:flutter/material.dart';
 abstract final class Palette {
   // Die acht Farben der Farbwelt (Frederik, 29.12.2026).
   static const Color nacht = Color(0xFF101522);
+
+  /// Das Violett der Dämmerung, in das jede Fläche unten übergeht.
+  static const Color daemmerung = Color(0xFF231C3D);
   static const Color schiefer = Color(0xFF202C40);
   static const Color petrol = Color(0xFF263F52);
   static const Color magie = Color(0xFF35B9D5);

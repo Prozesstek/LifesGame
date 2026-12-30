@@ -159,10 +159,13 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                   top: -schieben,
                   width: breite,
                   height: LadenBild.hoehe * skala,
-                  child: const Image(
-                    image: AssetImage(LadenBild.pfad),
-                    fit: BoxFit.fill,
-                    filterQuality: FilterQuality.medium,
+                  child: const ColorFiltered(
+                    colorFilter: LadenBild.nacht,
+                    child: Image(
+                      image: AssetImage(LadenBild.pfad),
+                      fit: BoxFit.fill,
+                      filterQuality: FilterQuality.medium,
+                    ),
                   ),
                 ),
                 Positioned.fromRect(
@@ -325,11 +328,14 @@ class _Tresen extends StatelessWidget {
                 top: 0,
                 bottom: 0,
                 width: pfosten,
-                child: Image(
-                  image: AssetImage(LadenBild.pfostenLinks),
-                  repeat: ImageRepeat.repeatY,
-                  fit: BoxFit.fitWidth,
-                  alignment: Alignment.topCenter,
+                child: ColorFiltered(
+                  colorFilter: LadenBild.nacht,
+                  child: Image(
+                    image: AssetImage(LadenBild.pfostenLinks),
+                    repeat: ImageRepeat.repeatY,
+                    fit: BoxFit.fitWidth,
+                    alignment: Alignment.topCenter,
+                  ),
                 ),
               ),
               const Positioned(
@@ -337,11 +343,14 @@ class _Tresen extends StatelessWidget {
                 top: 0,
                 bottom: 0,
                 width: pfosten,
-                child: Image(
-                  image: AssetImage(LadenBild.pfostenRechts),
-                  repeat: ImageRepeat.repeatY,
-                  fit: BoxFit.fitWidth,
-                  alignment: Alignment.topCenter,
+                child: ColorFiltered(
+                  colorFilter: LadenBild.nacht,
+                  child: Image(
+                    image: AssetImage(LadenBild.pfostenRechts),
+                    repeat: ImageRepeat.repeatY,
+                    fit: BoxFit.fitWidth,
+                    alignment: Alignment.topCenter,
+                  ),
                 ),
               ),
               Padding(

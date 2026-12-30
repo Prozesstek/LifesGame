@@ -256,7 +256,7 @@ class _Antwort extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: gewaehlt ? Palette.goldOnDark : Colors.transparent,
+            color: gewaehlt ? Palette.magie : Colors.transparent,
             width: 2.5,
           ),
         ),

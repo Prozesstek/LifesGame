@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'dauer.dart';
 import 'druck.dart';
 import 'flaeche.dart';
+import 'menue_leiste.dart';
 import 'palette.dart';
 import 'schrift.dart';
 import 'tafel_um_inhalt.dart';
@@ -213,8 +214,9 @@ class HolzRahmen extends StatelessWidget {
   Widget build(BuildContext context) {
     return TafelUmInhalt(
       decoration: Flaeche.karte(
+        dichte: 1,
         farbe: Palette.surfaceSheet,
-        betont: golden ? Palette.edelgold : Palette.bronze,
+        betont: golden ? Palette.edelgold : Palette.metallKante,
       ),
       maler: const SteinMaler(),
       rand: rand,
@@ -274,7 +276,11 @@ class HolzKarte extends StatelessWidget {
         duration: wechsel,
         curve: Curves.easeOut,
         clipBehavior: Clip.antiAlias,
-        decoration: Flaeche.karte(farbe: color, betont: betont),
+        decoration: Flaeche.karte(
+          farbe: color,
+          betont: betont,
+          dichte: color == Palette.surface ? Flaeche.kartenDichte : 1,
+        ),
         // **Ein durchsichtiges Material auf dem Stein.** Listeneinträge
         // und Knöpfe malen ihre Tipp-Welle auf das nächste Material
         // darüber; ohne dieses hier läge die Farbe der Karte dazwischen
@@ -367,7 +373,8 @@ class HolzDialog extends StatelessWidget {
               constraints: BoxConstraints(maxHeight: hoehe > 0 ? hoehe : 0),
               child: Theme(
                 data: Theme.of(context).copyWith(
-                  dialogTheme: const DialogThemeData(
+                  dialogTheme: DialogThemeData(
+                    titleTextStyle: MenueLeiste.titel.copyWith(fontSize: 25),
                     backgroundColor: Colors.transparent,
                     elevation: 0,
                     insetPadding: EdgeInsets.zero,

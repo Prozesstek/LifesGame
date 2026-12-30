@@ -333,7 +333,6 @@ abstract final class _Ton {
   static const Color plattenTief = Color(0xFF22334A);
   static const Color licht = Color(0xFF2B4157);
   static const Color glanz = Color(0xFF4A6C86);
-  static const Color bronzeTief = Color(0xFF5E4526);
 
   /// Feine Schliffspuren: lang, unregelmäßig, nie im Takt.
   static double schliff(int laengs, int quer) =>
@@ -367,8 +366,8 @@ class SchildMaler extends CustomPainter {
       final dx = x - kx, dy = y - 2;
       if (dx.abs() <= 1 && dy.abs() <= 1) {
         if (dx == 0 && dy == 0) return _Ton.kante;
-        if (dx < 0 || dy < 0) return Palette.edelgold;
-        return dx > 0 && dy > 0 ? _Ton.bronzeTief : Palette.bronze;
+        if (dx < 0 || dy < 0) return _Ton.glanz;
+        return dx > 0 && dy > 0 ? _Ton.kante : _Ton.licht;
       }
     }
     if (rand <= _leiste) {

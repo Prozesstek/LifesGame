@@ -110,19 +110,19 @@ class _Schloss extends StatelessWidget {
       decoration: BoxDecoration(
         color: Palette.background,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Palette.goldOnDark, width: 1),
+        border: Border.all(color: Palette.metallKante, width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          const Icon(Icons.lock, size: 12, color: Palette.goldOnDark),
+          const Icon(Icons.lock, size: 12, color: Palette.textOnDark),
           const SizedBox(width: 3),
           Text(
             '$level',
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.bold,
-              color: Palette.goldOnDark,
+              color: Palette.textOnDark,
             ),
           ),
         ],

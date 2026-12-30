@@ -38,12 +38,26 @@ Buch auf Papier, Leben rot, Erfahrung heller als Gold.
 **AktivesBrett hat nicht zugestimmt**; der Holzrahmen im Laden war sein
 Wunsch.
 
-App 1235 (vorher 1249: Tests des Rahmens und des Windes sind weg, neue
+App 1238 (vorher 1249: Tests des Rahmens und des Windes sind weg, neue
 dazu). Rund 30 Bildschirme in 390 × 844 gerendert und angesehen, der
 Web-Build läuft durch.
 
+**Danach** gab Frederik die Richtung schriftlich vor: „Mystical Dark Fantasy
+Pixel Art“, im Wortlaut in
+[`designphilosophie.md`](../vorlagen/designphilosophie.md). Daraufhin:
+
+| Was | Wie |
+|---|---|
+| **Eigene Orte** | Gewohnheiten vor einem Steinkreis, Charakter und Einstellungen in einer Säulenhalle, Statistik und Rückblicke in einer Sternwarte, die Sammlung in einem Archiv — im Code gezeichnet, mit Nebel und Funken (`Umgebung`) |
+| **Panels** | leicht durchscheinend (86 %), unten ins Violette |
+| **Gold** | nicht mehr an Kreisen, Zahnrad, Dialogen und Auswahl: dort Metall und Türkis |
+| **Laden** | dasselbe Bild durch einen Nachtfilter, die Datei ist unverändert |
+| **Dialogtitel** | in der Schrift der Überschriften |
+
 ### Offen
 
+- Gemalte Bilder für diese vier Orte und den Laden; die gezeichneten sind
+  schlichter als Dungeon, Ausrüstung und Fähigkeiten.
 - Eigene Zeichen in Pixelart statt der Systemzeichen.
 - Die Bewegungen hat niemand gesehen, nur Standbilder.
 - Die Namen im Code (`HolzKarte` und andere) passen nicht mehr zum Bild.
@@ -1832,7 +1846,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1235, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1238, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

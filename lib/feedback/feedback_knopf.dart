@@ -271,12 +271,12 @@ class _Blase extends StatelessWidget {
             customBorder: const CircleBorder(),
             onTap: onTap,
             child: Container(
-              // **Golden und mit Schatten** (11.11.2026): dunkel auf dem
+              // **Hell und mit Schatten** (11.11.2026): dunkel auf dem
               // dunklen Rahmen hat sie am Handy niemand gesehen.
               width: BlasenPlatz.seite,
               height: BlasenPlatz.seite,
               decoration: BoxDecoration(
-                color: Palette.goldOnDark,
+                color: Palette.textOnDark,
                 shape: BoxShape.circle,
                 border: Border.all(color: Palette.background, width: 2),
                 boxShadow: const <BoxShadow>[

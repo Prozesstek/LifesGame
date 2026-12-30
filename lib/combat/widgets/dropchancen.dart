@@ -52,7 +52,7 @@ class DropchancenKnopf extends ConsumerWidget {
                 Icon(
                   Icons.diamond_outlined,
                   size: 24,
-                  color: Palette.goldOnDark,
+                  color: Palette.textOnDark,
                 ),
                 SizedBox(width: 4),
                 Text(
@@ -60,7 +60,7 @@ class DropchancenKnopf extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Palette.goldOnDark,
+                    color: Palette.textOnDark,
                   ),
                 ),
               ],

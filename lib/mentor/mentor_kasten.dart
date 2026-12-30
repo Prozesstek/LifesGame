@@ -181,7 +181,7 @@ class MentorBild extends StatelessWidget {
       decoration: BoxDecoration(
         color: Palette.backgroundRaised,
         shape: BoxShape.circle,
-        border: Border.all(color: Palette.goldOnDark, width: 2),
+        border: Border.all(color: Palette.metallKante, width: 2),
       ),
       child: ClipOval(
         child: PixelArt(assetPath: Mentor.bild, side: seite, fallback: kopf),
@@ -203,12 +203,12 @@ class _Platzhalter extends StatelessWidget {
       decoration: BoxDecoration(
         color: Palette.backgroundRaised,
         shape: BoxShape.circle,
-        border: Border.all(color: Palette.goldOnDark, width: 2),
+        border: Border.all(color: Palette.metallKante, width: 2),
       ),
       child: Icon(
         Icons.person_rounded,
         size: seite * 0.64,
-        color: Palette.goldOnDark,
+        color: Palette.textOnDark,
       ),
     );
   }

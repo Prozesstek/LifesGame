@@ -136,7 +136,7 @@ class _AufgabenStreifenState extends State<AufgabenStreifen>
                 decoration: BoxDecoration(
                   color: Palette.backgroundRaised,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Palette.goldOnDark, width: 1.5),
+                  border: Border.all(color: Palette.metallKante, width: 1.5),
                   boxShadow: const <BoxShadow>[
                     BoxShadow(
                       color: Colors.black54,
@@ -182,7 +182,7 @@ class _Zeile extends StatelessWidget {
         final stand =
             schritt.vorher + (quest.progress - schritt.vorher) * fuellen.value;
         final voll = schritt.geschafft && fuellen.value >= 1;
-        final farbe = voll ? Palette.successOnDark : Palette.goldOnDark;
+        final farbe = voll ? Palette.successOnDark : Palette.magie;
         return Semantics(
           label: '${quest.text}: ${quest.progress} von ${quest.target}',
           excludeSemantics: true,

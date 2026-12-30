@@ -466,7 +466,7 @@ class _SchlichterKreis extends StatelessWidget {
 }
 
 /// Der dunkle Kreis hinter dem Zeichen: Schiefer, von oben beleuchtet,
-/// mit feiner Bronzekante.
+/// mit feiner Metallkante.
 class _Grund extends StatelessWidget {
   const _Grund();
 
@@ -480,7 +480,7 @@ class _Grund extends StatelessWidget {
           radius: 0.9,
           colors: <Color>[Color(0xFF3A5670), Color(0xFF1A2438)],
         ),
-        border: Border.all(color: Palette.bronze, width: 1.6),
+        border: Border.all(color: Palette.metallKante, width: 1.6),
       ),
     );
   }

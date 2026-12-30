@@ -247,7 +247,7 @@ class CharacterKopf extends StatelessWidget {
       decoration: BoxDecoration(
         color: Palette.backgroundRaised,
         shape: BoxShape.circle,
-        border: Border.all(color: Palette.goldOnDark, width: 2),
+        border: Border.all(color: Palette.metallKante, width: 2),
       ),
       child: ClipOval(
         child: Stack(

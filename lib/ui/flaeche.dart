@@ -24,40 +24,55 @@ abstract final class Flaeche {
     side: BorderSide(color: kante, width: breite),
   );
 
-  /// Licht von oben: eine Spur heller, unten in die Nacht.
-  static LinearGradient verlauf(Color farbe) => LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: <Color>[
-      Color.lerp(farbe, Colors.white, 0.055)!,
-      Color.lerp(farbe, Palette.nacht, 0.22)!,
-    ],
-  );
+  /// Wie dicht eine Karte ist: Die Welt dahinter bleibt zu ahnen, die
+  /// Schrift davor lesbar (`palette_test.dart`).
+  static const double kartenDichte = 0.86;
 
-  /// Eine Karte. Mit [betont] leuchtet ihre Kante in dieser Farbe.
-  static Decoration karte({Color farbe = Palette.surface, Color? betont}) =>
-      ShapeDecoration(
-        shape: form(
-          kante: betont?.withValues(alpha: 0.75) ?? Palette.haarlinie,
-          breite: betont == null ? 1 : 1.4,
-        ),
-        gradient: verlauf(farbe),
-        shadows: <BoxShadow>[
-          const BoxShadow(
-            color: Color(0x66000000),
-            blurRadius: 10,
-            offset: Offset(0, 4),
-          ),
-          // Immer zwei Schatten, sonst springt der Schein beim Wechsel,
-          // statt überzugehen.
-          BoxShadow(
-            color: (betont ?? Palette.nacht).withValues(
-              alpha: betont == null ? 0 : 0.28,
-            ),
-            blurRadius: 14,
-          ),
+  /// Licht von oben: eine Spur heller, unten in die violette Dämmerung.
+  static LinearGradient verlauf(Color farbe, [double dichte = 1]) =>
+      LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: <Color>[
+          Color.lerp(farbe, Colors.white, 0.055)!.withValues(alpha: dichte),
+          Color.lerp(
+            farbe,
+            Palette.daemmerung,
+            0.45,
+          )!.withValues(alpha: dichte),
         ],
       );
+
+  /// Eine Karte. Mit [betont] leuchtet ihre Kante in dieser Farbe.
+  ///
+  /// [dichte] 1 für alles, was **über** anderem Inhalt liegt — Dialoge,
+  /// Blätter, der Mentor.
+  static Decoration karte({
+    Color farbe = Palette.surface,
+    Color? betont,
+    double dichte = kartenDichte,
+  }) => ShapeDecoration(
+    shape: form(
+      kante: betont?.withValues(alpha: 0.75) ?? Palette.haarlinie,
+      breite: betont == null ? 1 : 1.4,
+    ),
+    gradient: verlauf(farbe, dichte),
+    shadows: <BoxShadow>[
+      const BoxShadow(
+        color: Color(0x66000000),
+        blurRadius: 10,
+        offset: Offset(0, 4),
+      ),
+      // Immer zwei Schatten, sonst springt der Schein beim Wechsel,
+      // statt überzugehen.
+      BoxShadow(
+        color: (betont ?? Palette.nacht).withValues(
+          alpha: betont == null ? 0 : 0.28,
+        ),
+        blurRadius: 14,
+      ),
+    ],
+  );
 
   /// Der Hauptknopf: eine Metallplatte. Gedrückt liegt sie tiefer — ohne
   /// Schatten, das Licht von unten.

@@ -86,7 +86,7 @@ class _Schild extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: Flaeche.knopf(kante: Palette.bronze),
+      decoration: Flaeche.knopf(),
       child: SizedBox(
         height: Holz.plankeHoehe,
         child: Padding(

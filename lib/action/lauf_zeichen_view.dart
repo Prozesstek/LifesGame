@@ -170,7 +170,7 @@ class _Geisterkreuz extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Palette.goldOnDark.withValues(alpha: 0.85),
+                  color: Palette.magie.withValues(alpha: 0.85),
                 ),
                 child: const Icon(
                   Icons.touch_app,
@@ -223,11 +223,7 @@ class _SchlaegtVonSelbst extends StatelessWidget {
           children: <Widget>[
             Transform.rotate(
               angle: winkel,
-              child: Icon(
-                Icons.autorenew,
-                size: seite,
-                color: Palette.goldOnDark,
-              ),
+              child: Icon(Icons.autorenew, size: seite, color: Palette.magie),
             ),
             if (pfad == null)
               faust

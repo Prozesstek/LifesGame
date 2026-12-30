@@ -303,6 +303,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/audio/sound_effects.dart` | welcher Klang zu welchem Moment gehört — **eine Tabelle**, in Tests stumm | Flutter |
 | `lib/ui/holz.dart` | Knopf, Karte, Dialog, Blatt, Balken — **über das Theme**, nicht je Knopf; `HolzKarte`, `HolzDialog`, `HolzBlatt` für jede Fläche, `HolzGruppe` um die Kreise der Startseite. **Die Namen sind älter als das Aussehen**: Seit [ADR-0110](docs/decisions/0110-stein-und-metall.md) ist alles Stein und Metall; `golden: true` für Belohnungen, `Holz.wichtigerKnopf` für den einen wichtigen Knopf | Flutter |
 | `lib/ui/flaeche.dart` | **Stein und Metall — eine Stelle** ([ADR-0110](docs/decisions/0110-stein-und-metall.md)): `Flaeche.karte`, `knopf`, `form` (abgeschrägte Ecken), `SteinMaler` (Maserung und Runen), `ItemMaler` (Schein in der Farbe der Seltenheit) | Flutter |
+| `lib/ui/umgebung.dart` | **der Ort hinter einem Bildschirm**, der kein gemaltes Bild hat: Steinkreis, Säulenhalle, Sternwarte, Archiv (`Ort`), dazu Nebel und Funken, höchstens zwölf Bilder je Sekunde; gezeichnet in `umgebung_maler.dart`, in Tests still (`Umgebung.lebt`) | Flutter |
 | `lib/ui/tafel_um_inhalt.dart` | legt die Tafel eines Dialogs um das, was zu sehen ist — ein `AlertDialog` nimmt sonst die volle Höhe | Flutter |
 | `lib/ui/item_glanz.dart` | **der Glanz auf Ausrüstung**: ab Selten zieht einmal ein Lichtstreif darüber, Legendäres funkelt; in Tests still (`ItemGlanz.lebt`) | Flutter |
 | `lib/ui/moment_licht.dart` | zwei Momente: `LichtImpuls` (Aufstieg) und `RunenFreigabe` (neue Fähigkeit) — laufen einmal | Flutter |
@@ -394,7 +395,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1235 Tests
+flutter test             # 1238 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation
@@ -1210,6 +1211,11 @@ Er schenkt Zuschläge als benannten Summanden, statt Lektionen oder Häkchen
 zu erfinden. Wer an einer abgeleiteten Zahl dreht, lässt
 `flutter test test/dev_mode_test.dart` laufen — dort steht die Zusage, dass
 **ohne** Zuschläge jede Formel unverändert ist.
+
+**Die Gestaltung folgt einer Vorgabe von Frederik**:
+[`designphilosophie.md`](docs/vorlagen/designphilosophie.md), Mystical
+Dark Fantasy Pixel Art. Wer etwas Sichtbares baut, liest sie vorher. Ein
+neuer Bildschirm ohne gemaltes Bild liegt in einer `Umgebung`.
 
 **Jede Fläche ist Stein** ([ADR-0110](docs/decisions/0110-stein-und-metall.md)):
 Karten in `HolzKarte`, Dialoge in `HolzDialog`, Blätter von unten in

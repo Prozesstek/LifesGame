@@ -29,12 +29,12 @@ class ZahnradKnopf extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Palette.background.withValues(alpha: 0.75),
                 shape: BoxShape.circle,
-                border: Border.all(color: Palette.goldOnDark),
+                border: Border.all(color: Palette.metallKante),
               ),
               child: const Icon(
                 Icons.settings,
                 size: 19,
-                color: Palette.goldOnDark,
+                color: Palette.textOnDark,
               ),
             ),
           ),

@@ -19,6 +19,7 @@ import '../ui/schild_leiste.dart';
 import 'figur_bild.dart';
 import 'sammlung.dart';
 import 'sammlung_provider.dart';
+import '../ui/umgebung.dart';
 
 /// **Die Sammlung** (Issues #137, #138): alles, was es im Spiel zu
 /// haben gibt, in sechs Reitern — Ausrüstung, Fähigkeiten, Gegner, Titel,
@@ -47,44 +48,47 @@ class _SammlungScreenState extends ConsumerState<SammlungScreen> {
   Widget build(BuildContext context) {
     final gesamt = ref.watch(sammelGesamtProvider);
 
-    return Scaffold(
-      appBar: SchildLeiste(
-        titel: 'Sammlung',
-        actions: <Widget>[
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Center(
-              child: Text(
-                '${gesamt.prozent} %',
-                semanticsLabel: 'Gesammelt: ${gesamt.prozent} Prozent',
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Palette.accent,
+    return Umgebung(
+      ort: Ort.archiv,
+      child: Scaffold(
+        appBar: SchildLeiste(
+          titel: 'Sammlung',
+          actions: <Widget>[
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: Center(
+                child: Text(
+                  '${gesamt.prozent} %',
+                  semanticsLabel: 'Gesammelt: ${gesamt.prozent} Prozent',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Palette.accent,
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: SammlungScreen._maxWidth,
-            ),
-            child: Column(
-              children: <Widget>[
-                _ArtReiter(
-                  aktiv: _art,
-                  onWaehle: (art) => setState(() => _art = art),
-                ),
-                Expanded(
-                  child: _art == SammelArt.errungenschaften
-                      ? const ErrungenschaftenAnsicht()
-                      : _Raster(art: _art),
-                ),
-              ],
+          ],
+        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: SammlungScreen._maxWidth,
+              ),
+              child: Column(
+                children: <Widget>[
+                  _ArtReiter(
+                    aktiv: _art,
+                    onWaehle: (art) => setState(() => _art = art),
+                  ),
+                  Expanded(
+                    child: _art == SammelArt.errungenschaften
+                        ? const ErrungenschaftenAnsicht()
+                        : _Raster(art: _art),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

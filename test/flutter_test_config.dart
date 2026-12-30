@@ -11,6 +11,7 @@ import 'package:lifes_game/ui/pulsieren.dart';
 import 'package:lifes_game/ui/schild_leiste.dart';
 import 'package:lifes_game/ui/spaeter_laden.dart';
 import 'package:lifes_game/ui/item_glanz.dart';
+import 'package:lifes_game/ui/umgebung.dart';
 
 /// Läuft vor jeder Testdatei unter `test/`.
 ///
@@ -35,6 +36,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   SchildLeiste.schwingt = false;
   // Funken auf Legendärem stiegen sonst ohne Ende.
   ItemGlanz.lebt = false;
+  // Nebel und Funken hinter den Bildschirmen ziehen ohne Ende.
+  Umgebung.lebt = false;
   // Bilder werden in Widget-Tests nie fertig entpackt; der Ladebildschirm
   // wartete sonst bis zu seiner Grenze, und die Figur liefe endlos.
   SpaeterLaden.vorbereiten = false;

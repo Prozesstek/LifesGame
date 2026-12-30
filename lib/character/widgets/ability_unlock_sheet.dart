@@ -78,7 +78,7 @@ class AbilityUnlockSheet extends StatelessWidget {
                   fallback: const Icon(
                     Icons.auto_awesome,
                     size: 40,
-                    color: Palette.gold,
+                    color: Palette.magie,
                   ),
                 ),
               ),
@@ -88,7 +88,7 @@ class AbilityUnlockSheet extends StatelessWidget {
               'Herzlichen Glückwunsch',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Palette.gold,
+                color: Palette.magie,
                 fontSize: 13,
                 letterSpacing: 1.5,
                 fontWeight: FontWeight.w700,
