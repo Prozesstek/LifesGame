@@ -26,7 +26,7 @@ Branch `feat/farbwelt-nacht`. `main` ist unverändert.
 | Was | Wie |
 |---|---|
 | **Flächen** | Karten, Dialoge, Blätter und Knöpfe aus Stein und Metall mit abgeschrägten Ecken; Gold nur für Belohnungen und den einen wichtigen Knopf |
-| **Ausrüstung** | eine Karte für Rucksack, Plätze, Fähigkeiten, Laden und Siegerblatt, mit Schein in der Farbe der Seltenheit |
+| **Ausrüstung** | eine Karte für Rucksack, Plätze, Fähigkeiten und Siegerblatt, mit Schein in der Farbe der Seltenheit |
 | **Kampf** | Leben rot, unter einem Drittel heller; Mana schwappt, verlorenes Leben läuft kurz nach |
 | **Bewegung** | Lichtstreif ab Selten, Funken auf Legendärem, Licht beim Aufstieg, eine Rune bei einer neuen Fähigkeit |
 | **Weg** | der gemalte Rahmen (ADR-0099) und der Windstoß über „Heute“ |
@@ -38,7 +38,7 @@ Buch auf Papier, Leben rot, Erfahrung heller als Gold.
 **AktivesBrett hat nicht zugestimmt**; der Holzrahmen im Laden war sein
 Wunsch.
 
-App 1239 (vorher 1249: Tests des Rahmens und des Windes sind weg, neue
+App 1240 (vorher 1249: Tests des Rahmens und des Windes sind weg, neue
 dazu). Rund 30 Bildschirme in 390 × 844 gerendert und angesehen, der
 Web-Build läuft durch.
 
@@ -51,7 +51,7 @@ Pixel Art“, im Wortlaut in
 | **Eigene Orte** | Gewohnheiten vor einem Steinkreis, Charakter und Einstellungen in einer Säulenhalle, Statistik und Rückblicke in einer Sternwarte, die Sammlung in einem Archiv — im Code gezeichnet, mit Nebel und Funken (`Umgebung`) |
 | **Panels** | leicht durchscheinend (86 %), unten ins Violette |
 | **Gold** | nicht mehr an Kreisen, Zahnrad, Dialogen und Auswahl: dort Metall und Türkis |
-| **Laden und Bibliothek** | bleiben in warmer Holzoptik (Frederik); ein Nachtfilter über dem Laden war gebaut und ist wieder weg |
+| **Laden und Bibliothek** | bleiben in warmer Holzoptik (Frederik); im Laden auch Schild, Zurück-Pfeil, „Kaufen“ und die Fächer (`LadenHolz`); ein Nachtfilter über dem Laden war gebaut und ist wieder weg |
 | **Werte eines Stücks** | jede Spalte linksbündig, im Blatt, im Laden und bei der ersten Beute (`WerteTabelle`, Frederik) |
 | **Dialogtitel** | in der Schrift der Überschriften |
 
@@ -1847,7 +1847,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1239, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1240, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

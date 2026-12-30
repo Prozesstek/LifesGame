@@ -45,7 +45,8 @@ Indie-Fantasy-RPG anfühlen – geheimnisvoll, atmosphärisch und episch.
 
 **Der Laden und die Bibliothek bleiben in warmer Holzoptik**: „der Laden kann
 in der Holzoptik von vorher bleiben ebenso wie die Bibliothek“. Es sind
-bewohnte Räume in der dunklen Welt, kein Stilbruch.
+bewohnte Räume in der dunklen Welt, kein Stilbruch. Im Laden sind auch das
+Schild, der Zurück-Pfeil, „Kaufen“ und die Fächer aus Holz (`LadenHolz`).
 
 ## Was noch fehlt (Stand 30.12.2026)
 

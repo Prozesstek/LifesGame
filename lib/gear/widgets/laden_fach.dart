@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:gear/gear.dart';
 
 import '../../ui/druck.dart';
-import '../../ui/flaeche.dart';
 import '../../ui/gold_icon.dart';
+import '../../ui/laden_holz.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
 import '../gear_icon.dart';
@@ -14,8 +14,10 @@ import 'rarity_badge.dart';
 /// **Ein Fach im Tresen des Händlers** (AktivesBrett, 21.11.2026): im
 /// dunklen Inneren das Stück und sein Name, darunter der Preis.
 ///
-/// **Dieselbe Karte wie im Rucksack** (`ItemMaler`): dunkler Grund, Licht
-/// und Kante in der Farbe der Seltenheit.
+/// Der Rahmen ist **Holz wie der Laden** (`GehrungsMaler`, AktivesBrett,
+/// 22.11.2026) — nur hier, sonst ist die App Stein (ADR-0110), gemalt für die Größe, die der Tresen dem
+/// Fach gibt. Der Rand der Seltenheit ist hier etwas dicker als sonst
+/// ([seltenheitsRand]).
 class LadenFach extends StatelessWidget {
   const LadenFach({
     required this.angebot,
@@ -30,7 +32,7 @@ class LadenFach extends StatelessWidget {
   /// Ob es sich kaufen lässt — dieselbe Antwort wie auf der Tafel.
   final PurchaseBlock? block;
 
-  /// Ob es gerade auf der Tafel steht: dann türkise Winkel.
+  /// Ob es gerade auf der Tafel steht: dann weiße Winkel um den Rahmen.
   final bool gewaehlt;
 
   final VoidCallback onTap;
@@ -38,8 +40,12 @@ class LadenFach extends StatelessWidget {
   /// Wie blass ein Stück steht, das man nicht kaufen kann.
   static const double ausserReichweite = 0.4;
 
-  /// Wie weit der Inhalt vom Rand des Fachs wegbleibt.
-  static const double luft = 9;
+  /// Wie dick der Rand der Seltenheit im Laden ist — dicker als sonst
+  /// (`RarityBadge.rahmenBreite`), damit man sie im Tresen erkennt.
+  static const double seltenheitsRand = 3;
+
+  /// Das dunkle Innere eines Fachs.
+  static const Color innenFarbe = Color(0xFF241811);
 
   bool get isOutOfReach =>
       block == PurchaseBlock.gesperrt || block == PurchaseBlock.zuWenigGold;
@@ -55,20 +61,21 @@ class LadenFach extends StatelessWidget {
   }
 
   Widget _fach(GearItem item, Rect r) {
-    // Oben das Stück mit seinem Namen, darunter der Preis.
-    final flaeche = r.deflate(luft);
-    final preisHoehe = math.min(20.0, flaeche.height * 0.18);
+    // Innerhalb des Holzes: oben das Stück im Rand seiner Seltenheit,
+    // darunter der Preis.
+    final holz = r.deflate(GehrungsMaler.breite + 3);
+    final preisHoehe = math.min(20.0, holz.height * 0.18);
     final innen = Rect.fromLTRB(
-      flaeche.left,
-      flaeche.top,
-      flaeche.right,
-      flaeche.bottom - preisHoehe - 2,
+      holz.left,
+      holz.top,
+      holz.right,
+      holz.bottom - preisHoehe - 2,
     );
     final planke = Rect.fromLTRB(
-      flaeche.left,
-      flaeche.bottom - preisHoehe,
-      flaeche.right,
-      flaeche.bottom,
+      holz.left,
+      holz.bottom - preisHoehe,
+      holz.right,
+      holz.bottom,
     );
     final pfad = GearIcons.forItemId(item.id);
     final seite = (innen.shortestSide * 0.62).floorToDouble();
@@ -86,15 +93,21 @@ class LadenFach extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: <Widget>[
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: ItemMaler(RarityBadge.rahmenOf(item.rarity)),
-                ),
+              // Der Holzrahmen, innen dunkel.
+              const Positioned.fill(
+                child: CustomPaint(painter: GehrungsMaler(mitte: innenFarbe)),
               ),
+              // Im Inneren: der Rand der Seltenheit, das Stück, der Name.
               Positioned.fromRect(
                 rect: innen,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(3, 3, 3, 0),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(3),
+                    border: Border.all(
+                      color: RarityBadge.rahmenOf(item.rarity),
+                      width: seltenheitsRand,
+                    ),
+                  ),
                   child: Column(
                     children: <Widget>[
                       Expanded(
@@ -111,19 +124,22 @@ class LadenFach extends StatelessWidget {
                           ),
                         ),
                       ),
-                      // Ein langer Name wird kleiner, statt abzubrechen.
-                      SizedBox(
-                        height: 20,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            item.name,
-                            maxLines: 1,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: RarityBadge.colorOnDarkOf(item.rarity),
-                              shadows: Flaeche.schriftSchatten,
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
+                        // Ein langer Name wird kleiner, statt abzubrechen.
+                        child: SizedBox(
+                          height: 18,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              item.name,
+                              maxLines: 1,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                color: RarityBadge.colorOnDarkOf(item.rarity),
+                                shadows: _schatten,
+                              ),
                             ),
                           ),
                         ),
@@ -178,7 +194,7 @@ class LadenFach extends StatelessWidget {
               height: 1,
               fontWeight: FontWeight.bold,
               color: Palette.textOnDark,
-              shadows: Flaeche.schriftSchatten,
+              shadows: _schatten,
             ),
           ),
         ],
@@ -191,9 +207,13 @@ class LadenFach extends StatelessWidget {
     size: seite,
     color: Palette.textOnDark,
   );
+
+  static const List<Shadow> _schatten = <Shadow>[
+    Shadow(color: Color(0xCC1A1016), offset: Offset(1, 1), blurRadius: 1),
+  ];
 }
 
-/// Vier türkise Winkel an den Ecken: Dieses Fach steht auf der
+/// Vier weiße Winkel an den Ecken des Rahmens: Dieses Fach steht auf der
 /// Tafel.
 class _Winkel extends CustomPainter {
   const _Winkel();
@@ -202,7 +222,7 @@ class _Winkel extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final lang = size.shortestSide * 0.16;
     final stift = Paint()
-      ..color = Palette.magie
+      ..color = const Color(0xFFF4EFE6)
       ..strokeWidth = 3
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.square;
