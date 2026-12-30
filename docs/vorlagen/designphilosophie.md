@@ -41,10 +41,14 @@ verschiedenen Screens.
 Das Ergebnis soll sich wie ein zusammenhängendes, hochwertiges
 Indie-Fantasy-RPG anfühlen – geheimnisvoll, atmosphärisch und episch.
 
+## Zwei Ausnahmen (Frederik, 30.12.2026)
+
+**Der Laden und die Bibliothek bleiben in warmer Holzoptik**: „der Laden kann
+in der Holzoptik von vorher bleiben ebenso wie die Bibliothek“. Es sind
+bewohnte Räume in der dunklen Welt, kein Stilbruch.
+
 ## Was noch fehlt (Stand 30.12.2026)
 
 - **Gemalte Umgebungen** für Gewohnheiten, Charakter, Statistik, Sammlung und
   Einstellungen. Dort liegt bis dahin ein im Code gezeichneter Ort (`Umgebung`).
-- **Der Laden** ist ein warmes Holzbild, nur nachts gefiltert
-  (`LadenBild.nacht`), kein eigenes Bild in diesem Stil.
 - **Die Zeichen** im Inneren (Buch, Pokal, Schloss …) sind Systemzeichen.

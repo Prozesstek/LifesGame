@@ -51,12 +51,12 @@ Pixel Art“, im Wortlaut in
 | **Eigene Orte** | Gewohnheiten vor einem Steinkreis, Charakter und Einstellungen in einer Säulenhalle, Statistik und Rückblicke in einer Sternwarte, die Sammlung in einem Archiv — im Code gezeichnet, mit Nebel und Funken (`Umgebung`) |
 | **Panels** | leicht durchscheinend (86 %), unten ins Violette |
 | **Gold** | nicht mehr an Kreisen, Zahnrad, Dialogen und Auswahl: dort Metall und Türkis |
-| **Laden** | dasselbe Bild durch einen Nachtfilter, die Datei ist unverändert |
+| **Laden und Bibliothek** | bleiben in warmer Holzoptik (Frederik); ein Nachtfilter über dem Laden war gebaut und ist wieder weg |
 | **Dialogtitel** | in der Schrift der Überschriften |
 
 ### Offen
 
-- Gemalte Bilder für diese vier Orte und den Laden; die gezeichneten sind
+- Gemalte Bilder für diese vier Orte; die gezeichneten sind
   schlichter als Dungeon, Ausrüstung und Fähigkeiten.
 - Eigene Zeichen in Pixelart statt der Systemzeichen.
 - Die Bewegungen hat niemand gesehen, nur Standbilder.

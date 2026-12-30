@@ -31,18 +31,6 @@ abstract final class LadenBild {
   static const String pfostenRechts = 'assets/UI/Laden_Pfosten_rechts.png';
   static const double pfostenBreite = 12;
 
-  /// Das dunkle Innere des Tresens, zwischen den Fächern — aus dem Bild,
-  /// durch [nacht] gesehen.
-  static const Color tresen = Color(0xFF2B191A);
-
-  /// **Der Laden bei Nacht** (`docs/vorlagen/designphilosophie.md`): Das
-  /// Bild ist warm gemalt und fiel neben den blauen Orten aus der Welt.
-  /// Der Filter nimmt Rot heraus und gibt Blau dazu; die Lampen bleiben
-  /// das Wärmste darin. Die Datei selbst ist unverändert.
-  static const ColorFilter nacht = ColorFilter.matrix(<double>[
-    0.80, 0.08, 0.02, 0, 0, //
-    0.06, 0.74, 0.06, 0, 0, //
-    0.08, 0.12, 0.85, 0, 6, //
-    0, 0, 0, 1, 0, //
-  ]);
+  /// Das dunkle Innere des Tresens, zwischen den Fächern — aus dem Bild.
+  static const Color tresen = Color(0xFF331D0F);
 }
