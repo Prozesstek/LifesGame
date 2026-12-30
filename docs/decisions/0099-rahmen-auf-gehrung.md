@@ -1,7 +1,7 @@
 # ADR-0099: Der Holzrahmen auf Gehrung, gemalt statt gedehnt, in vier Arten
 
 **Datum:** 04.11.2026
-**Status:** Aktiv
+**Status:** Abgelöst durch ADR-0110
 **Entschieden von:** Frederik
 
 ## Kontext

@@ -12,7 +12,41 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 29.12.2026 · Frederik
+**Zuletzt aktualisiert:** 30.12.2026 · Frederik
+
+---
+
+## 30.12.2026: das neue Design ist gebaut, auf einem eigenen Branch
+
+Frederik: „lass das neue design umbauen. auf einem eigenen branch das wir
+zur Not zurückgehen können“. Dunkler Stein und Metall statt Holz und
+Pergament, in der ganzen App: [ADR-0110](../decisions/0110-stein-und-metall.md),
+Branch `feat/farbwelt-nacht`. `main` ist unverändert.
+
+| Was | Wie |
+|---|---|
+| **Flächen** | Karten, Dialoge, Blätter und Knöpfe aus Stein und Metall mit abgeschrägten Ecken; Gold nur für Belohnungen und den einen wichtigen Knopf |
+| **Ausrüstung** | eine Karte für Rucksack, Plätze, Fähigkeiten, Laden und Siegerblatt, mit Schein in der Farbe der Seltenheit |
+| **Kampf** | Leben rot, unter einem Drittel heller; Mana schwappt, verlorenes Leben läuft kurz nach |
+| **Bewegung** | Lichtstreif ab Selten, Funken auf Legendärem, Licht beim Aufstieg, eine Rune bei einer neuen Fähigkeit |
+| **Weg** | der gemalte Rahmen (ADR-0099) und der Windstoß über „Heute“ |
+
+**Ohne Bestätigung gebaut:** Die sechs Fragen der
+[Vorschau](https://claude.ai/artifact/WtAiU2xYMseXXAZhyp3Eri) sind nach
+Claudes Vorschlag beantwortet: Rahmen weg, Laden warm, Titel als Schild,
+Buch auf Papier, Leben rot, Erfahrung heller als Gold.
+**AktivesBrett hat nicht zugestimmt**; der Holzrahmen im Laden war sein
+Wunsch.
+
+App 1235 (vorher 1249: Tests des Rahmens und des Windes sind weg, neue
+dazu). Rund 30 Bildschirme in 390 × 844 gerendert und angesehen, der
+Web-Build läuft durch.
+
+### Offen
+
+- Eigene Zeichen in Pixelart statt der Systemzeichen.
+- Die Bewegungen hat niemand gesehen, nur Standbilder.
+- Die Namen im Code (`HolzKarte` und andere) passen nicht mehr zum Bild.
 
 ---
 
@@ -1798,7 +1832,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1219, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1235, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).
