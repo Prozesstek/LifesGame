@@ -38,7 +38,7 @@ Buch auf Papier, Leben rot, Erfahrung heller als Gold.
 **AktivesBrett hat nicht zugestimmt**; der Holzrahmen im Laden war sein
 Wunsch.
 
-App 1238 (vorher 1249: Tests des Rahmens und des Windes sind weg, neue
+App 1239 (vorher 1249: Tests des Rahmens und des Windes sind weg, neue
 dazu). Rund 30 Bildschirme in 390 × 844 gerendert und angesehen, der
 Web-Build läuft durch.
 
@@ -52,6 +52,7 @@ Pixel Art“, im Wortlaut in
 | **Panels** | leicht durchscheinend (86 %), unten ins Violette |
 | **Gold** | nicht mehr an Kreisen, Zahnrad, Dialogen und Auswahl: dort Metall und Türkis |
 | **Laden und Bibliothek** | bleiben in warmer Holzoptik (Frederik); ein Nachtfilter über dem Laden war gebaut und ist wieder weg |
+| **Werte eines Stücks** | jede Spalte linksbündig, im Blatt, im Laden und bei der ersten Beute (`WerteTabelle`, Frederik) |
 | **Dialogtitel** | in der Schrift der Überschriften |
 
 ### Offen
@@ -1846,7 +1847,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1238, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1239, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

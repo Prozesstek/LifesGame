@@ -79,7 +79,7 @@ Future<bool> showLoot(
                     ],
                   ),
                   const SizedBox(height: 4),
-                  CopyStats(copy: loot, worn: worn, center: true),
+                  CopyStats(copy: loot, worn: worn),
                   if (GearSets.byId(item.setId)
                       case final GearSet set) ...<Widget>[
                     const SizedBox(height: 4),

@@ -99,7 +99,7 @@ durch die Grube ersetzt und gelöscht.
 | `packages/gear/lib/src/item_level.dart` | **das Itemlevel** ([ADR-0109](docs/decisions/0109-itemlevel.md)): die Etage, nie höher als das Charakterlevel, 3 % je Level | nur Dart-SDK |
 | `packages/gear/lib/src/copy.dart` | ein **Exemplar**: Katalogstück plus gespeicherte Werte | nur Dart-SDK |
 | `lib/gear/copy_text.dart` | wie ein Exemplar sich beschreibt — Werte **untereinander**, mit Unterschied zum Getragenen in Klammern (`CopyText.lines`) | Flutter |
-| `lib/gear/widgets/copy_stats.dart` | zeigt das: eine Zeile je Wert, „(+2)“ grün, „(−3)“ rot — Laden, Inventar, Beute, Charakter | Flutter |
+| `lib/gear/widgets/werte_tabelle.dart` | **die Werte eines Stücks**: Name, Zahl, Unterschied zum Getragenen, jede Spalte linksbündig — eine Stelle für Blatt, Laden und erste Beute (`CopyStats` hängt nur die Qualität an) | Flutter |
 | `lib/combat/widgets/loot_dialog.dart` | die erste Beute: zeigen, was fiel, der Mentor zeigt auf „Anlegen“ | Flutter |
 | `lib/combat/widgets/loot_reveal.dart` | wie die Truhe aufgeht: aufplatzen in der Farbe der Seltenheit, das Stück springt heraus — **läuft einmal und hält an** | Flutter |
 | `lib/gear/weapon_ability_line.dart` | was eine Waffe an Fähigkeit mitbringt — reine Rechnung | Flutter |
@@ -395,7 +395,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1238 Tests
+flutter test             # 1239 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation
