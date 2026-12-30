@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'druck.dart';
+import 'flaeche.dart';
 import 'gehrung.dart';
 import 'holz_teile.dart';
 import 'palette.dart';
@@ -44,7 +45,7 @@ abstract final class Holz {
   static const Color kante = Color(0xFF3A1F0C);
 
   /// Das Holz innen in einer [HolzGruppe], bevor das Leder es abdunkelt.
-  static const Color gruppenGrund = Color(0xFF9E6230);
+  static const Color gruppenGrund = Color(0xFF141B2B);
 
   /// Wie breit diese Kante im hängenden Rahmen ist. Der Inhalt bleibt um
   /// genau so viel von ihr weg, sonst malt er sie zu.
@@ -65,23 +66,27 @@ abstract final class Holz {
     BuildContext context,
     Set<WidgetState> states,
     Widget? child,
-  ) {
+  ) => _knopf(states, child, wichtig: false);
+
+  /// Der Knopf einer wichtigen Aktion: dieselbe Platte, goldene Kante.
+  static Widget wichtigerKnopf(
+    BuildContext context,
+    Set<WidgetState> states,
+    Widget? child,
+  ) => _knopf(states, child, wichtig: true);
+
+  static Widget _knopf(
+    Set<WidgetState> states,
+    Widget? child, {
+    required bool wichtig,
+  }) {
     final aus = states.contains(WidgetState.disabled);
     final gedrueckt = states.contains(WidgetState.pressed);
 
-    Widget flaeche = CustomPaint(
-      painter: const PlankenMaler(pixel: pixel),
+    Widget flaeche = DecoratedBox(
+      decoration: Flaeche.knopf(gedrueckt: gedrueckt, wichtig: wichtig),
       child: child,
     );
-    if (gedrueckt) {
-      flaeche = ColorFiltered(
-        colorFilter: const ColorFilter.mode(
-          Color(0x33000000),
-          BlendMode.srcATop,
-        ),
-        child: flaeche,
-      );
-    }
     // Ausgegraut, nicht ausgeblendet: Ein gesperrter Knopf soll als Knopf
     // lesbar bleiben — er sagt, dass es hier etwas gibt, nur noch nicht.
     if (aus) flaeche = Opacity(opacity: 0.45, child: flaeche);
@@ -118,7 +123,7 @@ abstract final class Holz {
           // Helle Schrift auf Holz braucht einen Rand, sonst verschwimmt
           // sie auf den helleren Maserungen.
           shadows: <Shadow>[
-            Shadow(color: Color(0xCC1A0E05), offset: Offset(1, 1)),
+            Shadow(color: Color(0x99060912), offset: Offset(1, 1)),
           ],
         ),
       ),
@@ -133,8 +138,8 @@ abstract final class Holz {
     Widget? child,
   ) {
     final gedrueckt = states.contains(WidgetState.pressed);
-    Widget flaeche = CustomPaint(
-      painter: KnopfMaler(gedrueckt: gedrueckt),
+    Widget flaeche = DecoratedBox(
+      decoration: Flaeche.knopfKlein(gedrueckt: gedrueckt),
       child: child,
     );
     if (states.contains(WidgetState.disabled)) {
@@ -190,18 +195,27 @@ class HolzBalken extends StatelessWidget {
       height: height,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final links = BalkenMaler.rinneLinks * s;
-          final rinne =
-              constraints.maxWidth - links - BalkenMaler.rinneRechts * s;
+          final links = 1.5 * s;
+          final rinne = constraints.maxWidth - links - 1.5 * s;
           final breite = rinne * anteil;
           // Die oberste Zeile der Rinne ist ihr dunkler Rand.
-          final oben = (BalkenMaler.rinneOben + 1) * s;
-          final hoehe = (BalkenMaler.rinneHoehe - 1) * s;
+          final oben = 3.8 * s;
+          final hoehe = 4.4 * s;
 
           return Stack(
             children: <Widget>[
               Positioned.fill(
-                child: CustomPaint(painter: BalkenMaler(pixel: s)),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 2.5 * s),
+                  child: const DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Palette.trackOnDark,
+                      border: Border.fromBorderSide(
+                        BorderSide(color: Color(0xFF3C5068)),
+                      ),
+                    ),
+                  ),
+                ),
               ),
               if (breite > 0)
                 Positioned(
@@ -248,42 +262,15 @@ class HolzRahmen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        SizedBox.fromSize(
-          size: Holz.seilGroesse,
-          child: const CustomPaint(painter: SeilMaler(pixel: Holz.pixel)),
-        ),
-        // Das Seil greift über die Oberkante — sonst hinge der Rahmen an
-        // einer Lücke.
-        Transform.translate(
-          offset: const Offset(0, -2 * Holz.pixel),
-          child: CustomPaint(
-            painter: GehrungsMaler(pixel: Holz.pixel, art: art),
-            child: Padding(
-              padding: const EdgeInsets.all(Holz.rahmenRand),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Palette.surface,
-                  border: Border.all(
-                    color: Holz.kante,
-                    width: Holz.kantenBreite,
-                  ),
-                ),
-                // **Um die Breite der Kante eingerückt.** Ein
-                // `DecoratedBox` malt sein Kind über den eigenen Rand; ein
-                // Dialog, der die ganze Breite füllt, deckte die Kante
-                // sonst auf seiner Höhe zu, und der Rahmen hatte Lücken.
-                child: Padding(
-                  padding: const EdgeInsets.all(Holz.kantenBreite),
-                  child: child,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
+    final belohnung = art == RahmenArt.messing;
+    return Container(
+      decoration: Flaeche.karte(
+        betont: belohnung ? Palette.edelgold : Palette.bronze,
+      ),
+      child: CustomPaint(
+        painter: const SteinMaler(),
+        child: Padding(padding: const EdgeInsets.all(10), child: child),
+      ),
     );
   }
 }
@@ -338,24 +325,31 @@ class HolzKarte extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: GehrungsMaler(art: art ?? RahmenOrt.of(context)),
-      child: Padding(
-        padding: const EdgeInsets.all(Holz.kartenRand),
-        child: AnimatedContainer(
-          duration: wechsel,
-          curve: Curves.easeOut,
-          decoration: BoxDecoration(
-            color: color,
-            border: Border.all(color: edgeColor, width: 1.5),
-          ),
-          // **Ein durchsichtiges Material auf dem Pergament.** Listeneinträge
-          // und Knöpfe malen ihre Tipp-Welle auf das nächste Material
-          // darüber; ohne dieses hier läge die Pergamentfarbe dazwischen
-          // und verdeckte sie. Flutter meldet das bei `ListTile` sogar.
-          child: Material(
-            type: MaterialType.transparency,
-            child: Padding(padding: padding, child: child),
+    // Ein Akzent am Rand leuchtet; sonst trägt die Fläche keinen Rahmen.
+    final betont = edgeColor == Holz.kante ? null : edgeColor;
+    final belohnung = (art ?? RahmenOrt.of(context)) == RahmenArt.messing;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+      child: AnimatedContainer(
+        duration: wechsel,
+        curve: Curves.easeOut,
+        clipBehavior: Clip.antiAlias,
+        decoration: Flaeche.karte(
+          farbe: color,
+          betont: betont ?? (belohnung ? Palette.edelgold : null),
+        ),
+        // **Ein durchsichtiges Material auf dem Pergament.** Listeneinträge
+        // und Knöpfe malen ihre Tipp-Welle auf das nächste Material
+        // darüber; ohne dieses hier läge die Pergamentfarbe dazwischen
+        // und verdeckte sie. Flutter meldet das bei `ListTile` sogar.
+        child: Material(
+          type: MaterialType.transparency,
+          child: CustomPaint(
+            painter: const SteinMaler(),
+            child: Padding(
+              padding: padding.add(const EdgeInsets.all(4)),
+              child: child,
+            ),
           ),
         ),
       ),
@@ -390,20 +384,23 @@ class HolzGruppe extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: GehrungsMaler(
-        art: RahmenOrt.of(context),
-        mitte: Holz.gruppenGrund,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: <Color>[
+            Palette.backgroundRaised.withValues(alpha: 0.94),
+            Palette.nacht.withValues(alpha: 0.94),
+          ],
+        ),
+        border: const Border.symmetric(
+          horizontal: BorderSide(color: Flaeche.haar),
+        ),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(Holz.kartenRand),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: Palette.background.withValues(alpha: deckung),
-            border: Border.all(color: Holz.kante, width: 1.5),
-          ),
-          child: Padding(padding: padding, child: child),
-        ),
+        padding: padding.add(const EdgeInsets.all(Holz.kartenRand)),
+        child: child,
       ),
     );
   }
@@ -459,7 +456,7 @@ class HolzDialog extends StatelessWidget {
               child: Theme(
                 data: Theme.of(context).copyWith(
                   dialogTheme: const DialogThemeData(
-                    backgroundColor: Palette.surface,
+                    backgroundColor: Colors.transparent,
                     elevation: 0,
                     insetPadding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(),

@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-import '../../ui/gehrung.dart';
+import '../../ui/flaeche.dart';
 import '../../ui/palette.dart';
 
 /// Was oben rechts am Innenrahmen sitzt.
@@ -121,7 +121,7 @@ class FaehigkeitFeld extends StatelessWidget {
   /// `tool/seltenheit_rahmen.py`): das Graue in der Farbe der Seltenheit,
   /// das Farbige darüber, wie es ist. Nur wo ein Stein sitzt — ein leerer
   /// Platz und die Ultimate bleiben gemalt.
-  bool get _alsBild => !golden && zeichen == FeldZeichen.stein;
+  bool get _alsBild => false;
 
   /// Wie groß ein Bildpunkt der Vorlage ist — **etwas größer als im Holz**
   /// (AktivesBrett, 01.12.2026: „nh ticken größer“), damit Rahmen und Stein
@@ -145,13 +145,13 @@ class FaehigkeitFeld extends StatelessWidget {
       children: <Widget>[
         Positioned.fill(
           child: ohneHolz
-              ? ColoredBox(color: innen)
+              ? CustomPaint(painter: ItemMaler(farbe))
               : CustomPaint(
                   painter: golden
                       ? _GoldRahmen(breite: holz, mitte: innen)
-                      : GehrungsMaler(
-                          pixel: holz / GehrungsMaler.breite,
-                          mitte: innen,
+                      : ItemMaler(
+                          zeichen == FeldZeichen.keins ? Flaeche.haar : farbe,
+                          gluehen: zeichen != FeldZeichen.keins,
                         ),
                 ),
         ),
@@ -160,7 +160,7 @@ class FaehigkeitFeld extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               border: Border.all(
-                color: alsBild ? Colors.transparent : farbe,
+                color: Colors.transparent,
                 width: alsBild ? _vorlageRand : randBreite,
               ),
             ),
@@ -194,7 +194,7 @@ class FaehigkeitFeld extends StatelessWidget {
               child: _vorlage('assets/UI/Seltenheit_Rahmen_Fest.png'),
             ),
           ),
-        ] else if (zeichen != FeldZeichen.keins)
+        ] else if (zeichen == FeldZeichen.stern)
           Positioned(
             // Auf der Ecke des Innenrahmens, halb über dem Holz.
             left: innenRect.right - 8,

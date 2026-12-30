@@ -137,7 +137,7 @@ class AnlegenWahl extends StatelessWidget {
         selected: gewaehlt,
         child: Druck(
           child: Material(
-            color: gewaehlt ? Palette.surfaceRaised : Palette.papier,
+            color: gewaehlt ? Palette.surfaceRaised : Palette.surfaceSunken,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(
@@ -253,7 +253,7 @@ class AnlegenFeld extends StatelessWidget {
         labelStyle: const TextStyle(fontSize: 13, color: Palette.textDim),
         hintStyle: const TextStyle(fontSize: 14, color: Palette.muted),
         filled: true,
-        fillColor: Palette.papier,
+        fillColor: Palette.surfaceSunken,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide.none,

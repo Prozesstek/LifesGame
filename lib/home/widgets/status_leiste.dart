@@ -316,7 +316,7 @@ class _RingMaler extends CustomPainter {
       2 * math.pi * anteil,
       false,
       Paint()
-        ..color = Palette.accentOnDark
+        ..color = Palette.edelgold
         ..style = PaintingStyle.stroke
         ..strokeWidth = LevelRing.breite
         ..strokeCap = StrokeCap.round,

@@ -194,10 +194,10 @@ class _LaufErgebnisState extends State<LaufErgebnis>
                   icon: const Icon(
                     Icons.auto_awesome,
                     size: 26,
-                    color: Palette.accent,
+                    color: Palette.edelgold,
                   ),
                   wert: widget.earnedXp,
-                  farbe: Palette.accent,
+                  farbe: Palette.edelgold,
                   semanticLabel: '${widget.earnedXp} Erfahrung',
                 ),
                 const SizedBox(width: 26),

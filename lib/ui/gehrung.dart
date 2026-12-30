@@ -3,7 +3,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import 'flaeche.dart';
 import 'holz_teile.dart';
+import 'palette.dart';
 
 /// Welcher Rahmen — er sagt, wo man ist.
 enum RahmenArt {
@@ -74,30 +76,24 @@ class GehrungsMaler extends CustomPainter {
     final pw = size.width / w;
     final ph = size.height / h;
 
-    if (mitte case final m?) {
-      canvas.drawRect(
-        Rect.fromLTRB(
-          breite * pw,
-          breite * ph,
-          size.width - breite * pw,
-          size.height - breite * ph,
-        ),
-        Paint()..color = m,
-      );
-    }
-    final schluessel = (w, h, art);
-    final bild = _gemerkt.remove(schluessel) ?? _rechne(w, h);
-    _gemerkt[schluessel] = bild;
-    if (_gemerkt.length > _merkGrenze) _gemerkt.remove(_gemerkt.keys.first);
-
-    canvas.drawImageRect(
-      bild,
-      Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
-      Offset.zero & size,
-      Paint()
-        ..filterQuality = FilterQuality.none
-        ..isAntiAlias = false,
+    final form = Flaeche.form(
+      kante: art == RahmenArt.messing ? Palette.edelgold : Flaeche.haar,
     );
+    final rect = (Offset.zero & size).deflate(2);
+    final grund = mitte ?? Palette.surface;
+    canvas.drawPath(
+      form.getOuterPath(rect),
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: <Color>[
+            Color.lerp(grund, Colors.white, 0.055)!,
+            Color.lerp(grund, Palette.nacht, 0.22)!,
+          ],
+        ).createShader(rect),
+    );
+    form.paint(canvas, rect);
   }
 
   /// Wie viele Rahmen gerade ausgerechnet bereitliegen — für Tests.

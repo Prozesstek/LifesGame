@@ -280,12 +280,12 @@ class _LifesGameAppState extends State<LifesGameApp> {
     final scheme =
         ColorScheme.fromSeed(
           seedColor: Palette.accent,
-          brightness: Brightness.light,
+          brightness: Brightness.dark,
         ).copyWith(
           primary: Palette.accent,
-          onPrimary: Palette.surface,
+          onPrimary: Palette.nacht,
           secondary: Palette.accent,
-          onSecondary: Palette.surface,
+          onSecondary: Palette.nacht,
           surface: Palette.surface,
           onSurface: Palette.text,
           surfaceContainerHighest: Palette.surfaceRaised,

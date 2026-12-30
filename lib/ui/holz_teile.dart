@@ -7,19 +7,19 @@ import 'package:flutter/material.dart';
 /// links — nichts wird gedehnt, jeder Bildpunkt wird für die Größe
 /// ausgerechnet.
 abstract final class HolzTon {
-  static const Color kante = Color(0xFF130505);
-  static const Color tief = Color(0xFF5D3A2B);
-  static const Color schatten = Color(0xFF894D2D);
-  static const Color holz = Color(0xFFA8602F);
-  static const Color licht = Color(0xFFC0803C);
-  static const Color glanz = Color(0xFFDDA05A);
-  static const Color messingHell = Color(0xFFF3DC95);
-  static const Color messing = Color(0xFFC9A04A);
-  static const Color messingTief = Color(0xFF6E5420);
-  static const Color rinne = Color(0xFF2A1810);
-  static const Color seilHell = Color(0xFFD9B57A);
-  static const Color seil = Color(0xFFA67C47);
-  static const Color seilTief = Color(0xFF6B4A26);
+  static const Color kante = Color(0xFF080C15);
+  static const Color tief = Color(0xFF17202F);
+  static const Color schatten = Color(0xFF1E2A3C);
+  static const Color holz = Color(0xFF25364A);
+  static const Color licht = Color(0xFF2B4157);
+  static const Color glanz = Color(0xFF4A6C86);
+  static const Color messingHell = Color(0xFFD5B77A);
+  static const Color messing = Color(0xFFA77B43);
+  static const Color messingTief = Color(0xFF5E4526);
+  static const Color rinne = Color(0xFF0D1220);
+  static const Color seilHell = Color(0xFFD5B77A);
+  static const Color seil = Color(0xFFA77B43);
+  static const Color seilTief = Color(0xFF5E4526);
 
   /// Die Maserung: lange, unregelmäßige Fasern, nie im Takt. Über 1,15 eine
   /// dunkle Faser, unter −1,45 eine helle.

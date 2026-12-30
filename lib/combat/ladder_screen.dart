@@ -12,6 +12,7 @@ import '../mentor/mentor_kasten.dart';
 import '../mentor/zeigefinger.dart';
 import '../ui/der_reihe_nach.dart';
 import '../ui/gold_icon.dart';
+import '../ui/holz.dart';
 import '../ui/palette.dart';
 import '../ui/pixel_hintergrund.dart';
 import 'ladder_controller.dart';
@@ -128,15 +129,20 @@ class LadderScreen extends ConsumerWidget {
                                     child: Builder(
                                       builder: (knopf) => FilledButton(
                                         onPressed: () => _hinab(knopf, stufe),
-                                        style: FilledButton.styleFrom(
-                                          padding: const EdgeInsets.symmetric(
-                                            vertical: 16,
-                                          ),
-                                          textStyle: const TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
+                                        style:
+                                            FilledButton.styleFrom(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    vertical: 16,
+                                                  ),
+                                              textStyle: const TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ).copyWith(
+                                              backgroundBuilder:
+                                                  Holz.wichtigerKnopf,
+                                            ),
                                         key: LadderScreen.hinabKey,
                                         child: const SchwerterZeichen(
                                           size: 30,

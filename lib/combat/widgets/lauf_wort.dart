@@ -41,10 +41,10 @@ class LaufWort extends StatelessWidget {
     Color(0xFFF3C85A),
   ];
   static const List<Color> _dunkel = <Color>[
-    Color(0xFFC98A14),
-    Color(0xFFA66A08),
-    Color(0xFF7A4A04),
-    Color(0xFF9A6208),
+    Color(0xFFFFF0C8),
+    Color(0xFFEBCB82),
+    Color(0xFFB98F45),
+    Color(0xFFE0BC70),
   ];
 
   @override

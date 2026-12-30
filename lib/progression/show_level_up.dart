@@ -133,7 +133,7 @@ class LevelUpSheet extends StatelessWidget {
         : LevelRoadmap.gewinneAuf(naechster).first;
 
     return AlertDialog(
-      backgroundColor: Palette.surface,
+      backgroundColor: Colors.transparent,
       elevation: 0,
       insetPadding: EdgeInsets.zero,
       shape: const RoundedRectangleBorder(),

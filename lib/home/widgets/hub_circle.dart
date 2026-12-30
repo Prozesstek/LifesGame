@@ -219,15 +219,7 @@ class HubCircle extends StatelessWidget {
                           child: Stack(
                             alignment: Alignment.center,
                             children: <Widget>[
-                              PixelArt(
-                                assetPath: bild.assetPath,
-                                side: size,
-                                fallback: _SchlichterKreis(
-                                  icon: icon,
-                                  farbe: farbe,
-                                  size: size,
-                                ),
-                              ),
+                              const Positioned.fill(child: _Grund()),
                               if (!bild.carriesIcon)
                                 _symbolOder(
                                   Icon(
@@ -469,6 +461,27 @@ class _SchlichterKreis extends StatelessWidget {
         border: Border.all(color: farbe, width: 2),
       ),
       child: Icon(icon, size: size * HubCircle._iconAnteil, color: farbe),
+    );
+  }
+}
+
+/// Der dunkle Kreis hinter dem Zeichen: Schiefer, von oben beleuchtet,
+/// mit feiner Bronzekante.
+class _Grund extends StatelessWidget {
+  const _Grund();
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: const RadialGradient(
+          center: Alignment(0, -0.35),
+          radius: 0.9,
+          colors: <Color>[Color(0xFF3A5670), Color(0xFF1A2438)],
+        ),
+        border: Border.all(color: Palette.bronze, width: 1.6),
+      ),
     );
   }
 }

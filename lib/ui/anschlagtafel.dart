@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'druck.dart';
+import 'flaeche.dart';
 import 'gehrung.dart';
 import 'holz.dart';
 import 'holz_teile.dart';
@@ -55,13 +56,16 @@ class Anschlagtafel extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(top: ueberstand),
           child: CustomPaint(
-            painter: GehrungsMaler(art: RahmenOrt.of(context)),
+            painter: GehrungsMaler(
+              art: RahmenOrt.of(context),
+              mitte: Palette.backgroundRaised,
+            ),
             child: Padding(
               padding: const EdgeInsets.all(Holz.kartenRand),
               child: DecoratedBox(
                 position: DecorationPosition.foreground,
                 decoration: BoxDecoration(
-                  border: Border.all(color: Holz.kante, width: 1.5),
+                  border: Border.all(color: Colors.transparent),
                 ),
                 // **Die Bretter in eigener Ebene** (16.11.2026): Flattert
                 // ein Zettel im Wind (`TafelWind`), werden sie nicht neu
@@ -70,11 +74,6 @@ class Anschlagtafel extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.passthrough,
                   children: <Widget>[
-                    const Positioned.fill(
-                      child: RepaintBoundary(
-                        child: CustomPaint(painter: TafelBretter()),
-                      ),
-                    ),
                     Padding(
                       // Oben bleibt die untere Hälfte des Schilds frei.
                       padding: EdgeInsets.fromLTRB(
@@ -383,7 +382,7 @@ class _SteckbriefState extends State<Steckbrief>
 
   Widget _blatt(Color papier) {
     return Transform.rotate(
-      angle: widget.neigung,
+      angle: 0,
       child: Stack(
         clipBehavior: Clip.none,
         children: <Widget>[
@@ -415,12 +414,6 @@ class _SteckbriefState extends State<Steckbrief>
                 ),
               ),
             ),
-          ),
-          const Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: Center(child: _Zwecke()),
           ),
         ],
       ),
@@ -545,50 +538,43 @@ class _Blatt extends CustomPainter {
   /// Wie weit ein Zahn der Risskante reicht.
   static const double _zahn = 5;
 
-  Path _umriss(Size size) {
-    final wuerfel = math.Random(saat * 31 + 5);
-    final unten = size.height - Steckbrief.riss;
-    final pfad = Path()
-      ..moveTo(0, 0)
-      ..lineTo(size.width, 0)
-      ..lineTo(size.width, unten + wuerfel.nextDouble() * Steckbrief.riss);
-    var x = size.width;
-    while (x > 0) {
-      x = math.max(0, x - _zahn - wuerfel.nextDouble() * _zahn);
-      pfad.lineTo(x, unten + wuerfel.nextDouble() * Steckbrief.riss);
-    }
-    return pfad..close();
-  }
-
   @override
   void paint(Canvas canvas, Size size) {
-    final umriss = _umriss(size);
+    final rect = Rect.fromLTWH(0, 0, size.width, size.height - 3);
+    final form = Flaeche.form();
+    final umriss = form.getOuterPath(rect);
     canvas
       ..drawPath(
-        umriss.shift(const Offset(2, 3)),
+        umriss.shift(const Offset(0, 3)),
         Paint()..color = Palette.blattSchatten,
       )
-      ..drawPath(umriss, Paint()..color = farbe);
-    if (streifen case final Color s) {
-      canvas.drawRect(
-        Rect.fromLTWH(
-          0,
-          0,
-          Steckbrief.streifenBreite,
-          size.height - Steckbrief.riss,
-        ),
-        Paint()..color = s,
+      ..drawPath(
+        umriss,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: <Color>[
+              Color.lerp(farbe, Colors.white, 0.055)!,
+              Color.lerp(farbe, Palette.nacht, 0.2)!,
+            ],
+          ).createShader(rect),
       );
+    if (streifen case final Color s) {
+      canvas
+        ..save()
+        ..clipPath(umriss)
+        ..drawRect(
+          Rect.fromLTWH(0, 0, 40, rect.height),
+          Paint()
+            ..shader = LinearGradient(
+              colors: <Color>[s.withValues(alpha: 0.3), s.withValues(alpha: 0)],
+            ).createShader(Rect.fromLTWH(0, 0, 40, rect.height)),
+        )
+        ..drawRect(Rect.fromLTWH(0, 0, 3.5, rect.height), Paint()..color = s)
+        ..restore();
     }
-    canvas
-    // Der gedruckte Rand eines Aushangs — er endet vor dem Riss.
-    .drawRect(
-      Rect.fromLTRB(4, 4, size.width - 4, size.height - Steckbrief.riss - 4),
-      Paint()
-        ..color = Palette.textDim.withValues(alpha: 0.45)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1,
-    );
+    form.paint(canvas, rect);
   }
 
   @override

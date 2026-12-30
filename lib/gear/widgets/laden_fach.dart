@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:gear/gear.dart';
 
 import '../../ui/druck.dart';
+import '../../ui/flaeche.dart';
 import '../../ui/gehrung.dart';
 import '../../ui/gold_icon.dart';
 import '../../ui/palette.dart';
@@ -94,8 +95,10 @@ class LadenFach extends StatelessWidget {
             clipBehavior: Clip.none,
             children: <Widget>[
               // Derselbe Holzrahmen wie überall, innen dunkel.
-              const Positioned.fill(
-                child: CustomPaint(painter: GehrungsMaler(mitte: innenFarbe)),
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: ItemMaler(RarityBadge.rahmenOf(item.rarity)),
+                ),
               ),
               // Im Inneren: der Rand der Seltenheit, das Stück, der Name.
               Positioned.fromRect(
@@ -104,7 +107,7 @@ class LadenFach extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(3),
                     border: Border.all(
-                      color: RarityBadge.rahmenOf(item.rarity),
+                      color: Colors.transparent,
                       width: seltenheitsRand,
                     ),
                   ),

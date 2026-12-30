@@ -138,7 +138,7 @@ class _LevelBar extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        HolzBalken(value: anteil, color: Palette.accent),
+        HolzBalken(value: anteil, color: Palette.gold),
         const SizedBox(height: 5),
         Text(
           '${level.xpIntoLevel} / ${level.xpForLevel}',

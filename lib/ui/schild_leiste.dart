@@ -223,8 +223,8 @@ class HaengeSchild extends StatefulWidget {
     color: Palette.textOnDark,
     letterSpacing: 0.4,
     shadows: <Shadow>[
-      Shadow(color: Color(0xCC1A0E05), offset: Offset(1, 1)),
-      Shadow(color: Color(0x661A0E05), offset: Offset(1.5, 1.5), blurRadius: 2),
+      Shadow(color: Color(0xCC060912), offset: Offset(1, 1)),
+      Shadow(color: Color(0x66060912), offset: Offset(1.5, 1.5), blurRadius: 2),
     ],
   );
 
@@ -373,7 +373,7 @@ class SchildMaler extends CustomPainter {
     // Die Tafel: ruhige Maserung, oben eine Spur heller.
     final f = HolzTon.faser(x, y * 2);
     if (f > 1.75) return HolzTon.schatten;
-    return y < h * 0.45 ? HolzTon.holz : const Color(0xFF9C5A2C);
+    return y < h * 0.45 ? HolzTon.holz : const Color(0xFF22334A);
   }
 
   @override

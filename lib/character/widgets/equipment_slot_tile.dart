@@ -94,18 +94,25 @@ class EquipmentSlotTile extends StatelessWidget {
             randBreite: dragState.randBreite(FaehigkeitFeld.innenRand),
             zeichen: item == null ? FeldZeichen.keins : FeldZeichen.stein,
             innen: item == null ? Palette.surfaceSunken : Palette.surface,
-            unten: Text(
-              item?.name ?? '',
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11,
-                height: 1.1,
-                fontWeight: FontWeight.bold,
-                color: item == null
-                    ? Palette.muted
-                    : RarityBadge.colorOf(item.rarity),
+            // Ein einzelnes langes Wort wird kleiner statt zu brechen.
+            unten: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: SizedBox(
+                width: (item?.name ?? '').contains(' ') ? 76 : null,
+                child: Text(
+                  item?.name ?? '',
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    height: 1.1,
+                    fontWeight: FontWeight.bold,
+                    color: item == null
+                        ? Palette.muted
+                        : RarityBadge.colorOf(item.rarity),
+                  ),
+                ),
               ),
             ),
           ),

@@ -248,7 +248,7 @@ class _Hud extends StatelessWidget {
       children: <Widget>[
         PitBar(
           ratio: sim.heroHpRatio,
-          color: Palette.successOnDark,
+          color: const Color(0xFFD94A45),
           label: '${sim.heroHp} / ${sim.heroMaxHp}',
         ),
         // Nur wenn etwas auf den Plätzen liegt: Ohne Fähigkeit ist
@@ -257,7 +257,7 @@ class _Hud extends StatelessWidget {
           const SizedBox(height: 4),
           PitBar(
             ratio: sim.manaRatio,
-            color: Palette.manaOnDark,
+            color: Palette.magie,
             label: '${sim.mana} / ${sim.maxMana} Mana',
             height: 10,
           ),

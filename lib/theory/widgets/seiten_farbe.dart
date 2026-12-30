@@ -21,8 +21,11 @@ class SeitenFarbe extends InheritedWidget {
 
   /// Für Schrift und Flächen auf dem Papier.
   static Color of(BuildContext context) => switch (_gebiet(context)) {
-    final SkillArea gebiet => GebietFarbe.pergament(gebiet),
-    null => Palette.accent,
+    SkillArea.koerper => const Color(0xFF93360B),
+    SkillArea.geist => const Color(0xFF234F8C),
+    SkillArea.wissenschaft => const Color(0xFF5E2E94),
+    SkillArea.gesellschaft => const Color(0xFF8E2559),
+    null => const Color(0xFF1F6474),
   };
 
   /// Der helle Ton daneben — der Glanz auf einem Balken.
