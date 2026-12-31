@@ -25,7 +25,7 @@ import '../../mentor/scheinwerfer.dart';
 /// beschrieben.
 ///
 /// **Die Fläche ist seit den ersten Zeichnungen gemalt und nicht
-/// gerechnet.** `assets/UI/ButtonBG.png` liegt unter dem Zeichen, und
+/// gerechnet.** `assets/UI/Kreis_Kugel.png` liegt unter dem Zeichen, und
 /// seit dem 28.10.2026 ist auch das Zeichen gezeichnet ([symbol]). Fehlt
 /// eine Datei, bleibt der
 /// gezeichnete Kreis von vorher — der Startbildschirm sieht dann
@@ -78,13 +78,16 @@ class HubCircle extends StatelessWidget {
   /// Breite oder Höhe, was größer ist, **bei allen gleich** (19.11.2026,
   /// Frederik: „exakt angleichen“). Vorher war das Bild gleich groß und
   /// die Figur darin verschieden (62 bis 66 %). 0,61 ist das Größte,
-  /// bei dem die Charakter-Silhouette noch auf dem Stein bleibt.
+  /// bei dem die Charakter-Silhouette noch in der Kugel bleibt.
   static const double symbolAnteil = 0.61;
 
   /// Wie weit eine Figur von der Mitte reichen darf, in halben
-  /// Kreisbreiten. Die Steinfläche von `ButtonBG.png` endet bei
-  /// 0,875; bis zum 11.11.2026 blieben 0,78, seither knapp davor.
+  /// Kreisbreiten. Der helle Innenring der Kugel liegt bei
+  /// rund 0,85.
   static const double symbolInnen = 0.85;
+
+  /// Wie weit der Schatten unter dem Zeichen liegt, je Kreisbreite.
+  static const double _schattenTiefe = 0.04;
 
   /// Wie groß das Systemzeichen im Verhältnis zum Kreis steht.
   static const double _iconAnteil = 30 / 72;
@@ -219,7 +222,7 @@ class HubCircle extends StatelessWidget {
                           child: Stack(
                             alignment: Alignment.center,
                             children: <Widget>[
-                              const Positioned.fill(child: _Grund()),
+                              Positioned.fill(child: _Grund(bild.assetPath)),
                               if (!bild.carriesIcon)
                                 _symbolOder(
                                   Icon(
@@ -228,6 +231,7 @@ class HubCircle extends StatelessWidget {
                                     color: Palette.text,
                                   ),
                                 ),
+                              const Positioned.fill(child: KugelGlanz()),
                             ],
                           ),
                         ),
@@ -286,10 +290,24 @@ class HubCircle extends StatelessWidget {
   Widget _symbolOder(Widget ersatz) {
     final pfad = symbol;
     if (pfad == null) return ersatz;
-    return PixelArt(
-      assetPath: pfad,
-      side: symbolSideFor(pfad, size),
-      fallback: ersatz,
+    final seite = symbolSideFor(pfad, size);
+    return Stack(
+      children: <Widget>[
+        // Ein Schatten auf dem Glasboden: Das Zeichen schwebt in der Kugel.
+        Transform.translate(
+          offset: Offset(0, size * _schattenTiefe),
+          child: Image.asset(
+            pfad,
+            width: seite,
+            height: seite,
+            color: Palette.nacht.withValues(alpha: 0.7),
+            filterQuality: FilterQuality.medium,
+            excludeFromSemantics: true,
+            errorBuilder: (context, error, stack) => const SizedBox.shrink(),
+          ),
+        ),
+        PixelArt(assetPath: pfad, side: seite, fallback: ersatz),
+      ],
     );
   }
 
@@ -419,7 +437,7 @@ class _Marke extends StatelessWidget {
 /// oder einen leeren Kreis. Als ein Wert kann das nicht auseinanderlaufen.
 enum HubCircleImage {
   /// Die leere Fläche. Das Zeichen des Bereichs liegt darauf.
-  plain('assets/UI/ButtonBG.png', carriesIcon: false);
+  plain('assets/UI/Kreis_Kugel.png', carriesIcon: false);
 
   // Bis zum 28.10.2026 gab es die Charakter-Fassung
   // (`assets/UI/CharacterButton.png`) mit eingezeichneter Figur. Seitdem
@@ -465,22 +483,51 @@ class _SchlichterKreis extends StatelessWidget {
   }
 }
 
-/// Der dunkle Kreis hinter dem Zeichen: Schiefer, von oben beleuchtet,
-/// mit feiner Metallkante.
-class _Grund extends StatelessWidget {
-  const _Grund();
+/// **Das Licht vor dem Zeichen**: Spiegelung, Glanz und Schein. Erst damit
+/// liegt das Zeichen im Glas und nicht darauf.
+class KugelGlanz extends StatelessWidget {
+  const KugelGlanz({super.key});
+
+  static const String pfad = 'assets/UI/Kreis_Glanz.png';
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: const RadialGradient(
-          center: Alignment(0, -0.35),
-          radius: 0.9,
-          colors: <Color>[Color(0xFF3A5670), Color(0xFF1A2438)],
+    return IgnorePointer(
+      child: Image.asset(
+        pfad,
+        fit: BoxFit.fill,
+        filterQuality: FilterQuality.medium,
+        excludeFromSemantics: true,
+        errorBuilder: (context, error, stack) => const SizedBox.shrink(),
+      ),
+    );
+  }
+}
+
+/// **Die Glaskugel hinter dem Zeichen** (31.12.2026, Frederiks Bild).
+/// Fehlt die Datei, bleibt ein gemalter dunkler Kreis.
+///
+/// Weich verkleinert statt hart: Die Kugel hat 102 Bildpunkte, mehr als
+/// die 64 der übrigen Zeichnungen (`PixelArt`), und liegt vierfach
+/// vergrößert ab.
+class _Grund extends StatelessWidget {
+  const _Grund(this.assetPath);
+
+  final String assetPath;
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      assetPath,
+      fit: BoxFit.fill,
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
+      errorBuilder: (context, error, stack) => DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Palette.nacht,
+          border: Border.all(color: Palette.metallKante, width: 1.6),
         ),
-        border: Border.all(color: Palette.metallKante, width: 1.6),
       ),
     );
   }

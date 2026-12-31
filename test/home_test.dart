@@ -417,6 +417,21 @@ void main() {
       }
     });
 
+    testWidgets('vor jedem Zeichen liegt der Glanz der Kugel', (tester) async {
+      // 31.12.2026: Ohne ihn klebte das Zeichen auf dem Glas.
+      final daten = await rootBundle.load(KugelGlanz.pfad);
+      expect(daten.lengthInBytes, greaterThan(1000));
+
+      useTallView(tester);
+      await tester.pumpWidget(const ProviderScope(child: LifesGameApp()));
+      await tester.pump();
+
+      expect(
+        tester.widgetList(find.byType(KugelGlanz)).length,
+        tester.widgetList(find.byType(HubCircle)).length,
+      );
+    });
+
     testWidgets('die Theorie trägt das Buch, und es ist abgelegt', (
       tester,
     ) async {

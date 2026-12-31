@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import 'druck.dart';
 import 'flaeche.dart';
+import 'gewohnheits_tafel.dart';
 import 'halten_und_ziehen.dart';
 import 'holz.dart';
 import 'palette.dart';
+import 'runen_rahmen.dart';
 
 /// **Die Tafel für Aufträge**: eine vertiefte Fläche, darauf Platten —
 /// die Dailies am Lagerfeuer nebeneinander (Steckbriefe) und „Heute“ auf
@@ -17,8 +19,13 @@ class Anschlagtafel extends StatelessWidget {
     required this.child,
     this.schild,
     this.onSchild,
+    this.runen = false,
     super.key,
   });
+
+  /// Ob sie im [RunenRahmen] liegt — „Heute“ auf der Startseite. Sonst
+  /// ist sie eine vertiefte Karte.
+  final bool runen;
 
   /// Was auf dem Schild über der Tafel steht. **Ohne
   /// Schild** (null) beginnt die Tafel gleich mit ihrem Inhalt: „Heute“
@@ -29,6 +36,13 @@ class Anschlagtafel extends StatelessWidget {
   final VoidCallback? onSchild;
 
   final Widget child;
+
+  static const EdgeInsets _innenRunen = EdgeInsets.fromLTRB(
+    RunenRahmen.breite + 5,
+    RunenRahmen.breite + 3,
+    RunenRahmen.breite + 5,
+    RunenRahmen.breite + 10,
+  );
 
   /// Wie weit das Schild über die Oberkante ragt: die Hälfte.
   static const double schildUeberstand = Holz.plankeHoehe / 2;
@@ -42,19 +56,23 @@ class Anschlagtafel extends StatelessWidget {
       children: <Widget>[
         Padding(
           padding: EdgeInsets.only(top: ueberstand),
-          child: DecoratedBox(
-            decoration: Flaeche.karte(farbe: Palette.backgroundRaised),
-            child: Padding(
-              // Oben bleibt die untere Hälfte des Schilds frei.
-              padding: EdgeInsets.fromLTRB(
-                Holz.kartenRand + 6,
-                schild == null ? 18 : schildUeberstand + 16,
-                Holz.kartenRand + 6,
-                20,
-              ),
-              child: child,
-            ),
-          ),
+          child: runen
+              ? RunenRahmen(
+                  child: Padding(padding: _innenRunen, child: child),
+                )
+              : DecoratedBox(
+                  decoration: Flaeche.karte(farbe: Palette.backgroundRaised),
+                  child: Padding(
+                    // Oben bleibt die untere Hälfte des Schilds frei.
+                    padding: EdgeInsets.fromLTRB(
+                      Holz.kartenRand + 6,
+                      schild == null ? 18 : schildUeberstand + 16,
+                      Holz.kartenRand + 6,
+                      20,
+                    ),
+                    child: child,
+                  ),
+                ),
         ),
         if (schild != null)
           Positioned(
@@ -127,6 +145,7 @@ class Steckbrief extends StatefulWidget {
     this.streifen,
     this.mitStempel = true,
     this.laedtEin = false,
+    this.gewohnheit = false,
     super.key,
   });
 
@@ -135,15 +154,19 @@ class Steckbrief extends StatefulWidget {
   /// Ob die Platte kurz aufleuchtet: Sie ist jetzt dran.
   final bool laedtEin;
 
+  /// Ob sie eine Gewohnheit trägt: dann ist sie die gemalte
+  /// [GewohnheitsTafel], sonst schlichter Stein.
+  final bool gewohnheit;
+
   /// Ob ein abgestempeltes Blatt den Stempel trägt. Ohne wird nur das
   /// Papier dunkler — wo oben rechts schon etwas steht (19.11.2026).
   final bool mitStempel;
 
   /// Ein Streifen am linken Rand: die Farbe des Gebiets
-  /// einer Gewohnheit auf „Heute“ (ADR-0090). Ohne keiner.
+  /// einer Gewohnheit (ADR-0090). Ohne keiner.
   final Color? streifen;
 
-  /// Wie breit er ist — derselbe wie auf der Kachel (`GebietStreifen`).
+  /// Wie breit er auf schlichtem Stein ist.
   static const double streifenBreite = 4;
 
   final bool abgestempelt;
@@ -212,9 +235,9 @@ class _SteckbriefState extends State<Steckbrief>
       padding: const EdgeInsets.only(top: Steckbrief.luft),
       child: PlatzLaedtEin(
         aktiv: widget.laedtEin,
-        child: CustomPaint(
-          painter: _Platte(farbe: farbe, streifen: widget.streifen),
-          child: Padding(
+        child: _grund(
+          farbe,
+          Padding(
             padding: widget.innen.copyWith(
               bottom: widget.innen.bottom + _Platte.staerke,
             ),
@@ -237,6 +260,17 @@ class _SteckbriefState extends State<Steckbrief>
       ),
     );
   }
+
+  Widget _grund(Color farbe, Widget child) => widget.gewohnheit
+      ? GewohnheitsTafel(
+          licht: widget.streifen,
+          blass: widget.abgestempelt,
+          child: child,
+        )
+      : CustomPaint(
+          painter: _Platte(farbe: farbe, streifen: widget.streifen),
+          child: child,
+        );
 
   /// Der Stempel fällt groß und durchsichtig herab und sitzt dann.
   Widget _aufschlagend() {

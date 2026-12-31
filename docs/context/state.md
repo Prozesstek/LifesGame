@@ -12,7 +12,61 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 30.12.2026 · Frederik
+**Zuletzt aktualisiert:** 31.12.2026 · Frederik
+
+---
+
+## 31.12.2026, zuletzt: ein Tal bei Nacht hinter der Startseite
+
+Frederik, mit einem Bild von Gemini: „das als hintergrund der startseite“.
+Es ersetzt den Berg (`assets/UI/Startseite_Nacht.png`). Sterne funkeln, das
+Licht am Gipfel und die Kristalle atmen, das Lagerfeuer flackert mit Funken.
+
+**Ohne Rückfrage entschieden:** Es ist jetzt **immer Nacht**. Das Licht nach
+der Uhrzeit, Mond, Wolken und Schnee vom 16.11. sind weg: Sie waren auf den
+alten Berg gemessen, und das Bild hat sein eigenes Licht. App 1249. In
+390 × 844 gerendert, die Bewegung nur als Standbild.
+
+`Berg.jpg` ist gelöscht.
+
+---
+
+## 31.12.2026, danach: gemalte Tafeln für die Gewohnheiten
+
+Frederik, mit einem Bild von Gemini (vier Tafeln in vier Farben): Jede
+Gewohnheit liegt auf „Heute“ und im Gewohnheiten-Bildschirm auf dieser Tafel
+(`GewohnheitsTafel`). Das Bild ist zerlegt in Rahmen und Licht; das Licht und
+der offene Ring tragen die Farbe des Gebiets, erledigt blass.
+
+**Ohne Rückfrage entschieden:** Es gelten die Gebietsfarben aus ADR-0090,
+nicht die vier des Bildes — Körper ist also orange, kein Gebiet grün oder
+türkis. Die Dailies am Lagerfeuer behalten ihre Platten. In
+390 × 844 gerendert.
+
+**Danach** (Frederik, mit einem dritten Bild): „Heute“ liegt in einem rissigen
+Steinrahmen mit Runen (`RunenRahmen`). Er wird aus seinen Ecken
+zusammengesetzt, nicht gedehnt, egal wie viele Gewohnheiten darin stehen.
+App 1250.
+
+**Offen:** Ei-Karte und Lagerfeuer tragen noch die schlichte Karte darüber
+und darunter.
+
+---
+
+## 31.12.2026: Glaskugeln auf der Startseite
+
+Frederik, mit einem Bild von Gemini: Die acht Kreise tragen jetzt eine
+dunkle Glaskugel mit türkisem Rand (`assets/UI/Kreis_Kugel.png`, geschnitten
+mit `tool/kreis_kugel.py`), und der dunkle Streifen hinter ihnen ist oben
+wie unten weg (`HolzGruppe` gelöscht). Größe und Lage der Kreise sind
+gleich geblieben. In 390 × 844 gerendert.
+
+**Danach** (Frederik: „einen Glaseffekt noch besser hin?“): Das Zeichen liegt
+jetzt **im** Glas. Davor eine Spiegelung und ein türkiser Schein
+(`Kreis_Glanz.png`, `KugelGlanz`), darunter ein Schatten, und die Kugel ist in
+der Mitte halb durchsichtig, der Hintergrund schimmert durch.
+
+`ButtonBG.png` ist gelöscht.
 
 ---
 
@@ -1867,7 +1921,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1245, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1249, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

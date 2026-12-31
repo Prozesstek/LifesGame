@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:achievements/achievements.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifes_game/ui/schild_leiste.dart';
@@ -18,7 +19,7 @@ import 'package:lifes_game/save/save_data.dart';
 import 'package:lifes_game/save/save_providers.dart';
 import 'package:lifes_game/skills/gebiet_farbe.dart';
 import 'package:lifes_game/skills/gebiet_zeichen.dart';
-import 'package:lifes_game/skills/widgets/gebiet_streifen.dart';
+import 'package:lifes_game/ui/gewohnheits_tafel.dart';
 import 'package:lifes_game/skills/widgets/gebiets_kacheln.dart';
 import 'package:lifes_game/statistik/statistik_screen.dart';
 import 'package:lifes_game/statistik/statistik_text.dart';
@@ -200,19 +201,42 @@ void main() {
       }
     });
 
-    testWidgets('ohne Gebiet ist der Streifen durchsichtig, nicht weg', (
+    testWidgets('die Tafel leuchtet nur mit Gebiet, ihr Platz bleibt gleich', (
       tester,
     ) async {
-      // Gleich breit, damit ihr Name nicht weiter links steht.
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: GebietStreifen(area: null, child: SizedBox(height: 20)),
-        ),
-      );
-      final box = tester.widget<Container>(find.byType(Container));
-      final rand = (box.decoration! as BoxDecoration).border! as Border;
-      expect(rand.left.width, GebietStreifen.breite);
-      expect(rand.left.color, Colors.transparent);
+      Future<(Size, int)> tafel(Color? licht) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Center(
+              child: GewohnheitsTafel(
+                licht: licht,
+                child: const SizedBox(width: 300, height: 50),
+              ),
+            ),
+          ),
+        );
+        final bilder = tester
+            .widgetList<DecoratedBox>(
+              find.descendant(
+                of: find.byType(GewohnheitsTafel),
+                matching: find.byType(DecoratedBox),
+              ),
+            )
+            .where((b) => (b.decoration as BoxDecoration).image != null);
+        return (tester.getSize(find.byType(GewohnheitsTafel)), bilder.length);
+      }
+
+      expect(await tafel(null), (const Size(300, 50), 1));
+      expect(await tafel(Palette.gebietGeist), (const Size(300, 50), 2));
+    });
+
+    test('beide Bilder der Tafel sind abgelegt', () async {
+      for (final pfad in <String>[
+        GewohnheitsTafel.tafelPfad,
+        GewohnheitsTafel.lichtPfad,
+      ]) {
+        expect((await rootBundle.load(pfad)).lengthInBytes, greaterThan(100));
+      }
     });
 
     testWidgets('„Heute“ zeigt Streifen und Zeichen in der Farbe des Gebiets', (

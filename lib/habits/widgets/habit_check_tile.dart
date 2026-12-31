@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:habits/habits.dart';
 
-import '../../skills/widgets/gebiet_streifen.dart';
+import '../../skills/gebiet_farbe.dart';
 import '../../ui/gold_icon.dart';
 import '../../ui/palette.dart';
 import '../../ui/schrift.dart';
@@ -126,11 +126,19 @@ class HabitCheckTile extends StatelessWidget {
     final timer = hatZeitziel && !isChecked;
     final zeigtMenge = goal != null && !isChecked && !hatZeitziel;
 
+    final gebietFarbe = switch (habit.area) {
+      final SkillArea gebiet => GebietFarbe.pergament(gebiet),
+      null => null,
+    };
+
     // **Ein Zettel an der Tafel** (19.11.2026, Frederik: „Zettel-Optik
     // für Gewohnheiten“) — wie auf „Heute“: Reißzwecke, Risskante, leicht
     // schief, erledigt mit Stempel. Bis dahin eine Holzkarte.
     return Druck(
       child: Steckbrief(
+        gewohnheit: true,
+        // Die Farbe ihres Gebiets (ADR-0090), erledigt blass.
+        streifen: gebietFarbe?.withValues(alpha: isChecked ? 0.4 : 1),
         abgestempelt: isChecked,
         // Oben rechts steht das Kreuz; erledigt zeigt der grüne Haken.
         mitStempel: false,
@@ -140,103 +148,98 @@ class HabitCheckTile extends StatelessWidget {
           child: InkWell(
             onTap: onToggle,
             onLongPress: onEditCue,
-            child: GebietStreifen(
-              area: habit.area,
-              blass: isChecked,
-              child: MitEntfernenKreuz(
-                onStop: onStop,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    14 - GebietStreifen.breite,
-                    12,
-                    MitEntfernenKreuz.randRechts,
-                    12,
-                  ),
-                  child: Row(
-                    children: <Widget>[
-                      _CheckMark(
-                        isChecked: isChecked,
-                        cued: cued,
-                        label: habit.name,
-                        anker: anker,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                              habit.name,
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                                color: isChecked
-                                    ? Palette.textDim
-                                    : Palette.text,
-                                decoration: isChecked
-                                    ? TextDecoration.lineThrough
-                                    : TextDecoration.none,
-                                decorationColor: Palette.muted,
+            child: MitEntfernenKreuz(
+              onStop: onStop,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  20,
+                  14,
+                  MitEntfernenKreuz.randRechts + 4,
+                  14,
+                ),
+                child: Row(
+                  children: <Widget>[
+                    _CheckMark(
+                      isChecked: isChecked,
+                      cued: cued,
+                      farbe: gebietFarbe,
+                      label: habit.name,
+                      anker: anker,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            habit.name,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: isChecked ? Palette.textDim : Palette.text,
+                              decoration: isChecked
+                                  ? TextDecoration.lineThrough
+                                  : TextDecoration.none,
+                              decorationColor: Palette.muted,
+                            ),
+                          ),
+                          if (timer) ...<Widget>[
+                            const SizedBox(height: 4),
+                            HabitCountdown(
+                              key: timerKey(habit.id),
+                              habit: habit,
+                              onDone: onTimerDone,
+                              builder: (context, uhr) => _ZielStand(
+                                text: uhr.isRunning ? uhr.label : uhr.stand,
+                                semanticLabel: uhr.isRunning
+                                    ? uhr.semanticLabel
+                                    : uhr.stand,
+                                laeuft: uhr.isRunning,
                               ),
                             ),
-                            if (timer) ...<Widget>[
-                              const SizedBox(height: 4),
-                              HabitCountdown(
-                                key: timerKey(habit.id),
-                                habit: habit,
-                                onDone: onTimerDone,
-                                builder: (context, uhr) => _ZielStand(
-                                  text: uhr.isRunning ? uhr.label : uhr.stand,
-                                  semanticLabel: uhr.isRunning
-                                      ? uhr.semanticLabel
-                                      : uhr.stand,
-                                  laeuft: uhr.isRunning,
-                                ),
-                              ),
-                            ],
-                            if (zeigtMenge) ...<Widget>[
-                              const SizedBox(height: 4),
-                              _ZielStand(
-                                text: goal.label,
-                                semanticLabel: goal.label,
-                              ),
-                            ],
-                            // **Die Tage stehen immer da** (19.11.2026):
-                            // „Täglich“ oder „Mo Mi Fr“, auch erledigt.
-                            if (days case final tage?) ...<Widget>[
-                              const SizedBox(height: 3),
-                              _TageZeile(
-                                key: tageKey(habit.id),
-                                text: tage,
-                                blass: isChecked,
-                              ),
-                            ],
-                            if (!isChecked &&
-                                onEditCue != null &&
-                                _hatZeile) ...<Widget>[
-                              const SizedBox(height: 4),
-                              _CueLine(
-                                cue: cue,
-                                days: null,
-                                treat: treat,
-                                onTap: onEditCue!,
-                              ),
-                            ],
                           ],
-                        ),
+                          if (zeigtMenge) ...<Widget>[
+                            const SizedBox(height: 4),
+                            _ZielStand(
+                              text: goal.label,
+                              semanticLabel: goal.label,
+                            ),
+                          ],
+                          // **Die Tage stehen immer da** (19.11.2026):
+                          // „Täglich“ oder „Mo Mi Fr“, auch erledigt.
+                          if (days case final tage?) ...<Widget>[
+                            const SizedBox(height: 3),
+                            _TageZeile(
+                              key: tageKey(habit.id),
+                              text: tage,
+                              blass: isChecked,
+                            ),
+                          ],
+                          if (!isChecked &&
+                              onEditCue != null &&
+                              _hatZeile) ...<Widget>[
+                            const SizedBox(height: 4),
+                            _CueLine(
+                              cue: cue,
+                              days: null,
+                              treat: treat,
+                              onTap: onEditCue!,
+                            ),
+                          ],
+                        ],
                       ),
-                      if (streak > 0) ...<Widget>[
-                        const SizedBox(width: 8),
-                        _StreakMarke(streak: streak),
-                      ],
-                      const SizedBox(width: 12),
-                      RewardLine(
-                        xp: xpGain,
-                        gold: goldGain,
-                        alreadyEarned: isChecked,
-                      ),
+                    ),
+                    if (streak > 0) ...<Widget>[
+                      const SizedBox(width: 8),
+                      _StreakMarke(streak: streak),
                     ],
-                  ),
+                    const SizedBox(width: 12),
+                    RewardLine(
+                      xp: xpGain,
+                      gold: goldGain,
+                      alreadyEarned: isChecked,
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -281,8 +284,8 @@ class MitEntfernenKreuz extends StatelessWidget {
       children: <Widget>[
         child,
         Positioned(
-          top: 0,
-          right: 0,
+          top: 4,
+          right: 4,
           child: Semantics(
             button: true,
             child: Tooltip(
@@ -448,12 +451,16 @@ class _CheckMark extends StatelessWidget {
   const _CheckMark({
     required this.isChecked,
     required this.cued,
+    required this.farbe,
     required this.label,
     required this.anker,
   });
 
   final bool isChecked;
   final bool cued;
+
+  /// Die Farbe des Gebiets für den offenen Ring.
+  final Color? farbe;
   final String label;
   final String? anker;
 
@@ -469,7 +476,7 @@ class _CheckMark extends StatelessWidget {
       child: HaekchenKreis(
         isChecked: isChecked,
         size: 26,
-        offenFarbe: cued ? Palette.accent : Palette.muted,
+        offenFarbe: cued ? Palette.accent : farbe ?? Palette.muted,
       ),
     );
   }
