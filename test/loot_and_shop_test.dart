@@ -16,6 +16,8 @@ import 'package:lifes_game/habits/habits_controller.dart';
 import 'package:lifes_game/progression/level_provider.dart';
 import 'package:lifes_game/save/save_data.dart';
 import 'package:lifes_game/save/save_providers.dart';
+import 'package:lifes_game/ui/laden_holz.dart';
+import 'package:lifes_game/ui/schild_leiste.dart';
 import 'package:theory/theory.dart';
 
 import 'gear_helpers.dart';
@@ -238,8 +240,8 @@ void main() {
     testWidgets('jedes Fach trägt Rand und Namen seiner Seltenheit', (
       tester,
     ) async {
-      // Auf dem dunklen Inneren des Fachs: der Name im Ton für dunklen
-      // Grund, der Rand im Rahmenton der Seltenheit.
+      // Im Holzrahmen des Ladens: der Rand im Rahmenton der Seltenheit, der
+      // Name im helleren Schriftton.
       useTallView(tester);
       await tester.pumpWidget(app(stand()));
       await tester.pumpAndSettle();
@@ -258,9 +260,7 @@ void main() {
           find.ancestor(of: name, matching: find.byType(DecoratedBox)).first,
         );
         expect(
-          (rand.decoration as BoxDecoration).border!.top.color.withValues(
-            alpha: 1,
-          ),
+          (rand.decoration as BoxDecoration).border!.top.color,
           RarityBadge.rahmenOf(item.rarity),
           reason: item.name,
         );
@@ -269,6 +269,38 @@ void main() {
       expect(
         tester.widgetList<LadenFach>(faecher).where((f) => f.gewaehlt),
         hasLength(1),
+      );
+    });
+
+    testWidgets('Schild, Zurück-Pfeil und „Kaufen“ sind aus Holz', (
+      tester,
+    ) async {
+      // Frederik, 30.12.2026 — die Ausnahme von Stein und Metall.
+      useTallView(tester);
+      await tester.pumpWidget(app(stand()));
+      await tester.pumpAndSettle();
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const ShopScreen()),
+      );
+      await tester.pumpAndSettle();
+
+      Iterable<CustomPainter?> malerIn(Finder f) => tester
+          .widgetList<CustomPaint>(
+            find.descendant(of: f, matching: find.byType(CustomPaint)),
+          )
+          .map((p) => p.painter);
+      expect(
+        malerIn(find.byType(BackButton)).whereType<KnopfMaler>(),
+        hasLength(1),
+      );
+      expect(
+        malerIn(find.byType(FilledButton)).whereType<PlankenMaler>(),
+        hasLength(1),
+      );
+      expect(
+        malerIn(find.byType(HaengeSchild)).whereType<SchildMaler>().single.art,
+        SchildArt.holz,
       );
     });
 

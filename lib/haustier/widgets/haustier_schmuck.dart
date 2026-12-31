@@ -18,7 +18,7 @@ const Color tierKontur = Color(0xFF2B1A10);
 /// Die Farbe der Prägung: die ihres Gebiets, **aus der einen Tabelle**
 /// (ADR-0090). Bis dahin stand hier eine eigene — Rot, Violett, Blau,
 /// Grün —, und Körper sah am Tier anders aus als im Baum. Der helle Ton,
-/// weil sie auf einem Tier sitzt, nicht auf Pergament.
+/// weil sie auf einem Tier sitzt, nicht auf Stein.
 Color praegungsFarbe(SkillArea area) => GebietFarbe.leder(area);
 
 /// Womit gezeichnet wird: Füllung, Kontur, eine Form mit beidem.

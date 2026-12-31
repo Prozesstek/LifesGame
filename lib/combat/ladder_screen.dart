@@ -12,6 +12,7 @@ import '../mentor/mentor_kasten.dart';
 import '../mentor/zeigefinger.dart';
 import '../ui/der_reihe_nach.dart';
 import '../ui/gold_icon.dart';
+import '../ui/holz.dart';
 import '../ui/palette.dart';
 import '../ui/pixel_hintergrund.dart';
 import 'ladder_controller.dart';
@@ -21,7 +22,6 @@ import 'widgets/schlund_leben.dart';
 import 'widgets/schwerter_zeichen.dart';
 import 'widgets/tagesform_kreis.dart';
 import 'widgets/tagesgrube_karte.dart';
-import '../ui/gehrung.dart';
 
 /// Der Eingang zur Grube: die Tagesgrube, darunter die **eine** Ebene,
 /// in die es als Nächstes geht, und „Hinab“.
@@ -61,102 +61,103 @@ class LadderScreen extends ConsumerWidget {
     // „Hinab“ —, und ohne Blitz. Den erklärt dort niemand.
     final imTutorial = ref.watch(ersterStartProvider).schritt == Schritt.grube;
 
-    return RahmenOrt(
-      art: RahmenArt.eisen,
-      child: SchlundSturz(
-        child: PixelHintergrund(
-          bild: hintergrund,
-          child: Stack(
-            fit: StackFit.expand,
-            children: <Widget>[
-              // Feuer, Augen und Nebel im Bild (10.12.2026).
-              const SchlundLeben(),
-              Scaffold(
-                backgroundColor: Colors.transparent,
-                appBar: SchildLeiste(titel: 'Dungeon'),
-                body: MentorFlaeche(
-                  ort: MentorOrt.eingang,
-                  child: SafeArea(
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          maxWidth: LadderScreen._maxWidth,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-                          child: Column(
-                            children: <Widget>[
-                              const TagesgrubeKarte(),
-                              const Spacer(),
-                              DerReiheNach(
-                                nr: 0,
-                                aktiv: imTutorial,
-                                child: EingangsGlut(
-                                  ebene: stufe,
-                                  child: _Ebene(stufe: stufe),
-                                ),
+    return SchlundSturz(
+      child: PixelHintergrund(
+        bild: hintergrund,
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            // Feuer, Augen und Nebel im Bild (10.12.2026).
+            const SchlundLeben(),
+            Scaffold(
+              backgroundColor: Colors.transparent,
+              appBar: SchildLeiste(titel: 'Dungeon'),
+              body: MentorFlaeche(
+                ort: MentorOrt.eingang,
+                child: SafeArea(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: LadderScreen._maxWidth,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                        child: Column(
+                          children: <Widget>[
+                            const TagesgrubeKarte(),
+                            const Spacer(),
+                            DerReiheNach(
+                              nr: 0,
+                              aktiv: imTutorial,
+                              child: EingangsGlut(
+                                ebene: stufe,
+                                child: _Ebene(stufe: stufe),
                               ),
-                              DerReiheNach(
-                                nr: 1,
-                                aktiv: imTutorial,
-                                child: _Belohnung(stand: stand, stufe: stufe),
+                            ),
+                            DerReiheNach(
+                              nr: 1,
+                              aktiv: imTutorial,
+                              child: _Belohnung(stand: stand, stufe: stufe),
+                            ),
+                            const Spacer(),
+                            // Der Blitz schrumpft: Sein Text kann lang werden
+                            // („Angriff +10 %, Leben +10 %, …“).
+                            if (!imTutorial)
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: <Widget>[
+                                  const Flexible(child: TagesformKreis()),
+                                  const SizedBox(width: 16),
+                                  // Was unten fällt, je Seltenheit (13.11.2026).
+                                  DropchancenKnopf(etage: stufe),
+                                ],
                               ),
-                              const Spacer(),
-                              // Der Blitz schrumpft: Sein Text kann lang werden
-                              // („Angriff +10 %, Leben +10 %, …“).
-                              if (!imTutorial)
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: <Widget>[
-                                    const Flexible(child: TagesformKreis()),
-                                    const SizedBox(width: 16),
-                                    // Was unten fällt, je Seltenheit (13.11.2026).
-                                    DropchancenKnopf(etage: stufe),
-                                  ],
-                                ),
-                              const SizedBox(height: 10),
-                              DerReiheNach(
-                                nr: 2,
-                                aktiv: imTutorial,
-                                child: Zeigefinger(
-                                  schritt: Schritt.grube,
-                                  radius: 10,
-                                  child: SizedBox(
-                                    width: double.infinity,
-                                    // Der Kontext des Knopfs liegt unter
-                                    // dem Sturz, der des Bildschirms nicht.
-                                    child: Builder(
-                                      builder: (knopf) => FilledButton(
-                                        onPressed: () => _hinab(knopf, stufe),
-                                        style: FilledButton.styleFrom(
-                                          padding: const EdgeInsets.symmetric(
-                                            vertical: 16,
+                            const SizedBox(height: 10),
+                            DerReiheNach(
+                              nr: 2,
+                              aktiv: imTutorial,
+                              child: Zeigefinger(
+                                schritt: Schritt.grube,
+                                radius: 10,
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  // Der Kontext des Knopfs liegt unter
+                                  // dem Sturz, der des Bildschirms nicht.
+                                  child: Builder(
+                                    builder: (knopf) => FilledButton(
+                                      onPressed: () => _hinab(knopf, stufe),
+                                      style:
+                                          FilledButton.styleFrom(
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 16,
+                                            ),
+                                            textStyle: const TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ).copyWith(
+                                            backgroundBuilder:
+                                                Holz.wichtigerKnopf,
                                           ),
-                                          textStyle: const TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        key: LadderScreen.hinabKey,
-                                        child: const SchwerterZeichen(
-                                          size: 30,
-                                          semanticLabel: 'Hinab',
-                                        ),
+                                      key: LadderScreen.hinabKey,
+                                      child: const SchwerterZeichen(
+                                        size: 30,
+                                        semanticLabel: 'Hinab',
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -250,7 +251,7 @@ class _Belohnung extends StatelessWidget {
                 const Icon(
                   Icons.auto_awesome,
                   size: 16,
-                  color: Palette.goldOnDark,
+                  color: Palette.erfahrung,
                 ),
                 const SizedBox(width: 4),
                 Text(
@@ -258,7 +259,7 @@ class _Belohnung extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Palette.goldOnDark,
+                    color: Palette.erfahrung,
                   ),
                 ),
                 const SizedBox(width: 14),

@@ -32,7 +32,7 @@ class VerkaufLeiste extends StatelessWidget {
   final VoidCallback onUmschalten;
   final VoidCallback onVerkaufen;
 
-  /// Ob die Leiste auf dunklem Leder steht (Rucksack) statt auf Pergament
+  /// Ob die Leiste auf dem dunklen Grund steht (Rucksack) statt auf Stein
   /// (Siegerblatt).
   final bool aufDunkel;
 

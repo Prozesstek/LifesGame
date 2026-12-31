@@ -152,7 +152,7 @@ class _MinimapPainter extends CustomPainter {
 
   static final Paint _boden = Paint()..color = Palette.textOnDarkDim;
   static final Paint _wand = Paint()..color = Palette.backgroundRaised;
-  static final Paint _held = Paint()..color = Palette.goldOnDark;
+  static final Paint _held = Paint()..color = Palette.magie;
   static final Paint _gegner = Paint()..color = Palette.enemyOnDark;
 
   @override

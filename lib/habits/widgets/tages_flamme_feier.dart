@@ -6,6 +6,7 @@ import '../../ui/palette.dart';
 import '../../ui/sprung.dart';
 import '../tages_flamme.dart';
 import 'weekday_picker.dart';
+import '../../ui/flaeche.dart';
 
 /// **Die große Flamme in der Mitte**, wenn das erste Häkchen des Tages
 /// die Tageskette trägt — wie bei Duolingo (28.10.2026).
@@ -259,7 +260,7 @@ class _Zahl extends StatelessWidget {
         fontWeight: FontWeight.w900,
         color: farbe,
         shadows: const <Shadow>[
-          Shadow(color: Color(0xCC1A0E05), offset: Offset(2, 3)),
+          Shadow(color: Flaeche.tinte, offset: Offset(2, 3)),
           Shadow(color: Color(0x99F08A3C), blurRadius: 18),
         ],
       ),

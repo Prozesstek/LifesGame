@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../ui/gehrung.dart';
 import '../../ui/holz.dart';
 import 'lauf_wort.dart';
 
 /// Die Hülle beider Blätter am Ende eines Laufs: Eisenrahmen, oben das
 /// Wort, darunter der Inhalt, unten die Knöpfe.
 ///
-/// **Kein `AlertDialog`**: Der nimmt im Holzrahmen immer die ganze Höhe
+/// **Kein `AlertDialog`**: Der nimmt in der Tafel immer die ganze Höhe
 /// und misst seinen Inhalt vorab, was ein `HolzBalken` nicht kann. Hier ist
 /// das Blatt so hoch wie sein Inhalt. Wird der zu lang (viele Funde auf
 /// einem kleinen Handy), rollt er — **die Knöpfe bleiben stehen**.
@@ -35,7 +34,6 @@ class LaufBlatt extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: _maxBreite),
         child: HolzDialog(
-          art: RahmenArt.eisen,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

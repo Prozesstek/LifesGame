@@ -10,6 +10,9 @@ import '../copy_text.dart';
 import '../gear_icon.dart';
 import '../weapon_ability_line.dart';
 import 'rarity_badge.dart';
+import '../../ui/flaeche.dart';
+import '../../ui/item_glanz.dart';
+import 'werte_tabelle.dart';
 
 /// **Die Tafel im Laden** (AktivesBrett, 21.11.2026): was zum angetippten
 /// Angebot zu wissen ist, mit Kreide auf Schiefer — Bild, Name,
@@ -73,23 +76,26 @@ class LadenTafel extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: const Color(0x33000000),
-                  borderRadius: BorderRadius.circular(6),
-                  border: Border.all(
-                    color: RarityBadge.rahmenOf(item.rarity),
-                    width: RarityBadge.rahmenBreite,
+              ItemGlanz(
+                seltenheit: item.rarity,
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: const Color(0x33000000),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(
+                      color: RarityBadge.rahmenOf(item.rarity),
+                      width: RarityBadge.rahmenBreite,
+                    ),
                   ),
+                  child: pfad != null
+                      ? PixelArt(
+                          assetPath: pfad,
+                          side: _bild,
+                          fallback: _ersatz(item),
+                        )
+                      : _ersatz(item),
                 ),
-                child: pfad != null
-                    ? PixelArt(
-                        assetPath: pfad,
-                        side: _bild,
-                        fallback: _ersatz(item),
-                      )
-                    : _ersatz(item),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -129,8 +135,11 @@ class LadenTafel extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  for (final zeile in CopyText.lines(angebot, worn: getragen))
-                    _WertZeile(zeile: zeile),
+                  WerteTabelle(
+                    zeilen: CopyText.lines(angebot, worn: getragen),
+                    groesse: 12,
+                    abstand: 1,
+                  ),
                   if (kampf != null) ...<Widget>[
                     const SizedBox(height: 6),
                     Text(kampf, style: _klein),
@@ -171,43 +180,6 @@ class LadenTafel extends StatelessWidget {
   };
 }
 
-/// Ein Wert: Name, Zahl und — gegen das Getragene — der Unterschied.
-class _WertZeile extends StatelessWidget {
-  const _WertZeile({required this.zeile});
-
-  final StatLine zeile;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: <Widget>[
-        Flexible(
-          child: Text(
-            zeile.label,
-            overflow: TextOverflow.ellipsis,
-            style: LadenTafel._klein,
-          ),
-        ),
-        const SizedBox(width: 6),
-        Text(zeile.zahlText, style: LadenTafel._zahl),
-        if (zeile.diffZahl.isNotEmpty) ...<Widget>[
-          const SizedBox(width: 5),
-          Text(
-            zeile.diffZahl,
-            style: LadenTafel._zahl.copyWith(
-              color: switch (zeile.diff) {
-                null || 0 => Palette.textOnDarkDim,
-                > 0 => Palette.successOnDark,
-                _ => Palette.enemyOnDark,
-              },
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
 /// „Kaufen“ mit der Münze und dem Preis — gekauft ein Haken.
 class _KaufKnopf extends StatelessWidget {
   const _KaufKnopf({
@@ -240,9 +212,7 @@ class _KaufKnopf extends StatelessWidget {
               fontFamily: Schrift.app,
               fontWeight: FontWeight.bold,
               fontSize: 15,
-              shadows: <Shadow>[
-                Shadow(color: Color(0xCC1A0E05), offset: Offset(1, 1)),
-              ],
+              shadows: Flaeche.schriftSchatten,
             ),
           ),
         ),

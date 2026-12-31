@@ -19,13 +19,13 @@ class SeitenFarbe extends InheritedWidget {
   /// Null für eine Seite, die in keinem Knoten steht — dann der Akzent.
   final SkillArea? gebiet;
 
-  /// Für Schrift und Flächen auf dem Papier.
+  /// Für Schrift und Flächen auf dem Papier — dunkel, das Buch ist hell.
   static Color of(BuildContext context) => switch (_gebiet(context)) {
-    final SkillArea gebiet => GebietFarbe.pergament(gebiet),
-    null => Palette.accent,
+    final SkillArea gebiet => GebietFarbe.papier(gebiet),
+    null => Palette.akzentPapier,
   };
 
-  /// Der helle Ton daneben — der Glanz auf einem Balken.
+  /// Derselbe Ton neben dem Buch, auf Stein: die Fragen des Mentors.
   static Color hellOf(BuildContext context) => switch (_gebiet(context)) {
     final SkillArea gebiet => GebietFarbe.leder(gebiet),
     null => Palette.accentOnDark,

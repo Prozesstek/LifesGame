@@ -653,7 +653,7 @@ class _Gruppenwahl extends StatelessWidget {
 /// Ein Exemplar im Rucksack: Bild im Rahmen seiner Seltenheit, ein Pfeil
 /// gegen das Getragene und, wenn es gesperrt ist, ein Schloss.
 ///
-/// **Wie eine Fähigkeit** (AktivesBrett, 30.11.2026): im Holzrahmen
+/// **Wie eine Fähigkeit** (AktivesBrett, 30.11.2026): in der Tafel
 /// (`FaehigkeitFeld`), der Innenrahmen und der Stein oben rechts in der
 /// Farbe der Seltenheit, das Bild so groß wie dort.
 class ExemplarKachel extends StatelessWidget {
@@ -672,7 +672,7 @@ class ExemplarKachel extends StatelessWidget {
 
   final GearCopy copy;
 
-  /// Ohne den Holzrahmen — `FaehigkeitFeld.ohneHolz`.
+  /// Ohne den Rahmen — `FaehigkeitFeld.ohneHolz`.
   final bool ohneHolz;
 
   /// Eine feste Größe, wo vorab gemessen wird (das Siegerblatt liegt in

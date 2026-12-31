@@ -28,7 +28,7 @@ class ReviewCard extends StatelessWidget {
 
   final ReviewQuestion question;
 
-  /// Die Farbe des Gebiets der Seite, auf Pergament — Rand und Buch,
+  /// Die Farbe des Gebiets der Seite, auf Stein — Rand und Buch,
   /// solange offen.
   final Color farbe;
 

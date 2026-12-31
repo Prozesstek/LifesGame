@@ -9,6 +9,7 @@ import '../ui/holz.dart';
 import '../ui/palette.dart';
 import '../ui/schild_leiste.dart';
 import 'einstellungen.dart';
+import '../ui/umgebung.dart';
 
 /// **Die Einstellungen** (13.11.2026): Lautstärke und die Seite der
 /// Fähigkeiten im Kampf. Geöffnet über das Zahnrad auf der Startseite
@@ -31,103 +32,108 @@ class EinstellungenScreen extends ConsumerWidget {
     final e = ref.watch(einstellungenProvider);
     final steuer = ref.read(einstellungenProvider.notifier);
 
-    return Scaffold(
-      appBar: SchildLeiste(titel: 'Einstellungen'),
-      body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-              children: <Widget>[
-                HolzKarte(
-                  child: Row(
-                    children: <Widget>[
-                      Icon(
-                        e.lautstaerke <= 0
-                            ? Icons.volume_off
-                            : Icons.volume_down,
-                        color: Palette.textDim,
-                        semanticLabel: 'leise',
-                      ),
-                      Expanded(
-                        child: Slider(
-                          key: lautstaerkeKey,
-                          value: e.lautstaerke,
-                          divisions: 10,
-                          label: '${(e.lautstaerke * 100).round()} %',
-                          semanticFormatterCallback: (v) =>
-                              'Lautstärke ${(v * 100).round()} Prozent',
-                          onChanged: steuer.setzeLautstaerke,
-                          // Probe: einmal hören, wie laut es jetzt ist.
-                          onChangeEnd: (_) => ref
-                              .read(soundPlayerProvider)
-                              .play(SoundEffect.ton3),
+    return Umgebung(
+      ort: Ort.halle,
+      child: Scaffold(
+        appBar: SchildLeiste(titel: 'Einstellungen'),
+        body: SafeArea(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+                children: <Widget>[
+                  HolzKarte(
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          e.lautstaerke <= 0
+                              ? Icons.volume_off
+                              : Icons.volume_down,
+                          color: Palette.textDim,
+                          semanticLabel: 'leise',
                         ),
-                      ),
-                      SizedBox(
-                        width: 44,
-                        child: Text(
-                          '${(e.lautstaerke * 100).round()} %',
-                          textAlign: TextAlign.end,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Palette.text,
+                        Expanded(
+                          child: Slider(
+                            key: lautstaerkeKey,
+                            value: e.lautstaerke,
+                            divisions: 10,
+                            label: '${(e.lautstaerke * 100).round()} %',
+                            semanticFormatterCallback: (v) =>
+                                'Lautstärke ${(v * 100).round()} Prozent',
+                            onChanged: steuer.setzeLautstaerke,
+                            // Probe: einmal hören, wie laut es jetzt ist.
+                            onChangeEnd: (_) => ref
+                                .read(soundPlayerProvider)
+                                .play(SoundEffect.ton3),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                HolzKarte(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      const _Kopf(
-                        icon: Icons.auto_awesome,
-                        text: 'Fähigkeiten im Kampf',
-                      ),
-                      Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: _Seite(
-                              key: linksKey,
-                              icon: Icons.west,
-                              text: 'Links',
-                              gewaehlt: e.faehigkeitenLinks,
-                              onTap: () => steuer.setzeFaehigkeitenLinks(true),
+                        SizedBox(
+                          width: 44,
+                          child: Text(
+                            '${(e.lautstaerke * 100).round()} %',
+                            textAlign: TextAlign.end,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Palette.text,
                             ),
                           ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _Seite(
-                              key: rechtsKey,
-                              icon: Icons.east,
-                              text: 'Rechts',
-                              gewaehlt: !e.faehigkeitenLinks,
-                              onTap: () => steuer.setzeFaehigkeitenLinks(false),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                // Den Stand als Text sichern (ADR-0054) — seit dem
-                // 27.12.2026 hier statt im Charakter; nicht mitten im
-                // Kampf, sonst tauschte ein Einfügen den Stand unter dem
-                // laufenden Lauf aus.
-                if (!imLauf) ...<Widget>[
                   const SizedBox(height: 16),
-                  const SaveTransferCard(),
+                  HolzKarte(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        const _Kopf(
+                          icon: Icons.auto_awesome,
+                          text: 'Fähigkeiten im Kampf',
+                        ),
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: _Seite(
+                                key: linksKey,
+                                icon: Icons.west,
+                                text: 'Links',
+                                gewaehlt: e.faehigkeitenLinks,
+                                onTap: () =>
+                                    steuer.setzeFaehigkeitenLinks(true),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _Seite(
+                                key: rechtsKey,
+                                icon: Icons.east,
+                                text: 'Rechts',
+                                gewaehlt: !e.faehigkeitenLinks,
+                                onTap: () =>
+                                    steuer.setzeFaehigkeitenLinks(false),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Den Stand als Text sichern (ADR-0054) — seit dem
+                  // 27.12.2026 hier statt im Charakter; nicht mitten im
+                  // Kampf, sonst tauschte ein Einfügen den Stand unter dem
+                  // laufenden Lauf aus.
+                  if (!imLauf) ...<Widget>[
+                    const SizedBox(height: 16),
+                    const SaveTransferCard(),
+                  ],
+                  if (devModeAvailable && !imLauf) ...<Widget>[
+                    const SizedBox(height: 16),
+                    const _Entwicklermodus(),
+                  ],
                 ],
-                if (devModeAvailable && !imLauf) ...<Widget>[
-                  const SizedBox(height: 16),
-                  const _Entwicklermodus(),
-                ],
-              ],
+              ),
             ),
           ),
         ),

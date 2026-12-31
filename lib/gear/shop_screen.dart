@@ -23,6 +23,7 @@ import 'gear_controller.dart';
 import 'widgets/laden_bild.dart';
 import 'widgets/laden_fach.dart';
 import 'widgets/laden_tafel.dart';
+import '../ui/laden_holz.dart';
 
 /// Der Laden — seit ADR-0048 ein **Tagesladen**.
 ///
@@ -60,46 +61,51 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
   Widget build(BuildContext context) {
     final gold = ref.watch(goldProvider);
 
-    return Scaffold(
-      backgroundColor: LadenBild.tresen,
-      // **Das Bild beginnt ganz oben** (AktivesBrett, 21.11.2026): Das
-      // Schild „Laden“ hängt in seinen Dachbalken, nicht darüber.
-      extendBodyBehindAppBar: true,
-      appBar: SchildLeiste(
-        leading: const ZurueckPfeil(schritt: Schritt.sperren),
-        titel: 'Laden',
-        actions: <Widget>[
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Center(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  const GoldIcon(size: 16),
-                  const SizedBox(width: 6),
-                  Text(
-                    '$gold',
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: Palette.gold,
+    return LadenHolz.knoepfe(
+      child: Scaffold(
+        backgroundColor: LadenBild.tresen,
+        // **Das Bild beginnt ganz oben** (AktivesBrett, 21.11.2026): Das
+        // Schild „Laden“ hängt in seinen Dachbalken, nicht darüber.
+        extendBodyBehindAppBar: true,
+        appBar: SchildLeiste(
+          leading: const ZurueckPfeil(schritt: Schritt.sperren),
+          titel: 'Laden',
+          art: SchildArt.holz,
+          actions: <Widget>[
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    const GoldIcon(size: 16),
+                    const SizedBox(width: 6),
+                    Text(
+                      '$gold',
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: Palette.gold,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
-      ),
-      body: MentorFlaeche(
-        ort: MentorOrt.laden,
-        child: SafeArea(
-          top: false,
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: ShopScreen.maxWidth),
-              child: _heute(gold),
+          ],
+        ),
+        body: MentorFlaeche(
+          ort: MentorOrt.laden,
+          child: SafeArea(
+            top: false,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: ShopScreen.maxWidth,
+                ),
+                child: _heute(gold),
+              ),
             ),
           ),
         ),

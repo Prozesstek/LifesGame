@@ -317,7 +317,7 @@ class _ParentStrip extends StatelessWidget {
 
   final TheoryNode node;
 
-  /// Die Farbe des Gebiets, auf Pergament — für das Zeichen.
+  /// Die Farbe des Gebiets, auf Stein — für das Zeichen.
   final Color farbe;
 
   final VoidCallback onTap;

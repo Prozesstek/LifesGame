@@ -231,7 +231,7 @@ class _NaechsteSeite extends StatelessWidget {
             if (preis != null) ...<Widget>[
               const SizedBox(width: 10),
               // Auf der Planke, also hell wie ihre Schrift: Das Gold für
-              // Pergament ginge im Holz unter.
+              // Stein ginge im Holz unter.
               PunktPreis(cost: preis, color: Palette.textOnDark),
             ],
           ],

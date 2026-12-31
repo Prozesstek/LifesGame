@@ -7,12 +7,13 @@ import '../../ui/druck.dart';
 import '../../ui/halten_und_ziehen.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
+import '../../ui/item_glanz.dart';
 import 'faehigkeit_feld.dart';
 
 /// Ein Ausrüstungsplatz an der Figur.
 ///
 /// **Wie die Stücke im Rucksack** (AktivesBrett, 30.11.2026): im
-/// Holzrahmen (`FaehigkeitFeld`), Innenrahmen und Stein in der Farbe der
+/// Rahmen (`FaehigkeitFeld`), Innenrahmen und Stein in der Farbe der
 /// Seltenheit, darunter der Name in ihrer Schriftfarbe. Ein leerer Platz
 /// zeigt den Umriss dessen, was hineingehört, auf dunklem Grund.
 ///
@@ -84,28 +85,39 @@ class EquipmentSlotTile extends StatelessWidget {
       child: Druck(
         child: InkWell(
           onTap: onTap,
-          child: FaehigkeitFeld(
-            bild: bild,
-            farbe: dragState.randFarbe(
-              item == null
-                  ? Palette.background
-                  : RarityBadge.rahmenOf(item.rarity),
-            ),
-            randBreite: dragState.randBreite(FaehigkeitFeld.innenRand),
-            zeichen: item == null ? FeldZeichen.keins : FeldZeichen.stein,
-            innen: item == null ? Palette.surfaceSunken : Palette.surface,
-            unten: Text(
-              item?.name ?? '',
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11,
-                height: 1.1,
-                fontWeight: FontWeight.bold,
-                color: item == null
-                    ? Palette.muted
-                    : RarityBadge.colorOf(item.rarity),
+          child: ItemGlanz(
+            seltenheit: item?.rarity,
+            streif: false,
+            child: FaehigkeitFeld(
+              bild: bild,
+              farbe: dragState.randFarbe(
+                item == null
+                    ? Palette.background
+                    : RarityBadge.rahmenOf(item.rarity),
+              ),
+              randBreite: dragState.randBreite(FaehigkeitFeld.innenRand),
+              zeichen: item == null ? FeldZeichen.keins : FeldZeichen.stein,
+              innen: item == null ? Palette.surfaceSunken : Palette.surface,
+              // Ein einzelnes langes Wort wird kleiner statt zu brechen.
+              unten: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(
+                  width: (item?.name ?? '').contains(' ') ? 76 : null,
+                  child: Text(
+                    item?.name ?? '',
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      height: 1.1,
+                      fontWeight: FontWeight.bold,
+                      color: item == null
+                          ? Palette.muted
+                          : RarityBadge.colorOf(item.rarity),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),

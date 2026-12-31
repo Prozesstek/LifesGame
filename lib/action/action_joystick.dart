@@ -114,7 +114,7 @@ class _JoystickPainter extends CustomPainter {
     canvas.drawCircle(
       mitte + knob,
       20,
-      Paint()..color = Palette.goldOnDark.withValues(alpha: 0.75),
+      Paint()..color = Palette.magie.withValues(alpha: 0.75),
     );
   }
 

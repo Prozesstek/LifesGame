@@ -198,7 +198,7 @@ class _MentorSagt extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      color: SeitenFarbe.of(context),
+                      color: SeitenFarbe.hellOf(context),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -256,7 +256,7 @@ class _Antwort extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: gewaehlt ? Palette.goldOnDark : Colors.transparent,
+            color: gewaehlt ? Palette.magie : Colors.transparent,
             width: 2.5,
           ),
         ),

@@ -131,8 +131,6 @@ class HabitCheckTile extends StatelessWidget {
     // schief, erledigt mit Stempel. Bis dahin eine Holzkarte.
     return Druck(
       child: Steckbrief(
-        neigung: Steckbrief.neigungFuer(habit.id),
-        saat: habit.id.hashCode,
         abgestempelt: isChecked,
         // Oben rechts steht das Kreuz; erledigt zeigt der grüne Haken.
         mitStempel: false,

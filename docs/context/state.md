@@ -37,6 +37,110 @@ Vorlagen stammen:** Gemini. Nicht gespielt, nicht am Handy.
 
 ---
 
+## 30.12.2026, danach: Mauern statt Steine im Dungeon
+
+Frederik, mit einem Bild aus acht Mauerstücken: „das hätte ich gerne als
+wände im dungeon die die steine ersetzen“. Geschnitten auf ihr Raster
+(102 × 94, `tool/wandstuecke.py`), je Stück zwei Felder breit.
+
+| Was | Wie |
+|---|---|
+| **Vorderseite** | wo Boden vor der Wand liegt: alle Reihen, bei dünnen Mauern Deckschicht und zwei Reihen |
+| **Von oben** | eine dunklere Mauerkrone mit heller Kante zum Boden; davor liegt ein Schatten |
+| **Varianten** | Moos und Bewuchs an bewachsenem Boden, Schutt und Risse an zerfallenem, Runen und Nässe selten |
+| **Fackeln** | aus dem Bild geschnitten statt gemalt, nur die Flamme flackert |
+
+Nur Bild: Wege und Wände der Karte sind unverändert, auch im Tagesdungeon.
+Der gerufene Fels ist weiter der alte Stein. **Ohne Rückfrage entschieden:**
+Verteilung und die dunkle Krone. Gerendert auf Etage 3, 12 und 14, nicht
+gespielt.
+
+---
+
+## 30.12.2026: das neue Design ist gebaut, auf einem eigenen Branch
+
+Frederik: „lass das neue design umbauen. auf einem eigenen branch das wir
+zur Not zurückgehen können“. Dunkler Stein und Metall statt Holz und
+Pergament, in der ganzen App: [ADR-0110](../decisions/0110-stein-und-metall.md),
+Branch `feat/farbwelt-nacht`. `main` ist unverändert.
+
+| Was | Wie |
+|---|---|
+| **Flächen** | Karten, Dialoge, Blätter und Knöpfe aus Stein und Metall mit abgeschrägten Ecken; Gold nur für Belohnungen und den einen wichtigen Knopf |
+| **Ausrüstung** | eine Karte für Rucksack, Plätze, Fähigkeiten und Siegerblatt, mit Schein in der Farbe der Seltenheit |
+| **Kampf** | Leben rot, unter einem Drittel heller; Mana schwappt, verlorenes Leben läuft kurz nach |
+| **Bewegung** | Lichtstreif ab Selten, Funken auf Legendärem, Licht beim Aufstieg, eine Rune bei einer neuen Fähigkeit |
+| **Weg** | der gemalte Rahmen (ADR-0099) und der Windstoß über „Heute“ |
+
+**Ohne Bestätigung gebaut:** Die sechs Fragen der
+[Vorschau](https://claude.ai/artifact/WtAiU2xYMseXXAZhyp3Eri) sind nach
+Claudes Vorschlag beantwortet: Rahmen weg, Laden warm, Titel als Schild,
+Buch auf Papier, Leben rot, Erfahrung heller als Gold.
+**AktivesBrett hat nicht zugestimmt**; der Holzrahmen im Laden war sein
+Wunsch.
+
+App 1245 (vorher 1249: Tests des Rahmens und des Windes sind weg, neue
+dazu). Rund 30 Bildschirme in 390 × 844 gerendert und angesehen, der
+Web-Build läuft durch.
+
+**Danach** gab Frederik die Richtung schriftlich vor: „Mystical Dark Fantasy
+Pixel Art“, im Wortlaut in
+[`designphilosophie.md`](../vorlagen/designphilosophie.md). Daraufhin:
+
+| Was | Wie |
+|---|---|
+| **Eigene Orte** | Gewohnheiten vor einem Steinkreis, Charakter und Einstellungen in einer Säulenhalle, Statistik und Rückblicke in einer Sternwarte, die Sammlung in einem Archiv — im Code gezeichnet, mit Nebel und Funken (`Umgebung`) |
+| **Panels** | leicht durchscheinend (86 %), unten ins Violette |
+| **Gold** | nicht mehr an Kreisen, Zahnrad, Dialogen und Auswahl: dort Metall und Türkis |
+| **Laden und Bibliothek** | bleiben in warmer Holzoptik (Frederik); im Laden auch Schild, Zurück-Pfeil, „Kaufen“ und die Fächer (`LadenHolz`); ein Nachtfilter über dem Laden war gebaut und ist wieder weg |
+| **Werte eines Stücks** | jede Spalte linksbündig, im Blatt, im Laden und bei der ersten Beute (`WerteTabelle`, Frederik) |
+| **Dialogtitel** | in der Schrift der Überschriften |
+
+### Offen
+
+- Gemalte Bilder für diese vier Orte; die gezeichneten sind
+  schlichter als Dungeon, Ausrüstung und Fähigkeiten.
+- Eigene Zeichen in Pixelart statt der Systemzeichen.
+- Die Bewegungen hat niemand gesehen, nur Standbilder.
+- Die Namen im Code (`HolzKarte` und andere) passen nicht mehr zum Bild.
+
+---
+
+## 29.12.2026, danach: neuer Boden im Dungeon
+
+Frederik, mit einem Bild aus acht Platten: „als einzelne Tiles schneiden und
+dann als Boden einbauen“. Geschnitten auf ihr echtes Raster (110 × 110,
+`tool/bodenplatten.py`), je Platte 2 × 2 Felder. Sie liegen in Gegenden aus
+4 × 4 Platten: meist glatter Stein, manche bewachsen (Moos, Gras), manche
+zerfallen (Risse, Geröll); Rune, Pfütze und Gitter selten (`Bodenbelag`).
+**Gras und Moos wachsen in Büscheln über die Nachbarplatten** (`_Rand.png`),
+damit keine Kante gerade ist. Nur Bild: Pfütze und Gitter tun nichts. Gilt auch im Tagesdungeon.
+
+**Ohne Rückfrage entschieden:** Größe und Verteilung. Die alten drei Böden
+(`Boden*.png`) liegen noch da, werden aber nicht mehr geladen. **Woher die
+Vorlage stammt, ist offen.** Im Test gerendert, nicht am Handy.
+
+---
+
+## 29.12.2026: Beute im Dungeon wie in Diablo
+
+Frederik: Funde sollen „wirken wie bei Diablo und nicht so flach auf dem Boden
+sein“. Vorher eine flache Kachel mit Umriss, unter dem Dunkel der Grube.
+
+| Was | Wie |
+|---|---|
+| **Fallen** | der Fund springt in einem Bogen aus dem Gegner, dreht sich einmal, kommt mit einem Ring auf und federt nach (`BeuteFlug`) |
+| **Liegen** | das farbige Bild des Platzes statt des Umrisses, mit dunkler Kante für die Dicke, schwebt schräg über seinem Schatten |
+| **Licht** | je seltener, desto mehr: Schein am Boden, Funken, Strahl ab Selten (80), Episch (190), Legendär (420) mit drehendem Strahlenkranz (`BeuteLicht`) |
+| **Dunkel** | Funde liegen jetzt darüber und leuchten auch fern vom Helden |
+
+**Ohne Rückfrage entschieden:** Einsammeln geht erst nach 0,65 statt 0,45 s, sonst
+holte man den Fund aus der Luft. Welches Stück es ist, verrät weiter erst das
+Siegerblatt. Funde liegen jetzt auch vor den Figuren. Als Standbild gerendert,
+**die Bewegung hat niemand gesehen**; `pit_sim` nicht gelaufen.
+
+---
+
 ## 28.12.2026: im Entwicklermodus zum Boss springen
 
 AktivesBrett: „etwas im dev menü wie ich mich in einen boss raum teleportiere
@@ -441,7 +545,7 @@ Eingang des Dungeons führt „Zurück“ des Handys.
 der Systemschrift statt in Alegreya Sans — `Holz.buttonStyle` nannte
 keine. Jetzt schon.
 
-App 1240 (vorher 1228). In 390 × 844 und 360 × 640 gerendert. **Nicht gehört; Die nächste
+App 1245 (vorher 1228). In 390 × 844 und 360 × 640 gerendert. **Nicht gehört; Die nächste
 Etage aus einem echten Sieg heraus ist nicht durchgespielt.**
 AktivesBrett hat es nicht gesehen.
 
@@ -1784,7 +1888,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1219, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1245, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

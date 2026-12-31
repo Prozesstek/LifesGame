@@ -339,7 +339,7 @@ class _SlotBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: isDev ? const Color(0xFF3A2A12) : const Color(0xFF33150C),
+        color: isDev ? Palette.petrol : const Color(0xFF4A2226),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isDev ? Palette.goldOnDark : Palette.enemyOnDark,

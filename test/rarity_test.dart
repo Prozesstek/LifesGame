@@ -75,8 +75,8 @@ void main() {
       }
     });
 
-    test('jeder Rahmen hebt sich vom Leder ab', () {
-      // Die Kacheln liegen auf Leder; dort muss der Rand zu sehen sein.
+    test('jeder Rahmen hebt sich vom Grund ab', () {
+      // Die Kacheln liegen auf dem Grund; dort muss der Rand zu sehen sein.
       for (final rarity in GearRarity.values) {
         expect(
           kontrast(RarityBadge.rahmenOf(rarity), Palette.background),
@@ -95,12 +95,14 @@ void main() {
       expect(rahmen, hasLength(GearRarity.values.length));
     });
 
-    test('der Name der höchsten Stufe ist nicht die Tinte', () {
-      // Gold muss für Schrift dunkel sein, und dunkles Gold ist braun.
-      // Es darf trotzdem nicht in der gewöhnlichen Schrift untergehen.
+    test('der Name der höchsten Stufe ist nicht die gewöhnliche Schrift', () {
+      // Beide sind hell; auseinander hält sie der Farbton. Die Schrift ist
+      // fast grau, das Gold nicht.
+      double saettigung(Color c) => HSVColor.fromColor(c).saturation;
       expect(
-        kontrast(RarityBadge.colorOf(GearRarity.legendary), Palette.text),
-        greaterThan(1.5),
+        saettigung(RarityBadge.colorOf(GearRarity.legendary)) -
+            saettigung(Palette.text),
+        greaterThan(0.4),
       );
     });
   });

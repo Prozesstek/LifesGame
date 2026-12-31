@@ -14,11 +14,9 @@ import '../../skills/gebiet_zeichen.dart';
 import '../../ui/anschlagtafel.dart';
 import '../../ui/der_reihe_nach.dart';
 import '../../ui/druck.dart';
-import '../../ui/halten_und_ziehen.dart';
 import '../../ui/palette.dart';
 import '../../ui/schrift.dart';
 import '../../ui/pulsieren.dart';
-import '../../ui/tafel_wind.dart';
 import '../erster_start.dart';
 import '../erster_start_provider.dart';
 
@@ -84,13 +82,7 @@ class TodayCard extends ConsumerWidget {
     // **Ohne Schild** (06.11.2026, Frederik): Zu den Gewohnheiten führt
     // jederzeit ihr Kreis. Mit dem Schild ging die kleine Flamme der
     // Tageskette — die Kette zeigt die große Feier beim ersten Häkchen.
-    // **Ein Windstoß geht ab und zu über die Tafel** (16.11.2026) — in
-    // eigener Ebene, damit dabei nicht die Seite darum neu gemalt wird.
-    return RepaintBoundary(
-      child: TafelWind(
-        child: _tafel(context, ref, tracker, today, liste, hervorheben),
-      ),
-    );
+    return _tafel(context, ref, tracker, today, liste, hervorheben);
   }
 
   Widget _tafel(
@@ -129,7 +121,7 @@ class TodayCard extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    for (final (platz, eintrag) in liste.indexed)
+                    for (final eintrag in liste)
                       _Zettel(
                         key: ValueKey<String>(eintrag.habit.id),
                         habit: eintrag.habit,
@@ -137,10 +129,6 @@ class TodayCard extends ConsumerWidget {
                         cue: CueText.lineFor(tracker, eintrag.habit.id),
                         treat: tracker.treatFor(eintrag.habit.id),
                         depth: eintrag.depth,
-                        // Der Wind kommt von oben nach unten an.
-                        windVersatz: liste.length < 2
-                            ? 0
-                            : platz / (liste.length - 1),
                         cued: eintrag.isCued,
                         timed: tracker.hasTimer(eintrag.habit.id),
                         zuerst: tracker.firstUpOn(today) == eintrag.habit.id,
@@ -176,7 +164,6 @@ class _Zettel extends StatelessWidget {
     required this.onTap,
     this.treat,
     this.depth = 0,
-    this.windVersatz = 0,
     this.cued = false,
     this.timed = false,
     this.zuerst = false,
@@ -204,9 +191,6 @@ class _Zettel extends StatelessWidget {
   /// Wie tief die Gewohnheit unter ihrem Anker hängt (ADR-0065).
   final int depth;
 
-  /// Wie spät ein Windstoß bei diesem Zettel ankommt (`TafelWind`).
-  final double windVersatz;
-
   /// Ob sie jetzt dran ist, weil ihr Anker abgehakt wurde.
   final bool cued;
 
@@ -225,12 +209,8 @@ class _Zettel extends StatelessWidget {
   static const double _stempel = 36;
   static const double _stempelPlatz = _stempel - 4;
 
-  /// Ein Zettel ist niedrig: wenig Rand, unten kommt die Risskante dazu.
+  /// Ein Zettel ist niedrig: wenig Rand, unten kommt die Stärke der Platte dazu.
   static const EdgeInsets innen = EdgeInsets.fromLTRB(10, 9, 10, 3);
-
-  /// Wie schief ein Zettel hängt — **aus der Id, nicht aus dem Platz**:
-  /// Ein abgehakter wandert nach unten und soll dabei nicht umkippen.
-  static double neigungFuer(String id) => Steckbrief.neigungFuer(id);
 
   @override
   Widget build(BuildContext context) {
@@ -256,9 +236,6 @@ class _Zettel extends StatelessWidget {
               // Erst, wenn die Tafel hereingeflogen ist.
               verzoegerung: DerReiheNach.fertigNach(1),
               child: Steckbrief(
-                neigung: neigungFuer(habit.id),
-                saat: habit.id.hashCode,
-                windVersatz: windVersatz,
                 abgestempelt: done,
                 innen: innen,
                 stempelGroesse: _stempel,
@@ -270,11 +247,8 @@ class _Zettel extends StatelessWidget {
                   ).withValues(alpha: done ? 0.4 : 1),
                   null => null,
                 },
-                child: PlatzLaedtEin(
-                  aktiv: cued,
-                  radius: 6,
-                  child: _zeile(text, done ? null : treat),
-                ),
+                laedtEin: cued,
+                child: _zeile(text, done ? null : treat),
               ),
             ),
           ),

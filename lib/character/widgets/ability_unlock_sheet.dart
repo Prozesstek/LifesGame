@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../../action/pit_text.dart';
 import '../../ui/palette.dart';
+import '../../ui/moment_licht.dart';
+import 'ability_slots_row.dart';
 
 /// Was mit der frisch freigeschalteten Fähigkeit geschehen soll.
 enum UnlockChoice { equip, inventory }
@@ -67,15 +69,26 @@ class AbilityUnlockSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const Center(
-              child: Icon(Icons.auto_awesome, size: 40, color: Palette.gold),
+            // **Die Rune zeichnet sich und gibt das Bild frei** (ADR-0110).
+            Center(
+              child: RunenFreigabe(
+                child: MoveBild(
+                  moveId: ability.moveId,
+                  side: 80,
+                  fallback: const Icon(
+                    Icons.auto_awesome,
+                    size: 40,
+                    color: Palette.magie,
+                  ),
+                ),
+              ),
             ),
             const SizedBox(height: 14),
             const Text(
               'Herzlichen Glückwunsch',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Palette.gold,
+                color: Palette.magie,
                 fontSize: 13,
                 letterSpacing: 1.5,
                 fontWeight: FontWeight.w700,

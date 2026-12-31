@@ -817,8 +817,10 @@ abstract final class ActionBalance {
   static const double itemMagnetSpeed = 160;
 
   /// So lange liegt ein Fund, bevor er gleitet oder eingesammelt wird —
-  /// Zeit, Umriss und Farbe der Seltenheit zu sehen (13.11.2026).
-  static const double itemPickupDelay = 0.45;
+  /// Zeit, Umriss und Farbe der Seltenheit zu sehen (13.11.2026). Länger
+  /// als bis dahin (0,45), weil er seit dem 29.12.2026 erst durch die Luft
+  /// fliegt und dann aufkommt.
+  static const double itemPickupDelay = 0.65;
 
   // --- Der Drache als Haustier (23.12.2026) ---
 

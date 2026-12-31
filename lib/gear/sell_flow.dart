@@ -7,7 +7,6 @@ import 'package:gear/gear.dart';
 import '../achievements/show_achievement_unlock.dart';
 import '../progression/show_level_up.dart';
 import '../ui/holz.dart';
-import '../ui/palette.dart';
 import 'gear_controller.dart';
 import 'verkauf_auswahl.dart';
 
@@ -97,7 +96,6 @@ Future<bool> _nachRueckfrage(
     context: context,
     builder: (dialogContext) => HolzDialog(
       child: AlertDialog(
-        backgroundColor: Palette.surface,
         title: Text(titel),
         content: Text(text),
         actions: <Widget>[

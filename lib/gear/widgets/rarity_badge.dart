@@ -10,12 +10,9 @@ import 'package:gear/gear.dart';
 /// blau —, weil sie dort für dieselbe Reihenfolge stehen und niemand sie
 /// lernen muss.
 ///
-/// **Sie sind dunkler, seit die Karten Pergament sind.** Die hellen
-/// Töne, die auf einer schwarzen Karte leuchteten, verschwinden auf
-/// Beige fast vollständig; die Reihenfolge grau → grün → blau bleibt,
-/// nur eine Blende tiefer. Die Marke muss lesbar sein, nicht hübsch:
-/// Sie ist seit ADR-0029 die Regel, nach der „teurer heißt besser"
-/// überhaupt noch gilt.
+/// Seit ADR-0110 stehen sie auf dunklem Stein und dürfen leuchten. Die
+/// Marke muss trotzdem lesbar sein, nicht hübsch: Sie ist seit ADR-0029
+/// die Regel, nach der „teurer heißt besser" überhaupt noch gilt.
 class RarityBadge extends StatelessWidget {
   /// Die Marke eines Ausrüstungsstücks.
   RarityBadge({required GearRarity rarity, this.faded = false, super.key})
@@ -55,42 +52,36 @@ class RarityBadge extends StatelessWidget {
   /// Aufzählungen gleich viele Stufen haben und keine zwei sich eine
   /// Farbe teilen.
   ///
-  /// **Der Schriftton ist dunkel genug für Pergament.** Ein Name in
-  /// dieser Farbe muss sich lesen lassen wie jeder andere Text. Das Gold
-  /// ist deshalb ein gebranntes: Ein leuchtendes hätte auf Beige kaum
-  /// halb so viel Kontrast wie nötig.
+  /// **Der Schriftton ist hell genug für Stein.** Ein Name in dieser
+  /// Farbe muss sich lesen lassen wie jeder andere Text.
   static const List<Color> _farben = <Color>[
-    Color(0xFF5A4E3C),
-    Color(0xFF265A31),
-    Color(0xFF2A4E86),
-    // Lila und Gold, wie in jedem Spiel, das die beiden Stufen kennt --
-    // eine Konvention, die man nicht erklaeren muss.
-    Color(0xFF6A2E9A),
-    Color(0xFF804400),
+    Color(0xFFB9C2CF),
+    Color(0xFF7DBB8B),
+    Color(0xFF6FA9E8),
+    Color(0xFFB48BE0),
+    Color(0xFFE6C06A),
   ];
 
   /// Dieselben fünf Stufen, **kräftiger, für den Rahmen eines Stücks**.
   ///
-  /// Ein Rand trägt keine Schrift und steht zwischen Pergament und
-  /// Leder; er darf leuchten, wo der Schriftton es nicht darf. An ihm
-  /// erkennt man die Stufe, bevor man den Namen liest.
+  /// Ein Rand trägt keine Schrift; er darf satter sein als der
+  /// Schriftton. An ihm erkennt man die Stufe, bevor man den Namen liest.
   static const List<Color> _rahmen = <Color>[
-    Color(0xFF7D7466),
-    Color(0xFF2E8B3D),
-    Color(0xFF2F6FD0),
-    Color(0xFF8E3FD0),
-    Color(0xFFD9900A),
+    Color(0xFF5F6E84),
+    Color(0xFF6A9B76),
+    Color(0xFF3F86D0),
+    Color(0xFF8E5FC2),
+    Color(0xFFD5A648),
   ];
 
   /// Dieselben fünf Stufen **für dunklen Grund** — die Tafel und die
-  /// Fächer im Laden (21.11.2026). Der Schriftton für Pergament wäre auf
-  /// der Schiefertafel kaum zu lesen.
+  /// Fächer im Laden (21.11.2026).
   static const List<Color> _aufDunkel = <Color>[
-    Color(0xFFCFC6B4),
-    Color(0xFF74D27E),
-    Color(0xFF79AEF2),
-    Color(0xFFC495F2),
-    Color(0xFFF2BE4A),
+    Color(0xFFB9C2CF),
+    Color(0xFF7DBB8B),
+    Color(0xFF6FA9E8),
+    Color(0xFFB48BE0),
+    Color(0xFFE6C06A),
   ];
 
   /// Der Schriftton einer Stufe auf dunklem Grund.

@@ -40,7 +40,7 @@ class NodeActionPanel extends StatelessWidget {
   final NodeState state;
   final int availablePoints;
 
-  /// Die Farbe des Gebiets, auf Pergament — das Häkchen einer
+  /// Die Farbe des Gebiets, auf Stein — das Häkchen einer
   /// bestandenen Seite, wie am Knoten darunter.
   final Color farbe;
   final ValueChanged<NodeAction> onAction;

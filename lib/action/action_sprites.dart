@@ -6,6 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
+import 'bodenplatten.dart';
+import 'mauer.dart';
 import 'waffe_in_der_hand.dart';
 
 /// Was eine Figur gerade tut — und damit, welcher Streifen läuft.
@@ -645,43 +647,6 @@ abstract final class GrubeFiguren {
   /// So breit steht er bei Grösse 1, in Punkten; er wächst mit der Zahl.
   static const double critBreite = 40;
 
-  /// Der Boden — Frederiks Ziegel, 256 × 256, nahtlos. Eine Kachel liegt
-  /// über [bodenFelder] × [bodenFelder] Feldern; auf ein einziges Feld
-  /// gelegt, wären die Ziegel zwei Punkte hoch und nur noch Rauschen.
-  ///
-  /// **Sechs seit dem 27.09.**: Der neue Boden hat sechzehn Ziegelreihen
-  /// statt etwa elf. Über sechs Felder sind sie im Spiel so groß wie die
-  /// alten (rund zwölf Punkte je Reihe), über vier wären sie ein Drittel
-  /// kleiner geworden.
-  static const String boden = 'Boden.png';
-  static const int bodenFelder = 6;
-
-  /// Frederiks zwei Abwandlungen desselben Bodens (28.09.): Moos und
-  /// Risse, die Ziegel an derselben Stelle — deshalb stossen sie nahtlos
-  /// an den Grundboden. Sie liegen auf einzelnen Flecken von
-  /// [bodenFelder] × [bodenFelder] Feldern, damit sich nicht alle sechs
-  /// Felder dasselbe Bild wiederholt.
-  static const List<String> bodenFlecken = <String>[
-    'BodenMoos.png',
-    'BodenRisse.png',
-  ];
-
-  /// Jeder wievielte Fleck eine Abwandlung trägt. Mehr, und der
-  /// Grundboden wäre die Ausnahme.
-  static const int fleckJeder = 3;
-
-  /// Welche Abwandlung auf dem Fleck ([fx], [fy]) liegt, oder `null` für
-  /// den Grundboden. Aus dem Ort gewürfelt, nicht aus der Zeit: Derselbe
-  /// Fleck sieht in jedem Bild gleich aus, sonst flackerte der Boden.
-  static String? fleckAt(int fx, int fy) {
-    // Ein gesäter Zufall statt einer eigenen Formel: Die mischte schlecht
-    // und legte die Risse auf jeden zweiten Fleck einer Reihe.
-    final wurf = math.Random(
-      fx * 7919 + fy * 104729,
-    ).nextInt(fleckJeder * bodenFlecken.length);
-    return wurf < bodenFlecken.length ? bodenFlecken[wurf] : null;
-  }
-
   /// Wo im Bild der Stein liegt; der Rest ist durchsichtig. Die Wand
   /// zeichnet nur diesen Ausschnitt, sonst stünden Lücken zwischen den
   /// Blöcken. `action_sprites_test.dart` misst ihn nach.
@@ -750,8 +715,8 @@ abstract final class GrubeFiguren {
     crit,
     drache,
     dracheFeuer,
-    boden,
-    ...bodenFlecken,
+    ...Bodenplatte.dateien,
+    ...Mauer.dateien,
   };
 }
 
@@ -850,54 +815,66 @@ class GrubeBilder {
   static final Paint _paint = Paint()..filterQuality = FilterQuality.none;
   static final Paint _weich = Paint()..filterQuality = FilterQuality.medium;
 
-  /// Legt den Boden über [area], an der Welt ausgerichtet — nicht an
+  /// Unter den Platten, in der Farbe ihrer Fugen: Zwischen zwei Bildern
+  /// kann beim Rollen ein Haarspalt stehen, und der soll eine Fuge sein.
+  static final Paint _fugengrund = Paint()..color = const Color(0xFF252422);
+
+  /// Legt die Platten über [area], an der Welt ausgerichtet — nicht an
   /// [area]. Sonst liefe das Muster mit der Kamera mit, und genau daran
-  /// sieht man, dass man läuft. Gibt `false` zurück, solange das Bild
+  /// sieht man, dass man läuft. Gibt `false` zurück, solange ein Bild
   /// fehlt; dann bleibt das Schachbrett.
   bool drawFloor(Canvas canvas, Rect area, double tileSize) {
-    final image = _images[GrubeFiguren.boden];
-    if (image == null) return false;
-    final massstab = GrubeFiguren.bodenFelder * tileSize / image.width;
-    final shader = ImageShader(
-      image,
-      TileMode.repeated,
-      TileMode.repeated,
-      Float64List.fromList(<double>[
-        massstab, 0, 0, 0, //
-        0, massstab, 0, 0,
-        0, 0, 1, 0,
-        0, 0, 0, 1,
-      ]),
-      filterQuality: FilterQuality.medium,
-    );
-    canvas.drawRect(area, Paint()..shader = shader);
-    _drawFloorPatches(canvas, area, image.width * massstab);
-    return true;
-  }
-
-  /// Legt Moos und Risse auf einzelne Flecken, genau über eine Kachel
-  /// des Grundbodens — so passen die Ziegel an den Rändern.
-  void _drawFloorPatches(Canvas canvas, Rect area, double fleck) {
-    canvas.save();
-    canvas.clipRect(area);
-    for (var fy = (area.top / fleck).floor(); fy * fleck < area.bottom; fy++) {
-      for (
-        var fx = (area.left / fleck).floor();
-        fx * fleck < area.right;
-        fx++
-      ) {
-        final file = GrubeFiguren.fleckAt(fx, fy);
-        final image = file == null ? null : _images[file];
-        if (image == null) continue;
-        canvas.drawImageRect(
-          image,
-          Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
-          Rect.fromLTWH(fx * fleck, fy * fleck, fleck, fleck),
-          _weich,
-        );
+    if (Bodenplatte.dateien.any((d) => _images[d] == null)) return false;
+    final kante = Bodenbelag.felder * tileSize;
+    canvas
+      ..save()
+      ..clipRect(area)
+      ..drawRect(area, _fugengrund);
+    final vonX = (area.left / kante).floor();
+    final bisX = (area.right / kante).ceil();
+    final vonY = (area.top / kante).floor();
+    final bisY = (area.bottom / kante).ceil();
+    for (var y = vonY; y < bisY; y++) {
+      for (var x = vonX; x < bisX; x++) {
+        final (:platte, :gespiegelt) = Bodenbelag.an(x, y);
+        final nach = Rect.fromLTWH(x * kante, y * kante, kante, kante);
+        _drawPlatte(canvas, platte.datei, nach, gespiegelt: gespiegelt);
+      }
+    }
+    // Erst jetzt, was über die Nachbarn wächst — und eine Platte weiter
+    // außen, sonst erschiene ein Büschel erst mit seiner Platte.
+    final luft = kante * Bodenbelag.ueberhang / Bodenbelag.bildKante;
+    for (var y = vonY - 1; y <= bisY; y++) {
+      for (var x = vonX - 1; x <= bisX; x++) {
+        final (:platte, :gespiegelt) = Bodenbelag.an(x, y);
+        final rand = platte.rand;
+        if (rand == null) continue;
+        final nach = Rect.fromLTWH(x * kante, y * kante, kante, kante);
+        _drawPlatte(canvas, rand, nach.inflate(luft), gespiegelt: gespiegelt);
       }
     }
     canvas.restore();
+    return true;
+  }
+
+  void _drawPlatte(
+    Canvas canvas,
+    String datei,
+    Rect nach, {
+    required bool gespiegelt,
+  }) {
+    final image = _images[datei]!;
+    final von = Offset.zero & Size(image.width * 1.0, image.height * 1.0);
+    if (!gespiegelt) {
+      canvas.drawImageRect(image, von, nach, _weich);
+      return;
+    }
+    canvas
+      ..save()
+      ..translate(nach.center.dx * 2, 0)
+      ..scale(-1, 1)
+      ..drawImageRect(image, von, nach, _weich)
+      ..restore();
   }
 
   /// Zeichnet einen Pfeil mit der Mitte bei [mitte], gedreht in
@@ -941,7 +918,93 @@ class GrubeBilder {
     );
   }
 
-  /// Zeichnet den Stein in [dst] — als Wandblock oder als Wurf.
+  /// Ob alle Mauerstücke geladen sind — sonst bleiben die Klötze.
+  bool get hatMauer => Mauer.dateien.every((d) => _images[d] != null);
+
+  /// Die Vorderseite der Mauer am Feld ([x], [y]): die linke oder rechte
+  /// Hälfte ihres Stücks. Sie steht auf der Unterkante des Feldes; eine
+  /// dicke Mauer reicht mit allen Reihen über das Feld dahinter, eine
+  /// dünne hat nur Deckschicht und zwei Reihen.
+  void drawMauerFront(
+    Canvas canvas,
+    int x,
+    int y,
+    double feld, {
+    required bool dick,
+  }) {
+    final image = _images[Mauer.dateiAn(x, y)]!;
+    const halb = Mauer.bildBreite / Mauer.felder;
+    final punkt = feld / halb;
+    final links = (x % Mauer.felder) * halb;
+    final unten = (y + 1) * feld;
+
+    // Von [von] bis [bis] in Bildpunkten, die Unterkante bei [fuss].
+    double zeichne(num von, num bis, double fuss) {
+      final hoehe = (bis - von) * punkt;
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTRB(links, von.toDouble(), links + halb, bis.toDouble()),
+        Rect.fromLTWH(x * feld, fuss - hoehe, feld, hoehe),
+        _weich,
+      );
+      return fuss - hoehe;
+    }
+
+    const ganz = 2 * Mauer.luft + Mauer.bildHoehe;
+    final fuss = unten + Mauer.luft * punkt;
+    if (dick) {
+      zeichne(0, ganz, fuss);
+      return;
+    }
+    final mitte = zeichne(Mauer.luft + Mauer.untereReihen, ganz, fuss);
+    zeichne(0, Mauer.luft + Mauer.deckschicht, mitte);
+  }
+
+  /// Die Mauer von oben, an der Welt ausgerichtet.
+  void drawMauerKrone(Canvas canvas, int x, int y, double feld) {
+    const halb = Mauer.bildBreite / Mauer.felder;
+    canvas.drawImageRect(
+      _images[Mauer.krone]!,
+      Rect.fromLTWH(
+        (x % Mauer.felder) * halb,
+        (y % Mauer.felder) * halb,
+        halb,
+        halb,
+      ),
+      Rect.fromLTWH(x * feld, y * feld, feld, feld),
+      _weich,
+    );
+  }
+
+  /// Eine Fackel an der Mauer, ihre Mitte bei [mitte]. Mit [flackern]
+  /// (0,85 bis 1) wird nur die Flamme kürzer. Ohne Bild `false`.
+  bool drawFackel(Canvas canvas, Offset mitte, double feld, double flackern) {
+    final image = _images[Mauer.fackel];
+    if (image == null) return false;
+    final punkt = feld * Mauer.felder / Mauer.bildBreite;
+    final b = image.width.toDouble(), h = image.height.toDouble();
+    final oben = mitte.dy - h * punkt / 2;
+    final links = mitte.dx - b * punkt / 2;
+    const flamme = Mauer.flammenHoehe;
+    final hoch = flamme * punkt * (flackern - 0.85 + 0.75) / 0.9;
+    final trennung = oben + flamme * punkt;
+    canvas
+      ..drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, b, flamme),
+        Rect.fromLTRB(links, trennung - hoch, links + b * punkt, trennung),
+        _weich,
+      )
+      ..drawImageRect(
+        image,
+        Rect.fromLTRB(0, flamme, b, h),
+        Rect.fromLTRB(links, trennung, links + b * punkt, oben + h * punkt),
+        _weich,
+      );
+    return true;
+  }
+
+  /// Zeichnet den Stein in [dst] — als gerufener Fels oder als Wurf.
   ///
   /// [rotation] dreht um die Mitte von [dst]; ein geworfener Brocken
   /// rollt.

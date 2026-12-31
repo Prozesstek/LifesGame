@@ -734,7 +734,7 @@ class _Kachel extends StatelessWidget {
     final rahmen = RarityBadge.rahmenOfStufe(ability.rarity.index);
     final name = pitNameOf(ability.moveId) ?? ability.moveId;
 
-    // **Im Holzrahmen** (29.11.2026): Der Innenrahmen und der Stein oben
+    // **In der Tafel** (29.11.2026): Der Innenrahmen und der Stein oben
     // rechts sagen die Seltenheit — auch, wenn sie angelegt ist; das sagt
     // der Haken unten rechts.
     return Opacity(

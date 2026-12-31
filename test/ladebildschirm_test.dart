@@ -34,7 +34,7 @@ void main() {
 
   test('die Web-Seite ist nie weiß', () {
     final seite = File('web/index.html').readAsStringSync();
-    expect(seite, contains('background: #17110A'));
+    expect(seite, contains('background: #101522'));
   });
 
   testWidgets('zeigt die Figur, den Balken und den Tipp', (tester) async {

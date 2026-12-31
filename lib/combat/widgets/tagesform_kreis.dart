@@ -66,7 +66,9 @@ class TagesformKreis extends ConsumerWidget {
                       size: 22,
                       color: anteil == 0
                           ? Palette.textOnDarkDim
-                          : Palette.goldOnDark,
+                          : form.isInForm
+                          ? Palette.goldOnDark
+                          : Palette.magie,
                     ),
                   ),
                 ),
@@ -123,7 +125,7 @@ class _Ring extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = breite
         ..strokeCap = StrokeCap.round
-        ..color = voll ? Palette.accentOnDark : Palette.goldOnDark,
+        ..color = voll ? Palette.goldOnDark : Palette.magie,
     );
   }
 
