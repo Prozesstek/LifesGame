@@ -383,11 +383,13 @@ abstract final class GrubeFiguren {
   /// gepixelt (4 bis 4,4 Pixel, so gewählt, dass er in allen gleich groß
   /// ist), Karo, weißer Saum und der graue Schwung des Schlags entfernt,
   /// ohne Umriss dazu; gespiegelt, damit er nach rechts schaut. Rahmen
-  /// 136 × 136, Füße bei (52, 130). Der **Giftwurf** läuft mit seiner
+  /// 136 × 136, Füße bei (60, 130). Der **Giftwurf** läuft mit seiner
   /// Ankündigung: Die Kugel verlässt die Hand bei Bild 18 (0,6 s), danach
   /// fliegt sie als eigenes Bild ([sumpfGift]) zur Pfütze — nur im Bild,
   /// die Welt lässt die Pfütze wie bisher am Ende der Ankündigung
-  /// entstehen. Der Bodenstoß nimmt den Schlag. Ersetzt `SwampTroll.png`
+  /// entstehen. Dazu ein fünftes GIF fürs **Stampfen** (der Bodenstoß):
+  /// Fuß hoch, Aufprall bei Bild 12, also nach 1 s mit der Ankündigung,
+  /// danach Staub. Ersetzt `SwampTroll.png`
   /// aus dem Paket (liegt weiter im Ordner).
   static const Figure sumpftroll = Figure(
     strips: <Pose, SpriteStrip>{
@@ -396,10 +398,10 @@ abstract final class GrubeFiguren {
       Pose.attack: SpriteStrip('Sumpftroll_Schlag.png', 30, fps: 24),
       Pose.attack2: SpriteStrip('Sumpftroll_Schlag.png', 30, fps: 24),
       Pose.wurf: SpriteStrip('Sumpftroll_Wurf.png', 30, fps: 30),
-      Pose.stoss: SpriteStrip('Sumpftroll_Schlag.png', 30, fps: 20),
+      Pose.stoss: SpriteStrip('Sumpftroll_Stampfen.png', 30, fps: 12),
     },
     frameSize: 136,
-    footX: 52,
+    footX: 60,
     footY: 130,
     topY: 57,
     scale: 1.1,
@@ -408,7 +410,7 @@ abstract final class GrubeFiguren {
 
   /// Wo die Giftkugel im Wurf zuletzt in der Hand liegt (Bild 17), im
   /// Rahmen des Sumpftrolls, Blick nach rechts.
-  static const Offset sumpfGiftHand = Offset(90.6, 69.4);
+  static const Offset sumpfGiftHand = Offset(98.6, 69.4);
 
   /// Ab welchem Anteil der Ankündigung die Kugel fliegt: Bild 18 bei 30
   /// je Sekunde ist 0,6 s, die Ankündigung dauert 0,9 s.

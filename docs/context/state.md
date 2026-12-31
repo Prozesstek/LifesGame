@@ -20,14 +20,15 @@
 
 AktivesBrett, mit vier GIFs von Gemini: der **Sumpftroll** (Wächter)
 steht, läuft, wirft Gift und schlägt; `Sumpftroll_Idle`, `_Lauf`,
-`_Wurf`, `_Schlag`, je 30 Bilder in 136 × 136, Füße bei (52, 130). Auf
+`_Wurf`, `_Schlag`, je 30 Bilder in 136 × 136, Füße bei (60, 130). Auf
 ihrem Raster gepixelt (4 bis 4,4 Pixel, so gewählt, dass er in allen
 gleich groß ist), weißer Saum und grauer Schwung entfernt, ohne Umriss.
 **Die Giftkugel fliegt aus seiner Hand zur Pfütze**
 (`Sumpftroll_Gift.png`, aus dem Wurf geschnitten) — nur im Bild, im
 Bogen in der letzten Spanne der Ankündigung (`_drawGiftFlug`); die
-Pfütze entsteht wie bisher am Ende. Der Wurf läuft mit der Ankündigung,
-der Bodenstoß nimmt den Schlag. Keine Zahl des Kampfes geändert.
+Pfütze entsteht wie bisher am Ende. Der Wurf läuft mit der Ankündigung.
+Danach ein fünftes GIF fürs **Stampfen** (Bodenstoß, `Sumpftroll_Stampfen`):
+Fuß hoch, Aufprall nach 1 s mit dem Ring, danach Staub. Keine Zahl des Kampfes geändert.
 `SwampTroll.png` liegt weiter im Ordner. **Woher die Vorlagen stammen:**
 Gemini. Nicht gespielt, nicht am Handy.
 
