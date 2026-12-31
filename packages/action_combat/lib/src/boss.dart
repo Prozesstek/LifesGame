@@ -151,7 +151,13 @@ extension _BossBrain on ActionWorld {
 
     if (zustand.throwIn > 0) {
       zustand.throwIn -= takt;
-      if (zustand.throwIn <= 0) _bossThrow(boss, meldet: false);
+      if (zustand.throwIn <= 0) {
+        if (bossKind == BossKind.slaad) {
+          _bossSpit(boss, ausDemMaul: true);
+        } else {
+          _bossThrow(boss, meldet: false);
+        }
+      }
       return;
     }
 
@@ -245,7 +251,11 @@ extension _BossBrain on ActionWorld {
 
     if (_darfWerfen(zustand, lage)) {
       zustand.throwCooldown = ActionBalance.slaadSpitCooldown;
-      _bossSpit(boss);
+      // Er holt aus, der Ball fliegt erst danach — aus dem Maul, neu
+      // gezielt.
+      zustand.throwIn = ActionBalance.slaadSpitWindup;
+      boss.facing = (_hero.position - boss.position).normalized;
+      _events.add(BossThrowStarted(id: boss.id));
       return true;
     }
     return false;
@@ -473,22 +483,41 @@ extension _BossBrain on ActionWorld {
   }
 
   /// Der Slaad spuckt — kein Brocken, sondern ein schnelles Geschoss.
-  void _bossSpit(ActionEntity boss) {
-    final richtung = (_hero.position - boss.position).normalized;
-    boss.facing = richtung;
-    _events.add(
-      AttackSwung(
-        attackerId: boss.id,
-        faction: Faction.gegner,
-        from: boss.position,
-        direction: richtung,
-      ),
-    );
+  void _bossSpit(ActionEntity boss, {bool ausDemMaul = false}) {
+    var start = boss.position;
+    if (ausDemMaul) {
+      final seite = boss.facing.x < 0 ? -1.0 : 1.0;
+      final maul = boss.position +
+          Vec2(
+            seite * ActionBalance.slaadSpitMouthX,
+            ActionBalance.slaadSpitMouthY,
+          );
+      const groesse = ActionBalance.tileSize;
+      if (!level.isWallAt(
+        (maul.x / groesse).floor(),
+        (maul.y / groesse).floor(),
+      )) {
+        start = maul;
+      }
+    }
+    final richtung = (_hero.position - start).normalized;
+    if (!ausDemMaul) {
+      boss.facing = richtung;
+      _events.add(
+        AttackSwung(
+          attackerId: boss.id,
+          faction: Faction.gegner,
+          from: boss.position,
+          direction: richtung,
+        ),
+      );
+    }
     _projectiles.add(
       Projectile(
         id: _nextId++,
         faction: Faction.gegner,
-        position: boss.position,
+        position: start,
+        isSpit: true,
         velocity: richtung * ActionBalance.slaadSpitSpeed,
         damage: (boss.attack * ActionBalance.slaadSpitPower).round(),
         radius: ActionBalance.slaadSpitRadius,

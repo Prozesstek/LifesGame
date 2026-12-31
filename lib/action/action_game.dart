@@ -669,6 +669,7 @@ class ActionGame extends Game {
       final pose = switch (zone.move) {
         BossMove.bodenstoss => Pose.stoss,
         BossMove.ansturm => Pose.ansturm,
+        BossMove.sprung => Pose.sprung,
         _ => null,
       };
       if (pose == null || !zustand.figure.has(pose)) continue;
@@ -1475,6 +1476,16 @@ class ActionGame extends Game {
           ),
           rotation: weg / shot.radius,
         );
+        continue;
+      }
+      // Der Blutball des Schlunds (30.12.2026), in Flugrichtung gedreht.
+      if (shot.isSpit &&
+          bilder != null &&
+          bilder.drawSchlundBall(
+            canvas,
+            Offset(shot.position.x, shot.position.y),
+            Offset(shot.direction.x, shot.direction.y),
+          )) {
         continue;
       }
       // Der Bogen schiesst Pfeile, auf Höhe des Bogens (13.12.2026).

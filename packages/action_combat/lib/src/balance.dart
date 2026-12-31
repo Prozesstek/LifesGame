@@ -444,6 +444,13 @@ abstract final class ActionBalance {
   static const double slaadSpitRadius = 7;
   static const double slaadSpitCooldown = 4.5;
 
+  /// Er holt aus, bevor er spuckt — so lang wie im Bild, bis der Ball das
+  /// Maul verlässt (Bild 10 bei 20 je Sekunde). Der Ball kommt aus dem
+  /// Maul, vor ihm und über seiner Mitte, Blick nach rechts.
+  static const double slaadSpitWindup = 0.5;
+  static const double slaadSpitMouthX = 39;
+  static const double slaadSpitMouthY = -31;
+
   /// Der Sumpftroll wirft Gift. Der Ring liegt, wo es landet; danach
   /// bleibt dort eine Pfütze, die schadet, solange man drinsteht.
   static const double swampPuddleRadius = 60;

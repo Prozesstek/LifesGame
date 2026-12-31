@@ -19,6 +19,7 @@ class Projectile {
     this.heroLeech = 0,
     this.fromWeapon = false,
     this.isBoulder = false,
+    this.isSpit = false,
     this.maxAge = ActionBalance.projectileLifetime,
     this.freezeSeconds = 0,
     this.boomerang = false,
@@ -53,6 +54,9 @@ class Projectile {
 
   /// Ob es der Felsbrocken des Wächters ist — nur für die Darstellung.
   final bool isBoulder;
+
+  /// Ob es der Blutball des Schlunds ist — nur für die Darstellung.
+  final bool isSpit;
 
   /// Nach so vielen Sekunden verlischt es. Ein Skillshot fliegt genau
   /// seine Reichweite weit, nicht weiter — sonst zeigte die Vorschau eine
@@ -98,6 +102,7 @@ class ProjectileView {
     required this.direction,
     required this.radius,
     this.isBoulder = false,
+    this.isSpit = false,
     this.isBoomerang = false,
     this.isFreezing = false,
     this.isChain = false,
@@ -112,6 +117,7 @@ class ProjectileView {
       direction: p.velocity.normalized,
       radius: p.radius,
       isBoulder: p.isBoulder,
+      isSpit: p.isSpit,
       isBoomerang: p.boomerang,
       isFreezing: p.freezeSeconds > 0,
       isChain: p.chainJumps > 0 || p.chainRange > 0,
@@ -125,6 +131,9 @@ class ProjectileView {
   final Vec2 direction;
   final double radius;
   final bool isBoulder;
+
+  /// Der Blutball des Schlunds.
+  final bool isSpit;
 
   /// Ob die Waffe ihn abgeschossen hat — beim Bogen ein Pfeil im Bild.
   final bool isWeaponShot;
