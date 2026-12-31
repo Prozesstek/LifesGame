@@ -24,6 +24,9 @@ enum Pose {
   wurf,
   stoss,
   ansturm,
+
+  /// Der Sprung des Schlunds.
+  sprung,
 }
 
 /// Ein Streifen gleich grosser Bilder nebeneinander, von links nach rechts.
@@ -347,30 +350,71 @@ abstract final class GrubeFiguren {
     scale: 5,
   );
 
-  /// Der Schlund — der Crimson Slaad. Er springt; die Höhe dazu kommt
-  /// aus der Simulation, nicht aus dem Bild.
+  /// **Der Schlund** (30.12.2026, AktivesBrett): vier GIFs von Gemini —
+  /// Stehen, Spucken, Sprung, Schlag, auf ihrem Raster gepixelt (3,4 bis
+  /// 4,1 Pixel, so gewählt, dass er überall gleich gross ist), die Augen
+  /// leuchtend rot nachgemalt, sonst gingen sie in der Palette unter.
+  /// Dazu ein fünftes GIF fürs **Laufen**. Beim **Spucken** ist der Ball
+  /// aus dem Bild genommen: Bild 0–9 holt er aus, dann fliegt
+  /// [GrubeFiguren.schlundBall] aus dem Maul. Der **Sprung** landet mit
+  /// Bild 16 — so lang wie die Ankündigung; die Höhe kommt zusätzlich aus
+  /// der Simulation. Beim **Schlag** fehlen die ersten 9 Bilder, damit der
+  /// Hieb mit dem Treffer kommt. Rahmen 150 × 150, Füsse bei (68, 145).
+  /// Ersetzt `CrimsonSlaad.png` (liegt weiter im Ordner).
   static const Figure slaad = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('CrimsonSlaad.png', 4, fps: 6),
+      Pose.idle: SpriteStrip('Schlund_Idle.png', 30, fps: 10),
+      Pose.walk: SpriteStrip('Schlund_Lauf.png', 30, fps: 15),
+      Pose.attack: SpriteStrip('Schlund_Schlag.png', 21, fps: 22),
+      Pose.attack2: SpriteStrip('Schlund_Schlag.png', 21, fps: 22),
+      Pose.wurf: SpriteStrip('Schlund_Spucken.png', 20, fps: 20),
+      Pose.sprung: SpriteStrip('Schlund_Sprung.png', 30, fps: 16),
     },
-    frameSize: 16,
-    footX: 7.5,
-    footY: 16,
-    topY: 1,
-    scale: 5,
+    frameSize: 150,
+    footX: 68,
+    footY: 145,
+    topY: 63,
+    scale: 0.97,
+    smooth: true,
   );
 
-  /// Der Sumpftroll — der Swamp Troll, der türkise Bruder des Steintrolls.
+  /// **Der Sumpftroll** (31.12.2026, AktivesBrett): vier GIFs von Gemini —
+  /// Stehen, Laufen, Giftwurf, Schlag, je 30 Bilder — auf ihrem Raster
+  /// gepixelt (4 bis 4,4 Pixel, so gewählt, dass er in allen gleich groß
+  /// ist), Karo, weißer Saum und der graue Schwung des Schlags entfernt,
+  /// ohne Umriss dazu; gespiegelt, damit er nach rechts schaut. Rahmen
+  /// 136 × 136, Füße bei (60, 130). Der **Giftwurf** läuft mit seiner
+  /// Ankündigung: Die Kugel verlässt die Hand bei Bild 18 (0,6 s), danach
+  /// fliegt sie als eigenes Bild ([sumpfGift]) zur Pfütze — nur im Bild,
+  /// die Welt lässt die Pfütze wie bisher am Ende der Ankündigung
+  /// entstehen. Dazu ein fünftes GIF fürs **Stampfen** (der Bodenstoß):
+  /// Fuß hoch, Aufprall bei Bild 12, also nach 1 s mit der Ankündigung,
+  /// danach Staub. Ersetzt `SwampTroll.png`
+  /// aus dem Paket (liegt weiter im Ordner).
   static const Figure sumpftroll = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('SwampTroll.png', 4, fps: 5),
+      Pose.idle: SpriteStrip('Sumpftroll_Idle.png', 30, fps: 10),
+      Pose.walk: SpriteStrip('Sumpftroll_Lauf.png', 30, fps: 15),
+      Pose.attack: SpriteStrip('Sumpftroll_Schlag.png', 30, fps: 24),
+      Pose.attack2: SpriteStrip('Sumpftroll_Schlag.png', 30, fps: 24),
+      Pose.wurf: SpriteStrip('Sumpftroll_Wurf.png', 30, fps: 30),
+      Pose.stoss: SpriteStrip('Sumpftroll_Stampfen.png', 30, fps: 12),
     },
-    frameSize: 16,
-    footX: 8,
-    footY: 16,
-    topY: 1,
-    scale: 5,
+    frameSize: 136,
+    footX: 60,
+    footY: 130,
+    topY: 57,
+    scale: 1.1,
+    smooth: true,
   );
+
+  /// Wo die Giftkugel im Wurf zuletzt in der Hand liegt (Bild 17), im
+  /// Rahmen des Sumpftrolls, Blick nach rechts.
+  static const Offset sumpfGiftHand = Offset(98.6, 69.4);
+
+  /// Ab welchem Anteil der Ankündigung die Kugel fliegt: Bild 18 bei 30
+  /// je Sekunde ist 0,6 s, die Ankündigung dauert 0,9 s.
+  static const double sumpfGiftAbwurf = 0.62;
 
   /// **Der Redcap** (28.12.2026, AktivesBrett): drei GIFs von Gemini —
   /// Stehen (21 Bilder), Laufen (22, ein Schritt mit beiden Beinen), Hieb
@@ -602,6 +646,14 @@ abstract final class GrubeFiguren {
   /// geschnitten, 45 × 43 — so fliegt, was er losgelassen hat, weiter.
   static const String fels = 'Zyklop_Fels.png';
 
+  /// Der Blutball, den der Schlund spuckt — aus seinem Spucken
+  /// geschnitten, Blick nach rechts: vorn der Ball, hinten der Schweif.
+  static const String schlundBall = 'Schlund_Ball.png';
+
+  /// Die Giftkugel des Sumpftrolls, aus Bild 19 seines Wurfs geschnitten:
+  /// die Kugel rechts, der Schweif links.
+  static const String sumpfGift = 'Sumpftroll_Gift.png';
+
   /// Der Pfeil des Bogens (13.12.2026, AktivesBrett): KI-Vorlage auf
   /// ihrem Raster gepixelt, 80 × 14, Spitze nach rechts.
   static const String pfeil = 'Pfeil.png';
@@ -688,6 +740,8 @@ abstract final class GrubeFiguren {
       for (final strip in figure.strips.values) strip.file,
     stein,
     fels,
+    schlundBall,
+    sumpfGift,
     pfeil,
     crit,
     drache,
@@ -705,7 +759,8 @@ extension PoseTiming on Pose {
       this == Pose.hurt ||
       this == Pose.wurf ||
       this == Pose.stoss ||
-      this == Pose.ansturm;
+      this == Pose.ansturm ||
+      this == Pose.sprung;
 }
 
 /// Welche Pose gilt — eine Regel, eine Stelle.
@@ -1025,6 +1080,43 @@ class GrubeBilder {
       ),
       _weich,
     );
+    canvas.restore();
+    return true;
+  }
+
+  /// Zeichnet den Blutball des Schlunds an [mitte], in Flugrichtung
+  /// [richtung] gedreht: Der Ball liegt auf der Stelle des Geschosses, der
+  /// Schweif dahinter.
+  bool drawSchlundBall(Canvas canvas, Offset mitte, Offset richtung) {
+    final image = _images[GrubeFiguren.schlundBall];
+    if (image == null) return false;
+    const massstab = 0.6;
+    final w = image.width.toDouble();
+    final h = image.height.toDouble();
+    canvas.save();
+    canvas.translate(mitte.dx, mitte.dy);
+    canvas.rotate(math.atan2(richtung.dy, richtung.dx));
+    canvas.scale(massstab);
+    // Der Ball sitzt vorn, 16 Bildpunkte vor dem rechten Rand.
+    canvas.drawImage(image, Offset(-(w - 16), -h / 2), _weich);
+    canvas.restore();
+    return true;
+  }
+
+  /// Zeichnet die Giftkugel des Sumpftrolls an [mitte], in Flugrichtung
+  /// [richtung] gedreht, die Kugel vorn.
+  bool drawSumpfGift(Canvas canvas, Offset mitte, Offset richtung) {
+    final image = _images[GrubeFiguren.sumpfGift];
+    if (image == null) return false;
+    const massstab = 1.1;
+    final w = image.width.toDouble();
+    final h = image.height.toDouble();
+    canvas.save();
+    canvas.translate(mitte.dx, mitte.dy);
+    canvas.rotate(math.atan2(richtung.dy, richtung.dx));
+    canvas.scale(massstab);
+    // Die Kugel sitzt vorn, 12 Bildpunkte vor dem rechten Rand.
+    canvas.drawImage(image, Offset(-(w - 12), -h / 2), _weich);
     canvas.restore();
     return true;
   }
