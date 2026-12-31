@@ -95,27 +95,29 @@ class HomeScreen extends ConsumerWidget {
   /// Wie rund das Licht um einen Kreis samt Namen liegt.
   static const double lichtRadius = 26;
 
-  /// Der Innenabstand der Leisten — knapper als der von [HolzGruppe].
-  /// Seit dem 11.11.2026 fast null: Die Kreise sind um genau so viel
-  /// gewachsen (oben 72 → 78, unten 64 → 70), die Leisten blieben gleich
-  /// hoch.
-  static const EdgeInsets _leisteInnen = EdgeInsets.fromLTRB(4, 1, 4, 0);
+  /// Wie viel Luft die Kreise zum Rand des Bildschirms haben. So viel wie
+  /// mit dem dunklen Streifen, der bis zum 31.12.2026 hinter ihnen lag.
+  static const EdgeInsets _leisteInnen = EdgeInsets.fromLTRB(
+    4 + Holz.kartenRand,
+    1 + Holz.kartenRand,
+    4 + Holz.kartenRand,
+    Holz.kartenRand,
+  );
 
-  /// **Der Berg hinter der Startseite** (23.10.2026, Frederiks Bild).
+  /// **Das Tal hinter der Startseite** (31.12.2026, Frederiks Bild).
   static const String hintergrund = BergHimmel.bild;
 
-  /// Wie stark das Leder über dem Berg liegt — 0 der Berg in voller
-  /// Farbe, 1 nur Leder. Eine Spur, damit Holz und Stein davor
-  /// stehen und nicht darin verschwimmen.
-  static const double bergSchleier = 0.25;
+  /// Wie stark der dunkle Grund über dem Bild liegt — 0 volle Farbe.
+  /// Das Bild ist selbst dunkel, eine Spur reicht.
+  static const double bergSchleier = 0.08;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       // Über „Heute" steigen die Zahlen eines Häkchens auf, wie auf dem
       // Gewohnheiten-Bildschirm (`AufstiegHost.maybeOf`).
-      // **Der Berg lebt** (16.11.2026): Wolken, Schnee und das Licht
-      // der Tageszeit — `BergHimmel`.
+      // **Der Hintergrund lebt**: Sterne, Kristalle und das Feuer —
+      // `BergHimmel`.
       body: BergHimmel(
         schleier: bergSchleier,
         schleierFarbe: Palette.background,
@@ -188,7 +190,7 @@ class HomeScreen extends ConsumerWidget {
     }
 
     // **Die untere Leiste kommt erst mit ihrem ersten Kreis** (ADR-0095):
-    // Bis dahin stünde dort leeres Holz.
+    // Bis dahin gibt es dort nichts zu tippen.
     final untenDa = untereBereiche.any(zeigt);
 
     // **Ein Tipp irgendwohin führt weiter**, solange der Mentor auf die
@@ -211,7 +213,7 @@ class HomeScreen extends ConsumerWidget {
         // Der Kasten steht unter Level und Gold, nicht über der Leiste.
         mitKasten: false,
         // **Die Kreise rahmen den Bildschirm** (23.10.2026): oben und
-        // unten je ein Rahmen, bündig am Rand; dazwischen Level,
+        // unten je eine Reihe am Rand; dazwischen Level,
         // Gold und „Heute“ vor dem Berg.
         child: Column(
           children: <Widget>[
@@ -625,9 +627,9 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-/// Ein Rahmen über die ganze Breite, **bündig** am oberen oder
-/// unteren Rand (23.10.2026). Hinter Statusleiste und Gestenleiste des
-/// Handys liegt nur Holz; die Kreise rücken davon weg ([SafeArea]).
+/// Die Reihe der Kreise am oberen oder unteren Rand. **Ohne eigenen
+/// Grund** (31.12.2026, Frederik): Die Kugeln stehen frei vor dem Berg.
+/// Von Status- und Gestenleiste rücken sie weg ([SafeArea]).
 class _Leiste extends StatelessWidget {
   const _Leiste({required this.oben, required this.child});
 
@@ -636,7 +638,7 @@ class _Leiste extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return HolzGruppe(
+    return Padding(
       padding: HomeScreen._leisteInnen,
       child: SafeArea(
         top: oben,

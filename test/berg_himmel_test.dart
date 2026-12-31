@@ -1,48 +1,58 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifes_game/home/widgets/berg_himmel.dart';
 
 void main() {
-  group('Tageslicht', () {
-    test('mittags liegt kein Schleier über dem Berg, nachts stehen Sterne', () {
-      final mittag = Tageslicht.um(12);
-      final nacht = Tageslicht.um(23.5);
-
-      expect(mittag.oben.a, 0);
-      expect(mittag.nacht, 0);
-      expect(nacht.nacht, 1);
-      expect(nacht.oben.a, greaterThan(0.5));
-    });
-
-    test('zwischen zwei Stützstellen wird gemischt, ohne Sprung', () {
-      var davor = Tageslicht.um(0).nacht;
-      for (var h = 0.0; h <= 24; h += 0.25) {
-        final jetzt = Tageslicht.um(h).nacht;
-        expect((jetzt - davor).abs(), lessThan(0.2), reason: 'um $h Uhr');
-        davor = jetzt;
-      }
-    });
-
-    test('Mitternacht ist auf beiden Seiten dieselbe Nacht', () {
-      expect(Tageslicht.um(0).oben, Tageslicht.um(24).oben);
+  testWidgets('das Bild ist abgelegt und hat die Maße der Vorlage', (
+    tester,
+  ) async {
+    // Der Maler rechnet Feuer und Kristalle aus diesen Maßen.
+    await tester.runAsync(() async {
+      final daten = await rootBundle.load(BergHimmel.bild);
+      final bild = await decodeImageFromList(daten.buffer.asUint8List());
+      expect(
+        Size(bild.width.toDouble(), bild.height.toDouble()) *
+            BergHimmel.bildpunkt,
+        BergHimmel.bildGroesse,
+      );
     });
   });
 
-  testWidgets('der Himmel malt zu jeder Stunde und steht in Tests still', (
+  testWidgets('steht in Tests still und zeigt, was davor liegt', (
     tester,
   ) async {
-    addTearDown(() => BergHimmel.uhr = DateTime.now);
-    for (final stunde in <int>[3, 7, 12, 19, 23]) {
-      BergHimmel.uhr = () => DateTime(2026, 11, 16, stunde);
-      await tester.pumpWidget(
-        MaterialApp(
-          home: BergHimmel(key: ValueKey<int>(stunde), child: const Text('x')),
-        ),
-      );
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      const MaterialApp(home: BergHimmel(child: Text('x'))),
+    );
+    await tester.pumpAndSettle();
 
-      expect(find.text('x'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+    expect(find.text('x'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('lebt sonst, ohne die Seite davor neu zu bauen', (tester) async {
+    BergHimmel.lebt = true;
+    addTearDown(() => BergHimmel.lebt = false);
+    var gebaut = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BergHimmel(
+          child: Builder(
+            builder: (_) {
+              gebaut++;
+              return const Text('x');
+            },
+          ),
+        ),
+      ),
+    );
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
     }
+
+    expect(tester.hasRunningAnimations, isTrue);
+    expect(gebaut, 1);
+    expect(tester.takeException(), isNull);
   });
 }

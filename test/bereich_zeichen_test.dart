@@ -44,8 +44,7 @@ void main() {
   });
 
   test('jedes Zeichen bleibt innerhalb seines Kreises', () {
-    // Die Pergamentfläche von ButtonBG.png endet bei 0,875 der halben
-    // Breite, 16 von 128 Bildpunkten sind Rand.
+    // Der Rand der Glaskugel beginnt bei rund 0,875 der halben Breite.
     const flaeche = 0.875;
     for (final size in <double>[
       HubCircle.diameter,

@@ -300,42 +300,6 @@ class HolzKarte extends StatelessWidget {
   }
 }
 
-/// Der dunkle Streifen hinter einer **Gruppe von Knöpfen** — die Kreise
-/// der Startseite, oben und unten bündig am Rand.
-class HolzGruppe extends StatelessWidget {
-  const HolzGruppe({
-    required this.child,
-    this.padding = const EdgeInsets.fromLTRB(4, 8, 4, 4),
-    super.key,
-  });
-
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: <Color>[
-            Palette.backgroundRaised.withValues(alpha: 0.94),
-            Palette.nacht.withValues(alpha: 0.94),
-          ],
-        ),
-        border: const Border.symmetric(
-          horizontal: BorderSide(color: Palette.haarlinie),
-        ),
-      ),
-      child: Padding(
-        padding: padding.add(const EdgeInsets.all(Holz.kartenRand)),
-        child: child,
-      ),
-    );
-  }
-}
-
 /// Ein Dialog auf einer Steintafel — für `showDialog`.
 ///
 /// Der Dialog selbst wird durchsichtig, die Tafel trägt ihn, innen bleibt

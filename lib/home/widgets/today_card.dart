@@ -94,6 +94,7 @@ class TodayCard extends ConsumerWidget {
     bool hervorheben,
   ) {
     return Anschlagtafel(
+      runen: true,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -210,7 +211,7 @@ class _Zettel extends StatelessWidget {
   static const double _stempelPlatz = _stempel - 4;
 
   /// Ein Zettel ist niedrig: wenig Rand, unten kommt die Stärke der Platte dazu.
-  static const EdgeInsets innen = EdgeInsets.fromLTRB(10, 9, 10, 3);
+  static const EdgeInsets innen = EdgeInsets.fromLTRB(20, 10, 14, 7);
 
   @override
   Widget build(BuildContext context) {
@@ -236,6 +237,7 @@ class _Zettel extends StatelessWidget {
               // Erst, wenn die Tafel hereingeflogen ist.
               verzoegerung: DerReiheNach.fertigNach(1),
               child: Steckbrief(
+                gewohnheit: true,
                 abgestempelt: done,
                 innen: innen,
                 stempelGroesse: _stempel,
@@ -262,7 +264,15 @@ class _Zettel extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(
         children: <Widget>[
-          HaekchenKreis(isChecked: done, size: 22, offenFarbe: Palette.accent),
+          HaekchenKreis(
+            isChecked: done,
+            size: 22,
+            // Der Ring trägt die Farbe des Gebiets, wie das Licht links.
+            offenFarbe: switch (habit.area) {
+              final SkillArea gebiet => GebietFarbe.pergament(gebiet),
+              null => Palette.accent,
+            },
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -402,6 +412,7 @@ class _Hinweis extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: () => _oeffneGewohnheiten(context),
           child: Steckbrief(
+            gewohnheit: true,
             innen: _Zettel.innen,
             child: Row(
               children: <Widget>[
