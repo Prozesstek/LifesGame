@@ -609,6 +609,7 @@ class ActionGame extends Game {
     }
     _neueArten.drawOben(canvas, sim);
     _drawProjectiles(canvas, bilder);
+    if (bilder != null) _drawGiftFlug(canvas, bilder);
     _drawWard(canvas, held);
     _drawTelegraphs(canvas);
     _drawAlarms(canvas);
@@ -670,6 +671,7 @@ class ActionGame extends Game {
         BossMove.bodenstoss => Pose.stoss,
         BossMove.ansturm => Pose.ansturm,
         BossMove.sprung => Pose.sprung,
+        BossMove.pfuetze => Pose.wurf,
         _ => null,
       };
       if (pose == null || !zustand.figure.has(pose)) continue;
@@ -1444,6 +1446,36 @@ class ActionGame extends Game {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.5,
     );
+  }
+
+  /// Die Giftkugel des Sumpftrolls fliegt aus seiner Hand zur Pfütze
+  /// (31.12.2026) — nur im Bild, im Bogen, in der letzten Spanne der
+  /// Ankündigung. Die Welt lässt die Pfütze wie bisher am Ende entstehen.
+  void _drawGiftFlug(Canvas canvas, GrubeBilder bilder) {
+    final boss = sim.bossView;
+    if (boss == null || sim.bossKind != BossKind.sumpftroll) return;
+    final zustand = _figuren[boss.id];
+    if (zustand == null) return;
+    const abwurf = GrubeFiguren.sumpfGiftAbwurf;
+    final figur = GrubeFiguren.sumpftroll;
+    final fuss = _fussVon(boss.position, boss.radius);
+    final hand = GrubeFiguren.sumpfGiftHand;
+    final seite = zustand.facesLeft ? -1.0 : 1.0;
+    final start = Offset(
+      fuss.dx + seite * (hand.dx - figur.footX) * figur.scale,
+      fuss.dy + (hand.dy - figur.footY) * figur.scale,
+    );
+    for (final zone in sim.telegraphs) {
+      if (zone.move != BossMove.pfuetze || zone.progress < abwurf) continue;
+      final t = ((zone.progress - abwurf) / (1 - abwurf)).clamp(0.0, 1.0);
+      final ziel = Offset(zone.origin.x, zone.origin.y);
+      Offset ort(double s) =>
+          Offset.lerp(start, ziel, s)! - Offset(0, math.sin(math.pi * s) * 36);
+      final hier = ort(t);
+      final weiter = ort(math.min(1, t + 0.05));
+      final richtung = t >= 1 ? ziel - start : weiter - hier;
+      bilder.drawSumpfGift(canvas, hier, richtung);
+    }
   }
 
   void _drawProjectiles(Canvas canvas, GrubeBilder? bilder) {
