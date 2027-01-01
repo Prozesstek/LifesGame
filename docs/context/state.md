@@ -16,7 +16,27 @@
 
 ---
 
-## 01.01.2027, abends: die vier Gebiete als Tafeln
+## 01.01.2027, zuletzt: die Gewohnheiten stehen in einem Tagebuch
+
+Frederik, mit Entwurf und zwei Bildern (Buch, Wimpel):
+[ADR-0111](../decisions/0111-gewohnheiten-als-tagebuch.md).
+
+| Was | Wie |
+|---|---|
+| **Buch** | steht fest vor dem Tal der Startseite, die Einträge rollen auf der Seite (`Tagebuch`) |
+| **Gebiete** | Wimpel mit Siegel, der Ring zeigt den Weg zur nächsten Stufe (`GebietWimpel`); die Tafeln vom selben Abend sind weg |
+| **Eintrag** | Tinte auf Papier, Ertrag im Kasten, erledigt durchgestrichen und gestempelt |
+| **Entfernen** | kein Kreuz mehr; Halten öffnet „Wann machst du das?“, dort „Entfernen“ — vorher löschte der Knopf nur den Auslöser |
+
+App 1257. In 390 × 844 und 360 × 640 gerendert.
+
+**Offen:** Schriftband, Plus-Knopf und Level-Medaillon als Bilder; bis dahin
+hängt dort das blaue Schild. Das Buch in höherer Auflösung (ab 1300 Pixel
+breit). Woher die Vorlagen stammen. AktivesBrett hat es nicht gesehen.
+
+---
+
+## 01.01.2027, abends: die vier Gebiete als Tafeln (ersetzt durch ADR-0111)
 
 Frederik, mit einem Bild der vier Kacheln und dem Wunsch, einen der acht
 Rahmen zu nehmen: Die Gebiete oben auf dem Gewohnheiten-Bildschirm liegen in

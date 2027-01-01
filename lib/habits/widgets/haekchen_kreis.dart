@@ -25,6 +25,7 @@ class HaekchenKreis extends StatefulWidget {
     required this.isChecked,
     required this.size,
     this.offenFarbe = Palette.muted,
+    this.fertigFarbe = Palette.success,
     super.key,
   });
 
@@ -33,6 +34,9 @@ class HaekchenKreis extends StatefulWidget {
 
   /// Die Farbe des offenen Kreises — die Akzentfarbe, wenn er dran ist.
   final Color offenFarbe;
+
+  /// Die Farbe des Häkchens; auf Papier braucht es eine dunklere.
+  final Color fertigFarbe;
 
   /// Wie lange der Sprung dauert. Der Kreis steht nach gut einem Drittel;
   /// der Rest ist Auspendeln, das man fühlt, aber nicht abwartet.
@@ -74,7 +78,7 @@ class _HaekchenKreisState extends State<HaekchenKreis>
     final zeichen = Icon(
       widget.isChecked ? Icons.check_circle : Icons.radio_button_unchecked,
       size: widget.size,
-      color: widget.isChecked ? Palette.success : widget.offenFarbe,
+      color: widget.isChecked ? widget.fertigFarbe : widget.offenFarbe,
     );
     return AnimatedBuilder(
       animation: _sprung,

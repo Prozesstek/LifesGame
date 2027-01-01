@@ -14,7 +14,19 @@ class CueChoice {
     required this.weekdays,
     this.anchorId,
     this.treat = '',
-  });
+  }) : entfernen = false;
+
+  /// Die Gewohnheit soll von der Liste; alles andere gilt dann nicht.
+  const CueChoice.entfernen()
+    : entfernen = true,
+      cue = '',
+      weekdays = const <int>{},
+      anchorId = null,
+      treat = '';
+
+  /// Ob die Gewohnheit entfernt werden soll (01.01.2027). Bis dahin stand
+  /// dafür ein Kreuz auf jeder Kachel.
+  final bool entfernen;
 
   /// Was es danach gibt (ADR-0066). Leer heißt „keine".
   final String treat;
@@ -26,7 +38,7 @@ class CueChoice {
   /// Mit Anker ist [cue] leer: Es gibt einen Satz **oder** einen Anker.
   final String? anchorId;
 
-  /// Wochentage wie bei `Day.weekday`, nie leer.
+  /// Wochentage wie bei `Day.weekday`, nie leer — außer beim Entfernen.
   final Set<int> weekdays;
 }
 
@@ -76,6 +88,9 @@ Key cueAnchorKey(String habitId) => ValueKey<String>('anker-$habitId');
 /// Woran ein Test das Feld für den Auslöser findet — seit es zwei Felder
 /// gibt, reicht „das Textfeld" nicht mehr.
 const Key cueFieldKey = ValueKey<String>('ausloeser-feld');
+
+/// Woran ein Test den Knopf findet, der die Gewohnheit entfernt.
+const Key cueEntfernenKey = ValueKey<String>('gewohnheit-entfernen');
 
 /// Woran ein Test das Feld für die Belohnung findet.
 const Key cueTreatFieldKey = ValueKey<String>('belohnung-feld');
@@ -312,11 +327,15 @@ class _CueDialogState extends State<_CueDialog> {
         ),
       ),
       actions: <Widget>[
-        if (hatteEinen)
-          TextButton(
-            onPressed: () => _schliesse(''),
-            child: const Text('Entfernen'),
-          ),
+        // **Entfernt die Gewohnheit**, nicht den Auslöser: Den nimmt weg,
+        // wer das Feld leert oder die Kopplung abwählt.
+        TextButton(
+          key: cueEntfernenKey,
+          style: TextButton.styleFrom(foregroundColor: Palette.enemy),
+          onPressed: () =>
+              Navigator.of(context).pop(const CueChoice.entfernen()),
+          child: const Text('Entfernen'),
+        ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(hatteEinen ? 'Abbrechen' : 'Später'),

@@ -20,6 +20,7 @@ import 'package:lifes_game/save/save_providers.dart';
 import 'package:lifes_game/skills/gebiet_farbe.dart';
 import 'package:lifes_game/skills/gebiet_zeichen.dart';
 import 'package:lifes_game/ui/gewohnheits_tafel.dart';
+import 'package:lifes_game/skills/widgets/gebiet_wimpel.dart';
 import 'package:lifes_game/skills/widgets/gebiets_kacheln.dart';
 import 'package:lifes_game/statistik/statistik_screen.dart';
 import 'package:lifes_game/statistik/statistik_text.dart';
@@ -184,7 +185,7 @@ void main() {
     Color? farbeVonZeichen(WidgetTester tester, Finder finder) =>
         tester.widget<Icon>(finder).color;
 
-    testWidgets('jede Kachel oben trägt die Farbe ihres Gebiets', (
+    testWidgets('jeder Wimpel oben trägt die Farbe seines Gebiets', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -196,7 +197,7 @@ void main() {
       for (final area in SkillArea.values) {
         expect(
           farbeVonZeichen(tester, find.byIcon(gebietZeichen(area))),
-          GebietFarbe.leder(area),
+          GebietWimpel.zeichenFarbe(area),
         );
       }
     });

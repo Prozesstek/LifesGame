@@ -18,10 +18,11 @@ import 'widgets/gewohnheit_anlegen.dart';
 import 'widgets/streak_freeze_card.dart';
 import 'widgets/weekday_picker.dart';
 import '../ui/aufstieg.dart';
-import '../ui/holz.dart';
 import '../ui/druck.dart';
 import '../ui/halten_und_ziehen.dart';
-import '../ui/umgebung.dart';
+import 'widgets/tagebuch.dart';
+import '../home/widgets/berg_himmel.dart';
+import '../theory/widgets/buch_stil.dart';
 
 /// Der Tracker-Teil des Spiels: heute abhaken, sehen, was nicht heute
 /// dran ist, und über den grünen Plus-Knopf eine neue Gewohnheit
@@ -64,9 +65,11 @@ class HabitsScreen extends ConsumerWidget {
         // Ein Kontext **unter** dem Host: Die Rückrufe der Kacheln lassen
         // darüber Zahlen aufsteigen (`AufstiegHost.maybeOf`).
         child: Builder(
-          builder: (context) => Umgebung(
-            ort: Ort.steinkreis,
+          builder: (context) => BergHimmel(
+            schleier: 0.25,
+            schleierFarbe: Palette.background,
             child: Scaffold(
+              backgroundColor: Colors.transparent,
               appBar: SchildLeiste(
                 titel: 'Gewohnheiten',
                 actions: <Widget>[
@@ -83,97 +86,80 @@ class HabitsScreen extends ConsumerWidget {
               floatingActionButton: _PlusKnopf(
                 onTap: () => _neueGewohnheit(context, ref),
               ),
-              // Kein eigener Hintergrund (20.11.2026, Frederik): Hier kommt
-              // später ein Bild über die ganze Seite, wie bei der Theorie.
+              // **Ein Tagebuch vor dem Tal** (01.01.2027, Versuch).
               body: SafeArea(
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: _maxWidth),
-                    child: Column(
-                      children: <Widget>[
-                        // **Die vier Gebiete stehen fest über der Liste**:
-                        // Die Funken eines Häkchens fliegen hinein, also
-                        // dürfen sie nicht mit weggerollt sein.
-                        const Padding(
-                          padding: EdgeInsets.fromLTRB(20, 12, 20, 8),
-                          child: GebietsKacheln(),
-                        ),
-                        Expanded(
-                          child: ListView(
-                            padding: const EdgeInsets.fromLTRB(20, 4, 20, 96),
-                            children: <Widget>[
-                              if (zuRetten != null) ...<Widget>[
-                                StreakFreezeCard(
-                                  streakAtRisk: tracker.currentBestStreak(
-                                    zuRetten,
-                                  ),
-                                  freezesLeft: tracker.freezesLeft,
-                                  onUse: () =>
-                                      _useFreeze(context, ref, zuRetten),
+                    child: Tagebuch(
+                      // **Die vier Gebiete stehen fest über der Liste**:
+                      // Die Funken eines Häkchens fliegen hinein, also
+                      // dürfen sie nicht mit weggerollt sein.
+                      oben: const GebietsKacheln(),
+                      child: ListView(
+                        padding: const EdgeInsets.fromLTRB(2, 10, 2, 72),
+                        children: <Widget>[
+                          if (zuRetten != null) ...<Widget>[
+                            StreakFreezeCard(
+                              streakAtRisk: tracker.currentBestStreak(zuRetten),
+                              freezesLeft: tracker.freezesLeft,
+                              onUse: () => _useFreeze(context, ref, zuRetten),
+                            ),
+                            const SizedBox(height: 16),
+                          ],
+                          // Offene oben, erledigte unten (`dailyListOn`).
+                          // Der Schlüssel hält den Sprung des Häkchens
+                          // an der Gewohnheit, wenn die Kachel die Reihe
+                          // wechselt.
+                          // Gekoppeltes steht eingerückt unter seinem Anker
+                          // und leuchtet auf, sobald der abgehakt ist
+                          // (ADR-0065). Die Ordnung kommt aus `stackOn`.
+                          for (final eintrag in active) ...<Widget>[
+                            _ImStapel(
+                              key: ValueKey<String>(eintrag.habit.id),
+                              depth: eintrag.depth,
+                              cued: eintrag.isCued,
+                              child: _kachel(
+                                context,
+                                ref,
+                                tracker,
+                                today,
+                                eintrag,
+                              ),
+                            ),
+                            const TagebuchStrich(),
+                          ],
+                          if (nichtHeute.isNotEmpty) ...<Widget>[
+                            const SizedBox(height: 8),
+                            const Align(
+                              alignment: Alignment.centerLeft,
+                              child: Icon(
+                                Icons.event_busy_rounded,
+                                size: 20,
+                                color: BuchStil.tinteBlass,
+                                semanticLabel: 'Heute nicht fällig',
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            for (final habit in nichtHeute) ...<Widget>[
+                              _NichtHeuteTile(
+                                key: ValueKey<String>(
+                                  'nicht-heute-${habit.id}',
                                 ),
-                                const SizedBox(height: 16),
-                              ],
-                              // Offene oben, erledigte unten (`dailyListOn`).
-                              // Der Schlüssel hält den Sprung des Häkchens
-                              // an der Gewohnheit, wenn die Kachel die Reihe
-                              // wechselt.
-                              // Gekoppeltes steht eingerückt unter seinem Anker
-                              // und leuchtet auf, sobald der abgehakt ist
-                              // (ADR-0065). Die Ordnung kommt aus `stackOn`.
-                              for (final eintrag in active) ...<Widget>[
-                                _ImStapel(
-                                  key: ValueKey<String>(eintrag.habit.id),
-                                  depth: eintrag.depth,
-                                  cued: eintrag.isCued,
-                                  child: _kachel(
-                                    context,
-                                    ref,
-                                    tracker,
-                                    today,
-                                    eintrag,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                              ],
-                              if (nichtHeute.isNotEmpty) ...<Widget>[
-                                const SizedBox(height: 8),
-                                const Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Icon(
-                                    Icons.event_busy_rounded,
-                                    size: 20,
-                                    color: Palette.textOnDarkDim,
-                                    semanticLabel: 'Heute nicht fällig',
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                for (final habit in nichtHeute) ...<Widget>[
-                                  _NichtHeuteTile(
-                                    key: ValueKey<String>(
-                                      'nicht-heute-${habit.id}',
-                                    ),
-                                    habit: habit,
-                                    weekdays: tracker.weekdaysFor(habit.id),
-                                    streak: tracker.currentStreak(
-                                      habit.id,
-                                      today,
-                                    ),
-                                    onEdit: () => _editCue(context, ref, habit),
-                                    onStop: () => ref
-                                        .read(habitTrackerProvider.notifier)
-                                        .deactivate(habit.id),
-                                  ),
-                                  const SizedBox(height: 8),
-                                ],
-                              ],
-                              // Die Truhe stand bis zum 18.10. hier; sie wartet
-                              // jetzt am Lagerfeuer (ADR-0076). Anlegen und die
-                              // Vorlagen stehen seit ADR-0089 hinter dem
-                              // Plus-Knopf.
+                                habit: habit,
+                                weekdays: tracker.weekdaysFor(habit.id),
+                                streak: tracker.currentStreak(habit.id, today),
+                                onEdit: () => _editCue(context, ref, habit),
+                              ),
+                              const SizedBox(height: 8),
                             ],
-                          ),
-                        ),
-                      ],
+                          ],
+                          // Die Truhe stand bis zum 18.10. hier; sie wartet
+                          // jetzt am Lagerfeuer (ADR-0076). Anlegen und die
+                          // Vorlagen stehen seit ADR-0089 hinter dem
+                          // Plus-Knopf.
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -203,8 +189,6 @@ class HabitsScreen extends ConsumerWidget {
       onToggle: () => tapHabit(context, ref, habit),
       hatTimer: tracker.hasTimer(habit.id),
       onTimerDone: () => finishHabitTimer(context, ref, habit),
-      onStop: () =>
-          ref.read(habitTrackerProvider.notifier).deactivate(habit.id),
       cue: tracker.cueFor(habit.id),
       anker: ankerId == null ? null : tracker.definitionFor(ankerId)?.name,
       treat: tracker.treatFor(habit.id),
@@ -324,6 +308,15 @@ class HabitsScreen extends ConsumerWidget {
     );
     if (wahl == null || !context.mounted) return;
     final controller = ref.read(habitTrackerProvider.notifier);
+    if (wahl.entfernen) {
+      controller.deactivate(habit.id);
+      sayHabitFeedback(
+        context,
+        '„${habit.name}" ist von der Liste. Über das Plus holst du sie '
+        'zurück, ihre Kette wartet so lange.',
+      );
+      return;
+    }
     // Satz oder Anker — welcher den anderen ersetzt, entscheidet der
     // Tracker; hier wird nur das Gewählte hingereicht.
     final anker = wahl.anchorId;
@@ -372,9 +365,12 @@ class _PlusKnopf extends StatelessWidget {
       child: FloatingActionButton(
         key: HabitsScreen.plusKey,
         onPressed: onTap,
-        backgroundColor: Palette.successOnDark,
-        foregroundColor: Palette.background,
-        shape: const CircleBorder(),
+        // Ein Beschlag wie an den Ecken des Buchs.
+        backgroundColor: Palette.einband,
+        foregroundColor: Palette.edelgold,
+        shape: const CircleBorder(
+          side: BorderSide(color: Palette.bronze, width: 3),
+        ),
         tooltip: 'Neue Gewohnheit',
         child: const Icon(Icons.add_rounded, size: 34),
       ),
@@ -412,7 +408,7 @@ class _ImStapel extends StatelessWidget {
 }
 
 /// Eine laufende Gewohnheit, die heute nicht dran ist: ihr Name, ihre
-/// Tage, ihre Kette. Antippen ändert Auslöser und Tage, das Kreuz stoppt.
+/// Tage, ihre Kette. Antippen ändert Auslöser und Tage oder entfernt sie.
 ///
 /// **Nicht abhakbar**, und so sieht sie auch aus: matt und ohne Kreis
 /// links (ADR-0064).
@@ -422,7 +418,6 @@ class _NichtHeuteTile extends StatelessWidget {
     required this.weekdays,
     required this.streak,
     required this.onEdit,
-    required this.onStop,
     super.key,
   });
 
@@ -430,76 +425,65 @@ class _NichtHeuteTile extends StatelessWidget {
   final Set<int> weekdays;
   final int streak;
   final VoidCallback onEdit;
-  final VoidCallback onStop;
 
   @override
   Widget build(BuildContext context) {
     return Druck(
-      child: HolzKarte(
-        padding: EdgeInsets.zero,
-        color: Palette.surfaceRaised,
+      child: SizedBox(
         child: Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: onEdit,
-            child: MitEntfernenKreuz(
-              onStop: onStop,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  14,
-                  10,
-                  MitEntfernenKreuz.randRechts,
-                  10,
-                ),
-                child: Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            habit.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: Palette.textDim,
-                            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          habit.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: BuchStil.tinteBlass,
                           ),
-                          const SizedBox(height: 3),
-                          Text(
-                            Wochentage.zeile(weekdays) ?? '',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: Palette.textDim,
-                            ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          Wochentage.zeile(weekdays) ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: BuchStil.tinteBlass,
                           ),
-                        ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (streak > 0) ...<Widget>[
+                    const SizedBox(width: 8),
+                    const Icon(
+                      Icons.local_fire_department,
+                      size: 14,
+                      color: BuchStil.tinteBlass,
+                    ),
+                    const SizedBox(width: 3),
+                    Text(
+                      '$streak',
+                      semanticsLabel: '$streak am Stück',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: BuchStil.tinteBlass,
                       ),
                     ),
-                    if (streak > 0) ...<Widget>[
-                      const SizedBox(width: 8),
-                      const Icon(
-                        Icons.local_fire_department,
-                        size: 14,
-                        color: Palette.gold,
-                      ),
-                      const SizedBox(width: 3),
-                      Text(
-                        '$streak',
-                        semanticsLabel: '$streak am Stück',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                          color: Palette.gold,
-                        ),
-                      ),
-                    ],
                   ],
-                ),
+                ],
               ),
             ),
           ),
