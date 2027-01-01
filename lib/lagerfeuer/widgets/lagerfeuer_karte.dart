@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../habits/widgets/daily_chest_card.dart';
 import '../../mentor/scheinwerfer.dart';
 import '../../ui/druck.dart';
-import '../../ui/holz.dart';
+import '../../ui/linien_karte.dart';
 import '../../ui/on_dark.dart';
 import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
@@ -53,9 +53,8 @@ class LagerfeuerKarte extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: <Widget>[
-              HolzKarte(
-                color: Palette.backgroundRaised,
-                edgeColor: amFeuer.brennt ? Palette.tintLava : Holz.kante,
+              LinienKarte(
+                licht: amFeuer.brennt ? Palette.tintLava : Palette.rahmenLicht,
                 // Ohne Rand: Der Schein des Feuers reicht bis an die Kante.
                 padding: EdgeInsets.zero,
                 child: OnDark(

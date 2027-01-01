@@ -4,7 +4,7 @@ import 'package:habits/habits.dart';
 
 import '../../habits/habits_controller.dart';
 import '../../ui/druck.dart';
-import '../../ui/holz.dart';
+import '../../ui/linien_karte.dart';
 import '../../ui/palette.dart';
 import '../gebiet_farbe.dart';
 import '../gebiet_zeichen.dart';
@@ -33,7 +33,7 @@ class GebietFrageKarte extends ConsumerWidget {
     if (offen.isEmpty) return const SizedBox.shrink();
     final habit = offen.first;
 
-    return HolzKarte(
+    return LinienKarte(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

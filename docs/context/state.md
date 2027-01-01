@@ -12,7 +12,25 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 31.12.2026 · Frederik
+**Zuletzt aktualisiert:** 01.01.2027 · Frederik
+
+---
+
+## 01.01.2027: ein Linienrahmen für die Karten der Startseite
+
+Frederik, mit einem Bild aus acht Rahmen
+([`acht_rahmen.jpg`](../vorlagen/rahmen/acht_rahmen.jpg)): Nummer 5, die
+schmale Metallschiene mit Beschlägen und türkiser Linie, liegt jetzt um
+Ei-Wahl, Lagerfeuer, erste Gewohnheit und die Frage nach dem Gebiet
+(`LinienKarte`). Im Code nach den Maßen der Vorlage gemalt, nicht
+geschnitten. Brennt das Lagerfeuer, leuchtet die Linie orange.
+
+**Ohne Rückfrage entschieden:** Der Kasten des Mentors bleibt, wie er war;
+die türkise Linie ist eine Spur heller als in der Vorlage. In 390 × 844
+gerendert. App 1251.
+
+**Vorgeschlagen, nicht entschieden:** Nummer 1 für Dialoge, 2 für das Blatt
+eines Stücks (Kristalle in der Farbe der Seltenheit), 6 für den Dungeon.
 
 ---
 
@@ -48,8 +66,8 @@ Steinrahmen mit Runen (`RunenRahmen`). Er wird aus seinen Ecken
 zusammengesetzt, nicht gedehnt, egal wie viele Gewohnheiten darin stehen.
 App 1250.
 
-**Offen:** Ei-Karte und Lagerfeuer tragen noch die schlichte Karte darüber
-und darunter.
+~~**Offen:** Ei-Karte und Lagerfeuer tragen noch die schlichte Karte darüber
+und darunter.~~ Erledigt am 01.01.2027.
 
 ---
 
@@ -1960,7 +1978,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1249, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1251, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

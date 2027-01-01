@@ -8,7 +8,7 @@ import '../../skills/gebiet_zeichen.dart';
 import '../../skills/widgets/gebiet_erklaerung.dart';
 import '../../ui/der_reihe_nach.dart';
 import '../../ui/druck.dart';
-import '../../ui/holz.dart';
+import '../../ui/linien_karte.dart';
 import '../../ui/palette.dart';
 
 /// Ein Vorschlag für die erste Gewohnheit.
@@ -196,7 +196,7 @@ class _ErsteGewohnheitKarteState extends ConsumerState<ErsteGewohnheitKarte>
   Widget build(BuildContext context) {
     final vorschlaege = ErsteGewohnheitKarte.vorschlaege;
 
-    return HolzKarte(
+    return LinienKarte(
       padding: const EdgeInsets.all(14),
       child: Column(
         mainAxisSize: MainAxisSize.min,
