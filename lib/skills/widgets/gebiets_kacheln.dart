@@ -9,6 +9,7 @@ import 'package:progression/progression.dart';
 import '../../ui/aufstieg.dart';
 import '../../ui/beute_flug.dart';
 import '../../ui/druck.dart';
+import '../../ui/gebiets_tafel.dart';
 import '../../ui/palette.dart';
 import '../gebiet_farbe.dart';
 import '../gebiet_zeichen.dart';
@@ -72,6 +73,8 @@ class _Kachel extends StatelessWidget {
   final ValueListenable<int>? unterwegs;
   final bool fliegtHierher;
 
+  static const double _nameHoehe = 15;
+
   @override
   Widget build(BuildContext context) {
     final farbe = GebietFarbe.leder(area);
@@ -88,14 +91,10 @@ class _Kachel extends StatelessWidget {
           fuer: area,
           pulst: fliegtHierher,
           staerke: 0.08,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: farbe.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: farbe, width: 1.5),
-            ),
+          child: GebietsTafel(
+            farbe: farbe,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(6, 7, 6, 8),
+              padding: const EdgeInsets.fromLTRB(9, 9, 9, 10),
               child: stand == null
                   ? _inhalt(skill, farbe)
                   : ValueListenableBuilder<int>(
@@ -126,13 +125,14 @@ class _Kachel extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              Icon(gebietZeichen(area), size: 17, color: farbe),
+              Icon(gebietZeichen(area), size: 21, color: farbe),
               const SizedBox(width: 4),
               Text(
                 '${stufe.level}',
                 maxLines: 1,
                 style: const TextStyle(
-                  fontSize: 16,
+                  fontSize: 19,
+                  height: 1.1,
                   fontWeight: FontWeight.w800,
                   color: Palette.textOnDark,
                 ),
@@ -141,27 +141,29 @@ class _Kachel extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           // Die Namen sind verschieden lang; keiner wird abgeschnitten.
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              area.label,
-              maxLines: 1,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: farbe,
+          // Feste Höhe, sonst wäre die Kachel mit dem langen Namen niedriger.
+          SizedBox(
+            height: _nameHoehe,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                area.label,
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.1,
+                  fontWeight: FontWeight.w700,
+                  color: farbe,
+                ),
               ),
             ),
           ),
           const SizedBox(height: 5),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(2),
-            child: LinearProgressIndicator(
-              value: stufe.ratio,
-              minHeight: 4,
-              backgroundColor: Palette.textOnDarkDim.withValues(alpha: 0.3),
-              valueColor: AlwaysStoppedAnimation<Color>(farbe),
-            ),
+          // Kürzer als die Tafel, damit er die Runen in den Ecken nicht
+          // berührt.
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: KapselBalken(anteil: stufe.ratio, farbe: farbe),
           ),
         ],
       ),

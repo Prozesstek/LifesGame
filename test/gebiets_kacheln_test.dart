@@ -77,6 +77,35 @@ void main() {
     expect(unten, lessThanOrEqualTo(oben));
   });
 
+  testWidgets('alle vier sind gleich groß, auch mit langem Namen', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: Padding(
+              padding: EdgeInsets.all(20),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: GebietsKacheln(),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final groessen = <Size>{
+      for (final area in SkillArea.values)
+        tester.getSize(find.byKey(GebietsKacheln.keyFor(area))),
+    };
+    expect(groessen, hasLength(1));
+  });
+
   testWidgets('Level und Gold stehen in der Titelzeile', (tester) async {
     await bildschirm(tester, zwei);
 
