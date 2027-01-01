@@ -16,6 +16,28 @@
 
 ---
 
+## 01.01.2027, danach: die Haustiere sind gemalt
+
+Frederik, mit drei Bildern (Drache, Vogel, Katze, je vom Ei bis zur
+Urform): Jedes Haustier trägt je Stufe ein eigenes Bild
+(`assets/Haustier/`, geschnitten mit `tool/haustierstufen.py`). Es atmet,
+springt, blinzelt und schläft wie vorher, die Lider werden darübergemalt;
+Zubehör und Prägung sitzen an gemessenen Stellen (`TierStufe`). Die
+gezeichneten Platzhalter sind gelöscht.
+
+**Ohne Rückfrage entschieden:** **Die Eule heißt jetzt Vogel**, weil das
+Bild keine Eule zeigt; im Code und im Spielstand bleibt `eule`, wer eine
+hatte, hat jetzt den Vogel. Die Namen der Stufen bleiben (Schlüpfling,
+Jung, Ausgewachsen, Prächtig, Uralt), ebenso, wann ein Tier wächst. Zum
+Schlafen legt es sich nicht mehr hin, es schließt die Augen. Alle Stufen
+gerendert, die Bewegung nur als Standbild. App 1256.
+
+**Offen:** Im Dungeon kämpft nur der Drache mit, in jeder Stufe derselbe
+(`DracheBild`). Das Zubehör ist noch einfach gezeichnet. Woher die Vorlagen
+stammen.
+
+---
+
 ## 01.01.2027: ein Linienrahmen für die Karten der Startseite
 
 Frederik, mit einem Bild aus acht Rahmen
@@ -1978,7 +2000,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1251, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1256, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

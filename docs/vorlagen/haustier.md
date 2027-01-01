@@ -5,6 +5,9 @@
 > 22.10. nur im Entwicklermodus.
 > Der ADR kommt, wenn Frederik und AktivesBrett es gespielt haben.
 
+> **Seit dem 01.01.2027 gemalt:** Drache, Vogel (bis dahin Eule) und Katze,
+> je Stufe ein Bild (`TierStufe`). Was unten „Eule“ heißt, ist der Vogel.
+
 ## Anlass
 
 Frederik: „Nicht jede Spielergruppe will sich über den Kampf vergleichen.

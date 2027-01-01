@@ -5,7 +5,10 @@
 /// dreimal so viel Grafik.
 enum HaustierArt {
   drache('Drache'),
-  eule('Eule'),
+
+  /// **Ein Vogel** seit dem 01.01.2027 (Frederiks Bild). Der Name im Code
+  /// bleibt: Er steht in den Spielständen.
+  eule('Vogel'),
   katze('Katze');
 
   const HaustierArt(this.label);

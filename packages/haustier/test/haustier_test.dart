@@ -82,7 +82,7 @@ void main() {
           .waehle(HaustierArt.eule)
           .waehle(HaustierArt.drache);
       expect(stand.art, HaustierArt.eule);
-      expect(stand.anzeigeName, 'Eule');
+      expect(stand.anzeigeName, 'Vogel');
     });
 
     test('ohne Ei lässt sich nichts kaufen', () {
@@ -148,7 +148,7 @@ void main() {
 
     test('der Name wird gekürzt, ein leerer zeigt die Art', () {
       final stand = const HaustierStand.leer().waehle(HaustierArt.eule);
-      expect(stand.benenne('  ').anzeigeName, 'Eule');
+      expect(stand.benenne('  ').anzeigeName, 'Vogel');
       expect(
         stand.benenne('Ein sehr, sehr langer Name für eine Eule').name.length,
         HaustierStand.maxNameLength,

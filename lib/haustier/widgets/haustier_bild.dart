@@ -1,18 +1,19 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:habits/habits.dart';
 import 'package:haustier/haustier.dart';
 
 import 'haustier_schmuck.dart';
+import 'tier_stufe.dart';
 
 /// **Wie das Haustier aussieht** — Ei oder Tier, je nach Art, Stufe,
 /// Laune, Prägung und Zubehör. **Die eine Stelle**, an der es gezeichnet
 /// wird: Kommt ein echtes Grafikpaket, wird nur diese Datei getauscht.
 ///
-/// **Ein Platzhalter** (22.10.2026), gezeichnet statt gemalt: Formen und
-/// Farben, damit es atmen, blinzeln, schlafen und springen kann, ohne dass
-/// es dafür Bilder gibt.
+/// **Ein Bild je Stufe** seit dem 01.01.2027 ([TierStufe]); die Lider, mit
+/// denen es blinzelt und schläft, und das Zubehör werden darübergemalt.
 ///
 /// Es lebt in einer Schleife ([lebt]) und springt, sobald [sprung] wächst
 /// — die Startseite zählt dafür die Häkchen von heute.
@@ -54,9 +55,19 @@ class _HaustierBildState extends State<HaustierBild>
   late final AnimationController _leben;
   late final AnimationController _sprung;
 
+  ImageStream? _strom;
+  ImageInfo? _bild;
+  late final ImageStreamListener _hoerer;
+
   @override
   void initState() {
     super.initState();
+    _hoerer = ImageStreamListener(
+      (info, _) => setState(() {
+        _bild?.dispose();
+        _bild = info;
+      }),
+    );
     _leben = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2600),
@@ -76,16 +87,30 @@ class _HaustierBildState extends State<HaustierBild>
     } else {
       _leben.stop();
     }
+    _ladeBild();
+  }
+
+  /// Holt das Bild zur Stufe. Bis es da ist, bleibt das vorige stehen.
+  void _ladeBild() {
+    final strom = AssetImage(
+      TierStufe.von(widget.art, widget.stufe).pfad,
+    ).resolve(createLocalImageConfiguration(context));
+    if (strom.key == _strom?.key) return;
+    _strom?.removeListener(_hoerer);
+    _strom = strom..addListener(_hoerer);
   }
 
   @override
   void didUpdateWidget(HaustierBild alt) {
     super.didUpdateWidget(alt);
     if (widget.sprung > alt.sprung) _sprung.forward(from: 0);
+    _ladeBild();
   }
 
   @override
   void dispose() {
+    _strom?.removeListener(_hoerer);
+    _bild?.dispose();
     _leben.dispose();
     _sprung.dispose();
     super.dispose();
@@ -114,45 +139,13 @@ class _HaustierBildState extends State<HaustierBild>
                 zubehoer: widget.zubehoer,
                 t: _leben.value,
                 sprung: _sprung.isAnimating ? _sprung.value : 0,
+                bild: _bild?.image,
               ),
             ),
           ),
         ),
       ),
     );
-  }
-}
-
-/// Die Farben einer Art: Körper, Bauch, Zeichnung, Besonderes.
-class _Farben {
-  const _Farben(this.koerper, this.bauch, this.zeichnung, this.besonders);
-
-  final Color koerper;
-  final Color bauch;
-  final Color zeichnung;
-  final Color besonders;
-
-  static _Farben von(HaustierArt art) {
-    return switch (art) {
-      HaustierArt.drache => const _Farben(
-        Color(0xFF5E9E4A),
-        Color(0xFFBBDA8C),
-        Color(0xFF3B7431),
-        Color(0xFFEDDDAE),
-      ),
-      HaustierArt.eule => const _Farben(
-        Color(0xFF9A6B45),
-        Color(0xFFE6CC9F),
-        Color(0xFF6B472B),
-        Color(0xFFE5A23A),
-      ),
-      HaustierArt.katze => const _Farben(
-        Color(0xFFE39A52),
-        Color(0xFFF6DAB5),
-        Color(0xFFB66C2C),
-        Color(0xFFE47E90),
-      ),
-    };
   }
 }
 
@@ -165,6 +158,7 @@ class _TierMaler extends CustomPainter {
     required this.zubehoer,
     required this.t,
     required this.sprung,
+    required this.bild,
   });
 
   final HaustierArt art;
@@ -179,6 +173,9 @@ class _TierMaler extends CustomPainter {
   /// Wo ein Sprung steht, 0..1; 0 ohne Sprung.
   final double sprung;
 
+  /// Das Bild des Tiers, sobald es geladen ist.
+  final ui.Image? bild;
+
   static const double _boden = 90;
 
   static const Stift _s = Stift();
@@ -186,11 +183,6 @@ class _TierMaler extends CustomPainter {
   Paint _fuell(Color c) => _s.fuell(c);
 
   Paint get _linie => _s.linie;
-
-  void _form(Canvas c, Path p, Color farbe) => _s.form(c, p, farbe);
-
-  void _oval(Canvas c, Offset m, double w, double h, Color farbe) =>
-      _s.oval(c, m, w, h, farbe);
 
   bool get _liegt =>
       laune == HaustierLaune.schlaeft || laune == HaustierLaune.ruht;
@@ -218,400 +210,129 @@ class _TierMaler extends CustomPainter {
       _fuell(const Color(0x33000000)),
     );
 
-    if (zubehoer[ZubehoerPlatz.spielzeug] case final Zubehoer z) {
-      maleSpielzeug(canvas, _s, z, t: t, boden: _boden);
+    final spielzeug = zubehoer[ZubehoerPlatz.spielzeug];
+    // Die Tiere sind breit: Ball und Kristall lägen hinter dem Schwanz.
+    final davor = spielzeug?.id != 'kissen';
+    void maleSpielzeugDazu() {
+      if (spielzeug == null) return;
+      maleSpielzeug(canvas, _s, spielzeug, t: t, boden: _boden);
     }
 
-    if (stufe == HaustierStufe.ei) {
-      _ei(canvas, welle, lift);
-    } else {
-      _tier(canvas, welle, lift);
-    }
+    if (!davor) maleSpielzeugDazu();
 
+    _tier(canvas, welle, lift);
+
+    if (davor) maleSpielzeugDazu();
     if (laune == HaustierLaune.schlaeft) _zzz(canvas);
     if (laune == HaustierLaune.spielt || sprung > 0) _funkeln(canvas);
     canvas.restore();
   }
 
-  // --- Ei ---
+  /// Sein Bild, am Boden verankert: Er atmet, indem er sich eine Spur
+  /// streckt, das Ei wackelt.
+  void _tier(Canvas c, double welle, double lift) {
+    final bild = this.bild;
+    if (bild == null) return;
+    final d = TierStufe.von(art, stufe);
+    final istEi = stufe == HaustierStufe.ei;
+    final mass = TierStufe.hoeheVon(stufe) / bild.height;
+    final atem = istEi ? 0.0 : welle * (_liegt ? 0.008 : 0.014);
 
-  void _ei(Canvas c, double welle, double lift) {
-    final farben = _Farben.von(art);
-    final wackeln = laune == HaustierLaune.schlaeft ? 0.0 : welle * 0.08;
     c.save();
-    c.translate(50, _boden - lift);
-    c.rotate(
-      wackeln + (sprung > 0 ? math.sin(sprung * 6 * math.pi) * 0.15 : 0),
-    );
-    final ei = Path()
-      ..addOval(
-        Rect.fromCenter(center: const Offset(0, -22), width: 34, height: 44),
-      );
-    c.drawPath(ei, _fuell(farben.bauch));
-    c.save();
-    c.clipPath(ei);
-    // Die Zeichnung verrät, was darin steckt.
-    final zeichnung = _fuell(farben.zeichnung);
-    switch (art) {
-      case HaustierArt.drache:
-        for (final p in <Offset>[
-          const Offset(-8, -30),
-          const Offset(6, -20),
-          const Offset(-4, -10),
-          const Offset(9, -35),
-        ]) {
-          c.drawCircle(p, 4, zeichnung);
-        }
-      case HaustierArt.eule:
-        for (var i = 0; i < 9; i++) {
-          c.drawCircle(
-            Offset(-10.0 + (i % 3) * 10, -36.0 + (i ~/ 3) * 11),
-            1.8,
-            zeichnung,
-          );
-        }
-      case HaustierArt.katze:
-        for (var i = 0; i < 4; i++) {
-          c.drawRect(Rect.fromLTWH(-20, -40.0 + i * 10, 40, 3.5), zeichnung);
-        }
+    c.translate(50, _boden + 2 - lift);
+    if (istEi) c.rotate(_eiNeigung(welle));
+    c.scale(mass * (1 - atem / 2), mass * (1 + atem));
+    c.translate(-bild.width / 2, -bild.height.toDouble());
+
+    if (!istEi && zubehoer[ZubehoerPlatz.hals]?.id == 'umhang') {
+      final r = d.kopfR;
+      final unten = bild.height * 0.94;
+      final umhang = Path()
+        ..moveTo(d.hals.dx - r * 0.6, d.hals.dy)
+        ..lineTo(d.hals.dx - r * 1.9, unten)
+        ..lineTo(d.hals.dx + r * 1.9, unten)
+        ..lineTo(d.hals.dx + r * 0.6, d.hals.dy)
+        ..close();
+      c.drawPath(umhang, _fuell(const Color(0xFF6A3D9A)));
+      c.drawPath(umhang, _linie..strokeWidth = 1.3 / mass);
     }
-    c.restore();
-    c.drawPath(ei, _linie);
-    // Ein Glanz.
-    c.drawOval(
-      Rect.fromCenter(center: const Offset(-7, -33), width: 6, height: 10),
-      _fuell(const Color(0x66FFFFFF)),
+    c.drawImage(
+      bild,
+      Offset.zero,
+      Paint()..filterQuality = FilterQuality.medium,
     );
+    if (!istEi) {
+      _lider(c, d);
+      _schmuecke(c, d, mass);
+    }
     c.restore();
   }
 
-  // --- Tier ---
-
-  double get _groesse => switch (stufe) {
-    HaustierStufe.ei => 0.5,
-    HaustierStufe.schluepfling => 0.6,
-    HaustierStufe.jung => 0.74,
-    HaustierStufe.ausgewachsen => 0.86,
-    HaustierStufe.praechtig => 0.94,
-    HaustierStufe.uralt => 1.0,
-  };
-
-  void _tier(Canvas c, double welle, double lift) {
-    final f = _Farben.von(art);
-    final k = _groesse;
-    final atmen = welle * (_liegt ? 0.6 : 1.2);
-    final bobben = laune == HaustierLaune.munter ? welle.abs() * 2 : 0.0;
-
-    final koerperB = (_liegt ? 50 : 42) * k;
-    final koerperH = (_liegt ? 28 : 36) * k + atmen;
-    final koerperY = _boden - koerperH / 2 - lift - bobben;
-    final kopfR = 16 * k;
-    final kopf = _liegt
-        ? Offset(50 + koerperB * 0.32, koerperY - koerperH * 0.18)
-        : Offset(50, koerperY - koerperH / 2 - kopfR * 0.45);
-
-    // Uralt: ein goldener Schein hinter allem.
-    if (stufe == HaustierStufe.uralt) {
-      c.drawCircle(
-        Offset(50, koerperY - 6 * k),
-        44 * k,
-        _fuell(const Color(0x33F2C94C)),
-      );
-    }
-
-    // Der Umhang liegt hinter dem Körper.
-    if (zubehoer[ZubehoerPlatz.hals]?.id == 'umhang') {
-      final umhang = Path()
-        ..moveTo(50 - koerperB * 0.3, koerperY - koerperH * 0.35)
-        ..lineTo(50 - koerperB * 0.62, _boden - lift)
-        ..lineTo(50 + koerperB * 0.62, _boden - lift)
-        ..lineTo(50 + koerperB * 0.3, koerperY - koerperH * 0.35)
-        ..close();
-      _form(c, umhang, const Color(0xFF6A3D9A));
-    }
-
-    _schwanzUndFluegel(c, f, k, koerperB, koerperH, koerperY);
-
-    // Körper und Bauch.
-    _oval(c, Offset(50, koerperY), koerperB, koerperH, f.koerper);
-    c.drawOval(
-      Rect.fromCenter(
-        center: Offset(50, koerperY + koerperH * 0.12),
-        width: koerperB * 0.58,
-        height: koerperH * 0.62,
-      ),
-      _fuell(f.bauch),
-    );
-
-    // Der Schlüpfling trägt noch die untere Schale.
-    if (stufe == HaustierStufe.schluepfling) {
-      final schale = Path()
-        ..moveTo(50 - koerperB * 0.62, koerperY)
-        ..lineTo(50 - koerperB * 0.4, koerperY - 4)
-        ..lineTo(50 - koerperB * 0.2, koerperY + 1)
-        ..lineTo(50, koerperY - 4)
-        ..lineTo(50 + koerperB * 0.2, koerperY + 1)
-        ..lineTo(50 + koerperB * 0.4, koerperY - 4)
-        ..lineTo(50 + koerperB * 0.62, koerperY)
+  /// Zu beim Schlafen und Blinzeln, halb beim Ruhen.
+  void _lider(Canvas c, TierStufe d) {
+    final zu = laune == HaustierLaune.schlaeft || (t % 1) > 0.94;
+    final halb = laune == HaustierLaune.ruht;
+    if (!zu && !halb) return;
+    for (final auge in d.augen) {
+      c.save();
+      if (!zu) {
+        c.clipRect(
+          Rect.fromLTWH(auge.left, auge.top, auge.width, auge.height * 0.5),
+        );
+      }
+      c.drawOval(auge, _fuell(d.lid));
+      c.restore();
+      final y = zu ? auge.top + auge.height * 0.58 : auge.center.dy;
+      final bogen = Path()
+        ..moveTo(auge.left + auge.width * 0.1, y)
         ..quadraticBezierTo(
-          50 + koerperB * 0.6,
-          _boden - lift,
-          50,
-          _boden - lift,
-        )
-        ..quadraticBezierTo(
-          50 - koerperB * 0.6,
-          _boden - lift,
-          50 - koerperB * 0.62,
-          koerperY,
-        )
-        ..close();
-      _form(c, schale, _Farben.von(art).bauch);
+          auge.center.dx,
+          y + (zu ? auge.height * 0.28 : 0),
+          auge.right - auge.width * 0.1,
+          y,
+        );
+      c.drawPath(bogen, _linie..strokeWidth = 2.2);
     }
+  }
 
+  /// Zubehör und Prägung sitzen, wo [TierStufe] Kopf, Hals und Bauch
+  /// gemessen hat. Gezeichnet wird in den Einheiten des Malers, damit die
+  /// Striche so dick sind wie bei den anderen Tieren.
+  void _schmuecke(Canvas c, TierStufe d, double mass) {
+    c.save();
+    c.scale(1 / mass);
+    final kopf = d.kopf * mass;
+    final r = d.kopfR * mass;
+    final k = r / 16;
     if (zubehoer[ZubehoerPlatz.hals] case final Zubehoer hals
         when hals.id != 'umhang') {
-      maleHals(c, _s, hals, k, Offset(50, koerperY - koerperH * 0.42));
+      maleHals(c, _s, hals, k, d.hals * mass);
     }
-
-    _kopf(c, f, k, kopf, kopfR);
-
-    // Die Prägung **nach** dem Kopf: Stirnband, Punkt und Brille sitzen
-    // darauf und lagen vorher unsichtbar dahinter (beim Ansehen gefunden).
-    if (praegung case final SkillArea area) {
-      malePraegung(c, _s, area, k, kopf, Offset(50, koerperY + koerperH * 0.1));
+    if (praegung == SkillArea.wissenschaft) {
+      // Die Brille sitzt auf seinen Augen; er schaut schräg, also liegen
+      // sie nicht gleich weit von der Mitte.
+      final glas = _linie
+        ..color = praegungsFarbe(SkillArea.wissenschaft)
+        ..strokeWidth = 1.4;
+      for (final auge in d.augen) {
+        c.drawCircle(
+          auge.center * mass,
+          auge.longestSide * mass / 2 + 0.8,
+          glas,
+        );
+      }
+    } else if (praegung case final SkillArea area) {
+      malePraegung(c, _s, area, k, kopf, d.bauch * mass);
     }
-
     if (zubehoer[ZubehoerPlatz.kopf] case final Zubehoer hut) {
-      maleHut(c, _s, hut, k, kopf, kopfR);
+      maleHut(c, _s, hut, k, kopf, r);
     }
+    c.restore();
   }
 
-  void _schwanzUndFluegel(
-    Canvas c,
-    _Farben f,
-    double k,
-    double b,
-    double h,
-    double y,
-  ) {
-    final schlag = math.sin(t * 2 * math.pi * 2) * 0.25;
-    switch (art) {
-      case HaustierArt.drache:
-        final schwanz = Path()
-          ..moveTo(50 + b * 0.38, y + h * 0.2)
-          ..quadraticBezierTo(
-            50 + b * 0.9,
-            y + h * 0.45,
-            50 + b * 0.85,
-            y - h * 0.1,
-          )
-          ..lineTo(50 + b * 0.98, y - h * 0.22)
-          ..lineTo(50 + b * 0.74, y - h * 0.08)
-          ..quadraticBezierTo(
-            50 + b * 0.7,
-            y + h * 0.3,
-            50 + b * 0.3,
-            y + h * 0.35,
-          )
-          ..close();
-        _form(c, schwanz, f.koerper);
-        for (final seite in <double>[-1, 1]) {
-          final w = seite * (1 + (laune == HaustierLaune.spielt ? schlag : 0));
-          final fluegel = Path()
-            ..moveTo(50 + seite * b * 0.25, y - h * 0.25)
-            ..lineTo(50 + w * b * 0.78, y - h * 0.75)
-            ..lineTo(50 + w * b * 0.62, y - h * 0.2)
-            ..lineTo(50 + w * b * 0.52, y - h * 0.38)
-            ..lineTo(50 + seite * b * 0.32, y + h * 0.05)
-            ..close();
-          _form(c, fluegel, f.zeichnung);
-        }
-      case HaustierArt.eule:
-        for (final seite in <double>[-1, 1]) {
-          final w = laune == HaustierLaune.spielt ? schlag * 8 : 0.0;
-          c.save();
-          c.translate(50 + seite * b * 0.45, y);
-          c.rotate(seite * (0.25 + w * 0.05));
-          _oval(c, Offset.zero, b * 0.32, h * 0.7, f.zeichnung);
-          c.restore();
-        }
-      case HaustierArt.katze:
-        final wedeln = math.sin(t * 2 * math.pi) * 6 * k;
-        final schwanz = Path()
-          ..moveTo(50 + b * 0.4, y + h * 0.3)
-          ..quadraticBezierTo(
-            50 + b * 0.95,
-            y + h * 0.2,
-            50 + b * 0.8 + wedeln,
-            y - h * 0.55,
-          )
-          ..quadraticBezierTo(
-            50 + b * 0.82 + wedeln,
-            y - h * 0.7,
-            50 + b * 0.7 + wedeln,
-            y - h * 0.5,
-          )
-          ..quadraticBezierTo(
-            50 + b * 0.78,
-            y + h * 0.05,
-            50 + b * 0.32,
-            y + h * 0.15,
-          )
-          ..close();
-        _form(c, schwanz, f.koerper);
-    }
-  }
-
-  void _kopf(Canvas c, _Farben f, double k, Offset m, double r) {
-    // Ohren und Hörner zuerst — sie liegen hinter dem Kopf.
-    switch (art) {
-      case HaustierArt.drache:
-        for (final s in <double>[-1, 1]) {
-          final horn = Path()
-            ..moveTo(m.dx + s * r * 0.35, m.dy - r * 0.7)
-            ..lineTo(m.dx + s * r * 0.62, m.dy - r * 1.45)
-            ..lineTo(m.dx + s * r * 0.75, m.dy - r * 0.55)
-            ..close();
-          _form(c, horn, f.besonders);
-        }
-      case HaustierArt.eule:
-        for (final s in <double>[-1, 1]) {
-          final buschel = Path()
-            ..moveTo(m.dx + s * r * 0.3, m.dy - r * 0.8)
-            ..lineTo(m.dx + s * r * 0.85, m.dy - r * 1.35)
-            ..lineTo(m.dx + s * r * 0.85, m.dy - r * 0.45)
-            ..close();
-          _form(c, buschel, f.zeichnung);
-        }
-      case HaustierArt.katze:
-        for (final s in <double>[-1, 1]) {
-          final ohr = Path()
-            ..moveTo(m.dx + s * r * 0.2, m.dy - r * 0.8)
-            ..lineTo(m.dx + s * r * 0.82, m.dy - r * 1.3)
-            ..lineTo(m.dx + s * r * 0.92, m.dy - r * 0.35)
-            ..close();
-          _form(c, ohr, f.koerper);
-          c.drawPath(
-            Path()
-              ..moveTo(m.dx + s * r * 0.4, m.dy - r * 0.75)
-              ..lineTo(m.dx + s * r * 0.78, m.dy - r * 1.08)
-              ..lineTo(m.dx + s * r * 0.82, m.dy - r * 0.55)
-              ..close(),
-            _fuell(f.besonders),
-          );
-        }
-    }
-
-    _oval(c, m, r * 2, r * 1.85, f.koerper);
-    _gesicht(c, f, k, m, r);
-  }
-
-  void _gesicht(Canvas c, _Farben f, double k, Offset m, double r) {
-    final augenY = m.dy - r * 0.05;
-    final abstand = art == HaustierArt.eule ? r * 0.42 : r * 0.38;
-    final zu = laune == HaustierLaune.schlaeft;
-    final halb = laune == HaustierLaune.ruht;
-    // Blinzeln: einmal in jeder Schleife, kurz.
-    final blinzelt = !zu && !halb && (t % 1) > 0.92;
-    final froh = laune == HaustierLaune.spielt || sprung > 0;
-
-    for (final s in <double>[-1, 1]) {
-      final auge = Offset(m.dx + s * abstand, augenY);
-      if (art == HaustierArt.eule) {
-        _oval(c, auge, r * 0.72, r * 0.72, const Color(0xFFFFF4D6));
-      }
-      if (zu || blinzelt || froh) {
-        final bogen = Path();
-        if (froh && !zu) {
-          // Fröhlich: ^ ^
-          bogen
-            ..moveTo(auge.dx - r * 0.16, auge.dy + r * 0.06)
-            ..lineTo(auge.dx, auge.dy - r * 0.12)
-            ..lineTo(auge.dx + r * 0.16, auge.dy + r * 0.06);
-        } else {
-          bogen
-            ..moveTo(auge.dx - r * 0.17, auge.dy)
-            ..quadraticBezierTo(
-              auge.dx,
-              auge.dy + r * 0.14,
-              auge.dx + r * 0.17,
-              auge.dy,
-            );
-        }
-        c.drawPath(bogen, _linie..strokeWidth = 1.6);
-        continue;
-      }
-      final ar = r * (art == HaustierArt.eule ? 0.22 : 0.17);
-      c.drawCircle(auge, ar, _fuell(tierKontur));
-      if (halb) {
-        c.drawRect(
-          Rect.fromLTWH(
-            auge.dx - ar - 0.5,
-            auge.dy - ar - 0.5,
-            ar * 2 + 1,
-            ar + 0.5,
-          ),
-          _fuell(f.koerper),
-        );
-      } else {
-        c.drawCircle(
-          auge.translate(-ar * 0.35, -ar * 0.35),
-          ar * 0.38,
-          _fuell(Colors.white),
-        );
-      }
-    }
-
-    final mund = Offset(m.dx, m.dy + r * 0.38);
-    switch (art) {
-      case HaustierArt.eule:
-        final schnabel = Path()
-          ..moveTo(mund.dx - r * 0.12, mund.dy - r * 0.12)
-          ..lineTo(mund.dx + r * 0.12, mund.dy - r * 0.12)
-          ..lineTo(mund.dx, mund.dy + r * 0.12)
-          ..close();
-        _form(c, schnabel, f.besonders);
-      case HaustierArt.katze:
-        c.drawCircle(
-          mund.translate(0, -r * 0.12),
-          r * 0.08,
-          _fuell(f.besonders),
-        );
-        final schnurr = _linie..strokeWidth = 0.8;
-        for (final s in <double>[-1, 1]) {
-          c.drawLine(
-            mund.translate(s * r * 0.25, -r * 0.05),
-            mund.translate(s * r * 0.85, -r * 0.15),
-            schnurr,
-          );
-          c.drawLine(
-            mund.translate(s * r * 0.25, r * 0.03),
-            mund.translate(s * r * 0.85, r * 0.08),
-            schnurr,
-          );
-        }
-      case HaustierArt.drache:
-        for (final s in <double>[-1, 1]) {
-          c.drawCircle(
-            mund.translate(s * r * 0.12, -r * 0.08),
-            r * 0.04,
-            _fuell(tierKontur),
-          );
-        }
-    }
-    if (laune != HaustierLaune.wartet && laune != HaustierLaune.schlaeft) {
-      final laecheln = Path()
-        ..moveTo(mund.dx - r * 0.18, mund.dy + r * 0.08)
-        ..quadraticBezierTo(
-          mund.dx,
-          mund.dy + r * 0.28,
-          mund.dx + r * 0.18,
-          mund.dy + r * 0.08,
-        );
-      c.drawPath(laecheln, _linie..strokeWidth = 1.2);
-    }
-  }
+  double _eiNeigung(double welle) =>
+      (laune == HaustierLaune.schlaeft ? 0.0 : welle * 0.08) +
+      (sprung > 0 ? math.sin(sprung * 6 * math.pi) * 0.15 : 0);
 
   /// Drei Z, die aufsteigen und verblassen — **als Linien, nicht als
   /// Schrift**: Eine Schrift sähe je nach Gerät anders aus und erschien
@@ -647,6 +368,7 @@ class _TierMaler extends CustomPainter {
   bool shouldRepaint(_TierMaler alt) {
     return alt.t != t ||
         alt.sprung != sprung ||
+        alt.bild != bild ||
         alt.art != art ||
         alt.stufe != stufe ||
         alt.laune != laune ||
