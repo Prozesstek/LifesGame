@@ -16,6 +16,17 @@
 
 ---
 
+## 01.01.2027, abends: die vier Gebiete als Tafeln
+
+Frederik, mit einem Bild der vier Kacheln und dem Wunsch, einen der acht
+Rahmen zu nehmen: Die Gebiete oben auf dem Gewohnheiten-Bildschirm liegen in
+Rahmen 1 (`GebietsTafel`, geschnitten mit `tool/gebietstafel.py`). Runen und
+Linie leuchten in der Farbe des Gebiets, der Grund ist darin getönt; Zeichen,
+Zahl und Name sind größer, der Balken ist eine leuchtende Kapsel. Gewählt aus
+einer Vorschau mit fünf Rahmen. In 390 × 844 gerendert. App 1257.
+
+---
+
 ## 01.01.2027, danach: die Haustiere sind gemalt
 
 Frederik, mit drei Bildern (Drache, Vogel, Katze, je vom Ei bis zur
@@ -51,8 +62,8 @@ geschnitten. Brennt das Lagerfeuer, leuchtet die Linie orange.
 die türkise Linie ist eine Spur heller als in der Vorlage. In 390 × 844
 gerendert. App 1251.
 
-**Vorgeschlagen, nicht entschieden:** Nummer 1 für Dialoge, 2 für das Blatt
-eines Stücks (Kristalle in der Farbe der Seltenheit), 6 für den Dungeon.
+**Vorgeschlagen, nicht entschieden:** Nummer 2 für das Blatt eines Stücks
+(Kristalle in der Farbe der Seltenheit), 6 für den Dungeon.
 
 ---
 
@@ -2000,7 +2011,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1256, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1257, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).
