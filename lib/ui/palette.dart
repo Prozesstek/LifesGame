@@ -218,6 +218,9 @@ abstract final class Palette {
   /// Die Kante eines Knopfs.
   static const Color metallKante = Color(0xFF4F6C86);
 
+  /// Die feine Linie im Rahmen der `LinienKarte`.
+  static const Color rahmenLicht = Color(0xFF4A8A8C);
+
   static const Color metallHell = Color(0xFF3A5268);
   static const Color metallMitte = Color(0xFF2A3E53);
   static const Color metallDunkel = Color(0xFF1D2B3D);

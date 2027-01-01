@@ -184,6 +184,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/skills/widgets/gebiet_erklaerung.dart` | **ein Tipp auf ein Gebiet erklärt es** (19.11.2026): was hineingehört (`beispiele`, auch für die erste Gewohnheit), welchen Kampfwert es steigert, wie weit der Skill ist | Flutter |
 | `lib/skills/widgets/gebiets_kacheln.dart` | **die vier Gebiete oben auf dem Gewohnheiten-Bildschirm** ([ADR-0092](docs/decisions/0092-gewohnheiten-aufgeraeumt.md)): Zeichen, Stufe, Name, Balken in ihrer Farbe; die Funken eines Häkchens fliegen in die Kachel seines Gebiets | Flutter |
 | `lib/ui/runen_rahmen.dart` | **der Runenrahmen hinter „Heute“** (31.12.2026, Frederiks Bild), aus seinen Ecken zusammengesetzt statt gedehnt (`RahmenStueck`, reine Rechnung); über `Anschlagtafel(runen: true)` | Flutter |
+| `lib/ui/linien_karte.dart` | **die Karte der Startseite** (01.01.2027, Frederiks Bild): Metallschiene mit Beschlägen und feiner Lichtlinie, im Code gemalt (`LinienKarte`) — Ei-Wahl, Lagerfeuer, erste Gewohnheit, Gebiet-Frage; `licht` färbt die Linie | Flutter |
 | `lib/ui/gewohnheits_tafel.dart` | **die Tafel einer Gewohnheit** (31.12.2026, Frederiks Bild): gemalter Metallrahmen in neun Stücken, links eine Leiste in der Farbe ihres Gebiets (ADR-0090) — auf „Heute“ und im Gewohnheiten-Bildschirm, über `Steckbrief(gewohnheit: true, streifen: …)` | Flutter |
 | `lib/skills/widgets/gebiets_balken.dart` | **der zweite Balken** auf der Startseite: blendet ein, wenn ein Häkchen seine grünen Funken wirft — dieselbe Erfahrung zählt fürs Level und fürs Gebiet; liegt immer da, damit die Funken ein Ziel haben | Flutter |
 | `lib/skills/widgets/gebiet_frage_karte.dart` | die **einmalige Frage** nach dem Gebiet einer alten eigenen Gewohnheit, über „Heute“ | Flutter |
@@ -403,7 +404,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1249 Tests
+flutter test             # 1251 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation

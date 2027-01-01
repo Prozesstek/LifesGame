@@ -5,6 +5,7 @@ import 'package:haustier/haustier.dart';
 import '../../habits/habits_controller.dart';
 import '../../ui/druck.dart';
 import '../../ui/holz.dart';
+import '../../ui/linien_karte.dart';
 import '../../ui/palette.dart';
 import '../haustier_controller.dart';
 import 'haustier_bild.dart';
@@ -134,7 +135,7 @@ class _EiWahl extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return HolzKarte(
+    return LinienKarte(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
