@@ -5,10 +5,11 @@ import '../../skills/gebiet_farbe.dart';
 import '../../ui/gold_icon.dart';
 import '../../ui/palette.dart';
 import '../../ui/schrift.dart';
-import '../../ui/anschlagtafel.dart';
+import '../../theory/widgets/buch_stil.dart';
 import '../../ui/druck.dart';
 import 'haekchen_kreis.dart';
 import 'habit_countdown.dart';
+import 'tagebuch.dart';
 
 /// Eine laufende Gewohnheit: abhaken, Streak sehen, ein Tagesziel füllen.
 ///
@@ -37,7 +38,8 @@ import 'habit_countdown.dart';
 /// Skill steht oben in den Kacheln der Gebiete, Bonus und nächste Stufe
 /// der Kette sind weg.
 ///
-/// **Halten richtet sie ein**: Auslöser, Tage, Kopplung und Belohnung. Der
+/// **Halten richtet sie ein** oder entfernt sie: Auslöser, Tage, Kopplung
+/// und Belohnung. Der
 /// Wecker dafür ist weg, und **eine Kopplung sieht man an der Einrückung**
 /// (`_ImStapel`), nicht an einer Zeile „Nach: …“.
 class HabitCheckTile extends StatelessWidget {
@@ -48,7 +50,6 @@ class HabitCheckTile extends StatelessWidget {
     required this.xpGain,
     required this.goldGain,
     required this.onToggle,
-    required this.onStop,
     this.hatTimer = false,
     this.onTimerDone,
     this.cue,
@@ -74,8 +75,6 @@ class HabitCheckTile extends StatelessWidget {
   final int goldGain;
 
   final VoidCallback onToggle;
-
-  final VoidCallback onStop;
 
   /// Ob ein Tipp den Timer öffnet — dann steht sein Stand auf der Kachel.
   final bool hatTimer;
@@ -127,120 +126,121 @@ class HabitCheckTile extends StatelessWidget {
     final zeigtMenge = goal != null && !isChecked && !hatZeitziel;
 
     final gebietFarbe = switch (habit.area) {
-      final SkillArea gebiet => GebietFarbe.pergament(gebiet),
+      final SkillArea gebiet => GebietFarbe.papier(gebiet),
       null => null,
     };
 
-    // **Ein Zettel an der Tafel** (19.11.2026, Frederik: „Zettel-Optik
-    // für Gewohnheiten“) — wie auf „Heute“: Reißzwecke, Risskante, leicht
-    // schief, erledigt mit Stempel. Bis dahin eine Holzkarte.
+    // **Ein Eintrag im Tagebuch** (01.01.2027): Tinte auf der Seite, ohne
+    // eigene Fläche. Bis dahin eine Metalltafel.
     return Druck(
-      child: Steckbrief(
-        gewohnheit: true,
-        // Die Farbe ihres Gebiets (ADR-0090), erledigt blass.
-        streifen: gebietFarbe?.withValues(alpha: isChecked ? 0.4 : 1),
-        abgestempelt: isChecked,
-        // Oben rechts steht das Kreuz; erledigt zeigt der grüne Haken.
-        mitStempel: false,
-        innen: EdgeInsets.zero,
+      child: Semantics(
+        container: true,
         child: Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: onToggle,
             onLongPress: onEditCue,
-            child: MitEntfernenKreuz(
-              onStop: onStop,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  20,
-                  14,
-                  MitEntfernenKreuz.randRechts + 4,
-                  14,
-                ),
-                child: Row(
-                  children: <Widget>[
-                    _CheckMark(
-                      isChecked: isChecked,
-                      cued: cued,
-                      farbe: gebietFarbe,
-                      label: habit.name,
-                      anker: anker,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            habit.name,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
-                              color: isChecked ? Palette.textDim : Palette.text,
-                              decoration: isChecked
-                                  ? TextDecoration.lineThrough
-                                  : TextDecoration.none,
-                              decorationColor: Palette.muted,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(6, 12, 4, 12),
+              child: Row(
+                children: <Widget>[
+                  _CheckMark(
+                    isChecked: isChecked,
+                    cued: cued,
+                    farbe: gebietFarbe,
+                    label: habit.name,
+                    anker: anker,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          habit.name,
+                          style: TextStyle(
+                            fontFamily: BuchStil.fliessSchrift,
+                            fontFamilyFallback: BuchStil.serifen,
+                            fontVariations: BuchStil.gewicht(620),
+                            fontSize: 16.5,
+                            height: 1.2,
+                            color: isChecked
+                                ? BuchStil.tinteBlass
+                                : BuchStil.tinte,
+                            decoration: isChecked
+                                ? TextDecoration.lineThrough
+                                : TextDecoration.none,
+                            decorationColor: BuchStil.tinteBlass,
+                          ),
+                        ),
+                        if (timer) ...<Widget>[
+                          const SizedBox(height: 4),
+                          HabitCountdown(
+                            key: timerKey(habit.id),
+                            habit: habit,
+                            onDone: onTimerDone,
+                            builder: (context, uhr) => _ZielStand(
+                              text: uhr.isRunning ? uhr.label : uhr.stand,
+                              semanticLabel: uhr.isRunning
+                                  ? uhr.semanticLabel
+                                  : uhr.stand,
+                              laeuft: uhr.isRunning,
                             ),
                           ),
-                          if (timer) ...<Widget>[
-                            const SizedBox(height: 4),
-                            HabitCountdown(
-                              key: timerKey(habit.id),
-                              habit: habit,
-                              onDone: onTimerDone,
-                              builder: (context, uhr) => _ZielStand(
-                                text: uhr.isRunning ? uhr.label : uhr.stand,
-                                semanticLabel: uhr.isRunning
-                                    ? uhr.semanticLabel
-                                    : uhr.stand,
-                                laeuft: uhr.isRunning,
-                              ),
-                            ),
-                          ],
-                          if (zeigtMenge) ...<Widget>[
-                            const SizedBox(height: 4),
-                            _ZielStand(
-                              text: goal.label,
-                              semanticLabel: goal.label,
-                            ),
-                          ],
-                          // **Die Tage stehen immer da** (19.11.2026):
-                          // „Täglich“ oder „Mo Mi Fr“, auch erledigt.
-                          if (days case final tage?) ...<Widget>[
-                            const SizedBox(height: 3),
-                            _TageZeile(
-                              key: tageKey(habit.id),
-                              text: tage,
-                              blass: isChecked,
-                            ),
-                          ],
-                          if (!isChecked &&
-                              onEditCue != null &&
-                              _hatZeile) ...<Widget>[
-                            const SizedBox(height: 4),
-                            _CueLine(
-                              cue: cue,
-                              days: null,
-                              treat: treat,
-                              onTap: onEditCue!,
-                            ),
-                          ],
                         ],
-                      ),
+                        if (zeigtMenge) ...<Widget>[
+                          const SizedBox(height: 4),
+                          _ZielStand(
+                            text: goal.label,
+                            semanticLabel: goal.label,
+                          ),
+                        ],
+                        // **Die Tage stehen immer da** (19.11.2026):
+                        // „Täglich“ oder „Mo Mi Fr“, auch erledigt.
+                        if (days case final tage?) ...<Widget>[
+                          const SizedBox(height: 3),
+                          _TageZeile(
+                            key: tageKey(habit.id),
+                            text: tage,
+                            blass: isChecked,
+                          ),
+                        ],
+                        if (!isChecked &&
+                            onEditCue != null &&
+                            _hatZeile) ...<Widget>[
+                          const SizedBox(height: 4),
+                          _CueLine(
+                            cue: cue,
+                            days: null,
+                            treat: treat,
+                            onTap: onEditCue!,
+                          ),
+                        ],
+                      ],
                     ),
-                    if (streak > 0) ...<Widget>[
-                      const SizedBox(width: 8),
-                      _StreakMarke(streak: streak),
-                    ],
-                    const SizedBox(width: 12),
-                    RewardLine(
-                      xp: xpGain,
-                      gold: goldGain,
-                      alreadyEarned: isChecked,
-                    ),
+                  ),
+                  if (streak > 0) ...<Widget>[
+                    const SizedBox(width: 8),
+                    _StreakMarke(streak: streak),
                   ],
-                ),
+                  const SizedBox(width: 10),
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: <Widget>[
+                      RewardLine(
+                        xp: xpGain,
+                        gold: goldGain,
+                        alreadyEarned: isChecked,
+                      ),
+                      if (isChecked)
+                        const Positioned(
+                          left: -TagebuchStempel.groesse * 0.55,
+                          bottom: -6,
+                          child: TagebuchStempel(),
+                        ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),
@@ -252,59 +252,6 @@ class HabitCheckTile extends StatelessWidget {
   /// Der Stand des Timers von [habitId] auf der Kachel.
   static Key timerKey(String habitId) {
     return ValueKey<String>('timer-oeffnen-$habitId');
-  }
-}
-
-/// **Das rote Kreuz oben rechts** über [child]: stoppt eine Gewohnheit —
-/// eine Stelle für alle Kacheln dieses Bildschirms.
-///
-/// Kein Knopf aus dem Theme, der trüge die Holzfläche. Das [child] hält mit
-/// [randRechts] rechts einen Streifen frei, damit weder ein Name noch der
-/// Ertrag unter dem Kreuz liegt.
-class MitEntfernenKreuz extends StatelessWidget {
-  const MitEntfernenKreuz({
-    required this.onStop,
-    required this.child,
-    super.key,
-  });
-
-  /// Wie viel Platz das [child] rechts freilässt.
-  static const double randRechts = 26;
-
-  static const double _flaeche = 32;
-
-  final VoidCallback onStop;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      // Sonst schrumpfte die Kachel auf ihren Inhalt (`gotchas.md`).
-      fit: StackFit.passthrough,
-      children: <Widget>[
-        child,
-        Positioned(
-          top: 4,
-          right: 4,
-          child: Semantics(
-            button: true,
-            child: Tooltip(
-              message: 'Nicht mehr verfolgen',
-              child: Druck(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: onStop,
-                  child: const SizedBox.square(
-                    dimension: _flaeche,
-                    child: Icon(Icons.close, size: 20, color: Palette.enemy),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
   }
 }
 
@@ -323,7 +270,7 @@ class _TageZeile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final farbe = blass ? Palette.muted : Palette.textDim;
+    final farbe = BuchStil.tinteBlass;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
@@ -378,7 +325,7 @@ class _CueLine extends StatelessWidget {
               if (tage != null || text != null) _wann(text, tage),
               if (danach != null) ...<Widget>[
                 if (tage != null || text != null) const SizedBox(height: 2),
-                TreatLine(text: danach),
+                TreatLine(text: danach, aufPapier: true),
               ],
             ],
           ),
@@ -404,7 +351,7 @@ class _CueLine extends StatelessWidget {
       ),
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
-      style: const TextStyle(fontSize: 12, color: Palette.textDim),
+      style: const TextStyle(fontSize: 12, color: BuchStil.tinteBlass),
     );
   }
 }
@@ -414,19 +361,28 @@ class _CueLine extends StatelessWidget {
 /// **Eine Stelle** für Kachel und Startseite, damit das Geschenk überall
 /// dasselbe ist.
 class TreatLine extends StatelessWidget {
-  const TreatLine({required this.text, this.fontSize = 12, super.key});
+  const TreatLine({
+    required this.text,
+    this.fontSize = 12,
+    this.aufPapier = false,
+    super.key,
+  });
 
   static const IconData icon = Icons.redeem_rounded;
 
   final String text;
   final double fontSize;
 
+  /// Auf einer Buchseite: Tinte statt heller Schrift.
+  final bool aufPapier;
+
   @override
   Widget build(BuildContext context) {
+    final farbe = aufPapier ? BuchStil.tinteBlass : Palette.textDim;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(icon, size: fontSize + 2, color: Palette.gold),
+        Icon(icon, size: fontSize + 2, color: aufPapier ? farbe : Palette.gold),
         const SizedBox(width: 4),
         Flexible(
           child: Text(
@@ -434,7 +390,7 @@ class TreatLine extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             semanticsLabel: 'Danach: $text',
-            style: TextStyle(fontSize: fontSize, color: Palette.textDim),
+            style: TextStyle(fontSize: fontSize, color: farbe),
           ),
         ),
       ],
@@ -475,8 +431,9 @@ class _CheckMark extends StatelessWidget {
       ].join(', '),
       child: HaekchenKreis(
         isChecked: isChecked,
-        size: 26,
-        offenFarbe: cued ? Palette.accent : farbe ?? Palette.muted,
+        size: 30,
+        offenFarbe: cued ? Palette.akzentPapier : farbe ?? BuchStil.tinteBlass,
+        fertigFarbe: Palette.akzentPapier,
       ),
     );
   }
@@ -497,7 +454,7 @@ class RewardLine extends StatelessWidget {
   });
 
   /// So groß, dass die helleren Farben aus [Palette] lesbar bleiben.
-  static const double schrift = 17;
+  static const double schrift = 15;
 
   final int xp;
   final int gold;
@@ -508,35 +465,43 @@ class RewardLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final xpFarbe = alreadyEarned ? Palette.success : Palette.ertragXp;
-    final goldFarbe = alreadyEarned ? Palette.gold : Palette.ertragGold;
+    final farbe = alreadyEarned ? BuchStil.tinteBlass : BuchStil.tinte;
 
     return Semantics(
       label: alreadyEarned
           ? 'Heute geholt: $xp Erfahrung und $gold Gold'
           : 'Bringt $xp Erfahrung und $gold Gold',
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: <Widget>[
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Icon(Icons.auto_awesome, size: schrift, color: xpFarbe),
-              const SizedBox(width: 4),
-              Text('+$xp', style: _stil(xpFarbe)),
-            ],
-          ),
-          const SizedBox(height: 2),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              const GoldIcon(size: schrift),
-              const SizedBox(width: 4),
-              Text('+$gold', style: _stil(goldFarbe)),
-            ],
-          ),
-        ],
+      // Ein Kasten aus Tinte, wie in Frederiks Entwurf.
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(7, 5, 6, 5),
+        decoration: BoxDecoration(
+          color: BuchStil.kastenGrund.withValues(alpha: 0.55),
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: BuchStil.kastenRand, width: 1.2),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: <Widget>[
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text('+$xp', style: _stil(farbe)),
+                const SizedBox(width: 4),
+                Icon(Icons.auto_awesome, size: schrift, color: farbe),
+              ],
+            ),
+            const SizedBox(height: 2),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text('+$gold', style: _stil(farbe)),
+                const SizedBox(width: 4),
+                const GoldIcon(size: schrift),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -571,7 +536,7 @@ class _StreakMarke extends StatelessWidget {
           const Icon(
             Icons.local_fire_department,
             size: 16,
-            color: Palette.gold,
+            color: BuchStil.tinte,
           ),
           const SizedBox(width: 2),
           Text(
@@ -579,7 +544,7 @@ class _StreakMarke extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w800,
-              color: Palette.gold,
+              color: BuchStil.tinte,
             ),
           ),
         ],
@@ -613,7 +578,7 @@ class _ZielStand extends StatelessWidget {
       style: TextStyle(
         fontSize: 13,
         fontWeight: laeuft ? FontWeight.bold : FontWeight.w600,
-        color: laeuft ? Palette.accent : Palette.textDim,
+        color: laeuft ? Palette.akzentPapier : BuchStil.tinteBlass,
         fontFeatures: Schrift.tabelle,
       ),
     );

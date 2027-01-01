@@ -6,6 +6,7 @@ import 'package:habits/habits.dart';
 import 'package:lifes_game/habits/habits_controller.dart';
 import 'package:lifes_game/habits/habits_screen.dart';
 import 'package:lifes_game/habits/widgets/habit_check_tile.dart';
+import 'package:lifes_game/habits/widgets/tagebuch.dart';
 import 'package:lifes_game/home/widgets/status_leiste.dart';
 import 'package:lifes_game/save/save_data.dart';
 import 'package:lifes_game/save/save_providers.dart';
@@ -13,7 +14,6 @@ import 'package:lifes_game/skills/widgets/gebiets_balken.dart';
 import 'package:lifes_game/skills/widgets/gebiet_erklaerung.dart';
 import 'package:lifes_game/skills/widgets/gebiets_kacheln.dart';
 import 'package:lifes_game/ui/beute_flug.dart';
-import 'package:lifes_game/ui/palette.dart';
 
 import 'test_view.dart';
 
@@ -162,7 +162,7 @@ void main() {
     expect(find.byIcon(Icons.add_circle_outline), findsNothing);
   });
 
-  testWidgets('das Kreuz bleibt auf der offenen Kachel, der Wecker nicht', (
+  testWidgets('auf dem Eintrag steht kein Kreuz und kein Wecker', (
     tester,
   ) async {
     await bildschirm(tester, zwei);
@@ -172,29 +172,28 @@ void main() {
       matching: find.byIcon(icon),
     );
     expect(aufDerKachel(Icons.add_alarm_outlined), findsNothing);
-    expect(aufDerKachel(Icons.close), findsNWidgets(2));
+    expect(aufDerKachel(Icons.close), findsNothing);
   });
 
-  testWidgets('das Kreuz ist rot, ohne Knopf, oben rechts in der Kachel', (
+  testWidgets('die Einträge rollen, das Buch und die Wimpel bleiben', (
     tester,
   ) async {
     await bildschirm(tester, zwei);
 
-    final kachel = find.byType(HabitCheckTile).first;
-    final kreuz = find.descendant(
-      of: kachel,
-      matching: find.byIcon(Icons.close),
-    );
-    expect(tester.widget<Icon>(kreuz).color, Palette.enemy);
     expect(
-      find.ancestor(of: kreuz, matching: find.byType(IconButton)),
+      find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(GebietsKacheln),
+      ),
       findsNothing,
     );
-
-    final flaeche = tester.getRect(kachel);
-    final mitte = tester.getCenter(kreuz);
-    expect(mitte.dx, greaterThan(flaeche.center.dx));
-    expect(mitte.dy, lessThan(flaeche.center.dy));
+    expect(
+      find.descendant(
+        of: find.byType(Tagebuch),
+        matching: find.byType(HabitCheckTile),
+      ),
+      findsNWidgets(2),
+    );
   });
 
   testWidgets('ein Tipp auf ein Gebiet erklärt es (19.11.2026)', (

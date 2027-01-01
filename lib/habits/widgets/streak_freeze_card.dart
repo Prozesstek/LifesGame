@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:habits/habits.dart';
 
 import '../../ui/palette.dart';
-import '../../ui/holz.dart';
+import '../../theory/widgets/buch_stil.dart';
 
 /// Der Knopf, der eine Kette rettet — und nur dann da ist, wenn es etwas
 /// zu retten gibt.
@@ -41,18 +41,22 @@ class StreakFreezeCard extends StatelessWidget {
     return Tooltip(
       triggerMode: TooltipTriggerMode.tap,
       message: _satz,
-      child: HolzKarte(
-        padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-        color: Palette.surfaceRaised,
-        edgeColor: Palette.accent,
+      // Ein eingeklebter Zettel im Tagebuch.
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 8, 10, 8),
+        decoration: BoxDecoration(
+          color: BuchStil.kastenGrund,
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: Palette.akzentPapier, width: 1.4),
+        ),
         child: Row(
           children: <Widget>[
-            const Icon(Icons.link_off_rounded, size: 22, color: Palette.enemy),
+            const Icon(Icons.link_off_rounded, size: 22, color: BuchStil.tinte),
             const SizedBox(width: 8),
             const Icon(
               Icons.local_fire_department,
               size: 18,
-              color: Palette.gold,
+              color: BuchStil.tinte,
             ),
             Text(
               '$streakAtRisk',
@@ -60,7 +64,7 @@ class StreakFreezeCard extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
-                color: Palette.text,
+                color: BuchStil.tinte,
               ),
             ),
             const Spacer(),

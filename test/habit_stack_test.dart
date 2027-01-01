@@ -136,22 +136,25 @@ void main() {
       await zeige(tester, c, const HabitsScreen());
       await oeffneDialog(tester, folge);
 
-      await tester.tap(find.text('Entfernen'));
+      // Noch einmal antippen wählt die Kopplung ab.
+      await tester.ensureVisible(find.byKey(cueAnchorKey(anker.id)));
+      await tester.tap(find.byKey(cueAnchorKey(anker.id)));
+      await tester.tap(find.text('Festlegen'));
       await tester.pumpAndSettle();
 
       expect(c.read(habitTrackerProvider).anchorFor(folge.id), isNull);
     });
   });
 
-  testWidgets('das Kreuz stoppt die Gewohnheit und hakt nichts ab', (
+  testWidgets('Halten und „Entfernen“ stoppt die Gewohnheit, ohne abzuhaken', (
     tester,
   ) async {
     final c = container(laufen());
     await zeige(tester, c, const HabitsScreen());
 
-    await tester.tap(
-      find.descendant(of: kachel(folge), matching: find.byIcon(Icons.close)),
-    );
+    await tester.longPress(kachel(folge));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(cueEntfernenKey));
     await tester.pumpAndSettle();
 
     final tracker = c.read(habitTrackerProvider);

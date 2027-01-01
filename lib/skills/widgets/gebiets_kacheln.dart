@@ -9,12 +9,9 @@ import 'package:progression/progression.dart';
 import '../../ui/aufstieg.dart';
 import '../../ui/beute_flug.dart';
 import '../../ui/druck.dart';
-import '../../ui/gebiets_tafel.dart';
-import '../../ui/palette.dart';
-import '../gebiet_farbe.dart';
-import '../gebiet_zeichen.dart';
 import '../skills_provider.dart';
 import 'gebiet_erklaerung.dart';
+import 'gebiet_wimpel.dart';
 
 /// **Die vier Gebiete oben auf dem Gewohnheiten-Bildschirm**, jedes in
 /// seiner Farbe: Zeichen, Stufe, Name, Balken (ADR-0092). Ein Tipp sagt,
@@ -42,7 +39,7 @@ class GebietsKacheln extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         for (final area in SkillArea.values) ...<Widget>[
-          if (area != SkillArea.values.first) const SizedBox(width: 6),
+          if (area != SkillArea.values.first) const SizedBox(width: 7),
           Expanded(
             child: _Kachel(
               key: keyFor(area),
@@ -73,11 +70,8 @@ class _Kachel extends StatelessWidget {
   final ValueListenable<int>? unterwegs;
   final bool fliegtHierher;
 
-  static const double _nameHoehe = 15;
-
   @override
   Widget build(BuildContext context) {
-    final farbe = GebietFarbe.leder(area);
     final stand = unterwegs;
 
     // **Ein Tipp erklärt das Gebiet** (19.11.2026) — vorher stand dort
@@ -91,81 +85,20 @@ class _Kachel extends StatelessWidget {
           fuer: area,
           pulst: fliegtHierher,
           staerke: 0.08,
-          child: GebietsTafel(
-            farbe: farbe,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(9, 9, 9, 10),
-              child: stand == null
-                  ? _inhalt(skill, farbe)
-                  : ValueListenableBuilder<int>(
-                      valueListenable: stand,
-                      builder: (context, fliegt, _) => _inhalt(
-                        // Zwei schnelle Häkchen in zwei Gebieten ziehen
-                        // hier die Summe ab; unter null geht es nicht.
-                        SkillCurve.levelFor(
-                          math.max(0, skill.totalXp - fliegt),
-                        ),
-                        farbe,
-                      ),
+          child: stand == null
+              ? GebietWimpel(area: area, stufe: skill)
+              : ValueListenableBuilder<int>(
+                  valueListenable: stand,
+                  builder: (context, fliegt, _) => GebietWimpel(
+                    area: area,
+                    // Zwei schnelle Häkchen in zwei Gebieten ziehen hier
+                    // die Summe ab; unter null geht es nicht.
+                    stufe: SkillCurve.levelFor(
+                      math.max(0, skill.totalXp - fliegt),
                     ),
-            ),
-          ),
+                  ),
+                ),
         ),
-      ),
-    );
-  }
-
-  Widget _inhalt(SkillLevel stufe, Color farbe) {
-    return Semantics(
-      label: '${area.label}, Stufe ${stufe.level}',
-      excludeSemantics: true,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(gebietZeichen(area), size: 21, color: farbe),
-              const SizedBox(width: 4),
-              Text(
-                '${stufe.level}',
-                maxLines: 1,
-                style: const TextStyle(
-                  fontSize: 19,
-                  height: 1.1,
-                  fontWeight: FontWeight.w800,
-                  color: Palette.textOnDark,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 2),
-          // Die Namen sind verschieden lang; keiner wird abgeschnitten.
-          // Feste Höhe, sonst wäre die Kachel mit dem langen Namen niedriger.
-          SizedBox(
-            height: _nameHoehe,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                area.label,
-                maxLines: 1,
-                style: TextStyle(
-                  fontSize: 13,
-                  height: 1.1,
-                  fontWeight: FontWeight.w700,
-                  color: farbe,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 5),
-          // Kürzer als die Tafel, damit er die Runen in den Ecken nicht
-          // berührt.
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: KapselBalken(anteil: stufe.ratio, farbe: farbe),
-          ),
-        ],
       ),
     );
   }

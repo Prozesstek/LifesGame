@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:habits/habits.dart';
 import 'package:lifes_game/habits/habits_controller.dart';
 import 'package:lifes_game/habits/habits_screen.dart';
+import 'package:lifes_game/habits/widgets/cue_dialog.dart';
 import 'package:lifes_game/habits/widgets/daily_chest_card.dart';
 import 'package:lifes_game/habits/widgets/habit_check_tile.dart';
 import 'package:lifes_game/habits/widgets/weekday_picker.dart';
@@ -198,11 +199,10 @@ void main() {
       await zeige(tester, c, const HabitsScreen());
 
       await tester.tap(
-        find.descendant(
-          of: find.byKey(ValueKey<String>('nicht-heute-${starter.id}')),
-          matching: find.byIcon(Icons.close),
-        ),
+        find.byKey(ValueKey<String>('nicht-heute-${starter.id}')),
       );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(cueEntfernenKey));
       await tester.pumpAndSettle();
 
       expect(c.read(habitTrackerProvider).isActive(starter.id), isFalse);
