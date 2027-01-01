@@ -170,7 +170,9 @@ durch die Grube ersetzt und gelöscht.
 | `lib/sammlung/figur_bild.dart` | eine Figur der Grube als stehendes Bild, auf sie zugeschnitten | Flutter |
 | `packages/haustier/` | **das Haustier** (`docs/vorlagen/haustier.md`, seit [ADR-0086](docs/decisions/0086-das-haustier-fuer-alle.md) in jeder Fassung): drei Arten, Level und Stufen aus Tagen mit Häkchen, Laune, Zubehör und Preise, der gespeicherte Stand; reines Dart, 21 Tests | nur Dart-SDK |
 | `lib/haustier/haustier_controller.dart` | Riverpod-Brücke Haustier ↔ UI, **enthält keine Regeln**; Tage, Stufe, Laune und Prägung abgeleitet; der Kauf bekommt das Gold von außen | Flutter |
-| `lib/haustier/widgets/haustier_bild.dart` | **wie das Tier aussieht** — gezeichnet, atmet, blinzelt, schläft, springt; **die eine Stelle**, die ein Grafikpaket ersetzt; in Tests still (`HaustierBild.lebt`) | Flutter |
+| `lib/haustier/widgets/tier_stufe.dart` | **welches Bild ein Haustier je Stufe trägt** (01.01.2027, Frederiks Bilder) und wo darin Kopf, Augen, Hals und Bauch sitzen — wer ein Bild tauscht, misst hier neu (`TierStufe`); der Vogel heißt im Code `eule` | Flutter |
+| `tool/haustierstufen.py` | schneidet sie aus `docs/vorlagen/{drachen,vogel,katzen}stufen.png` (Python mit Pillow, numpy und scipy) | Python |
+| `lib/haustier/widgets/haustier_bild.dart` | **wie das Tier aussieht** — ein Bild je Art und Stufe; atmet, blinzelt, schläft, springt; **die eine Stelle**, die ein Grafikpaket ersetzt; in Tests still (`HaustierBild.lebt`) | Flutter |
 | `lib/haustier/widgets/haustier_schmuck.dart` | Hüte, Halsschmuck, Spielzeug und die Prägung — ausgelagert aus dem Bild; die Prägung in der Farbe ihres Gebiets aus `GebietFarbe` | Flutter |
 | `lib/haustier/widgets/haustier_karte.dart` | das Tier **ohne Rahmen oben links in der Leiste**, auf einer Höhe mit Level und Gold, **nur mit seinem Level als Marke** — Name, Stufe und Balken stehen im Blatt; ohne Ei die Wahl zwischen dreien als Karte über „Heute“ — **erst, wenn es eine Gewohnheit gibt** (ADR-0086) | Flutter |
 | `lib/haustier/widgets/haustier_blatt.dart` | das Blatt: Name, Stufen, Zubehör kaufen und anlegen, im Entwicklermodus Tage vorspulen | Flutter |
@@ -404,7 +406,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1251 Tests
+flutter test             # 1256 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation

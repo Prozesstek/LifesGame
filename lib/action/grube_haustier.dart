@@ -7,7 +7,7 @@ import '../haustier/haustier_controller.dart';
 /// Welches Haustier mit in die Grube geht (23.12.2026) — **eine Stelle**.
 ///
 /// Bisher nur der Drache, und erst, wenn er geschlüpft ist: Ein Ei kämpft
-/// nicht. Eule und Katze bleiben zu Hause, bis sie Bilder haben.
+/// nicht. Vogel und Katze bleiben zu Hause, bis sie Kampfbilder haben.
 final grubenHaustierProvider = Provider<PitPet?>((ref) {
   final art = ref.watch(haustierProvider).art;
   if (art != HaustierArt.drache) return null;

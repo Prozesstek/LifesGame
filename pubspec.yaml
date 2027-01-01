@@ -134,6 +134,8 @@ flutter:
     # Waechter als Streifen. Welcher Streifen zu wem gehoert, entscheidet
     # `GrubeFiguren` in `lib/action/action_sprites.dart`.
     - assets/Grube/
+    # Die Haustiere, ein Bild je Art und Stufe (`TierStufe`).
+    - assets/Haustier/
 
     # Das Dorf (Prototyp im Entwicklermodus): grobe Kacheln und Gebäude,
     # gezeichnet von `tool/dorf_kacheln.py`. Welches Bild zu welchem Ort
