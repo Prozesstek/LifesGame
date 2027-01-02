@@ -33,10 +33,11 @@ das aktuelle liegt auf einem Pult, Wurzeln führen hinauf
 In 390 × 844 und 360 × 640 gerendert. App 1253 (vorher 1264: die Tests der
 alten Anordnung sind durch weniger neue ersetzt).
 
-**Offen:** Gegenlesen der Kurznamen. Auf 360 × 640 sieht man das oberste
-Brett und „Weiterlesen“ erst nach dem Rollen. Die Vorlagen sind nach dem
-Magenta-Prompt für Gemini entstanden; ob wirklich von Gemini, steht noch aus.
-AktivesBrett hat es nicht gesehen. Ideen, nicht geplant: Orte, die mit dem
+Frederik hat es lokal im Browser angesehen und abgenommen, die Kurznamen
+auch. Die Vorlagen sind mit Gemini erzeugt.
+
+**Offen:** Auf 360 × 640 sieht man das oberste Brett und „Weiterlesen“ erst
+nach dem Rollen. AktivesBrett hat es nicht gesehen. Ideen, nicht geplant: Orte, die mit dem
 Fortschritt wachsen, und ein Händler mit Dialogen.
 
 ---
