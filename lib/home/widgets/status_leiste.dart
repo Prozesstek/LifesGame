@@ -37,8 +37,9 @@ import '../../ui/palette.dart';
 ///
 /// **Steht auf der Startseite, auf dem dunklen Grund, und in der Titelzeile des
 /// Gewohnheiten-Bildschirms** (ADR-0092).
-/// Dort ist sie [klein], auf Stein und ohne den Balken des Gebiets: Die
-/// Funken fliegen dort in die Kacheln der Gebiete.
+/// Dort ist sie [klein]: das Level im [LevelMedaillon], das Gold kurz
+/// darunter, damit es neben dem Schriftband keinen Platz freihält, und
+/// ohne den Balken des Gebiets — die Funken fliegen dort in die Wimpel.
 class StatusLeiste extends StatelessWidget {
   const StatusLeiste({
     required this.xp,
@@ -51,11 +52,11 @@ class StatusLeiste extends StatelessWidget {
   /// Was ganz links steht — auf der Startseite das Haustier.
   final Widget? links;
 
-  /// Für die Titelzeile: kleiner Ring, nur so breit wie nötig.
+  /// Für die Titelzeile: nur so breit wie das Medaillon.
   final bool klein;
 
   /// Wie groß der Ring in der Titelzeile ist.
-  static const double kleinerRing = 42;
+  static const double kleinerRing = 56;
 
   /// Die ganze Erfahrung, wie `effectiveXpProvider` sie nennt.
   final int xp;
@@ -86,48 +87,64 @@ class StatusLeiste extends StatelessWidget {
       unterwegs: goldUnterwegs,
       klein: klein,
     );
+    if (klein) {
+      return Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          _ring(level),
+          Positioned(top: kleinerRing - 2, right: 0, child: goldAnzeige),
+        ],
+      );
+    }
     return Row(
-      mainAxisSize: klein ? MainAxisSize.min : MainAxisSize.max,
       children: <Widget>[
         ?links,
         // Der Platz des Gebiets: leer, bis ein Häkchen fliegt.
-        if (!klein)
-          const Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(right: 12),
-              child: GebietsBalken(aufDunkel: true),
-            ),
+        const Expanded(
+          child: Padding(
+            padding: EdgeInsets.only(right: 12),
+            child: GebietsBalken(aufDunkel: true),
           ),
+        ),
         // **Auf der Startseite steht das Level ganz rechts** (11.11.2026,
         // Frederik), das Gold kurz links davon — rechts neben dem Ring
         // hielt es seinen Platz frei, auch wenn es nicht zu sehen war.
-        if (!klein) ...<Widget>[goldAnzeige, const SizedBox(width: 10)],
-        // **Ein Tipp öffnet die Roadmap** (ADR-0098): wie viel fehlt, und
-        // was die nächsten Level bringen. Bis dahin stand hier nur der
-        // Satz zur Erfahrung als Tooltip.
-        Builder(
-          builder: (context) => Semantics(
-            button: true,
-            child: Druck(
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => LevelRoadmapBlatt.zeige(context, level),
-                child: FlugZielMarke(
-                  ziel: FlugZiel.erfahrung,
-                  staerke: 0.12,
-                  child: LevelRing(
-                    key: ringKey,
-                    level: level.level,
-                    anteil: level.ratio,
-                    groesse: klein ? kleinerRing : 54,
-                  ),
-                ),
-              ),
+        goldAnzeige,
+        const SizedBox(width: 10),
+        _ring(level),
+      ],
+    );
+  }
+
+  /// **Ein Tipp öffnet die Roadmap** (ADR-0098): wie viel fehlt, und was
+  /// die nächsten Level bringen.
+  Widget _ring(PlayerLevel level) {
+    return Builder(
+      builder: (context) => Semantics(
+        button: true,
+        child: Druck(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => LevelRoadmapBlatt.zeige(context, level),
+            child: FlugZielMarke(
+              ziel: FlugZiel.erfahrung,
+              staerke: 0.12,
+              child: klein
+                  ? LevelMedaillon(
+                      key: ringKey,
+                      level: level.level,
+                      anteil: level.ratio,
+                      groesse: kleinerRing,
+                    )
+                  : LevelRing(
+                      key: ringKey,
+                      level: level.level,
+                      anteil: level.ratio,
+                    ),
             ),
           ),
         ),
-        if (klein) ...<Widget>[const SizedBox(width: 10), goldAnzeige],
-      ],
+      ),
     );
   }
 }
@@ -246,8 +263,7 @@ class _KurzesGoldState extends State<KurzesGold>
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                // In der Titelzeile steht sie auf Stein, sonst auf dem Grund.
-                color: widget.klein ? Palette.gold : Palette.goldOnDark,
+                color: Palette.goldOnDark,
               ),
             ),
           ],
@@ -295,19 +311,88 @@ class LevelRing extends StatelessWidget {
   }
 }
 
+/// **Das Level im Medaillon** (02.01.2027, Frederiks Bild), über dem
+/// Tagebuch: Der Fortschritt läuft am Rand der Steinscheibe entlang.
+///
+/// Es ist immer Bronze. Die Rahmen je zehn Level (`LevelRahmen`) zeigt
+/// die Startseite.
+class LevelMedaillon extends StatelessWidget {
+  const LevelMedaillon({
+    required this.level,
+    required this.anteil,
+    required this.groesse,
+    super.key,
+  });
+
+  final int level;
+
+  /// Wie voll der Ring ist, 0..1.
+  final double anteil;
+  final double groesse;
+
+  static const String pfad = 'assets/UI/Medaillon_Level.png';
+
+  /// Wie viel des Bildes die Steinscheibe einnimmt, am Bild gemessen.
+  static const double _scheibe = 0.62;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: 'Level $level, ${(anteil * 100).round()} Prozent zum nächsten',
+      excludeSemantics: true,
+      child: SizedBox.square(
+        dimension: groesse,
+        child: Stack(
+          alignment: Alignment.center,
+          children: <Widget>[
+            Positioned.fill(
+              child: Image.asset(pfad, filterQuality: FilterQuality.medium),
+            ),
+            SizedBox.square(
+              dimension: groesse * _scheibe,
+              child: CustomPaint(
+                painter: _RingMaler(anteil.clamp(0.0, 1.0), breite: 3),
+                child: Padding(
+                  padding: EdgeInsets.all(groesse * 0.11),
+                  child: FittedBox(
+                    child: Text(
+                      '$level',
+                      textHeightBehavior: const TextHeightBehavior(
+                        applyHeightToFirstAscent: false,
+                        applyHeightToLastDescent: false,
+                      ),
+                      style: const TextStyle(
+                        height: 0.8,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Palette.goldOnDark,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _RingMaler extends CustomPainter {
-  _RingMaler(this.anteil);
+  _RingMaler(this.anteil, {this.breite = LevelRing.breite});
 
   final double anteil;
+  final double breite;
 
   @override
   void paint(Canvas canvas, Size size) {
     final mitte = size.center(Offset.zero);
-    final radius = size.shortestSide / 2 - LevelRing.breite / 2;
+    final radius = size.shortestSide / 2 - breite / 2;
     final bahn = Paint()
       ..color = Palette.textOnDarkDim.withValues(alpha: 0.3)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = LevelRing.breite;
+      ..strokeWidth = breite;
     canvas.drawCircle(mitte, radius, bahn);
     if (anteil <= 0) return;
     canvas.drawArc(
@@ -318,11 +403,12 @@ class _RingMaler extends CustomPainter {
       Paint()
         ..color = Palette.erfahrung
         ..style = PaintingStyle.stroke
-        ..strokeWidth = LevelRing.breite
+        ..strokeWidth = breite
         ..strokeCap = StrokeCap.round,
     );
   }
 
   @override
-  bool shouldRepaint(_RingMaler alt) => alt.anteil != anteil;
+  bool shouldRepaint(_RingMaler alt) =>
+      alt.anteil != anteil || alt.breite != breite;
 }

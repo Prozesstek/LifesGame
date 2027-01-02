@@ -128,34 +128,21 @@ class TagebuchStrich extends StatelessWidget {
   }
 }
 
-/// Der Stempel auf einem erledigten Eintrag.
+/// Der Stempel auf einem erledigten Eintrag, in blasser Tinte.
 class TagebuchStempel extends StatelessWidget {
   const TagebuchStempel({super.key});
 
-  static const double groesse = 30;
+  static const String pfad = 'assets/UI/Stempel.png';
+  static const double breite = 58;
 
   @override
   Widget build(BuildContext context) {
-    final tinte = BuchStil.tinteBlass.withValues(alpha: 0.75);
-    return Transform.rotate(
-      angle: -0.28,
-      child: Container(
-        width: groesse,
-        height: groesse,
-        padding: const EdgeInsets.all(2),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: BuchStil.kastenGrund.withValues(alpha: 0.8),
-          border: Border.all(color: tinte, width: 1.6),
-        ),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: tinte, width: 0.8),
-          ),
-          child: Icon(Icons.check_rounded, size: 18, color: tinte),
-        ),
-      ),
+    return Image.asset(
+      pfad,
+      width: breite,
+      color: BuchStil.tinteBlass.withValues(alpha: 0.8),
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
     );
   }
 }

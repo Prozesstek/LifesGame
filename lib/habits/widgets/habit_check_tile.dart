@@ -221,7 +221,12 @@ class HabitCheckTile extends StatelessWidget {
                   ),
                   if (streak > 0) ...<Widget>[
                     const SizedBox(width: 8),
-                    _StreakMarke(streak: streak),
+                    // Erledigt rückt die Kette hoch: Darunter liegt der
+                    // Stempel.
+                    Padding(
+                      padding: EdgeInsets.only(bottom: isChecked ? 40 : 0),
+                      child: _StreakMarke(streak: streak),
+                    ),
                   ],
                   const SizedBox(width: 10),
                   Stack(
@@ -234,8 +239,8 @@ class HabitCheckTile extends StatelessWidget {
                       ),
                       if (isChecked)
                         const Positioned(
-                          left: -TagebuchStempel.groesse * 0.55,
-                          bottom: -6,
+                          left: -TagebuchStempel.breite * 0.75,
+                          bottom: -8,
                           child: TagebuchStempel(),
                         ),
                     ],

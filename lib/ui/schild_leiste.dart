@@ -29,6 +29,7 @@ class SchildLeiste extends StatelessWidget implements PreferredSizeWidget {
     this.actions = const <Widget>[],
     this.hintergrund = Colors.transparent,
     this.art = SchildArt.stahl,
+    this.schild,
     super.key,
   });
 
@@ -43,6 +44,10 @@ class SchildLeiste extends StatelessWidget implements PreferredSizeWidget {
 
   /// Woraus das Schild ist.
   final SchildArt art;
+
+  /// Was statt des Schilds an Ketten hängt — bei den Gewohnheiten ein
+  /// Schriftband. Es beginnt am oberen Rand des Bildschirms.
+  final Widget? schild;
 
   /// Wie hoch die Zeile der Knöpfe ist.
   static const double hoehe = kToolbarHeight;
@@ -125,11 +130,13 @@ class SchildLeiste extends StatelessWidget implements PreferredSizeWidget {
                       namesRoute: true,
                       label: titel,
                       excludeSemantics: true,
-                      child: HaengeSchild(
-                        titel: titel,
-                        kettenLaenge: oben + kette,
-                        art: art,
-                      ),
+                      child:
+                          schild ??
+                          HaengeSchild(
+                            titel: titel,
+                            kettenLaenge: oben + kette,
+                            art: art,
+                          ),
                     ),
                   ),
                 ),

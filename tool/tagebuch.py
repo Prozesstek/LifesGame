@@ -5,7 +5,10 @@
 * ``docs/vorlagen/tagebuch/buch.jpg`` -> ``assets/UI/Tagebuch.png``: das
   Buch ohne die Landschaft darum;
 * ``docs/vorlagen/tagebuch/wimpel.png`` -> ``assets/UI/Wimpel.png``: grau
-  und kürzer, die App färbt ihn je Gebiet.
+  und kürzer, die App färbt ihn je Gebiet;
+* ``docs/vorlagen/tagebuch/schriftband.png`` -> ``Schriftband.png``;
+* ``docs/vorlagen/tagebuch/knoepfe.png`` -> ``Knopf_Zurueck.png``,
+  ``Medaillon_Plus.png``, ``Medaillon_Level.png`` und ``Stempel.png``.
 """
 from pathlib import Path
 
@@ -47,3 +50,21 @@ print("Wimpel", aus.size)
 aus.resize((BREITE, round(aus.height * BREITE / aus.width)), Image.LANCZOS).save(
     ZIEL / "Wimpel.png", optimize=True
 )
+
+
+def schneide(vorlage: str, feld: tuple[int, int, int, int], ziel: str) -> None:
+    """Ein freigestelltes Bild aus [vorlage], ohne den leeren Rand."""
+    bild = np.array(Image.open(VORLAGEN / vorlage).convert("RGBA"))
+    bild[bild[..., 3] < 40] = 0
+    stueck = Image.fromarray(bild).crop(feld)
+    stueck = stueck.crop(stueck.getchannel("A").getbbox())
+    stueck.save(ZIEL / ziel, optimize=True)
+    print(ziel, stueck.size)
+
+
+# Die Felder lassen die Beschriftungen der Vorlage draußen.
+schneide("schriftband.png", (0, 0, 1344, 756), "Schriftband.png")
+schneide("knoepfe.png", (340, 60, 590, 315), "Knopf_Zurueck.png")
+schneide("knoepfe.png", (740, 60, 1010, 315), "Medaillon_Plus.png")
+schneide("knoepfe.png", (330, 395, 600, 652), "Medaillon_Level.png")
+schneide("knoepfe.png", (740, 410, 1050, 645), "Stempel.png")
