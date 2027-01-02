@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'dauer.dart';
 import 'druck.dart';
 import 'flaeche.dart';
+import 'holz_raum.dart';
 import 'menue_leiste.dart';
 import 'palette.dart';
 import 'schrift.dart';
@@ -276,11 +277,13 @@ class HolzKarte extends StatelessWidget {
         duration: wechsel,
         curve: Curves.easeOut,
         clipBehavior: Clip.antiAlias,
-        decoration: Flaeche.karte(
-          farbe: color,
-          betont: betont,
-          dichte: color == Palette.surface ? Flaeche.kartenDichte : 1,
-        ),
+        decoration: HolzRaum.um(context)
+            ? HolzRaum.karte(betont: betont)
+            : Flaeche.karte(
+                farbe: color,
+                betont: betont,
+                dichte: color == Palette.surface ? Flaeche.kartenDichte : 1,
+              ),
         // **Ein durchsichtiges Material auf dem Stein.** Listeneinträge
         // und Knöpfe malen ihre Tipp-Welle auf das nächste Material
         // darüber; ohne dieses hier läge die Farbe der Karte dazwischen
@@ -288,7 +291,7 @@ class HolzKarte extends StatelessWidget {
         child: Material(
           type: MaterialType.transparency,
           child: CustomPaint(
-            painter: const SteinMaler(),
+            painter: HolzRaum.um(context) ? null : const SteinMaler(),
             child: Padding(
               padding: padding.add(const EdgeInsets.all(4)),
               child: child,

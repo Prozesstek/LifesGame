@@ -18,6 +18,7 @@ class TheoryNode {
     this.parentIds = const <String>[],
     this.cost = 1,
     this.unlocksAbility,
+    this.kurz,
   });
 
   final String id;
@@ -52,12 +53,19 @@ class TheoryNode {
   /// geben Erfahrung und Gold über `TheoryRewards`.
   final String? unlocksAbility;
 
+  /// Der kurze Name auf dem Schild im Regal (ADR-0112), wo der Titel der
+  /// Seite zu lang ist. Überall sonst steht [name].
+  final String? kurz;
+
   bool get isRoot => parentIds.isEmpty;
 
   bool get isFree => cost == 0;
 
   /// Der Name des Knotens — der Titel seiner Seite.
   String get name => lesson.title;
+
+  /// Was auf dem Schild unter dem Buch steht.
+  String get regalName => kurz ?? name;
 
   /// Ein Satz für die Übersicht.
   String get summary => lesson.summary;

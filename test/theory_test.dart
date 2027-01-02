@@ -16,9 +16,10 @@ import 'package:lifes_game/theory/widgets/lesson_result_view.dart';
 import 'package:lifes_game/theory/review_controller.dart';
 import 'package:lifes_game/theory/theory_controller.dart';
 import 'package:lifes_game/theory/widgets/node_action_panel.dart';
-import 'package:lifes_game/theory/widgets/node_bubble.dart';
+import 'package:lifes_game/theory/widgets/buch_knoten.dart';
 import 'package:lifes_game/theory/widgets/node_state.dart';
 import 'package:lifes_game/theory/widgets/tree_overview.dart';
+import 'package:lifes_game/theory/widgets/tree_view.dart';
 import 'package:progression/progression.dart';
 import 'package:theory/theory.dart';
 
@@ -125,7 +126,7 @@ void main() {
 
       await _pumpTree(tester, container);
 
-      expect(find.byType(NodeBubble), findsWidgets);
+      expect(find.byType(BuchKnoten), findsWidgets);
       expect(find.text('Das Handbuch'), findsNothing);
     });
 
@@ -206,7 +207,7 @@ void main() {
       for (final angekuendigt in theoryGraph.placeholdersOf('koerper')) {
         expect(find.text(angekuendigt.title), findsOneWidget);
       }
-      expect(find.byType(PlaceholderBubble), findsNWidgets(2));
+      expect(find.byType(StaubBuch), findsNWidgets(2));
       expect(find.byIcon(Icons.hourglass_empty_rounded), findsNWidgets(2));
     });
 
@@ -339,9 +340,7 @@ void main() {
 
       await _pumpTree(tester, container);
 
-      final wurzel = tester
-          .widgetList<NodeBubble>(find.byType(NodeBubble))
-          .singleWhere((b) => b.node.isRoot);
+      final wurzel = tester.widget<PultBuch>(find.byType(PultBuch));
 
       // Der Startpunkt reicht für genau eine Wurzel (ADR-0051).
       expect(wurzel.state, NodeState.affordable);
@@ -354,11 +353,12 @@ void main() {
 
       await pumpTree(tester, container);
 
-      final bubbles = tester.widgetList<NodeBubble>(find.byType(NodeBubble));
-      final wurzel = bubbles.where((b) => b.node.isRoot);
-
-      expect(wurzel.length, 1);
-      expect(wurzel.single.state, NodeState.open);
+      final pult = tester.widget<PultBuch>(find.byType(PultBuch));
+      expect(pult.node.id, theoryRootIds.first);
+      expect(pult.state, NodeState.open);
+      for (final b in tester.widgetList<BuchKnoten>(find.byType(BuchKnoten))) {
+        expect(b.state, isNot(NodeState.open), reason: b.node.id);
+      }
     });
 
     testWidgets('ohne Punkte ist kein Kind kaufbar', (tester) async {
@@ -369,7 +369,7 @@ void main() {
 
       await pumpTree(tester, container);
 
-      final bubbles = tester.widgetList<NodeBubble>(find.byType(NodeBubble));
+      final bubbles = tester.widgetList<BuchKnoten>(find.byType(BuchKnoten));
       final kinder = bubbles.where((b) => !b.node.isRoot);
 
       expect(kinder, isNotEmpty);
@@ -383,7 +383,7 @@ void main() {
 
       await pumpTree(tester, container);
 
-      final bubbles = tester.widgetList<NodeBubble>(find.byType(NodeBubble));
+      final bubbles = tester.widgetList<BuchKnoten>(find.byType(BuchKnoten));
       final kinder = bubbles.where((b) => !b.node.isRoot);
 
       expect(kinder, isNotEmpty);
@@ -407,7 +407,7 @@ void main() {
       expect(container.read(availableTheoryPointsProvider), vorher);
     });
 
-    testWidgets('es wandert nach unten und bringt den Öffnen-Knopf mit', (
+    testWidgets('es kommt aufs Pult, und unten steht der Öffnen-Knopf', (
       tester,
     ) async {
       useTallView(tester);
@@ -418,15 +418,15 @@ void main() {
       await tester.tap(find.text(schlaf.name));
       await tester.pumpAndSettle();
 
-      expect(find.text('Für einen Punkt öffnen'), findsOneWidget);
+      expect(find.text('Öffnen'), findsOneWidget);
       expect(
-        tester.getCenter(find.text('Für einen Punkt öffnen')).dy,
-        lessThan(tester.getCenter(find.text(schlaf.name)).dy),
-        reason: 'Der Knopf steht über dem Knoten (ADR-0026, Punkt 4).',
+        tester.getCenter(find.text('Öffnen')).dy,
+        greaterThan(tester.getCenter(find.byType(BuchKnoten).first).dy),
+        reason: 'Die Leiste liegt unten, über keinem Buch (ADR-0112).',
       );
     });
 
-    testWidgets('ein Blatt zeigt eine leere Ebene statt sofort zu öffnen', (
+    testWidgets('ein Buch ohne Kinder bleibt im Regal und wird nur gewählt', (
       tester,
     ) async {
       useTallView(tester);
@@ -438,11 +438,15 @@ void main() {
 
       await tester.tap(find.text(schlaf.name));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(schlafThema.name));
+      await tester.tap(find.text(schlafThema.regalName));
       await tester.pumpAndSettle();
 
-      // Nur noch der Startknoten selbst — über ihm geht es nicht weiter.
-      expect(find.byType(NodeBubble), findsOneWidget);
+      final pult = tester.widget<PultBuch>(find.byType(PultBuch));
+      expect(pult.node.id, schlaf.id, reason: 'das Pult bleibt');
+      expect(find.byType(BuchKnoten), findsWidgets);
+      // Auf dem Schild der kurze Name, in der Leiste der ganze Titel.
+      expect(find.text(schlafThema.name), findsOneWidget);
+      expect(find.byType(LessonScreen), findsNothing);
       expect(container.read(spentTheoryPointsProvider), 1); // die Wurzel
     });
 
@@ -456,7 +460,7 @@ void main() {
 
       await tester.tap(find.text(schlaf.name));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Für einen Punkt öffnen'));
+      await tester.tap(find.text('Öffnen'));
       await tester.pumpAndSettle();
 
       expect(container.read(spentTheoryPointsProvider), 2);
@@ -484,12 +488,12 @@ void main() {
 
       await tester.tap(find.text(schlaf.name));
       await tester.pumpAndSettle();
-      expect(find.text('Für einen Punkt öffnen'), findsOneWidget);
+      expect(find.text('Öffnen'), findsOneWidget);
 
-      await tester.tap(find.text(schlaf.name));
+      await tester.tap(find.byType(PultBuch));
       await tester.pumpAndSettle();
 
-      expect(find.text('Für einen Punkt öffnen'), findsNothing);
+      expect(find.text('Öffnen'), findsNothing);
       expect(container.read(spentTheoryPointsProvider), 1); // die Wurzel
     });
 
@@ -502,12 +506,10 @@ void main() {
 
       await pumpTree(tester, container);
 
-      final wurzel = theoryGraph.nodeById(theoryRootIds.first)!;
-
       expect(find.byType(NodeActionPanel), findsNothing);
-      expect(find.text('Seite lesen'), findsNothing);
+      expect(find.text('Lesen'), findsNothing);
 
-      await tester.tap(find.text(wurzel.name).last);
+      await tester.tap(find.byType(PultBuch));
       await tester.pumpAndSettle();
 
       expect(find.byType(NodeActionPanel), findsOneWidget);
@@ -568,7 +570,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Du brauchst einen Punkt'), findsOneWidget);
-      expect(find.text('Für einen Punkt öffnen'), findsNothing);
+      expect(find.text('Öffnen'), findsNothing);
     });
 
     testWidgets('ein Knoten verrät nicht, dass er eine Fähigkeit bringt', (
@@ -591,7 +593,7 @@ void main() {
 
       await tester.tap(find.text(ebene.name));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(mitFaehigkeit.name));
+      await tester.tap(find.text(mitFaehigkeit.regalName));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Fähigkeit'), findsNothing);
@@ -606,7 +608,7 @@ void main() {
       );
     });
 
-    testWidgets('das Fragezeichen steht in jedem Gebiet am rechten Rand', (
+    testWidgets('das Fragezeichen steht in jedem Gebiet oben rechts', (
       tester,
     ) async {
       useTallView(tester);
@@ -632,7 +634,7 @@ void main() {
         }
       }
       expect(stellen, hasLength(1), reason: 'immer an derselben Stelle');
-      expect(stellen.single, greaterThan(breite - 40));
+      expect(stellen.single, greaterThan(breite - 140));
     });
 
     testWidgets('eine bestandene Seite bietet keinen Knopf mehr an', (
@@ -653,13 +655,13 @@ void main() {
       );
 
       await _pumpTree(tester, container);
-      await tester.tap(find.text(wurzel.name).last);
+      await tester.tap(find.byType(PultBuch));
       await tester.pumpAndSettle();
 
       expect(find.byType(NodeActionPanel), findsOneWidget);
-      expect(find.text('Seite noch einmal lesen'), findsNothing);
-      expect(find.text('Seite lesen'), findsNothing);
-      expect(find.textContaining('Bestanden'), findsOneWidget);
+      expect(find.text('Lesen'), findsNothing);
+      expect(find.byType(FilledButton), findsNothing);
+      expect(find.text('Nachlesen'), findsOneWidget);
     });
 
     testWidgets('nachlesen geht weiter — über den Knoten selbst', (
@@ -676,12 +678,10 @@ void main() {
       );
 
       await _pumpTree(tester, container);
-      await tester.tap(find.text(wurzel.name).last);
+      await tester.tap(find.byType(PultBuch));
       await tester.pumpAndSettle();
 
-      // Die Zeile ist selbst der Knopf — sonst gäbe es gar keinen Weg
-      // mehr zurück in eine bestandene Seite.
-      await tester.tap(find.textContaining('Bestanden'));
+      await tester.tap(find.text('Nachlesen'));
       await tester.pumpAndSettle();
 
       expect(find.byType(LessonScreen), findsOneWidget);
@@ -696,18 +696,11 @@ void main() {
 
       await pumpTree(tester, container);
 
-      // Der Name kann schon vorher dastehen — als Vorschlag. Gezählt
-      // wird, dass er mit dem Wechsel dazukommt: als Überschrift.
-      final zweitesGebiet = theoryGraph.nodeById(theoryRootIds[1])!;
-      final vorher = find.text(zweitesGebiet.name).evaluate().length;
-
       await tester.tap(find.byIcon(Icons.chevron_right_rounded));
       await tester.pumpAndSettle();
 
-      expect(
-        find.text(zweitesGebiet.name).evaluate().length,
-        greaterThan(vorher),
-      );
+      final pult = tester.widget<PultBuch>(find.byType(PultBuch));
+      expect(pult.node.id, theoryRootIds[1]);
     });
 
     testWidgets('am Rand der Reihe führt der Pfeil nirgendwohin', (
@@ -721,11 +714,11 @@ void main() {
 
       await pumpTree(tester, container);
 
-      final erstes = theoryGraph.nodeById(theoryRootIds.first)!;
       await tester.tap(find.byIcon(Icons.chevron_left_rounded));
       await tester.pumpAndSettle();
 
-      expect(find.text(erstes.name), findsWidgets);
+      final pult = tester.widget<PultBuch>(find.byType(PultBuch));
+      expect(pult.node.id, theoryRootIds.first);
     });
 
     testWidgets('eine offene Wurzel führt zu ihrer Seite', (tester) async {
@@ -734,12 +727,10 @@ void main() {
       addTearDown(container.dispose);
 
       await pumpTree(tester, container);
-      await tester.tap(
-        find.text(theoryGraph.nodeById(theoryRootIds.first)!.name).last,
-      );
+      await tester.tap(find.byType(PultBuch));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Seite lesen'));
+      await tester.tap(find.text('Lesen'));
       await tester.pumpAndSettle();
 
       expect(find.byType(LessonScreen), findsOneWidget);

@@ -190,6 +190,29 @@ abstract final class Palette {
   static const Color gebietGesellschaftOnDark = Color(0xFFE093B8);
   static const Color gebietGesellschaftPapier = Color(0xFF8E2559);
 
+  // Das Leder der Bücher im Regal der Theorie (ADR-0112): kräftiger als auf
+  // Stein, sonst hebt sich der Einband nicht vom Holz ab.
+  static const Color einbandKoerper = Color(0xFFD65422);
+  static const Color einbandGeist = Color(0xFF4678BE);
+  static const Color einbandWissenschaft = Color(0xFF7D4FB8);
+  static const Color einbandGesellschaft = Color(0xFFC24B80);
+  static const Color einbandGesperrt = Color(0xFF6E645C);
+
+  // Flächen und leise Schrift in einem Raum aus Holz (`HolzRaum`).
+  static const Color holzFlaecheHell = Color(0xFF5E3B23);
+  static const Color holzFlaeche = Color(0xFF432816);
+  static const Color holzTief = Color(0xFF2E1A0E);
+  static const Color holzLeise = Color(0xFFD9C3A0);
+
+  // Was im Regal sonst gemalt wird: Wurzeln, Siegel und der Druck im
+  // aufgeschlagenen Buch.
+  static const Color wurzelRand = Color(0xFF20120C);
+  static const Color wurzelTrocken = Color(0xFF4E3726);
+  static const Color siegel = Color(0xFF26623A);
+  static const Color siegelRand = Color(0xFFC49C54);
+  static const Color zeichenGesperrt = Color(0xFF9A9084);
+  static const Color zeichenImBuch = Color(0xFF603A1E);
+
   // ---------------------------------------------------------------
   // Die Raumzeile der Tagesgrube (ADR-0072)
   // ---------------------------------------------------------------

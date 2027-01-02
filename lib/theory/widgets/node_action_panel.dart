@@ -1,27 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:theory/theory.dart';
 
+import '../../ui/holz.dart';
 import '../../ui/palette.dart';
 import 'node_state.dart';
-import '../../ui/holz.dart';
-import '../../ui/druck.dart';
+import 'tree_overview.dart';
 
-/// Was mit dem Startknoten geschehen soll.
+/// Was mit dem gewählten Buch geschehen soll.
 enum NodeAction { read, open }
 
-/// Der Handlungsknopf **über** dem Startknoten (ADR-0026, Punkt 4).
+/// **Die Leiste unten** (ADR-0112): das gewählte Buch mit vollem Titel und
+/// einem Satz, daneben der eine Knopf.
 ///
 /// **Antippen und Öffnen sind zwei Dinge, weil ein Knoten zwei Dinge
 /// ist:** ein Ort im Baum und eine Seite zum Lesen. Lägen beide auf
-/// derselben Geste, gäbe man beim Erkunden versehentlich Punkte aus.
-/// Deshalb zieht ein Druck auf ein Kind es nur herein — geöffnet wird
-/// hier, oder mit einem zweiten Druck auf den Knoten selbst.
-///
-/// **Er ersetzt das alte Detailblatt** (`node_sheet.dart`). Ein Blatt von
-/// unten war die richtige Antwort, solange alle vierundzwanzig Knoten auf
-/// einer Fläche lagen und ein angetippter Knoten sonst nirgends Platz
-/// hatte, sich zu erklären. Jetzt hat er den Platz, und ein Blatt wäre
-/// eine Ebene zu viel.
+/// derselben Geste, gäbe man beim Erkunden versehentlich Punkte aus
+/// (ADR-0026). Bis ADR-0112 stand der Knopf über dem Startknoten; dort
+/// liegen jetzt Bücher, und unten ist er beim Daumen.
 ///
 /// Bei *zu teuer* und *unerreichbar* steht hier ein Satz statt eines
 /// Knopfes. Ein grauer Knopf, der nichts tut, ist die schlechtere Antwort
@@ -31,7 +26,6 @@ class NodeActionPanel extends StatelessWidget {
     required this.node,
     required this.state,
     required this.availablePoints,
-    required this.farbe,
     required this.onAction,
     super.key,
   });
@@ -39,128 +33,82 @@ class NodeActionPanel extends StatelessWidget {
   final TheoryNode node;
   final NodeState state;
   final int availablePoints;
-
-  /// Die Farbe des Gebiets, auf Stein — das Häkchen einer
-  /// bestandenen Seite, wie am Knoten darunter.
-  final Color farbe;
   final ValueChanged<NodeAction> onAction;
 
   @override
   Widget build(BuildContext context) {
     return HolzKarte(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
+      child: Row(
         children: <Widget>[
-          Flexible(
-            child: Text(
-              node.summary,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Palette.textDim,
-                fontSize: 12.5,
-                height: 1.3,
-              ),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  node.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Palette.text,
+                    fontSize: 15,
+                    height: 1.1,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  _hinweis ?? node.summary,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Palette.holzLeise,
+                    fontSize: 12.5,
+                    height: 1.15,
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 10),
-          _action(),
+          if (_knopf case final Widget knopf) ...<Widget>[
+            const SizedBox(width: 10),
+            knopf,
+          ],
         ],
       ),
     );
   }
 
-  Widget _action() {
-    switch (state) {
-      case NodeState.passed:
-        // **Kein Knopf mehr.** Eine bestandene Seite hat nichts offen;
-        // ein Knopf dort verspricht eine Handlung, wo es keine gibt --
-        // und beim Oeffnen eines Gebiets steht er jedes Mal unter dem
-        // Startknoten, den man laengst gelesen hat.
-        //
-        // Nachlesen geht weiter: ein Druck auf den Knoten selbst. Der
-        // Satz sagt es, damit der Weg nicht verschwindet.
-        return _passed();
-      case NodeState.open:
-        return _button(
-          label: 'Seite lesen',
-          icon: Icons.menu_book_outlined,
-          result: NodeAction.read,
-        );
-      case NodeState.affordable:
-        return _button(
-          label: node.cost == 1
-              ? 'Für einen Punkt öffnen'
-              : 'Für ${node.cost} Punkte öffnen',
-          icon: Icons.lock_open_rounded,
-          result: NodeAction.open,
-        );
-      case NodeState.tooExpensive:
-        return _hint(
-          'Du brauchst ${node.cost == 1 ? "einen Punkt" : "${node.cost} Punkte"}'
+  String? get _hinweis => switch (state) {
+    NodeState.tooExpensive =>
+      'Du brauchst ${node.cost == 1 ? "einen Punkt" : "${node.cost} Punkte"}'
           ' — du hast $availablePoints. Jeder Aufstieg gibt einen.',
-        );
-      case NodeState.unreachable:
-        return _hint(
-          'Erst einen Knoten davor öffnen. Einer der beiden genügt, wenn '
-          'dieser zwei Gebiete verbindet.',
-        );
-    }
-  }
+    NodeState.unreachable => 'Erst das Buch davor öffnen.',
+    _ => null,
+  };
 
-  /// **Die Zeile ist selbst der Knopf.**
-  ///
-  /// Sie muss es sein: Seit der Druck auf den Knoten das Blatt nur noch
-  /// auf- und zuklappt, gaebe es sonst gar keinen Weg mehr zurueck in
-  /// eine bestandene Seite. Ein Satz, der zum Antippen auffordert und
-  /// nicht antippbar ist, waere die schlechteste Fassung davon.
-  Widget _passed() {
-    return Druck(
-      child: InkWell(
-        onTap: () => onAction(NodeAction.read),
-        borderRadius: BorderRadius.circular(8),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(Icons.check_circle, size: 15, color: farbe),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  'Bestanden — zum Nachlesen antippen',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Palette.muted, fontSize: 12.5),
-                ),
-              ),
-            ],
-          ),
-        ),
+  Widget? get _knopf => switch (state) {
+    // Nachlesen geht immer, steht aber nicht als Aufforderung da.
+    NodeState.passed => TextButton(
+      onPressed: () => onAction(NodeAction.read),
+      child: const Text('Nachlesen'),
+    ),
+    NodeState.open => FilledButton(
+      onPressed: () => onAction(NodeAction.read),
+      child: const Text('Lesen'),
+    ),
+    NodeState.affordable => FilledButton(
+      onPressed: () => onAction(NodeAction.open),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          const Text('Öffnen'),
+          const SizedBox(width: 8),
+          PunktPreis(cost: node.cost),
+        ],
       ),
-    );
-  }
-
-  Widget _button({
-    required String label,
-    required IconData icon,
-    required NodeAction result,
-  }) {
-    return FilledButton.icon(
-      onPressed: () => onAction(result),
-      icon: Icon(icon, size: 18),
-      label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-    );
-  }
-
-  Widget _hint(String text) {
-    return Text(
-      text,
-      textAlign: TextAlign.center,
-      style: const TextStyle(color: Palette.muted, fontSize: 12, height: 1.35),
-    );
-  }
+    ),
+    NodeState.tooExpensive || NodeState.unreachable => null,
+  };
 }

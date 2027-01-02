@@ -26,8 +26,9 @@ import 'package:lifes_game/statistik/statistik_screen.dart';
 import 'package:lifes_game/statistik/statistik_text.dart';
 import 'package:lifes_game/theory/lesson_screen.dart';
 import 'package:lifes_game/theory/skill_tree_screen.dart';
-import 'package:lifes_game/theory/widgets/node_bubble.dart';
+import 'package:lifes_game/theory/widgets/buch_knoten.dart';
 import 'package:lifes_game/theory/widgets/seiten_farbe.dart';
+import 'package:lifes_game/theory/widgets/tree_view.dart';
 import 'package:lifes_game/ui/anschlagtafel.dart';
 import 'package:lifes_game/ui/beute_flug.dart';
 import 'package:lifes_game/ui/palette.dart';
@@ -146,12 +147,18 @@ void main() {
 
     Color farbeVon(WidgetTester tester, String nodeId) {
       return tester
-          .widget<NodeBubble>(
+          .widget<BuchKnoten>(
             find.byWidgetPredicate(
-              (w) => w is NodeBubble && w.node.id == nodeId,
+              (w) => w is BuchKnoten && w.node.id == nodeId,
             ),
           )
           .farbe;
+    }
+
+    Color farbeDesPults(WidgetTester tester, String nodeId) {
+      final pult = tester.widget<PultBuch>(find.byType(PultBuch));
+      expect(pult.node.id, nodeId);
+      return pult.farbe;
     }
 
     testWidgets('jeder Knoten trägt die Farbe des Gebiets, in dem er steht', (
@@ -166,14 +173,20 @@ void main() {
       );
       await tester.pump();
 
-      expect(farbeVon(tester, 'koerper'), GebietFarbe.leder(SkillArea.koerper));
+      expect(
+        farbeDesPults(tester, 'koerper'),
+        GebietFarbe.leder(SkillArea.koerper),
+      );
 
       // Nach Geist: *Stress* hängt dort direkt — und ist dort blau, obwohl
       // sein Zuhause Körper ist.
       await tester.tap(find.byIcon(Icons.chevron_right_rounded).first);
       await tester.pumpAndSettle();
 
-      expect(farbeVon(tester, 'geist'), GebietFarbe.leder(SkillArea.geist));
+      expect(
+        farbeDesPults(tester, 'geist'),
+        GebietFarbe.leder(SkillArea.geist),
+      );
       expect(
         farbeVon(tester, 'koerper-stress'),
         GebietFarbe.leder(SkillArea.geist),

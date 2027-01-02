@@ -321,6 +321,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/audio/sound_effects.dart` | welcher Klang zu welchem Moment gehört — **eine Tabelle**, in Tests stumm | Flutter |
 | `lib/ui/holz.dart` | Knopf, Karte, Dialog, Blatt, Balken — **über das Theme**, nicht je Knopf; `HolzKarte`, `HolzDialog`, `HolzBlatt` für jede Fläche. **Die Namen sind älter als das Aussehen**: Seit [ADR-0110](docs/decisions/0110-stein-und-metall.md) ist alles Stein und Metall; `golden: true` für Belohnungen, `Holz.wichtigerKnopf` für den einen wichtigen Knopf | Flutter |
 | `lib/ui/flaeche.dart` | **Stein und Metall — eine Stelle** ([ADR-0110](docs/decisions/0110-stein-und-metall.md)): `Flaeche.karte`, `knopf`, `form` (abgeschrägte Ecken), `SteinMaler` (Maserung und Runen), `ItemMaler` (Schein in der Farbe der Seltenheit) | Flutter |
+| `lib/ui/holz_raum.dart` | **ein Raum aus Holz** (`HolzRaum`, 02.01.2027): in der Theorie sind Karten, Blätter und leise Schrift warm statt blau — `HolzKarte` fragt dort nach; gilt auch in Dialogen, **eine neue Seite braucht ihren eigenen** (`Bibliothek` legt ihn um sich) | Flutter |
 | `lib/ui/umgebung.dart` | **der Ort hinter einem Bildschirm**, der kein gemaltes Bild hat: Steinkreis, Säulenhalle, Sternwarte, Archiv (`Ort`), dazu Nebel und Funken, höchstens zwölf Bilder je Sekunde; gezeichnet in `umgebung_maler.dart`, in Tests still (`Umgebung.lebt`) | Flutter |
 | `lib/ui/tafel_um_inhalt.dart` | legt die Tafel eines Dialogs um das, was zu sehen ist — ein `AlertDialog` nimmt sonst die volle Höhe | Flutter |
 | `lib/ui/item_glanz.dart` | **der Glanz auf Ausrüstung**: ab Selten zieht einmal ein Lichtstreif darüber, Legendäres funkelt; in Tests still (`ItemGlanz.lebt`) | Flutter |
@@ -373,11 +374,16 @@ durch die Grube ersetzt und gelöscht.
 | `lib/combat/widgets/siegerblatt_funde.dart` | **die Funde im Siegerblatt** (ADR-0083): drehen sich nacheinander um, **das Seltenste zuletzt**, Pfeil gegen das Getragene, Tipp öffnet das Blatt, Häkchen verkaufen | Flutter |
 | `lib/theory/theory_controller.dart` | Riverpod-Brücke Inhalt ↔ UI, **enthält keine Regeln** | Flutter |
 | `lib/theory/skill_tree_screen.dart` | vier Gebiete zum Wischen, Kopfzeile — **immer offen**, schlägt den Weg der Grundlagen vor; **solange die erste Seite fehlt, steht statt des Baums der Einstieg**: drei Seiten (`einstiegVorschlaegeProvider`) und „Baum selbst erkunden“ | Flutter |
-| `lib/theory/widgets/tree_view.dart` | ein Gebiet: Startknoten unten, eine Ebene darüber | Flutter |
-| `lib/theory/widgets/tree_layout.dart` | wo jeder Knoten sitzt — reine Rechnung, testbar | Flutter |
-| `lib/theory/widgets/tree_painter.dart` | die Verbindungslinien | Flutter |
-| `lib/theory/widgets/node_action_panel.dart` | der Knopf **über** dem Startknoten | Flutter |
-| `lib/theory/widgets/tree_overview.dart` | **der Überblick**: vier Gebiete mit Stand, „Weiterlesen“, Legende ([ADR-0056](docs/decisions/0056-ueberblick-im-wissensbaum.md)) | Flutter |
+| `lib/theory/widgets/tree_view.dart` | **ein Gebiet als Bücherregal** ([ADR-0112](docs/decisions/0112-die-theorie-als-buecherregal.md)): unten das Pult (`PultBuch`), darüber eine Ebene Bücher, im Bogen „Weiterlesen“, unten die Leiste des gewählten Buchs | Flutter |
+| `lib/theory/widgets/regal_layout.dart` | wo jedes Buch und jedes Schild im Regalbild steht, und welchen Weg die Wurzel nimmt — reine Rechnung; **höchstens sieben Bücher**; wer das Bild tauscht, misst hier neu | Flutter |
+| `lib/theory/widgets/regal_wurzeln.dart` | die Wurzeln vom Pult zu den Büchern: leuchtend, wo offen, sonst trocken | Flutter |
+| `lib/theory/widgets/theorie_buch.dart` | **welches Bild ein Knoten je Zustand trägt** (`TheorieBuch`), für Regal und Legende; dazu `NodeZeichen`, das gerasterte Zeichen | Flutter |
+| `lib/theory/widgets/buch_knoten.dart` | ein Buch samt Messingschild im Regal (`BuchKnoten`, `StaubBuch`, `KnotenSchild`) | Flutter |
+| `lib/theory/widgets/messing_schild.dart` | das Messingschild, in der Mitte zu dehnen | Flutter |
+| `lib/theory/widgets/regal_licht.dart` | Laterne und Kerze flackern, zehn Bilder je Sekunde; in Tests still (`RegalLicht.flackert`) | Flutter |
+| `tool/theorieregal.py` | schneidet Regal, Bücher, Ketten, Pult und Schilder aus `docs/vorlagen/theorie/` und rastert die Zeichen der Knoten (Python mit Pillow, numpy und scipy) | Python |
+| `lib/theory/widgets/node_action_panel.dart` | die Leiste unten: voller Titel, ein Satz, ein Knopf (ADR-0112) | Flutter |
+| `lib/theory/widgets/tree_overview.dart` | **der Überblick**: vier Gebiete mit Stand, die Zeile „Weiterlesen“, Legende ([ADR-0056](docs/decisions/0056-ueberblick-im-wissensbaum.md)) | Flutter |
 | `lib/theory/widgets/node_state.dart` | in welchem Zustand ein Knoten ist — eine Stelle | Flutter |
 | `lib/theory/lesson_screen.dart` | **in der Bibliothek**: Rätsel beim Mentor → Buch → der Mentor fragt ab → Ergebnis → **direkt zur nächsten Seite** ([ADR-0097](docs/decisions/0097-theorie-in-der-bibliothek.md)); Klang und Vibration je Antwort, Konfetti bei drei von drei, **gefeiert wird, wenn gezählt ist** | Flutter |
 | `lib/theory/antwort_klang.dart` | **wie eine Antwort klingt**: richtig klettert die Tonleiter, eine Stufe je Antwort in Folge; falsch klingt dumpf — reine Rechnung | Flutter |
@@ -413,7 +419,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1264 Tests
+flutter test             # 1256 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation
@@ -727,7 +733,8 @@ Mach es offensichtlich). Überschriften
 ohne Inhalt stehen als `TheoryPlaceholder` grau im Bild und lassen sich
 nicht öffnen. **Wer eine befüllt**, nimmt sie aus `theoryPlaceholders`
 und trägt sie mit **derselben Id** als Knoten ein — samt Einführungsseite
-in `area_pages.dart`.
+in `area_pages.dart`. **Ein langer Titel braucht `kurz`** für das Schild im
+Regal, und mehr als sieben Kinder passen nicht hinein (ADR-0112).
 
 **Jeder Knoten kostet einen Punkt, auch die Wurzeln**
 ([ADR-0051](docs/decisions/0051-wurzeln-kosten-einen-punkt.md)) **und

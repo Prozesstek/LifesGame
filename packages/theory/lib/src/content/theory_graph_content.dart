@@ -79,6 +79,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'koerper-bewegung',
+      kurz: 'Kleinste Dosis',
       lesson: koerperBranch.lessons[1],
       iconId: 'run',
       // Funkenstoß kam bis ADR-0079 von hier; jetzt bringt ihn die
@@ -87,6 +88,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'kraft-hypertrophie',
+      kurz: 'Muskelwachstum',
       lesson: hypertrophiePage,
       iconId: 'muscle',
       parentIds: <String>['kraft-muskulatur'],
@@ -94,6 +96,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'kraft-intensitaet',
+      kurz: 'Nah ans Versagen',
       lesson: intensitaetPage,
       iconId: 'gauge',
       parentIds: <String>['kraft-muskulatur'],
@@ -114,6 +117,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'kraft-muskelkater',
+      kurz: 'Muskelkater',
       lesson: muskelkaterPage,
       iconId: 'recovery',
       parentIds: <String>['kraft-muskulatur'],
@@ -126,12 +130,14 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'ausdauer-herz',
+      kurz: 'Das Herz',
       lesson: herzPage,
       iconId: 'heartbeat',
       parentIds: <String>['ausdauer-fitness'],
     ),
     const TheoryNode(
       id: 'ausdauer-vo2max',
+      kurz: 'VO₂max',
       lesson: vo2maxPage,
       iconId: 'lungs',
       parentIds: <String>['ausdauer-fitness'],
@@ -152,6 +158,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'ausdauer-energie',
+      kurz: 'Energie',
       lesson: energiePage,
       iconId: 'battery',
       parentIds: <String>['ausdauer-fitness'],
@@ -164,6 +171,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'koerper-ernaehrung',
+      kurz: 'Essen & Umgebung',
       lesson: koerperBranch.lessons[2],
       iconId: 'food',
       parentIds: const <String>['ernaehrung'],
@@ -178,6 +186,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'koerper-schlaf',
+      kurz: 'Schlaf',
       lesson: koerperBranch.lessons[0],
       iconId: 'sleep',
       parentIds: const <String>['schlaf-regeneration'],
@@ -185,6 +194,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'koerper-erholung',
+      kurz: 'Erholung',
       lesson: erholungPage,
       iconId: 'pause',
       parentIds: <String>['schlaf-regeneration'],
@@ -192,6 +202,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'koerper-stress',
+      kurz: 'Stress',
       lesson: stressPage,
       iconId: 'storm',
       parentIds: <String>['schlaf-regeneration', 'geist'],
@@ -208,6 +219,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'geist-aufmerksamkeit',
+      kurz: 'Aufmerksamkeit',
       lesson: geistBranch.lessons[0],
       iconId: 'focus',
       parentIds: const <String>['geist-psychologie'],
@@ -215,6 +227,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'geist-wiederholung',
+      kurz: 'Wiederholen',
       lesson: wiederholungPage,
       iconId: 'repeat',
       parentIds: <String>['geist-psychologie'],
@@ -222,6 +235,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'psychologie-konformitaet',
+      kurz: 'Macht der Mehrheit',
       lesson: aschPage,
       iconId: 'crowd',
       parentIds: <String>['geist-psychologie'],
@@ -242,6 +256,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'psychologie-gedaechtnis',
+      kurz: 'Erinnerung',
       lesson: gedaechtnisPage,
       iconId: 'memory',
       parentIds: <String>['geist-psychologie'],
@@ -249,6 +264,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'psychologie-emotionen',
+      kurz: 'Gefühle',
       lesson: emotionenPage,
       iconId: 'emotion',
       parentIds: <String>['geist-psychologie'],
@@ -262,6 +278,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'geist-gedanken',
+      kurz: 'Gedanken',
       lesson: geistBranch.lessons[1],
       iconId: 'thought',
       parentIds: const <String>['selbstentwicklung'],
@@ -269,12 +286,14 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'geist-unbehagen',
+      kurz: 'Unbehagen',
       lesson: geistBranch.lessons[2],
       iconId: 'endure',
       parentIds: const <String>['selbstentwicklung'],
     ),
     const TheoryNode(
       id: 'geist-motivation',
+      kurz: 'Motivation',
       lesson: motivationPage,
       iconId: 'spark',
       parentIds: <String>['selbstentwicklung'],
@@ -295,12 +314,14 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'gewohnheiten-systeme',
+      kurz: 'Systeme',
       lesson: habitsBranch.lessons[0],
       iconId: 'plan',
       parentIds: const <String>['gewohnheiten'],
     ),
     TheoryNode(
       id: 'gewohnheiten-schleife',
+      kurz: 'Die Schleife',
       lesson: habitsBranch.lessons[1],
       iconId: 'repeat',
       parentIds: const <String>['gewohnheiten'],
@@ -313,6 +334,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'gewohnheiten-offensichtlich',
+      kurz: 'Offensichtlich',
       lesson: offensichtlichPage,
       iconId: 'eye',
       parentIds: <String>['gewohnheiten-vier-regeln'],
@@ -320,12 +342,14 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'gewohnheiten-attraktiv',
+      kurz: 'Attraktiv',
       lesson: attraktivPage,
       iconId: 'spark',
       parentIds: <String>['gewohnheiten-vier-regeln'],
     ),
     TheoryNode(
       id: 'gewohnheiten-zwei-minuten',
+      kurz: 'Zwei Minuten',
       lesson: habitsBranch.lessons[2],
       iconId: 'intervals',
       parentIds: const <String>['gewohnheiten-vier-regeln'],
@@ -333,6 +357,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'gewohnheiten-nie-zweimal',
+      kurz: 'Nie zweimal',
       lesson: habitsBranch.lessons[3],
       iconId: 'link',
       parentIds: const <String>['gewohnheiten'],
@@ -351,6 +376,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'philosophie-stoizismus',
+      kurz: 'Stoizismus',
       lesson: stoizismusPage,
       iconId: 'stoic',
       parentIds: <String>['philosophie'],
@@ -358,24 +384,28 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'philosophie-ethik',
+      kurz: 'Ethik',
       lesson: ethikPage,
       iconId: 'ethics',
       parentIds: <String>['philosophie'],
     ),
     const TheoryNode(
       id: 'philosophie-fehlschluesse',
+      kurz: 'Fehlschlüsse',
       lesson: fehlschluessePage,
       iconId: 'fallacy',
       parentIds: <String>['philosophie'],
     ),
     const TheoryNode(
       id: 'philosophie-sokrates',
+      kurz: 'Sokrates',
       lesson: sokratesPage,
       iconId: 'dialogue',
       parentIds: <String>['philosophie'],
     ),
     const TheoryNode(
       id: 'philosophie-existenzialismus',
+      kurz: 'Freiheit & Sinn',
       lesson: existenzialismusPage,
       iconId: 'boulder',
       parentIds: <String>['philosophie'],
@@ -387,12 +417,14 @@ final TheoryGraph theoryGraph = TheoryGraph(
     // ----------------------------------------------------------------
     const TheoryNode(
       id: 'wissenschaftliches-denken',
+      kurz: 'Wissenschaftlich denken',
       lesson: denkenPage,
       iconId: 'method',
       parentIds: <String>['wissenschaft'],
     ),
     TheoryNode(
       id: 'wissenschaft-quelle',
+      kurz: 'Quellen',
       lesson: wissenschaftBranch.lessons[0],
       iconId: 'question',
       parentIds: const <String>['wissenschaftliches-denken'],
@@ -400,6 +432,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'wissenschaft-ursache',
+      kurz: 'Ursache',
       lesson: wissenschaftBranch.lessons[1],
       iconId: 'link',
       parentIds: const <String>['wissenschaftliches-denken'],
@@ -407,6 +440,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'wissenschaft-selbsttest',
+      kurz: 'Selbsttest',
       lesson: wissenschaftBranch.lessons[2],
       iconId: 'flask',
       parentIds: const <String>['wissenschaftliches-denken'],
@@ -414,12 +448,14 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'wissenschaft-stichprobe',
+      kurz: 'Stichprobe',
       lesson: stichprobePage,
       iconId: 'dice',
       parentIds: <String>['wissenschaftliches-denken'],
     ),
     const TheoryNode(
       id: 'wissenschaft-studie',
+      kurz: 'Studien',
       lesson: studieLesenPage,
       iconId: 'news',
       parentIds: <String>['wissenschaftliches-denken'],
@@ -437,6 +473,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'gesellschaft-umfeld',
+      kurz: 'Umfeld',
       lesson: gesellschaftBranch.lessons[0],
       iconId: 'people',
       parentIds: const <String>['beziehungen'],
@@ -444,12 +481,14 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     TheoryNode(
       id: 'gesellschaft-zugehoerigkeit',
+      kurz: 'Zugehörigkeit',
       lesson: gesellschaftBranch.lessons[1],
       iconId: 'heart',
       parentIds: const <String>['beziehungen'],
     ),
     TheoryNode(
       id: 'gesellschaft-grenzen',
+      kurz: 'Nein sagen',
       lesson: gesellschaftBranch.lessons[2],
       iconId: 'hand',
       parentIds: const <String>['beziehungen'],
@@ -457,6 +496,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'gesellschaft-hilfe',
+      kurz: 'Um Hilfe bitten',
       lesson: hilfeBittenPage,
       iconId: 'ask',
       parentIds: <String>['beziehungen'],
@@ -471,6 +511,7 @@ final TheoryGraph theoryGraph = TheoryGraph(
     ),
     const TheoryNode(
       id: 'gesellschaft-vergleich',
+      kurz: 'Vergleichen',
       lesson: vergleichPage,
       iconId: 'scale',
       parentIds: <String>['medien-information', 'geist'],

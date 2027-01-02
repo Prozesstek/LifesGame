@@ -11,6 +11,7 @@ import '../../home/erster_start_provider.dart';
 import '../../skills/gebiet_farbe.dart';
 import '../../ui/aufstieg.dart';
 import '../../ui/druck.dart';
+import '../../ui/holz_raum.dart';
 import '../../ui/palette.dart';
 import '../review_controller.dart';
 import '../review_flow.dart';
@@ -227,7 +228,9 @@ class _Zeile extends StatelessWidget {
       true => 'Rückfrage des Tages: richtig$wann',
       false => 'Rückfrage des Tages: daneben$wann',
     };
-    final farbe = offen ? offenFarbe : Palette.textOnDarkDim;
+    final farbe = offen
+        ? offenFarbe
+        : HolzRaum.leise(context, Palette.textOnDarkDim);
     final stil = TextStyle(
       fontSize: 12,
       fontWeight: offen ? FontWeight.bold : FontWeight.normal,

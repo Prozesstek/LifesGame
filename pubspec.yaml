@@ -124,6 +124,10 @@ flutter:
     # des Startbildschirms und seine Charakter-Fassung.
     - assets/UI/
     # Der Mentor (ADR-0079): Figur und Kopf, aus Frederiks Bild vom 03.11.
+    # Das Bücherregal der Theorie (ADR-0112), geschnitten mit
+    # `tool/theorieregal.py`.
+    - assets/Theorie/
+    - assets/Theorie/Zeichen/
     - assets/Mentor/
 
     # Klaenge. Welche Datei zu welchem Anlass gehoert, entscheidet

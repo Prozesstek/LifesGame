@@ -5,9 +5,9 @@ import '../../skills/gebiet_farbe.dart';
 import '../../ui/druck.dart';
 import '../../ui/holz.dart';
 import '../../ui/palette.dart';
-import 'node_bubble.dart';
 import 'node_icon.dart';
 import 'node_state.dart';
+import 'theorie_buch.dart';
 
 /// Der Überblick über dem Baum (ADR-0056): vier Gebiete mit ihrem Stand,
 /// antippen springt hin. Jede Kachel in der Farbe ihres Gebiets.
@@ -33,7 +33,7 @@ class AreaProgressRow extends StatelessWidget {
     return Row(
       children: <Widget>[
         for (var i = 0; i < areas.length; i++) ...<Widget>[
-          if (i > 0) const SizedBox(width: 6),
+          if (i > 0) const SizedBox(width: 5),
           Expanded(
             child: _AreaTile(
               node: areas[i].$1,
@@ -66,7 +66,7 @@ class _AreaTile extends StatelessWidget {
     final anteil = stand.total == 0 ? 0.0 : stand.passed / stand.total;
     final fertig = stand.total > 0 && stand.passed >= stand.total;
     final gebiet = GebietFarbe.vonWurzel(node.id, dunkel: true);
-    final farbe = selected ? gebiet : Palette.textOnDarkDim;
+    final farbe = selected ? gebiet : Palette.holzLeise;
 
     return Semantics(
       button: true,
@@ -77,8 +77,13 @@ class _AreaTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(8),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(6, 6, 6, 7),
+            padding: const EdgeInsets.fromLTRB(5, 5, 5, 6),
             decoration: BoxDecoration(
+              color: Color.lerp(
+                Palette.holzTief,
+                gebiet,
+                selected ? 0.28 : 0.08,
+              )!.withValues(alpha: 0.9),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
                 color: selected ? gebiet : gebiet.withValues(alpha: 0.35),
@@ -88,6 +93,19 @@ class _AreaTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    node.name,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: selected ? Palette.textOnDark : Palette.holzLeise,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 1),
                 Row(
                   children: <Widget>[
                     Icon(iconForNode(node.iconId), size: 14, color: gebiet),
@@ -109,15 +127,13 @@ class _AreaTile extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 5),
+                const SizedBox(height: 3),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(2),
                   child: LinearProgressIndicator(
                     value: anteil,
                     minHeight: 4,
-                    backgroundColor: Palette.textOnDarkDim.withValues(
-                      alpha: 0.25,
-                    ),
+                    backgroundColor: Palette.holzLeise.withValues(alpha: 0.25),
                     valueColor: AlwaysStoppedAnimation<Color>(
                       fertig ? Palette.goldOnDark : gebiet,
                     ),
@@ -150,12 +166,16 @@ class ContinueReadingTile extends StatelessWidget {
     this.gross = false,
     this.mittig = false,
     this.titel,
+    this.aufSchild = false,
     super.key,
   });
 
   /// Was statt des Namens des Knotens dasteht — im Einstieg sagen die
   /// Gebiete, was man davon hat (`EinstiegNamen`).
   final String? titel;
+
+  /// Auf dem Messingschild im Bogen: ohne eigene Fläche.
+  final bool aufSchild;
 
   final TheoryNode node;
 
@@ -195,7 +215,7 @@ class ContinueReadingTile extends StatelessWidget {
       label: vorn + was,
       child: Druck(
         child: Material(
-          color: farbe.withValues(alpha: 0.16),
+          color: aufSchild ? Colors.transparent : farbe.withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(8),
           child: InkWell(
             onTap: onTap,
@@ -203,6 +223,8 @@ class ContinueReadingTile extends StatelessWidget {
             child: Padding(
               padding: gross
                   ? const EdgeInsets.symmetric(horizontal: 14, vertical: 16)
+                  : aufSchild
+                  ? const EdgeInsets.symmetric(horizontal: 4, vertical: 4)
                   : const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               child: mittig
                   ? _Mittig(
@@ -365,22 +387,22 @@ class PunktPreis extends StatelessWidget {
 
 /// Die Legende: was die Zeichen an den Knoten bedeuten (ADR-0056).
 ///
-/// Zeigt **dieselben** Zeichen wie der Baum ([NodeStateBadge]) — eine
+/// Zeigt **dieselben** Bücher wie das Regal ([TheorieBuch]) — eine
 /// zweite Zeichnung davon liefe irgendwann auseinander —, in der Farbe
-/// des Gebiets, aus dem sie geöffnet wurde.
-Future<void> showTreeLegend(BuildContext context, {required Color farbe}) {
+/// des Gebiets [rootId], aus dem sie geöffnet wurde.
+Future<void> showTreeLegend(BuildContext context, {required String rootId}) {
   return showModalBottomSheet<void>(
     context: context,
     backgroundColor: Colors.transparent,
     elevation: 0,
-    builder: (_) => HolzBlatt(child: _Legende(farbe: farbe)),
+    builder: (_) => HolzBlatt(child: _Legende(rootId: rootId)),
   );
 }
 
 class _Legende extends StatelessWidget {
-  const _Legende({required this.farbe});
+  const _Legende({required this.rootId});
 
-  final Color farbe;
+  final String rootId;
 
   static const List<(NodeState, bool, String)>
   _eintraege = <(NodeState, bool, String)>[
@@ -405,7 +427,7 @@ class _Legende extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           const Text(
-            'Was die Zeichen bedeuten',
+            'Was die Bücher bedeuten',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -418,19 +440,14 @@ class _Legende extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
                 children: <Widget>[
-                  DecoratedBox(
-                    decoration: const BoxDecoration(
-                      color: Palette.background,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(3),
-                      child: NodeStateBadge(
-                        state: state,
-                        fertig: fertig,
-                        cost: 1,
-                        farbe: farbe,
-                      ),
+                  SizedBox(
+                    width: 58,
+                    child: TheorieBuch(
+                      state: state,
+                      iconId: 'body',
+                      einband: GebietFarbe.einband(rootId),
+                      licht: GebietFarbe.vonWurzel(rootId, dunkel: true),
+                      fertig: fertig,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -444,10 +461,28 @@ class _Legende extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 8),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 5),
+            child: Row(
+              children: <Widget>[
+                SizedBox(width: 58, child: TheorieBuch.staubig()),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Inhalt folgt',
+                    style: TextStyle(fontSize: 13, color: Palette.text),
+                  ),
+                ),
+              ],
+            ),
+          ),
           const Text(
-            'Der Ring um einen Knoten zeigt, wie viel darunter geschafft ist '
-            '— „2 / 5“ steht unter dem Namen.',
-            style: TextStyle(fontSize: 12, height: 1.4, color: Palette.textDim),
+            '„2 / 5“ auf dem Schild: So viel ist darunter gelesen.',
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.4,
+              color: Palette.holzLeise,
+            ),
           ),
         ],
       ),

@@ -86,7 +86,7 @@ class LessonResultView extends StatelessWidget {
         Center(
           child: Text(
             '${result.correct} von ${result.total} Fragen richtig',
-            style: const TextStyle(fontSize: 14, color: Palette.textDim),
+            style: const TextStyle(fontSize: 14, color: Palette.holzLeise),
           ),
         ),
         const SizedBox(height: 24),
@@ -346,7 +346,10 @@ class _HabitUnlock extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   habit,
-                  style: const TextStyle(fontSize: 13, color: Palette.textDim),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: Palette.holzLeise,
+                  ),
                 ),
               ],
             ),
@@ -367,7 +370,11 @@ class _Note extends StatelessWidget {
     return Text(
       text,
       textAlign: TextAlign.center,
-      style: const TextStyle(fontSize: 13, height: 1.4, color: Palette.muted),
+      style: const TextStyle(
+        fontSize: 13,
+        height: 1.4,
+        color: Palette.holzLeise,
+      ),
     );
   }
 }

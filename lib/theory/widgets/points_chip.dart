@@ -30,7 +30,7 @@ class PointsChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasAny = points > 0;
-    final color = hasAny ? Palette.goldOnDark : Palette.textOnDarkDim;
+    final color = hasAny ? Palette.goldOnDark : Palette.holzLeise;
 
     return Tooltip(
       message: explanation,
@@ -39,7 +39,7 @@ class PointsChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: hasAny ? 0.2 : 0.12),
+          color: Color.lerp(Palette.holzTief, color, hasAny ? 0.2 : 0.1),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: color.withValues(alpha: hasAny ? 0.6 : 0.3),
