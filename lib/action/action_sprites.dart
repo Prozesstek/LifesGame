@@ -31,12 +31,18 @@ enum Pose {
 
 /// Ein Streifen gleich grosser Bilder nebeneinander, von links nach rechts.
 class SpriteStrip {
-  const SpriteStrip(this.file, this.frames, {this.fps = 10});
+  const SpriteStrip(this.file, this.frames, {this.fps = 10, this.weg});
 
   /// Dateiname unter [GrubeFiguren.folder].
   final String file;
   final int frames;
   final double fps;
+
+  /// Wie weit die Figur in einem Durchlauf kommt, in Bildpunkten des
+  /// Streifens: am Fuss gemessen, der am Boden steht und unter ihr nach
+  /// hinten wandert. Damit laufen die Beine so schnell, wie sie sich
+  /// bewegt, statt zu rutschen. Null für alles, was fliegt oder wabbelt.
+  final double? weg;
 
   double get duration => frames / fps;
 
@@ -135,7 +141,7 @@ abstract final class GrubeFiguren {
   static const Figure held = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Ritter_Idle_Ohne.png', 28, fps: 7),
-      Pose.walk: SpriteStrip('Ritter_Lauf_Ohne.png', 14, fps: 14),
+      Pose.walk: SpriteStrip('Ritter_Lauf_Ohne.png', 14, fps: 14, weg: 126),
       Pose.attack: SpriteStrip('Ritter_Hieb_Ohne.png', 8, fps: 18),
       Pose.attack2: SpriteStrip('Ritter_Hieb_Ohne.png', 8, fps: 18),
     },
@@ -234,7 +240,7 @@ abstract final class GrubeFiguren {
   static const Figure heldBogen = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Ritter_Bogen_Idle.png', 12, fps: 6),
-      Pose.walk: SpriteStrip('Ritter_Bogen_Lauf.png', 13, fps: 13),
+      Pose.walk: SpriteStrip('Ritter_Bogen_Lauf.png', 13, fps: 13, weg: 123),
       Pose.attack: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
       Pose.attack2: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
     },
@@ -269,7 +275,7 @@ abstract final class GrubeFiguren {
   static const Figure fussvolk = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Goblin_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Goblin_Lauf.png', 21, fps: 18),
+      Pose.walk: SpriteStrip('Goblin_Lauf.png', 21, fps: 18, weg: 168),
       Pose.attack: SpriteStrip('Goblin_Hieb.png', 20, fps: 24),
       Pose.attack2: SpriteStrip('Goblin_Hieb.png', 20, fps: 24),
     },
@@ -321,7 +327,7 @@ abstract final class GrubeFiguren {
   static const Figure endgegner = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Zyklop_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Zyklop_Lauf.png', 30, fps: 18),
+      Pose.walk: SpriteStrip('Zyklop_Lauf.png', 30, fps: 18, weg: 195),
       Pose.attack: SpriteStrip('Zyklop_Schlag.png', 24, fps: 24),
       Pose.attack2: SpriteStrip('Zyklop_Schlag.png', 24, fps: 24),
       Pose.wurf: SpriteStrip('Zyklop_Wurf.png', 30, fps: 20),
@@ -364,7 +370,7 @@ abstract final class GrubeFiguren {
   static const Figure slaad = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Schlund_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Schlund_Lauf.png', 30, fps: 15),
+      Pose.walk: SpriteStrip('Schlund_Lauf.png', 30, fps: 15, weg: 135),
       Pose.attack: SpriteStrip('Schlund_Schlag.png', 21, fps: 22),
       Pose.attack2: SpriteStrip('Schlund_Schlag.png', 21, fps: 22),
       Pose.wurf: SpriteStrip('Schlund_Spucken.png', 20, fps: 20),
@@ -394,7 +400,7 @@ abstract final class GrubeFiguren {
   static const Figure sumpftroll = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Sumpftroll_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Sumpftroll_Lauf.png', 30, fps: 15),
+      Pose.walk: SpriteStrip('Sumpftroll_Lauf.png', 30, fps: 15, weg: 75),
       Pose.attack: SpriteStrip('Sumpftroll_Schlag.png', 30, fps: 24),
       Pose.attack2: SpriteStrip('Sumpftroll_Schlag.png', 30, fps: 24),
       Pose.wurf: SpriteStrip('Sumpftroll_Wurf.png', 30, fps: 30),
@@ -427,7 +433,7 @@ abstract final class GrubeFiguren {
   static const Figure flink = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Redcap_Idle.png', 21, fps: 10),
-      Pose.walk: SpriteStrip('Redcap_Lauf.png', 22, fps: 24),
+      Pose.walk: SpriteStrip('Redcap_Lauf.png', 22, fps: 24, weg: 121),
       Pose.attack: SpriteStrip('Redcap_Hieb.png', 30, fps: 36),
       Pose.attack2: SpriteStrip('Redcap_Hieb.png', 30, fps: 36),
     },
@@ -452,7 +458,7 @@ abstract final class GrubeFiguren {
   static const Figure brocken = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Troll_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Troll_Lauf.png', 17, fps: 12),
+      Pose.walk: SpriteStrip('Troll_Lauf.png', 17, fps: 12, weg: 42),
       Pose.attack: SpriteStrip('Troll_Hieb.png', 30, fps: 20),
       Pose.attack2: SpriteStrip('Troll_Hieb.png', 30, fps: 20),
     },
@@ -526,7 +532,7 @@ abstract final class GrubeFiguren {
   static const Figure grimlock = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Grimlock_Idle.png', 23, fps: 10),
-      Pose.walk: SpriteStrip('Grimlock_Lauf.png', 21, fps: 16),
+      Pose.walk: SpriteStrip('Grimlock_Lauf.png', 21, fps: 16, weg: 46),
       Pose.attack: SpriteStrip('Grimlock_Hieb.png', 30, fps: 24),
       Pose.attack2: SpriteStrip('Grimlock_Hieb.png', 30, fps: 24),
     },
@@ -577,7 +583,7 @@ abstract final class GrubeFiguren {
   static const Figure heiler = Figure(
     strips: <Pose, SpriteStrip>{
       Pose.idle: SpriteStrip('Sporenpilz_Idle.png', 30, fps: 12),
-      Pose.walk: SpriteStrip('Sporenpilz_Lauf.png', 30, fps: 20),
+      Pose.walk: SpriteStrip('Sporenpilz_Lauf.png', 30, fps: 20, weg: 108),
       Pose.attack: SpriteStrip('Sporenpilz_Heilen.png', 30, fps: 15),
       Pose.attack2: SpriteStrip('Sporenpilz_Heilen.png', 30, fps: 15),
     },
@@ -1132,6 +1138,7 @@ class GrubeBilder {
     bool loop = true,
     double opacity = 1,
     double sizeFactor = 1,
+    double neigung = 0,
     double flash = 0,
     Color flashColor = const Color(0xFFFFFFFF),
     ui.Image? waffe,
@@ -1153,6 +1160,8 @@ class GrubeBilder {
 
     canvas.save();
     canvas.translate(foot.dx, foot.dy - schweben);
+    // Schräg geschoren statt gedreht: Die Füsse bleiben flach am Boden.
+    if (neigung != 0) canvas.skew(-neigung, 0);
     if (faceLeft) canvas.scale(-1, 1);
     final dst = Rect.fromLTWH(
       -figure.footX * scale,

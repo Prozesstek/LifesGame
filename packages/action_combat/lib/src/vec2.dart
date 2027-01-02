@@ -55,6 +55,10 @@ class Vec2 {
     return Vec2(x / len * max, y / len * max);
   }
 
+  /// Der Punkt auf dem Weg zu [ziel]: 0 ist hier, 1 ist dort.
+  Vec2 lerp(Vec2 ziel, double t) =>
+      Vec2(x + (ziel.x - x) * t, y + (ziel.y - y) * t);
+
   double distanceTo(Vec2 other) => (this - other).length;
 
   double distanceSquaredTo(Vec2 other) => (this - other).lengthSquared;

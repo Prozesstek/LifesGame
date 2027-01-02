@@ -23,6 +23,7 @@ import 'kampfgefuehl.dart';
 import 'neue_arten_bild.dart';
 import 'mauer.dart';
 import 'lauf_zeichen.dart';
+import 'laufstaub.dart';
 import 'minimap.dart';
 import 'pit_beute.dart';
 import 'pit_tints.dart';
@@ -570,7 +571,9 @@ class ActionGame extends Game {
   }
 
   @override
-  void render(Canvas canvas) {
+  void render(Canvas canvas) => sim.zwischenbild(() => _zeichne(canvas));
+
+  void _zeichne(Canvas canvas) {
     final held = sim.heroView;
     final kamera = _cameraOffset(held.position);
 
@@ -591,6 +594,7 @@ class ActionGame extends Game {
       _drawEntities(canvas);
     } else {
       _drawCorpses(canvas, bilder);
+      _staub.zeichne(canvas);
       _drawFigures(canvas, bilder);
     }
     _drawStatus(canvas);
@@ -922,6 +926,15 @@ class ActionGame extends Game {
 
   // --- Figuren mit Bildern ---
 
+  final Laufstaub _staub = Laufstaub();
+
+  /// Der Held und alles Schwere — bei hundert Gegnern staubte sonst der
+  /// ganze Raum.
+  static bool _staubt(EntityView view) =>
+      view.faction == Faction.held ||
+      view.kind == EnemyKind.brocken ||
+      view.kind == EnemyKind.endgegner;
+
   void _updateFiguren(double dt) {
     final lebend = <int>{};
     for (final view in sim.views) {
@@ -929,10 +942,24 @@ class ActionGame extends Game {
       _figuren
           .putIfAbsent(
             view.id,
-            () => FigureState(view.position, figure: _figurFuer(view.kind)),
+            () => FigureState(
+              view.position,
+              figure: _figurFuer(view.kind),
+              versatz: FigureState.versatzFuer(view.id),
+            ),
           )
           .update(view, dt);
+      if (_staubt(view)) {
+        _staub.lauf(
+          view.id,
+          _fussVon(view.position, view.radius),
+          groesse: view.faction == Faction.held ? 1 : 1.5,
+        );
+      }
     }
+    _staub
+      ..advance(dt)
+      ..vergiss(lebend);
     _figuren.removeWhere((id, _) => !lebend.contains(id));
   }
 
@@ -975,8 +1002,9 @@ class ActionGame extends Game {
       canvas.drawOval(
         Rect.fromCenter(
           center: fuss,
-          width: view.radius * 1.8,
-          height: view.radius * 0.7,
+          // Der Ritter macht weite Schritte, darunter braucht es mehr.
+          width: view.radius * (view.faction == Faction.held ? 2.6 : 1.8),
+          height: view.radius * (view.faction == Faction.held ? 0.8 : 0.7),
         ),
         schatten,
       );
@@ -992,6 +1020,7 @@ class ActionGame extends Game {
         time: zustand.poseTime,
         foot: fuss,
         faceLeft: zustand.facesLeft,
+        neigung: zustand.neigung,
         loop: !zustand.pose.playsOnce,
         flash: blitz > 0
             ? (blitz / Burst.flashTime) * 0.8

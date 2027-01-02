@@ -7,6 +7,7 @@ import 'package:lifes_game/action/action_sprites.dart';
 import 'package:lifes_game/action/bodenplatten.dart';
 import 'package:lifes_game/action/boss_text.dart';
 import 'package:lifes_game/action/figure_state.dart';
+import 'package:lifes_game/action/laufstaub.dart';
 
 EntityView _view({
   required Vec2 at,
@@ -301,7 +302,10 @@ void main() {
       state.update(_view(at: Vec2.zero, facing: const Vec2(0, 1)), dt);
       expect(state.facesLeft, isTrue);
 
-      state.update(_view(at: Vec2.zero, facing: const Vec2(1, 0.2)), dt);
+      // Umgedreht wird sich erst, wenn der Blick bleibt.
+      for (var i = 0; i < 4; i++) {
+        state.update(_view(at: Vec2.zero, facing: const Vec2(1, 0.2)), dt);
+      }
       expect(state.facesLeft, isFalse);
     });
 
@@ -324,17 +328,111 @@ void main() {
       expect(state.pose, Pose.idle);
     });
 
-    test('ein Treffer lässt zucken, unterbricht aber keinen Schlag', () {
+    test('ein Treffer unterbricht weder Stand noch Schlag', () {
       final state = FigureState(Vec2.zero, figure: GrubeFiguren.held);
 
+      // Ein eigenes Bild fürs Zucken hat bisher keiner: Dann bleibt die
+      // Figur, wie sie ist, statt kurz stillzustehen.
       state.hit();
       state.update(_view(at: Vec2.zero), dt);
-      expect(state.pose, Pose.hurt);
+      expect(state.pose, Pose.idle);
 
       state.swing(Pose.attack);
       state.hit();
       state.update(_view(at: Vec2.zero), dt);
       expect(state.pose, Pose.attack);
+    });
+  });
+
+  group('Laufen ohne zu rutschen', () {
+    const dt = 1 / 60;
+
+    /// Wie weit der Streifen in einer Sekunde läuft, bei [tempo].
+    double streifenZeit(Figure figur, double tempo) {
+      final state = FigureState(Vec2.zero, figure: figur);
+      var at = Vec2.zero;
+      void lauf() {
+        at = at + Vec2(tempo * dt, 0);
+        state.update(_view(at: at), dt);
+      }
+
+      for (var i = 0; i < 60; i++) {
+        lauf();
+      }
+      final vorher = state.poseTime;
+      for (var i = 0; i < 60; i++) {
+        lauf();
+      }
+      return state.poseTime - vorher;
+    }
+
+    test('die Füsse gehen so weit wie die Figur', () {
+      const figur = GrubeFiguren.fussvolk;
+      final streifen = figur.stripFor(Pose.walk);
+      const tempo = ActionBalance.trashSpeed;
+
+      final weg =
+          streifenZeit(figur, tempo) /
+          streifen.duration *
+          streifen.weg! *
+          figur.scale;
+
+      expect(weg, closeTo(tempo, 1));
+    });
+
+    test('niemand strampelt', () {
+      expect(
+        streifenZeit(GrubeFiguren.fussvolk, 2000),
+        closeTo(FigureState.schnellster, 0.02),
+      );
+    });
+
+    test('ein Schritt lang zur Seite sehen dreht den Läufer nicht um', () {
+      final state = FigureState(Vec2.zero, figure: GrubeFiguren.held);
+      state.update(_view(at: Vec2.zero, facing: const Vec2(1, 0)), dt);
+
+      state.update(_view(at: Vec2.zero, facing: const Vec2(-1, 0)), dt);
+      expect(state.facesLeft, isFalse);
+
+      for (var i = 0; i < 4; i++) {
+        state.update(_view(at: Vec2.zero, facing: const Vec2(-1, 0)), dt);
+      }
+      expect(state.facesLeft, isTrue);
+    });
+
+    test('beim Anlaufen nach vorn, beim Anhalten zurück, dann gerade', () {
+      final state = FigureState(Vec2.zero, figure: GrubeFiguren.held);
+      var at = Vec2.zero;
+      for (var i = 0; i < 6; i++) {
+        at = at + const Vec2(2, 0);
+        state.update(_view(at: at), dt);
+      }
+      expect(state.neigung, greaterThan(0.03));
+
+      for (var i = 0; i < 120; i++) {
+        at = at + const Vec2(2, 0);
+        state.update(_view(at: at), dt);
+      }
+      expect(state.neigung, closeTo(0, 0.005));
+
+      for (var i = 0; i < 6; i++) {
+        state.update(_view(at: at), dt);
+      }
+      expect(state.neigung, lessThan(-0.03));
+    });
+
+    test('Staub kommt vom Laufen, nicht vom Stehen oder Springen', () {
+      final staub = Laufstaub()..lauf(1, Offset.zero);
+      staub.lauf(1, const Offset(500, 0));
+      expect(staub.anzahl, 0);
+
+      for (var i = 1; i <= 30; i++) {
+        staub.lauf(1, Offset(500 + i * 2.0, 0));
+      }
+      expect(staub.anzahl, greaterThan(0));
+
+      staub.advance(Laufstaub.dauer);
+      expect(staub.anzahl, 0);
     });
   });
 

@@ -152,6 +152,10 @@ class ActionEntity {
   final double critFactor;
 
   Vec2 position;
+
+  /// Wo die Figur vor dem letzten Schritt stand — nur für die Darstellung
+  /// (`ActionWorld.zwischenbild`).
+  Vec2? vorher;
   int hp;
 
   /// Sekunden, bis wieder geschlagen werden darf.
