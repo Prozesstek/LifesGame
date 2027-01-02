@@ -10,6 +10,9 @@ class _Pet {
   _Pet({required this.position, required this.maxHp}) : hp = maxHp;
 
   Vec2 position;
+
+  /// Wo er vor dem letzten Schritt war — nur für die Darstellung.
+  Vec2? vorher;
   final double maxHp;
   double hp;
   bool facingLeft = true;

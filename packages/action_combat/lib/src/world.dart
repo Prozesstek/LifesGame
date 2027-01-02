@@ -426,15 +426,53 @@ class ActionWorld {
   /// Wie der Renderer eine Figur sieht. Beim Auftritt steht der Wächter
   /// höher, als er ist — so fällt er ins Bild, ohne dass der Renderer
   /// davon wissen muss.
+  /// **Ein Bild zwischen zwei Schritten.** Die Welt rechnet sechzig Mal je
+  /// Sekunde, ein Handy zeigt neunzig oder hundertzwanzig Bilder. Ohne das
+  /// stehen Figuren mal ein, mal zwei Bilder lang und laufen ruckelig.
+  ///
+  /// Solange [zeichne] läuft, liegen Figuren, Geschosse und Haustier
+  /// zwischen ihrem vorigen und ihrem jetzigen Ort — so weit, wie Zeit für
+  /// den nächsten Schritt schon angespart ist. Der Kampf merkt davon nichts.
+  T zwischenbild<T>(T Function() zeichne) {
+    _bildAnteil = (_carry / ActionBalance.stepSeconds).clamp(0.0, 1.0);
+    try {
+      return zeichne();
+    } finally {
+      _bildAnteil = 1;
+    }
+  }
+
+  double _bildAnteil = 1;
+
+  /// Weiter als das springt etwas, statt zu laufen (Blink, Rückspulen).
+  static const double _sprungweite = ActionBalance.tileSize * 0.6;
+
+  Vec2 _imBild(Vec2? vorher, Vec2 jetzt) {
+    if (_bildAnteil >= 1 || vorher == null) return jetzt;
+    if (vorher.distanceTo(jetzt) > _sprungweite) return jetzt;
+    return vorher.lerp(jetzt, _bildAnteil);
+  }
+
+  void _merkeOrte() {
+    for (final entity in _entities) {
+      entity.vorher = entity.position;
+    }
+    for (final geschoss in _projectiles) {
+      geschoss.vorher = geschoss.position;
+    }
+    _pet?.vorher = _pet?.position;
+  }
+
   EntityView _viewOf(ActionEntity entity) {
     final view = EntityView.of(entity);
     final hoehe = entity == _boss ? _dropHeight + _hopHeight : 0.0;
-    if (hoehe == 0) return view;
+    final ort = _imBild(entity.vorher, entity.position);
+    if (hoehe == 0 && identical(ort, entity.position)) return view;
     return EntityView(
       id: view.id,
       faction: view.faction,
       kind: view.kind,
-      position: view.position - Vec2(0, hoehe),
+      position: ort - Vec2(0, hoehe),
       radius: view.radius,
       hpRatio: view.hpRatio,
       facing: view.facing,
@@ -457,12 +495,12 @@ class ActionWorld {
     return ActionBalance.bossDropHeight * rest * rest;
   }
 
-  EntityView get heroView => EntityView.of(_hero);
+  EntityView get heroView => _viewOf(_hero);
 
   List<ProjectileView> get projectiles {
     return <ProjectileView>[
       for (final p in _projectiles)
-        if (!p.spent) ProjectileView.of(p),
+        if (!p.spent) ProjectileView.of(p, at: _imBild(p.vorher, p.position)),
     ];
   }
 
@@ -537,7 +575,7 @@ class ActionWorld {
     final drache = _pet;
     if (drache == null) return null;
     return PetView(
-      position: drache.position,
+      position: _imBild(drache.vorher, drache.position),
       facingLeft: drache.facingLeft,
       phase: drache.phase,
       phaseTime: drache.phaseTime,
@@ -1009,6 +1047,7 @@ class ActionWorld {
     if (_over) return;
 
     const dt = ActionBalance.stepSeconds;
+    _merkeOrte();
     _elapsed += dt;
     _timeLeft -= dt;
 

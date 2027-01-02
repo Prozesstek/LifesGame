@@ -81,6 +81,9 @@ class Projectile {
   final double chainFalloff;
 
   Vec2 position;
+
+  /// Wo es vor dem letzten Schritt war — nur für die Darstellung.
+  Vec2? vorher;
   double age = 0;
   bool spent = false;
 
@@ -109,11 +112,11 @@ class ProjectileView {
     this.isWeaponShot = false,
   });
 
-  factory ProjectileView.of(Projectile p) {
+  factory ProjectileView.of(Projectile p, {Vec2? at}) {
     return ProjectileView(
       id: p.id,
       faction: p.faction,
-      position: p.position,
+      position: at ?? p.position,
       direction: p.velocity.normalized,
       radius: p.radius,
       isBoulder: p.isBoulder,

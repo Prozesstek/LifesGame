@@ -16,6 +16,28 @@
 
 ---
 
+## 02.01.2027, danach: das Laufen im Dungeon, Schritt 1
+
+Frederik: Die Laufanimationen sehen aus „wie so ein 2000 browser game“.
+Geplant in drei Schritten; gebaut ist der erste, nur Darstellung.
+
+| Was | Wie |
+|---|---|
+| **Füße** | die Beine laufen so schnell, wie die Figur sich bewegt (`SpriteStrip.weg`, am Fuß gemessen); höchstens 1,8-mal so schnell wie gezeichnet |
+| **Zwischenbilder** | Figuren, Geschosse und Haustier liegen zwischen zwei Schritten der Welt (`ActionWorld.zwischenbild`) — für Handys mit 90 und 120 Hz |
+| **Gewicht** | Neigung beim Anlaufen und Anhalten, Staub unter Held, Troll und Boss (`Laufstaub`) |
+| **Ruhe** | kein Gleichschritt im Trupp, kein Zucken zur Seite beim Schlag im Laufen, kein kurzes Stillstehen bei jedem Treffer |
+| **Ritter** | der gemalte Schatten ist aus den Bildern (`tool/ritter_schatten.py`), der gezeichnete breiter |
+
+**Bleibt:** Redcap und Grimlock rutschen noch etwas, sonst strampelten sie.
+
+**Offen:** Schritt 2, im Laufen schlagen, ohne mit stehenden Beinen zu
+gleiten. Schritt 3, Laufen von vorn und hinten (neue Bilder). Nicht
+gespielt, nur als Film angesehen. AktivesBrett hat es nicht gesehen — die
+Ritterbilder sind seine. App 1264, action_combat 443.
+
+---
+
 ## 02.01.2027: Schriftband, Medaillons und Stempel am Tagebuch
 
 Frederik, mit zwei Bildern: Bei den Gewohnheiten hängt statt des blauen
@@ -2049,8 +2071,8 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1259, dazu die acht Packages (theory 223, habits 381, gear
-144, action_combat 415, progression 58, abilities 43, identity 25,
+**Tests:** App 1264, dazu die acht Packages (theory 223, habits 381, gear
+144, action_combat 443, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).
 
