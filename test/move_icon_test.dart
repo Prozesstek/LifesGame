@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lifes_game/combat/move_icon.dart';
 import 'package:lifes_game/action/pit_text.dart';
 
+import 'bild_helfer.dart';
+
 /// Die Bilder auf den Move-Knöpfen im Kampf.
 ///
 /// **Zwei Nähte werden hier geprüft, und beide sind schon einmal
@@ -36,11 +38,7 @@ void main() {
         // prueft damit Datei **und** Anmeldung in einem Zug.
         final daten = await rootBundle.load(pfad);
 
-        expect(
-          daten.lengthInBytes,
-          greaterThan(1000),
-          reason: '$pfad ist verdaechtig klein.',
-        );
+        expect(daten, istWebp, reason: '$pfad ist verdaechtig klein.');
       }
     });
   });

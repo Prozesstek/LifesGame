@@ -85,16 +85,16 @@ class TheorieBuch extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (gewaehlt && !_offen) const _Bild('${_pfad}Buch_zu_Rand.png'),
+              if (gewaehlt && !_offen) const _Bild('${_pfad}Buch_zu_Rand.webp'),
               if (gewaehlt && _offen)
-                const _Bild('${_pfad}Buch_offen_Rand.png'),
-              _Bild('$_pfad$form.png'),
-              _Bild('$_pfad${form}_Leder.png', farbe: _leder),
+                const _Bild('${_pfad}Buch_offen_Rand.webp'),
+              _Bild('$_pfad$form.webp'),
+              _Bild('$_pfad${form}_Leder.webp', farbe: _leder),
               if (state != null) _zeichen(m),
               if (_offen) _zeilen(m),
-              if (_zu) const _Bild('${_pfad}Kette.png'),
+              if (_zu) const _Bild('${_pfad}Kette.webp'),
               if (state == NodeState.affordable)
-                const _Bild('${_pfad}Kette_gold.png'),
+                const _Bild('${_pfad}Kette_gold.webp'),
               if (state == NodeState.passed)
                 Positioned(
                   left: 290 * m,
@@ -197,7 +197,7 @@ class NodeZeichen extends StatelessWidget {
   final Color farbe;
   final bool schatten;
 
-  static String pfadOf(String iconId) => 'assets/Theorie/Zeichen/$iconId.png';
+  static String pfadOf(String iconId) => 'assets/Theorie/Zeichen/$iconId.webp';
 
   @override
   Widget build(BuildContext context) {

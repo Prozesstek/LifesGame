@@ -32,7 +32,7 @@ class TierStufe {
   /// Die Farbe um die Augen, aus dem Bild gemessen.
   final Color lid;
 
-  String get pfad => 'assets/Haustier/$_datei.png';
+  String get pfad => 'assets/Haustier/$_datei.webp';
 
   /// Wie hoch eine Stufe auf der Fläche des Malers (100 × 100) steht. Die
   /// Vorlagen wachsen stärker; so klein wäre ein Schlüpfling in der Leiste

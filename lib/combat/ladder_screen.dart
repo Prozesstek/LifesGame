@@ -44,7 +44,7 @@ class LadderScreen extends ConsumerWidget {
   /// **Die Höhle dahinter** (10.12.2026, Frederik): ein Schlund mit
   /// Zähnen, Fackeln, Knochen am Boden. KI-Bild auf ein Raster von 4
   /// Pixeln gelegt (189 × 336), hart vergrößert (`PixelHintergrund`).
-  static const String hintergrund = 'assets/UI/Dungeon_Hintergrund.png';
+  static const String hintergrund = 'assets/UI/Dungeon_Hintergrund.webp';
 
   /// Woran man „Hinab“ findet — der Knopf trägt nur noch zwei gekreuzte
   /// Schwerter (`SchwerterZeichen`).

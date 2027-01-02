@@ -3,14 +3,14 @@ import 'dart:math' as math;
 /// Die acht Bodenplatten der Grube (Frederik, 29.12.2026), geschnitten mit
 /// `tool/bodenplatten.py`.
 enum Bodenplatte {
-  glatt('Platte_Glatt.png'),
-  risse('Platte_Risse.png'),
-  moos('Platte_Moos.png', rand: 'Platte_Moos_Rand.png'),
-  rune('Platte_Rune.png'),
-  pfuetze('Platte_Pfuetze.png'),
-  gras('Platte_Gras.png', rand: 'Platte_Gras_Rand.png'),
-  geroell('Platte_Geroell.png'),
-  gitter('Platte_Gitter.png');
+  glatt('Platte_Glatt.webp'),
+  risse('Platte_Risse.webp'),
+  moos('Platte_Moos.webp', rand: 'Platte_Moos_Rand.webp'),
+  rune('Platte_Rune.webp'),
+  pfuetze('Platte_Pfuetze.webp'),
+  gras('Platte_Gras.webp', rand: 'Platte_Gras_Rand.webp'),
+  geroell('Platte_Geroell.webp'),
+  gitter('Platte_Gitter.webp');
 
   const Bodenplatte(this.datei, {this.rand});
 

@@ -25,7 +25,7 @@ import '../../mentor/scheinwerfer.dart';
 /// beschrieben.
 ///
 /// **Die Fläche ist seit den ersten Zeichnungen gemalt und nicht
-/// gerechnet.** `assets/UI/Kreis_Kugel.png` liegt unter dem Zeichen, und
+/// gerechnet.** `assets/UI/Kreis_Kugel.webp` liegt unter dem Zeichen, und
 /// seit dem 28.10.2026 ist auch das Zeichen gezeichnet ([symbol]). Fehlt
 /// eine Datei, bleibt der
 /// gezeichnete Kreis von vorher — der Startbildschirm sieht dann
@@ -437,7 +437,7 @@ class _Marke extends StatelessWidget {
 /// oder einen leeren Kreis. Als ein Wert kann das nicht auseinanderlaufen.
 enum HubCircleImage {
   /// Die leere Fläche. Das Zeichen des Bereichs liegt darauf.
-  plain('assets/UI/Kreis_Kugel.png', carriesIcon: false);
+  plain('assets/UI/Kreis_Kugel.webp', carriesIcon: false);
 
   // Bis zum 28.10.2026 gab es die Charakter-Fassung
   // (`assets/UI/CharacterButton.png`) mit eingezeichneter Figur. Seitdem
@@ -488,7 +488,7 @@ class _SchlichterKreis extends StatelessWidget {
 class KugelGlanz extends StatelessWidget {
   const KugelGlanz({super.key});
 
-  static const String pfad = 'assets/UI/Kreis_Glanz.png';
+  static const String pfad = 'assets/UI/Kreis_Glanz.webp';
 
   @override
   Widget build(BuildContext context) {

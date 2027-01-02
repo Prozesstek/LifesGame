@@ -360,7 +360,7 @@ class _HaengeSchildState extends State<HaengeSchild>
 /// **Ein gemaltes Brett** für ein Schild (ADR-0112): Enden mit Beschlag
 /// und Ring bleiben, gedehnt wird nur die Mitte zwischen den Ringen.
 enum SchildBild {
-  holz('assets/Theorie/Schild_Holz.png');
+  holz('assets/Theorie/Schild_Holz.webp');
 
   const SchildBild(this.pfad);
 

@@ -42,7 +42,7 @@ class VerkaufLeiste extends StatelessWidget {
 
   /// Das Zeichen für „mehrere verkaufen“
   /// (`tool/pixel/mehrere_verkaufen.px.js`).
-  static const String beutelPfad = 'assets/UI/Verkaufen.png';
+  static const String beutelPfad = 'assets/UI/Verkaufen.webp';
 
   @override
   Widget build(BuildContext context) {

@@ -20,7 +20,7 @@ class RunenRahmen extends StatefulWidget {
 
   final Widget child;
 
-  static const String pfad = 'assets/UI/Runenrahmen.png';
+  static const String pfad = 'assets/UI/Runenrahmen.webp';
 
   /// Wie viele Punkte ein gezeichneter Bildpunkt groß ist. Feiner als bei
   /// der `GewohnheitsTafel` (1,25): Die Runen sind kleiner gezeichnet, und

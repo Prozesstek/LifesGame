@@ -28,10 +28,10 @@ class Bibliothek extends StatelessWidget {
   /// setzt das Regal nach oben fort, hinter Schild und Gebiete.
   final bool regalwand;
 
-  static const String wand = 'assets/Theorie/Wand.jpg';
+  static const String wand = 'assets/Theorie/Wand.webp';
   static const double _wandSchleier = 0.12;
 
-  static const String bild = 'assets/UI/Bibliothek.jpg';
+  static const String bild = 'assets/UI/Bibliothek.webp';
 
   @override
   Widget build(BuildContext context) {

@@ -16,26 +16,26 @@ import 'village_map.dart';
 abstract final class DorfBilder {
   static const String folder = 'assets/Dorf';
 
-  static const String gras = '$folder/gras.png';
-  static const String gras2 = '$folder/gras2.png';
-  static const String weg = '$folder/weg.png';
-  static const String baum = '$folder/baum.png';
-  static const String dielen = '$folder/dielen.png';
-  static const String dielen2 = '$folder/dielen2.png';
-  static const String wand = '$folder/wand.png';
+  static const String gras = '$folder/gras.webp';
+  static const String gras2 = '$folder/gras2.webp';
+  static const String weg = '$folder/weg.webp';
+  static const String baum = '$folder/baum.webp';
+  static const String dielen = '$folder/dielen.webp';
+  static const String dielen2 = '$folder/dielen2.webp';
+  static const String wand = '$folder/wand.webp';
 
   /// Welches Bild zu welchem Ort gehört — **eine Tabelle**.
   static const Map<VillagePlace, String> orte = <VillagePlace, String>{
-    VillagePlace.buecherei: '$folder/buecherei.png',
-    VillagePlace.hoehle: '$folder/hoehle.png',
-    VillagePlace.laden: '$folder/laden.png',
-    VillagePlace.zuhause: '$folder/zuhause.png',
-    VillagePlace.brett: '$folder/brett.png',
-    VillagePlace.trophaeen: '$folder/regal.png',
-    VillagePlace.titelwand: '$folder/titelwand.png',
-    VillagePlace.ruestung: '$folder/ruestung.png',
-    VillagePlace.truhe: '$folder/truhe.png',
-    VillagePlace.ausgang: '$folder/ausgang.png',
+    VillagePlace.buecherei: '$folder/buecherei.webp',
+    VillagePlace.hoehle: '$folder/hoehle.webp',
+    VillagePlace.laden: '$folder/laden.webp',
+    VillagePlace.zuhause: '$folder/zuhause.webp',
+    VillagePlace.brett: '$folder/brett.webp',
+    VillagePlace.trophaeen: '$folder/regal.webp',
+    VillagePlace.titelwand: '$folder/titelwand.webp',
+    VillagePlace.ruestung: '$folder/ruestung.webp',
+    VillagePlace.truhe: '$folder/truhe.webp',
+    VillagePlace.ausgang: '$folder/ausgang.webp',
   };
 
   static List<String> get all => <String>[

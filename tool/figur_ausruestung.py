@@ -90,7 +90,7 @@ def verkleinern(bild: Image.Image, breite: int, hoehe: int) -> Image.Image:
 def kettenpanzer(breite: int, hoehe: int) -> Image.Image:
     """Umriss des Schuppenpanzers, gefüllt mit einem Kettenmuster."""
     form = verkleinern(
-        zeichnung(Path("assets/Ruestung/Schuppenpanzer.png")), breite, hoehe
+        zeichnung(Path("assets/Ruestung/Schuppenpanzer.webp")), breite, hoehe
     )
     kontur, dunkel, mittel, hell = (46, 28, 44), (114, 78, 99), (134, 113, 140), (149, 173, 180)
 
@@ -138,7 +138,7 @@ def beine(ruestung: Image.Image, kette: bool) -> Image.Image:
     liegt der nächsthellere Ton, rechts der nächstdunklere — so haben die
     Beine dasselbe Licht wie der Rumpf. Die Kontur der Figur bleibt.
     """
-    figur = Image.open(FIGUR / "Charakter.png").convert("RGBA").resize((RAUM, RAUM), Image.NEAREST)
+    figur = Image.open(FIGUR / "Charakter.webp").convert("RGBA").resize((RAUM, RAUM), Image.NEAREST)
     zaehler = Counter(p[:3] for p in ruestung.get_flattened_data() if p[3] > 0)
     palette = sorted(zaehler, key=hell)
     innen = [c for c in palette if hell(c) >= 60] or palette
@@ -190,12 +190,12 @@ def main() -> None:
         if name == "Kettenpanzer":
             stueck = kettenpanzer(breite, hoehe)
         else:
-            stueck = verkleinern(zeichnung(Path(f"assets/Ruestung/{name}.png")), breite, hoehe)
+            stueck = verkleinern(zeichnung(Path(f"assets/Ruestung/{name}.webp")), breite, hoehe)
         ablegen(stueck, feld, name, darunter=beine(stueck, kette=name == "Kettenpanzer"))
 
     for pfad in WAFFEN:
         breite, hoehe = HAND[2] - HAND[0], HAND[3] - HAND[1]
-        stueck = verkleinern(zeichnung(Path(f"assets/Waffen/{pfad}.png")), breite, hoehe)
+        stueck = verkleinern(zeichnung(Path(f"assets/Waffen/{pfad}.webp")), breite, hoehe)
         ablegen(stueck, HAND, pfad.split("/")[1])
 
 

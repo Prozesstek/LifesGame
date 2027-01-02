@@ -16,6 +16,24 @@
 
 ---
 
+## 02.01.2027, zuletzt: alle Bilder als WebP
+
+Frederik fragte nach Aufräumen und WebP. Unter `assets/` liegt jetzt nur noch
+WebP: 400 Bilder, 14,4 → 6,5 MB, die PNGs verlustfrei (jeder Bildpunkt
+verglichen), die wenigen JPGs mit Qualität 90. **Wer ein Bild ablegt, lässt
+danach `python tool/webp.py` laufen**, sonst fällt `test/webp_test.dart` um.
+
+33 ungenutzte Bilder sind gelöscht (0,45 MB, in Git wiederherstellbar): Ork,
+Soldat, die Standbilder ersetzter Gegner, die drei alten Böden,
+`Sporenpilz_Angriff`, `Mentor.png` (ganze Figur), `CharacterButton`,
+`Seltenheit_Rahmen_*`.
+
+**Offen:** Cormorant ist mit 1,2 MB die größte Datei. Animationen sind bis 7230
+Pixel breit; ob ältere Handys mit Grenze 4096 sie zeigen, ist nicht geprüft.
+**AktivesBrett hat es nicht gesehen** — vieles Gelöschte war von dort. App 1260.
+
+---
+
 ## 02.01.2027, zuletzt: die Theorie ist ein Bücherregal
 
 Frederik, mit Entwurf und vier Bildern: Jeder Knoten ist ein Buch im Regal,
@@ -2101,7 +2119,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1256, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1260, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 443, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

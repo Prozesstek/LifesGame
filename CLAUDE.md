@@ -203,8 +203,8 @@ durch die Grube ersetzt und gelöscht.
 | `lib/main.dart` | App-Shell, Theme, lädt den Spielstand vor `runApp` | Flutter |
 | `lib/einstellungen/` | **die Einstellungen** (13.11.2026): Lautstärke und Fähigkeiten links oder rechts — **gehören dem Gerät**, eigener Schlüssel in `shared_preferences` (`EinstellungenInPrefs`), nicht im Spielstand; geöffnet über das Zahnrad (`ZahnradKnopf`) auf der Startseite und **mitten im Kampf**, dann steht der Lauf still (`LaufZahnrad` in `lib/action/`; ohne Entwicklermodus, `EinstellungenScreen(imLauf:)`) | Flutter |
 | `lib/feedback/` | **Feedback der Testphase** ([ADR-0101](docs/decisions/0101-feedback-an-discord.md)): die Sprechblase oben rechts über jeder Seite (`FeedbackHuelle`, im `builder` von `MaterialApp`), **die nach links ausweicht, wenn sie etwas verdeckt** (`BlasenPlatz`), das Blatt mit Kategorie, Text und Screenshot (`FeedbackBlatt`), der Versand hinter einer Naht (`FeedbackDienst`, heute `DiscordFeedbackDienst`); die Webhook-URL kommt aus `feedback.json` (gitignored) per `--dart-define-from-file` | Flutter |
-| `lib/home/home_screen.dart` | Startbildschirm **vor einem Tal bei Nacht** (`assets/UI/Startseite_Nacht.png`): **acht** Kreise in zwei Leisten — oben vier samt der Statistik (ADR-0087), unten vier, **alle gleich groß und gleich verteilt** (19.11.2026) —, dazwischen Statusleiste und „Heute“ ([ADR-0058](docs/decisions/0058-figur-in-die-ausruestung.md)); **die Kreise kommen nach und nach** (`Aufgedeckt`) | Flutter |
-| `lib/home/widgets/berg_himmel.dart` | **der Hintergrund der Startseite lebt** (`BergHimmel`; seit 31.12.2026 ein Tal bei Nacht, `assets/UI/Startseite_Nacht.png`): Sterne funkeln, Gipfel, Burg und Kristalle atmen, das Feuer flackert mit Funken; wo etwas leuchtet, steht am Bild gemessen in einer Tabelle (`_Leuchten`); eigene Ebene, höchstens 20 Bilder je Sekunde; **nur Darstellung**, in Tests still (`BergHimmel.lebt`) | Flutter |
+| `lib/home/home_screen.dart` | Startbildschirm **vor einem Tal bei Nacht** (`assets/UI/Startseite_Nacht.webp`): **acht** Kreise in zwei Leisten — oben vier samt der Statistik (ADR-0087), unten vier, **alle gleich groß und gleich verteilt** (19.11.2026) —, dazwischen Statusleiste und „Heute“ ([ADR-0058](docs/decisions/0058-figur-in-die-ausruestung.md)); **die Kreise kommen nach und nach** (`Aufgedeckt`) | Flutter |
+| `lib/home/widgets/berg_himmel.dart` | **der Hintergrund der Startseite lebt** (`BergHimmel`; seit 31.12.2026 ein Tal bei Nacht, `assets/UI/Startseite_Nacht.webp`): Sterne funkeln, Gipfel, Burg und Kristalle atmen, das Feuer flackert mit Funken; wo etwas leuchtet, steht am Bild gemessen in einer Tabelle (`_Leuchten`); eigene Ebene, höchstens 20 Bilder je Sekunde; **nur Darstellung**, in Tests still (`BergHimmel.lebt`) | Flutter |
 | `lib/ui/bereich_zeichen.dart` | **das Zeichen jedes Bereichs** im Pixelstil, was Spieler aus RPGs kennen — Quest-Rolle, Buch, gekreuzte Schwerter, Balken, Münzbeutel, Zauberbuch, Harnisch, Silhouette; **eine Tabelle** für Kreise, Tipps nach einer Niederlage und Wege im Charakter | Flutter |
 | `lib/home/erster_start.dart` | **der erste Start**: welcher Kreis wann erscheint, welcher leuchtet und **bei welchem Schritt der Mentor steht** (`Schritt`) — reine Rechnung aus Zahlen, die nur wachsen ([ADR-0068](docs/decisions/0068-erster-start-deckt-die-bereiche-auf.md), [ADR-0079](docs/decisions/0079-der-mentor.md)) | Flutter |
 | `lib/mentor/mentor.dart` | **der Mentor**: was er bei welchem Schritt an welchem Ort sagt — **eine Tabelle** (`Mentor.satz`), dazu sein Kopf (`Mentor.bild`) aus Frederiks Bild in `assets/Mentor/` — **überall der Kopf im Kreis**, auch beim Abfragen (07.11.2026); die ganze Figur `Mentor.png` liegt ungenutzt dort | Flutter |
@@ -266,7 +266,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/habits/widgets/streak_freeze_card.dart` | der Knopf, der gestern deckt — nur wenn es etwas zu retten gibt | Flutter |
 | `lib/gear/gear_controller.dart` | Riverpod-Brücke Inventar ↔ UI, **enthält keine Regeln** | Flutter |
 | `lib/gear/shop_screen.dart` | der Laden: **nur kaufen**, **neun Angebote am Tag** (eins je Platz, drei gewürfelte, 22.11.2026) — Besessenes steht in der Ausrüstung (Issue #88); **ein gemaltes Bild** (21.11.2026): oben links die Tafel, rechts der Händler, darunter sein Tresen mit neun Fächern — ein Tipp auf ein Fach schreibt es auf die Tafel, dort steht „Kaufen“; im Rundgang zeigt der Mentor auf das Angebot für ihn | Flutter |
-| `lib/gear/widgets/laden_bild.dart` | **wo im Ladenbild was liegt** — Bild samt Tresen (`assets/UI/Laden.jpg`, 432 × 608, **beginnt ganz oben**), die Tafel darin, wo der Tresen beginnt (`tresenOben`), dazu die Pfosten, mit denen die App ihn nach unten weiterführt; wer das Bild tauscht, misst hier neu | Flutter |
+| `lib/gear/widgets/laden_bild.dart` | **wo im Ladenbild was liegt** — Bild samt Tresen (`assets/UI/Laden.webp`, 432 × 608, **beginnt ganz oben**), die Tafel darin, wo der Tresen beginnt (`tresenOben`), dazu die Pfosten, mit denen die App ihn nach unten weiterführt; wer das Bild tauscht, misst hier neu | Flutter |
 | `lib/gear/widgets/laden_tafel.dart` | **die Tafel**: Bild, Name, Seltenheit, Wurf, Werte gegen das Getragene, Kampf, „Kaufen“ oder warum nicht — feste Größe, rollt innen; rechnet nichts (`Loadout.blockFor`) | Flutter |
 | `lib/gear/widgets/laden_fach.dart` | **ein Fach im Tresen**, alle neun gleich groß: Holzrahmen, darin das Stück im Rand seiner Seltenheit, Name und Preis, weiße Winkel, wenn es auf der Tafel steht | Flutter |
 | `lib/ui/laden_holz.dart` | **das Holz des Ladens** — die eine Ausnahme von Stein und Metall: Holzrahmen, Knöpfe und die Töne des Schilds (`SchildArt.holz`) | Flutter |
@@ -275,7 +275,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/gear/gear_grouping.dart` | wie der Katalog geordnet wird: A–Z, Platz, Seltenheit, Set; reine Rechnung | Flutter |
 | `lib/gear/sell_flow.dart` | **der einzige Weg zu verkaufen**: ein Exemplar, alles Schlechtere einer Seltenheit **oder die Auswahl mit Häkchen**, mit Rückfrage und Feier | Flutter |
 | `lib/gear/verkauf_auswahl.dart` | **was ein Häkchen bekommen darf** (nie Angelegtes oder Gesperrtes) und was die Auswahl bringt — reine Rechnung, eine Stelle für Siegerblatt und Rucksack (ADR-0083) | Flutter |
-| `lib/gear/widgets/verkauf_leiste.dart` | Auswahl an/aus — **der Knopf ein Beutel voller Münzen** (`assets/UI/Verkaufen.png`) und „Verkaufen“ mit Anzahl und Gold | Flutter |
+| `lib/gear/widgets/verkauf_leiste.dart` | Auswahl an/aus — **der Knopf ein Beutel voller Münzen** (`assets/UI/Verkaufen.webp`) und „Verkaufen“ mit Anzahl und Gold | Flutter |
 | `lib/character/character_screen.dart` | Kopf, Beständigkeit, Werte mit Herkunft, Wege zu Ausrüstung und Fähigkeiten | Flutter |
 | `lib/character/widgets/consistency_card.dart` | die Streak-Zahlen und der Satz darunter | Flutter |
 | `lib/character/abilities_screen.dart` | **die Fähigkeiten** ([ADR-0049](docs/decisions/0049-faehigkeiten-bekommen-einen-eigenen-bereich.md)): vier Plätze, darunter **nur die eigenen** ([ADR-0082](docs/decisions/0082-nur-eigene-faehigkeiten.md)), **ein Raster ohne Überschriften** in drei Ordnungen; **ein Tipp zeigt das Blatt, auch auf einem belegten Platz** (dort „Tauschen“); leeren Platz antippen, dann eine Fähigkeit — oder ziehen | Flutter |
@@ -309,6 +309,7 @@ durch die Grube ersetzt und gelöscht.
 | `tool/kreis_kugel.py` | macht **die Glaskugel der Kreise auf der Startseite**, hinter dem Zeichen die Kugel, davor den Glanz (`KugelGlanz`), aus `docs/vorlagen/kreise/kugel.png` (Python mit Pillow und numpy) | Python |
 | `tool/bodenplatten.py` | schneidet die acht Bodenplatten aus `docs/vorlagen/boden/` auf ihr echtes Raster (Python mit Pillow und numpy) | Python |
 | `tool/wandstuecke.py` | schneidet die Mauerstücke, die Krone und die Fackel aus `docs/vorlagen/boden/waende.jpg` (Python mit Pillow und numpy) | Python |
+| `tool/webp.py` | **macht aus jedem PNG und JPG unter `assets/` ein WebP** — nach jedem Werkzeug, das ein Bild ablegt; PNG verlustfrei und Bildpunkt für Bildpunkt geprüft (Python mit Pillow und numpy) | Python |
 | `tool/sprite_verpixeln.py` | **macht aus einem Bild der KI ein Sprite**: freistellen, auf 64 × 64 verkleinern, Farben zusammenlegen, Umriss (ohne um die Sehne), abgelegt als 256 × 256 — die Bilder kommen aus ComfyUI mit SDXL und der LoRA `pixel-art-xl`, **ComfyUI liegt nicht im Repo** | Python |
 | `tool/faehigkeit_icons.py` | **zeichnet** die zwölf Bilder zu AktivesBretts Fähigkeiten nach `assets/Faehigkeiten/` — aus Formen, nicht aus dem Raven-Paket (nur Standardbibliothek) | Python |
 | `tool/kampf_klaenge.py` | **rechnet** die zwölf Klänge der Grube nach `assets/Sound/` — Platzhalter, die dem Projekt gehören (nur Standardbibliothek) | Python |
@@ -388,7 +389,7 @@ durch die Grube ersetzt und gelöscht.
 | `lib/theory/lesson_screen.dart` | **in der Bibliothek**: Rätsel beim Mentor → Buch → der Mentor fragt ab → Ergebnis → **direkt zur nächsten Seite** ([ADR-0097](docs/decisions/0097-theorie-in-der-bibliothek.md)); Klang und Vibration je Antwort, Konfetti bei drei von drei, **gefeiert wird, wenn gezählt ist** | Flutter |
 | `lib/theory/antwort_klang.dart` | **wie eine Antwort klingt**: richtig klettert die Tonleiter, eine Stufe je Antwort in Folge; falsch klingt dumpf — reine Rechnung | Flutter |
 | `lib/theory/widgets/lese_haeppchen.dart` | der Text **in Häppchen**: ein Abschnitt je Blatt, **das Buch klappt auf und zu** (Deckel mit Titel und Zeichen); **jede Seite eine Seite aus einem Lernbuch**: oben der Kolumnentitel „KAPITEL 1 · THEMA“, unten „— 1 —“ — **kein Knopf „Weiter“**; `schliessen` klappt es vor dem Zurück zu | Flutter |
-| `lib/theory/widgets/bibliothek.dart` | **die Bibliothek** hinter Baum und Seite (`assets/UI/Bibliothek.jpg`, Frederiks Bild), mit Schleier | Flutter |
+| `lib/theory/widgets/bibliothek.dart` | **die Bibliothek** hinter Baum und Seite (`assets/UI/Bibliothek.webp`, Frederiks Bild), mit Schleier | Flutter |
 | `lib/theory/widgets/umblaettern.dart` | **die Seite als aufgeschlagenes Buch** (23.10.): Buchpapier mit Fasern, **Bundschatten** und vergilbten Rändern (`BuchPapier`) in einem Ledereinband; **am Rand die Kanten des Gelesenen links und des Restes rechts**, das Blatt dreht sich am Rücken um, der Finger zieht es mit, **ein Eselsohr unten zeigt die Richtung** (darunter die nächste Seite, kein Einband) und blättert auf Tipp; über die letzte Seite hinaus `onSchluss` (`Umblaettern`); der Deckel (`BuchDeckel`); jede Seite behält beim Wandern ihren Zustand | Flutter |
 | `lib/theory/widgets/seiten_farbe.dart` | **die Farbe der Seite** — die ihres Gebiets, von oben gereicht: betonte Wörter, Merksatz, Striche, Balken; ob eine Antwort sitzt, bleibt grün und rot | Flutter |
 | `lib/theory/widgets/schreib_text.dart` | **ein Abschnitt schreibt sich**: Überschrift fällt herein, dann Wort für Wort, ein Tipp zeigt alles; **gesetzt wie ein Lernbuch**: Initiale über drei Zeilen, Merkkästen, Abbildungen „Abb. 1: …“, am Ende ein ❦ | Flutter |
@@ -419,7 +420,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1256 Tests
+flutter test             # 1260 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation
@@ -1280,7 +1281,9 @@ im Buch über `SeitenFarbe.of`; neben dem Buch `SeitenFarbe.hellOf`. Wer
 eine Farbe ändert, lässt `flutter test test/palette_test.dart` laufen;
 dort stehen die Kontrastgrenzen als Zusage.
 
-**Alles Gezeichnete liegt auf 64 × 64 und wird als 256 × 256 abgelegt.**
+**Alles Gezeichnete liegt auf 64 × 64 und wird als 256 × 256 abgelegt.** **Unter
+`assets/` liegt nur WebP**: Werkzeuge schreiben PNG, danach läuft
+`python tool/webp.py` (`test/webp_test.dart`).
 Die beiden Zahlen stehen in `PixelArt`; `MoveIcons` und `GearIcons`
 lesen sie dort. Eine Zeichnung fester Größe kommt über
 `PixelArt` ins Bild und nicht über `Image.asset` — dort hängt die

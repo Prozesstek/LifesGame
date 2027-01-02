@@ -15,40 +15,40 @@ abstract final class BereichZeichen {
   /// Die Schriftrolle mit Haken auf dem Gewohnheiten-Kreis — die Quest.
   /// Seit dem 04.11.2026 gezeichnet mit pxl:
   /// `tool/pixel/kreis_gewohnheiten.px.js`.
-  static const String gewohnheiten = 'assets/UI/Kreis_Gewohnheiten.png';
+  static const String gewohnheiten = 'assets/UI/Kreis_Gewohnheiten.webp';
 
   /// Die gekreuzten Schwerter auf dem Kampf-Kreis, wie auf „Hinab“ —
   /// seit dem 04.11.2026 gezeichnet mit pxl: `tool/pixel/kreis_kampf.px.js`.
-  static const String kampf = 'assets/UI/Kreis_Kampf.png';
+  static const String kampf = 'assets/UI/Kreis_Kampf.webp';
 
   /// Drei Balken, die steigen, und ein goldener Pfeil darüber —
   /// gezeichnet mit pxl (`tool/pixel/kreis_statistik.px.js`).
-  static const String statistik = 'assets/UI/Kreis_Statistik.png';
+  static const String statistik = 'assets/UI/Kreis_Statistik.webp';
 
   /// Ein praller Lederbeutel voller Gold, davor Münzen — gezeichnet mit
   /// pxl (`tool/pixel/kreis_laden.px.js`).
-  static const String laden = 'assets/UI/Kreis_Laden.png';
+  static const String laden = 'assets/UI/Kreis_Laden.webp';
 
   /// Ein schräg liegendes Zauberbuch mit Flammensiegel auf dem
   /// Fähigkeiten-Kreis (ADR-0049) — gezeichnet mit pxl
   /// (`tool/pixel/kreis_faehigkeiten.px.js`). Bis zum 28.10. das Bild von
   /// Sternenfall, bis zum 08.11. ein Runenstein aus Raven.
-  static const String faehigkeiten = 'assets/UI/Kreis_Faehigkeiten.png';
+  static const String faehigkeiten = 'assets/UI/Kreis_Faehigkeiten.webp';
 
   /// Ein Plattenharnisch mit Goldbeschlag auf dem Ausrüstungs-Kreis
   /// (ADR-0057) — gezeichnet mit pxl (`tool/pixel/kreis_ausruestung.px.js`).
   /// Vom 28.10. bis 10.11. ein Rucksack.
-  static const String ausruestung = 'assets/UI/Kreis_Ausruestung.png';
+  static const String ausruestung = 'assets/UI/Kreis_Ausruestung.webp';
 
   /// Kopf und Schultern als goldene Silhouette auf dem Charakter-Kreis —
   /// gezeichnet mit pxl (`tool/pixel/kreis_charakter.px.js`). Bis zum 28.10.
   /// ein Profil-Männchen wie in einer App, bis zum 10.11. ein Helm aus Raven.
-  static const String charakter = 'assets/UI/Kreis_Charakter.png';
+  static const String charakter = 'assets/UI/Kreis_Charakter.webp';
 
   /// Das Buch auf dem Theorie-Kreis — ein Foliant mit dem Talentbaum,
   /// seit dem 04.11.2026 gezeichnet mit pxl: `tool/pixel/kreis_theorie.px.js`.
   /// Bis dahin Frederiks Zeichnung.
-  static const String theorie = 'assets/UI/Buch.png';
+  static const String theorie = 'assets/UI/Buch.webp';
 
   /// Alle Zeichen der Kreise.
   static const List<String> alle = <String>[

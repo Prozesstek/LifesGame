@@ -86,12 +86,12 @@ void main() {
 
   test('Bild und Zier stehen allein, die Unterschrift bleibt im Klartext', () {
     const text = 'Vorher.\n\n'
-        '[[bild: assets/Faehigkeiten/Bestform.png | Der Muskel antwortet]]'
+        '[[bild: assets/Faehigkeiten/Bestform.webp | Der Muskel antwortet]]'
         '\n\n[[zier]]';
     final absaetze = Lesetext.aus(text);
 
     final bild = absaetze[1] as Abbildung;
-    expect(bild.pfad, 'assets/Faehigkeiten/Bestform.png');
+    expect(bild.pfad, 'assets/Faehigkeiten/Bestform.webp');
     expect(bild.klartext, 'Der Muskel antwortet');
     expect(absaetze[2], isA<Zier>());
     expect(Lesetext.klartext(text), 'Vorher.\n\nDer Muskel antwortet');

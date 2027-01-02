@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lifes_game/ui/runen_rahmen.dart';
 
+import 'bild_helfer.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -10,7 +12,7 @@ void main() {
 
   test('das Bild ist abgelegt', () async {
     final daten = await rootBundle.load(RunenRahmen.pfad);
-    expect(daten.lengthInBytes, greaterThan(1000));
+    expect(daten, istWebp);
   });
 
   test('die Stücke liegen lückenlos, von einer Gewohnheit bis zur Tafel', () {

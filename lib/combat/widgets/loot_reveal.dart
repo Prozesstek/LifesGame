@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../../ui/pixel_art.dart';
 
 /// Das Bild der Truhe — dieselbe wie die Tagestruhe (Raven fc6).
-const String beuteTruhe = 'assets/Items/Truhe.png';
+const String beuteTruhe = 'assets/Items/Truhe.webp';
 
 /// Wie die Beute des Wächters aufgeht (ADR-0048).
 ///

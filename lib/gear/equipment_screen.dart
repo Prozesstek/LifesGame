@@ -503,7 +503,7 @@ class _Anziehpuppe extends StatelessWidget {
 
   /// Der dunkle Ritter hinter den Plätzen — AktivesBretts KI-Vorlage, auf
   /// ihrem Raster von 8 Pixeln gepixelt (56 × 127), hart vergrößert.
-  static const String silhouette = 'assets/UI/Silhouette.png';
+  static const String silhouette = 'assets/UI/Silhouette.webp';
 
   /// Breite zu Höhe des Bildes.
   static const double silhouettenSeiten = 56 / 127;

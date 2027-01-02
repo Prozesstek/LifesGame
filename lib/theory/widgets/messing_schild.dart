@@ -18,7 +18,7 @@ class MessingSchild extends StatelessWidget {
 
   final EdgeInsets padding;
 
-  static const String pfad = 'assets/Theorie/Schild_Messing.png';
+  static const String pfad = 'assets/Theorie/Schild_Messing.webp';
 
   /// Bildpunkte je logischem Punkt.
   static const double _dichte = 3;

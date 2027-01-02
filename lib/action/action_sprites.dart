@@ -140,10 +140,10 @@ abstract final class GrubeFiguren {
   /// ([smooth]).
   static const Figure held = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Ritter_Idle_Ohne.png', 28, fps: 7),
-      Pose.walk: SpriteStrip('Ritter_Lauf_Ohne.png', 14, fps: 14, weg: 126),
-      Pose.attack: SpriteStrip('Ritter_Hieb_Ohne.png', 8, fps: 18),
-      Pose.attack2: SpriteStrip('Ritter_Hieb_Ohne.png', 8, fps: 18),
+      Pose.idle: SpriteStrip('Ritter_Idle_Ohne.webp', 28, fps: 7),
+      Pose.walk: SpriteStrip('Ritter_Lauf_Ohne.webp', 14, fps: 14, weg: 126),
+      Pose.attack: SpriteStrip('Ritter_Hieb_Ohne.webp', 8, fps: 18),
+      Pose.attack2: SpriteStrip('Ritter_Hieb_Ohne.webp', 8, fps: 18),
     },
     frameSize: 128,
     footX: 50,
@@ -152,9 +152,9 @@ abstract final class GrubeFiguren {
     scale: 0.75,
     smooth: true,
     haende: <String, List<Faust>>{
-      'Ritter_Idle_Ohne.png': _faustStehen,
-      'Ritter_Lauf_Ohne.png': _faustLaufen,
-      'Ritter_Hieb_Ohne.png': _faustHieb,
+      'Ritter_Idle_Ohne.webp': _faustStehen,
+      'Ritter_Lauf_Ohne.webp': _faustLaufen,
+      'Ritter_Hieb_Ohne.webp': _faustHieb,
     },
   );
 
@@ -231,18 +231,18 @@ abstract final class GrubeFiguren {
   ];
 
   /// Der Ritter mit Bogen (13.12.2026): derselbe, aber der Schuss ist ein
-  /// eigener Streifen (`Ritter_Bogen.png`, 8 Bilder aus Geminis GIF: Pfeil
+  /// eigener Streifen (`Ritter_Bogen.webp`, 8 Bilder aus Geminis GIF: Pfeil
   /// greifen, spannen, loslassen, der Umhang weht nach — der fliegende
   /// Pfeil ist herausgeschnitten, den zeichnet die Grube). Das Stehen hält
-  /// den Bogen (`Ritter_Bogen_Idle.png`, 12 Bilder aus einem vierten GIF),
-  /// das Laufen auch (`Ritter_Bogen_Lauf.png`, 13 Bilder, ein Schritt mit
+  /// den Bogen (`Ritter_Bogen_Idle.webp`, 12 Bilder aus einem vierten GIF),
+  /// das Laufen auch (`Ritter_Bogen_Lauf.webp`, 13 Bilder, ein Schritt mit
   /// beiden Beinen aus einem fünften). Welche Figur gilt, sagt [heldMit].
   static const Figure heldBogen = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Ritter_Bogen_Idle.png', 12, fps: 6),
-      Pose.walk: SpriteStrip('Ritter_Bogen_Lauf.png', 13, fps: 13, weg: 123),
-      Pose.attack: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
-      Pose.attack2: SpriteStrip('Ritter_Bogen.png', 8, fps: 18),
+      Pose.idle: SpriteStrip('Ritter_Bogen_Idle.webp', 12, fps: 6),
+      Pose.walk: SpriteStrip('Ritter_Bogen_Lauf.webp', 13, fps: 13, weg: 123),
+      Pose.attack: SpriteStrip('Ritter_Bogen.webp', 8, fps: 18),
+      Pose.attack2: SpriteStrip('Ritter_Bogen.webp', 8, fps: 18),
     },
     frameSize: 128,
     footX: 50,
@@ -269,15 +269,14 @@ abstract final class GrubeFiguren {
   /// Rahmen 105 × 105, alle drei auf denselben Füssen bei (42, 99). Stehen
   /// 30 Bilder, Laufen ein Schritt mit beiden Beinen (21), Hieb einmal
   /// ausholen und zustechen (20, passt in die 1,3 s zwischen zwei Schlägen).
-  /// Zucken und Fallen spielen das Stehen. Ersetzt den Ork, dessen Streifen
-  /// (`Orc_*.png`) weiter im Ordner liegen. Verkleinert und weich wie der
+  /// Zucken und Fallen spielen das Stehen. Ersetzt den Ork. Verkleinert und weich wie der
   /// Ritter.
   static const Figure fussvolk = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Goblin_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Goblin_Lauf.png', 21, fps: 18, weg: 168),
-      Pose.attack: SpriteStrip('Goblin_Hieb.png', 20, fps: 24),
-      Pose.attack2: SpriteStrip('Goblin_Hieb.png', 20, fps: 24),
+      Pose.idle: SpriteStrip('Goblin_Idle.webp', 30, fps: 10),
+      Pose.walk: SpriteStrip('Goblin_Lauf.webp', 21, fps: 18, weg: 168),
+      Pose.attack: SpriteStrip('Goblin_Hieb.webp', 20, fps: 24),
+      Pose.attack2: SpriteStrip('Goblin_Hieb.webp', 20, fps: 24),
     },
     frameSize: 105,
     footX: 42,
@@ -294,13 +293,13 @@ abstract final class GrubeFiguren {
   /// entfernt, ohne Umriss dazu; gespiegelt, damit es nach rechts schaut.
   /// Rahmen 150 × 150, die Augenmitte in beiden bei (50, 70), rechts Platz
   /// für das Feuer. Es schwebt, also spielt Fliegen auch beim Laufen.
-  /// Ersetzt `BloodshotEye.png` aus dem Paket (liegt weiter im Ordner).
+  /// Ersetzt `BloodshotEye.png` aus dem Paket.
   static const Figure schuetze = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Auge_Flug.png', 27, fps: 12),
-      Pose.walk: SpriteStrip('Auge_Flug.png', 27, fps: 16),
-      Pose.attack: SpriteStrip('Auge_Schuss.png', 25, fps: 20),
-      Pose.attack2: SpriteStrip('Auge_Schuss.png', 25, fps: 20),
+      Pose.idle: SpriteStrip('Auge_Flug.webp', 27, fps: 12),
+      Pose.walk: SpriteStrip('Auge_Flug.webp', 27, fps: 16),
+      Pose.attack: SpriteStrip('Auge_Schuss.webp', 25, fps: 20),
+      Pose.attack2: SpriteStrip('Auge_Schuss.webp', 25, fps: 20),
     },
     frameSize: 150,
     footX: 50,
@@ -323,16 +322,16 @@ abstract final class GrubeFiguren {
   /// ein sechstes GIF, den **Schlag** (Faust mit Feuer und Funkenstern,
   /// ohne die ersten 6 Bilder, damit der Aufprall nach gut 0,3 s kommt;
   /// das Weiss im Feuer gelb-orange). Rahmen 238 × 238, Füsse bei
-  /// (115, 232). Ersetzt `CrushingCyclops.png` (liegt weiter im Ordner).
+  /// (115, 232). Ersetzt `CrushingCyclops.png`.
   static const Figure endgegner = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Zyklop_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Zyklop_Lauf.png', 30, fps: 18, weg: 195),
-      Pose.attack: SpriteStrip('Zyklop_Schlag.png', 24, fps: 24),
-      Pose.attack2: SpriteStrip('Zyklop_Schlag.png', 24, fps: 24),
-      Pose.wurf: SpriteStrip('Zyklop_Wurf.png', 30, fps: 20),
-      Pose.stoss: SpriteStrip('Zyklop_Stoss.png', 30, fps: 20),
-      Pose.ansturm: SpriteStrip('Zyklop_Ansturm.png', 30, fps: 21),
+      Pose.idle: SpriteStrip('Zyklop_Idle.webp', 30, fps: 10),
+      Pose.walk: SpriteStrip('Zyklop_Lauf.webp', 30, fps: 18, weg: 195),
+      Pose.attack: SpriteStrip('Zyklop_Schlag.webp', 24, fps: 24),
+      Pose.attack2: SpriteStrip('Zyklop_Schlag.webp', 24, fps: 24),
+      Pose.wurf: SpriteStrip('Zyklop_Wurf.webp', 30, fps: 20),
+      Pose.stoss: SpriteStrip('Zyklop_Stoss.webp', 30, fps: 20),
+      Pose.ansturm: SpriteStrip('Zyklop_Ansturm.webp', 30, fps: 21),
     },
     frameSize: 238,
     footX: 115,
@@ -347,7 +346,7 @@ abstract final class GrubeFiguren {
   /// Massstab, verschieden ist, was sie tun.
   static const Figure ettin = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('HumongousEttin.png', 4, fps: 5),
+      Pose.idle: SpriteStrip('HumongousEttin.webp', 4, fps: 5),
     },
     frameSize: 16,
     footX: 7.5,
@@ -366,15 +365,15 @@ abstract final class GrubeFiguren {
   /// Bild 16 — so lang wie die Ankündigung; die Höhe kommt zusätzlich aus
   /// der Simulation. Beim **Schlag** fehlen die ersten 9 Bilder, damit der
   /// Hieb mit dem Treffer kommt. Rahmen 150 × 150, Füsse bei (68, 145).
-  /// Ersetzt `CrimsonSlaad.png` (liegt weiter im Ordner).
+  /// Ersetzt `CrimsonSlaad.png`.
   static const Figure slaad = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Schlund_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Schlund_Lauf.png', 30, fps: 15, weg: 135),
-      Pose.attack: SpriteStrip('Schlund_Schlag.png', 21, fps: 22),
-      Pose.attack2: SpriteStrip('Schlund_Schlag.png', 21, fps: 22),
-      Pose.wurf: SpriteStrip('Schlund_Spucken.png', 20, fps: 20),
-      Pose.sprung: SpriteStrip('Schlund_Sprung.png', 30, fps: 16),
+      Pose.idle: SpriteStrip('Schlund_Idle.webp', 30, fps: 10),
+      Pose.walk: SpriteStrip('Schlund_Lauf.webp', 30, fps: 15, weg: 135),
+      Pose.attack: SpriteStrip('Schlund_Schlag.webp', 21, fps: 22),
+      Pose.attack2: SpriteStrip('Schlund_Schlag.webp', 21, fps: 22),
+      Pose.wurf: SpriteStrip('Schlund_Spucken.webp', 20, fps: 20),
+      Pose.sprung: SpriteStrip('Schlund_Sprung.webp', 30, fps: 16),
     },
     frameSize: 150,
     footX: 68,
@@ -396,15 +395,15 @@ abstract final class GrubeFiguren {
   /// entstehen. Dazu ein fünftes GIF fürs **Stampfen** (der Bodenstoß):
   /// Fuß hoch, Aufprall bei Bild 12, also nach 1 s mit der Ankündigung,
   /// danach Staub. Ersetzt `SwampTroll.png`
-  /// aus dem Paket (liegt weiter im Ordner).
+  /// aus dem Paket.
   static const Figure sumpftroll = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Sumpftroll_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Sumpftroll_Lauf.png', 30, fps: 15, weg: 75),
-      Pose.attack: SpriteStrip('Sumpftroll_Schlag.png', 30, fps: 24),
-      Pose.attack2: SpriteStrip('Sumpftroll_Schlag.png', 30, fps: 24),
-      Pose.wurf: SpriteStrip('Sumpftroll_Wurf.png', 30, fps: 30),
-      Pose.stoss: SpriteStrip('Sumpftroll_Stampfen.png', 30, fps: 12),
+      Pose.idle: SpriteStrip('Sumpftroll_Idle.webp', 30, fps: 10),
+      Pose.walk: SpriteStrip('Sumpftroll_Lauf.webp', 30, fps: 15, weg: 75),
+      Pose.attack: SpriteStrip('Sumpftroll_Schlag.webp', 30, fps: 24),
+      Pose.attack2: SpriteStrip('Sumpftroll_Schlag.webp', 30, fps: 24),
+      Pose.wurf: SpriteStrip('Sumpftroll_Wurf.webp', 30, fps: 30),
+      Pose.stoss: SpriteStrip('Sumpftroll_Stampfen.webp', 30, fps: 12),
     },
     frameSize: 136,
     footX: 60,
@@ -429,13 +428,13 @@ abstract final class GrubeFiguren {
   /// Lücke im Mützenzipfel bereinigt, ohne Umriss dazu; gespiegelt, damit er
   /// nach rechts schaut. Rahmen 120 × 120, alle drei auf denselben Füßen bei
   /// (50, 112). Der Hieb dauert 0,83 s, so lang wie die Pause zwischen zwei
-  /// Schlägen. Ersetzt `RedCap.png` aus dem Paket (liegt weiter im Ordner).
+  /// Schlägen. Ersetzt `RedCap.png` aus dem Paket.
   static const Figure flink = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Redcap_Idle.png', 21, fps: 10),
-      Pose.walk: SpriteStrip('Redcap_Lauf.png', 22, fps: 24, weg: 121),
-      Pose.attack: SpriteStrip('Redcap_Hieb.png', 30, fps: 36),
-      Pose.attack2: SpriteStrip('Redcap_Hieb.png', 30, fps: 36),
+      Pose.idle: SpriteStrip('Redcap_Idle.webp', 21, fps: 10),
+      Pose.walk: SpriteStrip('Redcap_Lauf.webp', 22, fps: 24, weg: 121),
+      Pose.attack: SpriteStrip('Redcap_Hieb.webp', 30, fps: 36),
+      Pose.attack2: SpriteStrip('Redcap_Hieb.webp', 30, fps: 36),
     },
     frameSize: 120,
     footX: 50,
@@ -453,14 +452,13 @@ abstract final class GrubeFiguren {
   /// drei auf denselben Füssen bei (43, 139). Stehen 30 Bilder, Laufen ein
   /// Schritt mit beiden Beinen (17), Hieb ausholen, aufschlagen, aufrichten
   /// (30, Aufschlag bei Bild 18; 1,5 s, zwischen zwei Schlägen liegen 2 s).
-  /// Ersetzt den Stone Troll aus dem Paket (`StoneTroll.png` liegt weiter
-  /// im Ordner). Verkleinert und weich wie der Ritter.
+  /// Ersetzt den Stone Troll aus dem Paket (`StoneTroll.png`). Verkleinert und weich wie der Ritter.
   static const Figure brocken = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Troll_Idle.png', 30, fps: 10),
-      Pose.walk: SpriteStrip('Troll_Lauf.png', 17, fps: 12, weg: 42),
-      Pose.attack: SpriteStrip('Troll_Hieb.png', 30, fps: 20),
-      Pose.attack2: SpriteStrip('Troll_Hieb.png', 30, fps: 20),
+      Pose.idle: SpriteStrip('Troll_Idle.webp', 30, fps: 10),
+      Pose.walk: SpriteStrip('Troll_Lauf.webp', 17, fps: 12, weg: 42),
+      Pose.attack: SpriteStrip('Troll_Hieb.webp', 30, fps: 20),
+      Pose.attack2: SpriteStrip('Troll_Hieb.webp', 30, fps: 20),
     },
     frameSize: 145,
     footX: 43,
@@ -481,13 +479,13 @@ abstract final class GrubeFiguren {
   /// Umriss dazu; gespiegelt. Rahmen 144 × 144, Füße bei (44, 120): Der Biss
   /// schnellt nach rechts aus dem Platz und kommt zurück. Er dauert 1,25 s,
   /// knapp die Pause zwischen zwei Bissen (1,4 s). Ersetzt `DeathSlime.png`
-  /// aus dem Paket (liegt weiter im Ordner).
+  /// aus dem Paket.
   static const Figure schleim = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Schleim_Idle.png', 20, fps: 12),
-      Pose.walk: SpriteStrip('Schleim_Idle.png', 20, fps: 20),
-      Pose.attack: SpriteStrip('Schleim_Biss.png', 30, fps: 24),
-      Pose.attack2: SpriteStrip('Schleim_Biss.png', 30, fps: 24),
+      Pose.idle: SpriteStrip('Schleim_Idle.webp', 20, fps: 12),
+      Pose.walk: SpriteStrip('Schleim_Idle.webp', 20, fps: 20),
+      Pose.attack: SpriteStrip('Schleim_Biss.webp', 30, fps: 24),
+      Pose.attack2: SpriteStrip('Schleim_Biss.webp', 30, fps: 24),
     },
     frameSize: 144,
     footX: 44,
@@ -504,13 +502,13 @@ abstract final class GrubeFiguren {
   /// 4,5 Pixel), Karo und Saum entfernt, ohne Umriss dazu; gespiegelt. Gelb
   /// und kleiner als der Schleim: Man soll sehen, dass er aus ihm kam und
   /// nicht derselbe ist. Rahmen 144 × 144, Füße bei (56, 112). Ersetzt
-  /// `OchreJelly.png` aus dem Paket (liegt weiter im Ordner).
+  /// `OchreJelly.png` aus dem Paket.
   static const Figure schleimling = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Schleimling_Idle.png', 22, fps: 14),
-      Pose.walk: SpriteStrip('Schleimling_Idle.png', 22, fps: 22),
-      Pose.attack: SpriteStrip('Schleimling_Biss.png', 30, fps: 30),
-      Pose.attack2: SpriteStrip('Schleimling_Biss.png', 30, fps: 30),
+      Pose.idle: SpriteStrip('Schleimling_Idle.webp', 22, fps: 14),
+      Pose.walk: SpriteStrip('Schleimling_Idle.webp', 22, fps: 22),
+      Pose.attack: SpriteStrip('Schleimling_Biss.webp', 30, fps: 30),
+      Pose.attack2: SpriteStrip('Schleimling_Biss.webp', 30, fps: 30),
     },
     frameSize: 144,
     footX: 56,
@@ -528,13 +526,13 @@ abstract final class GrubeFiguren {
   /// gespiegelt. Etwas grösser als der Goblin: Er schlägt härter, und das
   /// soll man ihm ansehen. Rahmen 128 × 128, Füße bei (56, 120). Der Hieb
   /// dauert 1,25 s, knapp die Pause zwischen zwei Schlägen (1,5 s). Ersetzt
-  /// `BlindedGrimlock.png` aus dem Paket (liegt weiter im Ordner).
+  /// `BlindedGrimlock.png` aus dem Paket.
   static const Figure grimlock = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Grimlock_Idle.png', 23, fps: 10),
-      Pose.walk: SpriteStrip('Grimlock_Lauf.png', 21, fps: 16, weg: 46),
-      Pose.attack: SpriteStrip('Grimlock_Hieb.png', 30, fps: 24),
-      Pose.attack2: SpriteStrip('Grimlock_Hieb.png', 30, fps: 24),
+      Pose.idle: SpriteStrip('Grimlock_Idle.webp', 23, fps: 10),
+      Pose.walk: SpriteStrip('Grimlock_Lauf.webp', 21, fps: 16, weg: 46),
+      Pose.attack: SpriteStrip('Grimlock_Hieb.webp', 30, fps: 24),
+      Pose.attack2: SpriteStrip('Grimlock_Hieb.webp', 30, fps: 24),
     },
     frameSize: 128,
     footX: 56,
@@ -553,12 +551,12 @@ abstract final class GrubeFiguren {
   /// über den Pilz reichen; Füße bei (117,5, 233). Der Schrei beginnt, wenn
   /// er den Helden bemerkt (`ActionGame`, `EnemyNoticed`), und der Blitz
   /// kommt nach 1,25 s, knapp vor dem Schrei der Welt (1,6 s). Ersetzt
-  /// `ShriekerMushroom.png` aus dem Paket (liegt weiter im Ordner).
+  /// `ShriekerMushroom.png` aus dem Paket.
   static const Figure kreischer = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Kreischpilz_Idle.png', 30, fps: 10),
-      Pose.attack: SpriteStrip('Kreischpilz_Schrei.png', 30, fps: 8),
-      Pose.attack2: SpriteStrip('Kreischpilz_Schrei.png', 30, fps: 8),
+      Pose.idle: SpriteStrip('Kreischpilz_Idle.webp', 30, fps: 10),
+      Pose.attack: SpriteStrip('Kreischpilz_Schrei.webp', 30, fps: 8),
+      Pose.attack2: SpriteStrip('Kreischpilz_Schrei.webp', 30, fps: 8),
     },
     frameSize: 241,
     footX: 117.5,
@@ -577,15 +575,14 @@ abstract final class GrubeFiguren {
   /// Hut leuchtet, eine Heilwolke hüllt ihn ein; ihr Weiss minzgrün und
   /// halb durchsichtig, die Kugeln darin deckender). Es läuft, wenn er
   /// einen anderen heilt (`EnemyHealed.healerId`), der Geheilte leuchtet
-  /// dabei grün auf (`ActionGame._heilBlitze`). Der Angriff liegt ungenutzt
-  /// im Ordner. Rahmen 189 × 189, Füsse bei (87, 183). Ersetzt
-  /// `FungalMyconid.png` aus dem Paket (liegt weiter im Ordner).
+  /// dabei grün auf (`ActionGame._heilBlitze`). Rahmen 189 × 189, Füsse bei (87, 183). Ersetzt
+  /// `FungalMyconid.png` aus dem Paket.
   static const Figure heiler = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Sporenpilz_Idle.png', 30, fps: 12),
-      Pose.walk: SpriteStrip('Sporenpilz_Lauf.png', 30, fps: 20, weg: 108),
-      Pose.attack: SpriteStrip('Sporenpilz_Heilen.png', 30, fps: 15),
-      Pose.attack2: SpriteStrip('Sporenpilz_Heilen.png', 30, fps: 15),
+      Pose.idle: SpriteStrip('Sporenpilz_Idle.webp', 30, fps: 12),
+      Pose.walk: SpriteStrip('Sporenpilz_Lauf.webp', 30, fps: 20, weg: 108),
+      Pose.attack: SpriteStrip('Sporenpilz_Heilen.webp', 30, fps: 15),
+      Pose.attack2: SpriteStrip('Sporenpilz_Heilen.webp', 30, fps: 15),
     },
     frameSize: 189,
     footX: 87,
@@ -603,13 +600,13 @@ abstract final class GrubeFiguren {
   /// dazu; gespiegelt. Der Strahl beginnt, wenn es zu zielen anfängt
   /// (`BeamCharging`), die Explosion kommt mit dem Strahl der Welt (0,9 s).
   /// Rahmen 87 × 87, Füsse bei (39, 82). Ersetzt `OcularWatcher.png` aus dem Paket
-  /// (liegt weiter im Ordner).
+  ///.
   static const Figure strahler = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Waechterauge_Idle.png', 30, fps: 12),
-      Pose.walk: SpriteStrip('Waechterauge_Idle.png', 30, fps: 18),
-      Pose.attack: SpriteStrip('Waechterauge_Strahl.png', 30, fps: 15),
-      Pose.attack2: SpriteStrip('Waechterauge_Strahl.png', 30, fps: 15),
+      Pose.idle: SpriteStrip('Waechterauge_Idle.webp', 30, fps: 12),
+      Pose.walk: SpriteStrip('Waechterauge_Idle.webp', 30, fps: 18),
+      Pose.attack: SpriteStrip('Waechterauge_Strahl.webp', 30, fps: 15),
+      Pose.attack2: SpriteStrip('Waechterauge_Strahl.webp', 30, fps: 15),
     },
     frameSize: 87,
     footX: 39,
@@ -627,13 +624,13 @@ abstract final class GrubeFiguren {
   /// Umriss dazu; gespiegelt, damit sie nach rechts schaut. Rahmen
   /// 150 × 150, beide auf denselben Füßen bei (75, 110). Sie schwebt über
   /// ihrem Schatten und wippt dabei. Ersetzt Frederiks Zeichnung
-  /// (`Fledermaus.png` liegt weiter im Ordner).
+  /// (`Fledermaus.png`).
   static const Figure fledermaus = Figure(
     strips: <Pose, SpriteStrip>{
-      Pose.idle: SpriteStrip('Fledermaus_Idle.png', 13, fps: 13),
-      Pose.walk: SpriteStrip('Fledermaus_Idle.png', 13, fps: 18),
-      Pose.attack: SpriteStrip('Fledermaus_Biss.png', 24, fps: 20),
-      Pose.attack2: SpriteStrip('Fledermaus_Biss.png', 24, fps: 20),
+      Pose.idle: SpriteStrip('Fledermaus_Idle.webp', 13, fps: 13),
+      Pose.walk: SpriteStrip('Fledermaus_Idle.webp', 13, fps: 18),
+      Pose.attack: SpriteStrip('Fledermaus_Biss.webp', 24, fps: 20),
+      Pose.attack2: SpriteStrip('Fledermaus_Biss.webp', 24, fps: 20),
     },
     frameSize: 150,
     footX: 75,
@@ -646,23 +643,23 @@ abstract final class GrubeFiguren {
 
   /// Der Stein — Frederiks Zeichnung, 256 × 256. Aus ihm sind die Wände
   /// der Grube gebaut, und der Wächter wirft ihn.
-  static const String stein = 'Stein.png';
+  static const String stein = 'Stein.webp';
 
   /// Der Fels des Zyklopen (28.12.2026), aus seiner Wurf-Animation
   /// geschnitten, 45 × 43 — so fliegt, was er losgelassen hat, weiter.
-  static const String fels = 'Zyklop_Fels.png';
+  static const String fels = 'Zyklop_Fels.webp';
 
   /// Der Blutball, den der Schlund spuckt — aus seinem Spucken
   /// geschnitten, Blick nach rechts: vorn der Ball, hinten der Schweif.
-  static const String schlundBall = 'Schlund_Ball.png';
+  static const String schlundBall = 'Schlund_Ball.webp';
 
   /// Die Giftkugel des Sumpftrolls, aus Bild 19 seines Wurfs geschnitten:
   /// die Kugel rechts, der Schweif links.
-  static const String sumpfGift = 'Sumpftroll_Gift.png';
+  static const String sumpfGift = 'Sumpftroll_Gift.webp';
 
   /// Der Pfeil des Bogens (13.12.2026, AktivesBrett): KI-Vorlage auf
   /// ihrem Raster gepixelt, 80 × 14, Spitze nach rechts.
-  static const String pfeil = 'Pfeil.png';
+  static const String pfeil = 'Pfeil.webp';
 
   /// So lang steht ein Pfeil in der Grube, in Punkten.
   static const double pfeilLaenge = 30;
@@ -673,12 +670,12 @@ abstract final class GrubeFiguren {
 
   /// Der Stern „CRIT!“ über einem kritischen Treffer (16.12.2026,
   /// AktivesBrett): sein Bild, freigestellt — **nicht gepixelt**.
-  static const String crit = 'Crit.png';
+  static const String crit = 'Crit.webp';
 
   /// Der Drache, der als Haustier mitgeht (23.12.2026): Flügelschlag und
   /// Feuer, beide aus Geminis GIFs gepixelt — `DracheBild` zeichnet sie.
-  static const String drache = 'Drache_Ruhe.png';
-  static const String dracheFeuer = 'Drache_Feuer.png';
+  static const String drache = 'Drache_Ruhe.webp';
+  static const String dracheFeuer = 'Drache_Feuer.webp';
 
   /// So breit steht er bei Grösse 1, in Punkten; er wächst mit der Zahl.
   static const double critBreite = 40;

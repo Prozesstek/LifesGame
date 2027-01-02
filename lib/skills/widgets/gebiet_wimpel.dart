@@ -20,7 +20,7 @@ class GebietWimpel extends StatelessWidget {
   final SkillArea area;
   final SkillLevel stufe;
 
-  static const String pfad = 'assets/UI/Wimpel.png';
+  static const String pfad = 'assets/UI/Wimpel.webp';
   static const Size _bild = Size(264, 408);
 
   /// Die Mitte des Siegels und sein Ring, in Bildpunkten.

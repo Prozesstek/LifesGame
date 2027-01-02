@@ -3,7 +3,7 @@ import 'dart:ui';
 /// **Wo im Ladenbild was liegt** (AktivesBrett, 21.11.2026) — eine
 /// Stelle für Bild, Tafel und Fächer.
 ///
-/// Das Bild (`assets/UI/Laden.jpg`, 432 × 312) beginnt ganz oben am
+/// Das Bild (`assets/UI/Laden.webp`, 432 × 312) beginnt ganz oben am
 /// Bildschirm: zuerst die Dachbalken, in denen das Schild „Laden“ hängt,
 /// darunter links die Tafel, rechts der Händler, unten die Kante seines
 /// Tresens. Die Tafel ist leer gemalt; was darauf steht, legt die App
@@ -14,7 +14,7 @@ import 'dart:ui';
 /// schmaler. Die App legt sechs gleich große Fächer darunter, jedes im
 /// Rahmen der App (`LadenFach`, 22.11.2026).
 abstract final class LadenBild {
-  static const String pfad = 'assets/UI/Laden.jpg';
+  static const String pfad = 'assets/UI/Laden.webp';
 
   static const double breite = 432;
   static const double hoehe = 608;
@@ -27,8 +27,8 @@ abstract final class LadenBild {
   static const double tresenOben = 417;
 
   /// Die Pfosten links und rechts am Tresen.
-  static const String pfostenLinks = 'assets/UI/Laden_Pfosten_links.png';
-  static const String pfostenRechts = 'assets/UI/Laden_Pfosten_rechts.png';
+  static const String pfostenLinks = 'assets/UI/Laden_Pfosten_links.webp';
+  static const String pfostenRechts = 'assets/UI/Laden_Pfosten_rechts.webp';
   static const double pfostenBreite = 12;
 
   /// Das dunkle Innere des Tresens, zwischen den Fächern — aus dem Bild.
