@@ -16,6 +16,26 @@
 
 ---
 
+## 02.01.2027, abends: die Geschichte „Das Tal ohne Morgen“, nur Konzept
+
+Frederik will eine lebendigere Welt, ohne den Fehler des Dorfs, dass
+Bereiche schwerer zu erreichen sind:
+[`geschichte.md`](../vorlagen/geschichte.md).
+
+| Was | Kurz |
+|---|---|
+| **Figuren** | Mentor, Wanderin, Schmied, Händler; je eine kurze Szene, kein neuer Button |
+| **Orte** | Lagerfeuer, Laden, Eingang und Tal wachsen mit dem Fortschritt |
+| **Dungeon** | Bosse nicht mehr auf jeder Etage, dazwischen Aufgaben |
+| **Schmied** | hebt Ausrüstung gegen Gold auf das aktuelle Itemlevel |
+
+**Nichts gebaut.** Erster Block wäre das Lagerfeuer mit der Wanderin.
+Was Frederik entschieden hat und was Vorschlag ist, steht dort getrennt.
+
+**Offen: AktivesBretts Meinung**, vor allem zum Dungeon.
+
+---
+
 ## 02.01.2027, zuletzt: alle Bilder als WebP
 
 Frederik fragte nach Aufräumen und WebP. Unter `assets/` liegt jetzt nur noch
