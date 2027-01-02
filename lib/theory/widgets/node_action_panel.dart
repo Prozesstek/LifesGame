@@ -38,8 +38,6 @@ class NodeActionPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HolzKarte(
-      // Deckend: Darunter liegt das Schild des Pults.
-      color: Palette.surface.withValues(alpha: 1),
       padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
       child: Row(
         children: <Widget>[
@@ -65,7 +63,7 @@ class NodeActionPanel extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: Palette.textDim,
+                    color: Palette.holzLeise,
                     fontSize: 12.5,
                     height: 1.15,
                   ),

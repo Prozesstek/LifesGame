@@ -66,7 +66,7 @@ class _AreaTile extends StatelessWidget {
     final anteil = stand.total == 0 ? 0.0 : stand.passed / stand.total;
     final fertig = stand.total > 0 && stand.passed >= stand.total;
     final gebiet = GebietFarbe.vonWurzel(node.id, dunkel: true);
-    final farbe = selected ? gebiet : Palette.textOnDarkDim;
+    final farbe = selected ? gebiet : Palette.holzLeise;
 
     return Semantics(
       button: true,
@@ -80,7 +80,7 @@ class _AreaTile extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(5, 5, 5, 6),
             decoration: BoxDecoration(
               color: Color.lerp(
-                Palette.background,
+                Palette.holzTief,
                 gebiet,
                 selected ? 0.28 : 0.08,
               )!.withValues(alpha: 0.9),
@@ -101,9 +101,7 @@ class _AreaTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
-                      color: selected
-                          ? Palette.textOnDark
-                          : Palette.textOnDarkDim,
+                      color: selected ? Palette.textOnDark : Palette.holzLeise,
                     ),
                   ),
                 ),
@@ -135,9 +133,7 @@ class _AreaTile extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: anteil,
                     minHeight: 4,
-                    backgroundColor: Palette.textOnDarkDim.withValues(
-                      alpha: 0.25,
-                    ),
+                    backgroundColor: Palette.holzLeise.withValues(alpha: 0.25),
                     valueColor: AlwaysStoppedAnimation<Color>(
                       fertig ? Palette.goldOnDark : gebiet,
                     ),
@@ -482,7 +478,11 @@ class _Legende extends StatelessWidget {
           ),
           const Text(
             '„2 / 5“ auf dem Schild: So viel ist darunter gelesen.',
-            style: TextStyle(fontSize: 12, height: 1.4, color: Palette.textDim),
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.4,
+              color: Palette.holzLeise,
+            ),
           ),
         ],
       ),

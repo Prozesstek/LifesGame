@@ -117,7 +117,7 @@ class _AreaPagerState extends ConsumerState<_AreaPager> {
       // **Die Bibliothek dahinter** (03.11.2026): Der Baum steht in
       // dunklem, warmem Holz statt auf glattem Leder.
       child: Bibliothek(
-        schleier: 0.55,
+        schleier: 0.4,
         regalwand: !talentpunkt && !_zeigtEinstieg,
         child: TalentpunktEinfuehrung(
           aktiv: talentpunkt,
@@ -366,7 +366,7 @@ class _LegendKnopf extends StatelessWidget {
             child: Icon(
               Icons.help_outline_rounded,
               size: 20,
-              color: Palette.textOnDarkDim,
+              color: Palette.holzLeise,
             ),
           ),
         ),

@@ -101,7 +101,7 @@ class StaubBuch extends StatelessWidget {
         buch: const TheorieBuch.staubig(),
         schild: KnotenSchild(
           name: placeholder.title,
-          farbe: Palette.textOnDarkDim,
+          farbe: Palette.holzLeise,
           blass: true,
           folgt: true,
           einzeilig: platz.einzeilig,
@@ -190,7 +190,7 @@ class KnotenSchild extends StatelessWidget {
         fontSize: gross ? 14 : 12,
         height: 1.05,
         fontWeight: FontWeight.w700,
-        color: blass ? Palette.textOnDarkDim : Palette.textOnDark,
+        color: blass ? Palette.holzLeise : Palette.textOnDark,
       ),
     );
     return FittedBox(
@@ -219,7 +219,7 @@ class KnotenSchild extends StatelessWidget {
                 const Icon(
                   Icons.hourglass_empty_rounded,
                   size: 12,
-                  color: Palette.textOnDarkDim,
+                  color: Palette.holzLeise,
                 ),
               if (stand != null && stand.total > 0)
                 Text(
@@ -231,7 +231,7 @@ class KnotenSchild extends StatelessWidget {
                     color: fertig
                         ? Palette.goldOnDark
                         : blass
-                        ? Palette.textOnDarkDim
+                        ? Palette.holzLeise
                         : farbe,
                   ),
                 ),

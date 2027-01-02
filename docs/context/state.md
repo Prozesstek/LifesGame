@@ -30,8 +30,12 @@ das aktuelle liegt auf einem Pult, Wurzeln führen hinauf
 | **Weiterlesen** | ein Schild im Bogen, „+2“ zeigt die übrigen Vorschläge |
 | **Namen** | 41 lange Titel haben einen kurzen fürs Schild (`TheoryNode.kurz`) |
 
-In 390 × 844 und 360 × 640 gerendert. App 1253 (vorher 1264: die Tests der
+In 390 × 844 und 360 × 640 gerendert. App 1256 (vorher 1264: die Tests der
 alten Anordnung sind durch weniger neue ersetzt).
+
+**Danach** (Frederik): kein Blau mehr in der Theorie, heller, wie im Laden.
+Karten, Blätter, Knöpfe und leise Schrift sind dort aus Holz (`HolzRaum`),
+auch beim Lesen und Abfragen; am Lagerfeuer bleibt die Rückfrage Stein.
 
 Frederik hat es lokal im Browser angesehen und abgenommen, die Kurznamen
 auch. Die Vorlagen sind mit Gemini erzeugt.
@@ -2097,7 +2101,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1253, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1256, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 443, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

@@ -3,6 +3,7 @@ import 'package:theory/theory.dart';
 
 import '../../ui/druck.dart';
 import '../../ui/holz.dart';
+import '../../ui/holz_raum.dart';
 import '../../ui/palette.dart';
 
 /// **Die Rückfrage des Tages** auf der Tagesliste (ADR-0045).
@@ -92,7 +93,10 @@ class ReviewCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.end,
-                  style: const TextStyle(fontSize: 11, color: Palette.muted),
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: HolzRaum.leise(context, Palette.muted),
+                  ),
                 ),
               ),
               if (onZuklappen case final VoidCallback zu)
@@ -110,7 +114,7 @@ class ReviewCard extends StatelessWidget {
                         child: Icon(
                           zuklappenZeichen,
                           size: 20,
-                          color: Palette.muted,
+                          color: HolzRaum.leise(context, Palette.muted),
                         ),
                       ),
                     ),
@@ -160,7 +164,9 @@ class _Antwort extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 6),
       child: Druck(
         child: Material(
-          color: Palette.surfaceRaised,
+          color: HolzRaum.um(context)
+              ? Palette.holzTief
+              : Palette.surfaceRaised,
           borderRadius: BorderRadius.circular(8),
           child: InkWell(
             onTap: onTap,
@@ -218,10 +224,10 @@ class _Ergebnis extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           '$erklaerung$wieder',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
             height: 1.4,
-            color: Palette.textDim,
+            color: HolzRaum.leise(context),
           ),
         ),
       ],

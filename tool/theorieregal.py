@@ -24,7 +24,7 @@ import shutil
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 from scipy import ndimage
 
 WURZEL = Path(__file__).resolve().parent.parent
@@ -82,8 +82,14 @@ def rand(a: np.ndarray, name: str) -> None:
 
 
 # --- Regal ---------------------------------------------------------------
-shutil.copy(VORLAGEN / "regal.jpg", ZIEL / "Regal.jpg")
+# Heller als die Vorlage, so hell wie der Laden (Frederik, 02.01.2027):
+# die Mitten angehoben, Schwarz und Licht bleiben.
+AUFHELLEN = 0.8
 regal = Image.open(VORLAGEN / "regal.jpg").convert("RGB")
+regal = regal.point([round(255 * (v / 255) ** AUFHELLEN) for v in range(256)] * 3)
+# Die Kurve nimmt Farbe mit weg; so bleibt das Holz warm.
+regal = ImageEnhance.Color(regal).enhance(1.28)
+regal.save(ZIEL / "Regal.jpg", quality=92)
 wand = regal.crop((80, 712, 676, 862))
 kachel = Image.new("RGB", (wand.width, wand.height * 2))
 kachel.paste(wand, (0, 0))

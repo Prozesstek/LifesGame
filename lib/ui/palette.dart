@@ -198,6 +198,12 @@ abstract final class Palette {
   static const Color einbandGesellschaft = Color(0xFFC24B80);
   static const Color einbandGesperrt = Color(0xFF6E645C);
 
+  // Flächen und leise Schrift in einem Raum aus Holz (`HolzRaum`).
+  static const Color holzFlaecheHell = Color(0xFF5E3B23);
+  static const Color holzFlaeche = Color(0xFF432816);
+  static const Color holzTief = Color(0xFF2E1A0E);
+  static const Color holzLeise = Color(0xFFD9C3A0);
+
   // Was im Regal sonst gemalt wird: Wurzeln, Siegel und der Druck im
   // aufgeschlagenen Buch.
   static const Color wurzelRand = Color(0xFF20120C);

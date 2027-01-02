@@ -363,7 +363,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         // Regalen und Kamin, danach fragt dort der Mentor ab — ohne
         // Kopfzeile und ohne Balken darüber.
         child: Bibliothek(
-          schleier: 0.35,
+          schleier: 0.2,
           child: Scaffold(
             backgroundColor: Colors.transparent,
             appBar: AppBar(

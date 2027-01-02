@@ -36,6 +36,12 @@ Dazu ändert sich die Bedienung:
 - Lange Titel haben fürs Schild einen kurzen Namen (`TheoryNode.kurz`); in der
   Leiste und im Buch steht der ganze.
 
+**Der Raum ist aus Holz, nicht aus Stein** (Frederik, nach dem ersten
+Ansehen: „das Blau aus der Bibliothek rausmachen“): Karten, Blätter, Knöpfe
+und leise Schrift in der Theorie sind warm (`HolzRaum`), das Regal ist so hell
+wie der Laden. Wie dort gilt ADR-0110 hier nicht. Blau bleibt nur, was die
+Farbe von Geist trägt.
+
 ## Begründung
 
 Gelesen wird schon in einem Buch; im Regal sieht man, woher es kommt. Eine

@@ -7,6 +7,7 @@ import '../../mentor/zeigefinger.dart';
 import '../../skills/gebiet_farbe.dart';
 import '../../ui/druck.dart';
 import '../../ui/holz.dart';
+import '../../ui/laden_holz.dart';
 import '../../ui/palette.dart';
 import 'buch_knoten.dart';
 import 'messing_schild.dart';
@@ -551,16 +552,15 @@ class _AreaArrow extends StatelessWidget {
         opacity: onTap == null ? 0.25 : 1,
         child: Druck(
           enabled: onTap != null,
-          child: Material(
-            color: Palette.surface,
-            shape: const CircleBorder(),
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: onTap,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: CustomPaint(
+              painter: const KnopfMaler(),
               child: SizedBox(
                 width: size,
                 height: size,
-                child: Icon(icon, size: 26, color: Palette.textDim),
+                child: Icon(icon, size: 26, color: Palette.textOnDark),
               ),
             ),
           ),
@@ -593,7 +593,7 @@ class _ParentStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Druck(
       child: Material(
-        color: Palette.surface,
+        color: Palette.holzFlaeche,
         child: InkWell(
           onTap: onTap,
           child: Padding(
@@ -603,7 +603,7 @@ class _ParentStrip extends StatelessWidget {
                 const Icon(
                   Icons.keyboard_arrow_down_rounded,
                   size: 20,
-                  color: Palette.muted,
+                  color: Palette.holzLeise,
                 ),
                 const SizedBox(width: 8),
                 Icon(iconForNode(node.iconId), size: 18, color: farbe),
@@ -615,7 +615,7 @@ class _ParentStrip extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: Palette.textDim,
+                      color: Palette.holzLeise,
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                     ),
