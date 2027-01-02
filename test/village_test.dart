@@ -11,6 +11,7 @@ import 'package:lifes_game/village/village_game.dart';
 import 'package:lifes_game/village/village_map.dart';
 import 'package:lifes_game/village/village_screen.dart';
 
+import 'bild_helfer.dart';
 import 'test_view.dart';
 
 /// Das Dorf des Prototyps, ohne Bildschirm.
@@ -212,7 +213,7 @@ void main() {
     testWidgets('jedes Dorfbild ist abgelegt und angemeldet', (tester) async {
       for (final datei in DorfBilder.all) {
         final daten = await rootBundle.load(datei);
-        expect(daten.lengthInBytes, greaterThan(100), reason: datei);
+        expect(daten, istWebp, reason: datei);
       }
     });
   });

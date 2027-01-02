@@ -28,6 +28,7 @@ import 'package:theory/theory.dart';
 import 'package:lifes_game/main.dart';
 import 'package:lifes_game/theory/skill_tree_screen.dart';
 
+import 'bild_helfer.dart';
 import 'test_view.dart';
 import 'tutorial_helfer.dart';
 
@@ -304,7 +305,7 @@ void main() {
       );
 
       final daten = await rootBundle.load(BereichZeichen.faehigkeiten);
-      expect(daten.lengthInBytes, greaterThan(100));
+      expect(daten, istWebp);
     });
 
     testWidgets('Ausrüstung führt zum eigenen Bildschirm', (tester) async {
@@ -345,7 +346,7 @@ void main() {
       );
 
       final daten = await rootBundle.load(BereichZeichen.ausruestung);
-      expect(daten.lengthInBytes, greaterThan(100));
+      expect(daten, istWebp);
     });
 
     testWidgets('alle acht Kreise sind gleich groß, vier passen unten', (
@@ -396,7 +397,7 @@ void main() {
       // Platzhalter, den `CharacterFigure` absichtlich still zeigt.
       final daten = await rootBundle.load(CharacterFigure.assetPath);
 
-      expect(daten.lengthInBytes, greaterThan(1000));
+      expect(daten, istWebp);
     });
 
     testWidgets('jede gezeichnete Knopffläche ist wirklich abgelegt', (
@@ -410,8 +411,8 @@ void main() {
         final daten = await rootBundle.load(bild.assetPath);
 
         expect(
-          daten.lengthInBytes,
-          greaterThan(1000),
+          daten,
+          istWebp,
           reason: '${bild.assetPath} ist verdaechtig klein.',
         );
       }
@@ -420,7 +421,7 @@ void main() {
     testWidgets('vor jedem Zeichen liegt der Glanz der Kugel', (tester) async {
       // 31.12.2026: Ohne ihn klebte das Zeichen auf dem Glas.
       final daten = await rootBundle.load(KugelGlanz.pfad);
-      expect(daten.lengthInBytes, greaterThan(1000));
+      expect(daten, istWebp);
 
       useTallView(tester);
       await tester.pumpWidget(const ProviderScope(child: LifesGameApp()));
@@ -456,13 +457,13 @@ void main() {
       );
 
       final daten = await rootBundle.load(BereichZeichen.theorie);
-      expect(daten.lengthInBytes, greaterThan(1000));
+      expect(daten, istWebp);
     });
 
     testWidgets('die Goldmünze ebenfalls', (tester) async {
       final daten = await rootBundle.load(GoldIcon.assetPath);
 
-      expect(daten.lengthInBytes, greaterThan(1000));
+      expect(daten, istWebp);
     });
 
     testWidgets('keine Fläche bringt ihr Zeichen selbst mit', (tester) async {
@@ -494,7 +495,7 @@ void main() {
         final pfad = kreis.symbol;
         expect(pfad, isNotNull, reason: kreis.label);
         final daten = await rootBundle.load(pfad!);
-        expect(daten.lengthInBytes, greaterThan(500), reason: kreis.label);
+        expect(daten, istWebp, reason: kreis.label);
       }
       expect(
         kreise.map((k) => k.symbol).toSet(),

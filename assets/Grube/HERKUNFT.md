@@ -10,7 +10,7 @@ erlaubt die Verwendung im Spiel.
 | `Orc_*.png` | `Characters/Orc/Orc/` — das Fussvolk |
 | `BloodshotEye.png` | `Characters/Basic Monster Animations/Bloodshot Eye/` — der Schütze |
 | `CrushingCyclops.png` | `Characters/Basic Monster Animations/Crushing Cyclops/` — der Wächter „Zyklop“ |
-| `HumongousEttin.png` | `Characters/Basic Monster Animations/Humongous Ettin/` — der Wächter „Zweikopf“ (01.10.2026) |
+| `HumongousEttin.webp` | `Characters/Basic Monster Animations/Humongous Ettin/` — der Wächter „Zweikopf“ (01.10.2026) |
 | `CrimsonSlaad.png` | `Characters/Basic Monster Animations/Crimson Slaad/` — der Wächter „Schlund“ (01.10.2026) |
 | `SwampTroll.png` | `Characters/Basic Monster Animations/Swamp Troll/` — der Wächter „Sumpftroll“ (01.10.2026) |
 | `DeathSlime.png` | `…/Death Slime/` — der Schleim (01.10.2026) |
@@ -27,7 +27,7 @@ Dazu zwei eigene Zeichnungen von Frederik, 64 × 64 gezeichnet, als
 
 | Datei | Wofür |
 |---|---|
-| `Stein.png` | die Wände der Grube und der Felswurf des Wächters |
+| `Stein.webp` | die Wände der Grube und der Felswurf des Wächters |
 | `Fledermaus.png` | die Fledermaus (sechste Gegnerart) |
 
 Ebenfalls Frederiks Zeichnungen, 256 × 256, nahtlos:
@@ -63,5 +63,5 @@ Dazu der Ritter (13.12.2026, AktivesBrett):
 
 | Datei | Wofür |
 |---|---|
-| `Ritter_Idle_Ohne.png`, `Ritter_Lauf_Ohne.png`, `Ritter_Hieb_Ohne.png`, `Ritter_Bogen.png`, `Ritter_Bogen_Idle.png`, `Ritter_Bogen_Lauf.png`, `Pfeil.png` | der Held, 28 Bilder Stehen ohne Waffe (die Waffe kommt aus dem Laden) und 14 Bilder Laufen, ebenso ohne Waffe (derselbe Schritt wie der alte Lauf mit Schwert) und 8 Bilder Hieb ohne Waffe — mit Gemini erzeugt und gepixelt; **ob Geminis Bedingungen das erlauben, ist offen**, vor dem Store klären |
-| `Crit.png` | der Stern über einem kritischen Treffer (16.12.2026, AktivesBrett) — **Herkunft der Vorlage offen** |
+| `Ritter_Idle_Ohne.webp`, `Ritter_Lauf_Ohne.webp`, `Ritter_Hieb_Ohne.webp`, `Ritter_Bogen.webp`, `Ritter_Bogen_Idle.webp`, `Ritter_Bogen_Lauf.webp`, `Pfeil.webp` | der Held, 28 Bilder Stehen ohne Waffe (die Waffe kommt aus dem Laden) und 14 Bilder Laufen, ebenso ohne Waffe (derselbe Schritt wie der alte Lauf mit Schwert) und 8 Bilder Hieb ohne Waffe — mit Gemini erzeugt und gepixelt; **ob Geminis Bedingungen das erlauben, ist offen**, vor dem Store klären |
+| `Crit.webp` | der Stern über einem kritischen Treffer (16.12.2026, AktivesBrett) — **Herkunft der Vorlage offen** |

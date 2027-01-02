@@ -7,13 +7,13 @@ import 'bodenplatten.dart';
 /// Die Mauerstücke der Grube (Frederik, 30.12.2026), geschnitten mit
 /// `tool/wandstuecke.py`.
 enum Mauerstueck {
-  glatt('Wand_Glatt.png'),
-  risse('Wand_Risse.png'),
-  moos('Wand_Moos.png'),
-  runen('Wand_Runen.png'),
-  nass('Wand_Nass.png'),
-  bewuchs('Wand_Bewuchs.png'),
-  schutt('Wand_Schutt.png');
+  glatt('Wand_Glatt.webp'),
+  risse('Wand_Risse.webp'),
+  moos('Wand_Moos.webp'),
+  runen('Wand_Runen.webp'),
+  nass('Wand_Nass.webp'),
+  bewuchs('Wand_Bewuchs.webp'),
+  schutt('Wand_Schutt.webp');
 
   const Mauerstueck(this.datei);
 
@@ -33,8 +33,8 @@ enum Mauerteil {
 /// Kollision und Wege fragen weiter `Level.isWallAt`.
 abstract final class Mauer {
   /// Die Mauer von oben, und die Fackel daran.
-  static const String krone = 'Wand_Krone.png';
-  static const String fackel = 'Wand_Fackel.png';
+  static const String krone = 'Wand_Krone.webp';
+  static const String fackel = 'Wand_Fackel.webp';
 
   /// So hoch ist die Flamme im Bild der Fackel; darunter der Halter.
   static const double flammenHoehe = 8;

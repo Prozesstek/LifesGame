@@ -151,10 +151,10 @@ def ablegen(bild: Image.Image, name: str) -> None:
 
 def main() -> None:
     for name, pose in POSEN.items():
-        pose_bild = Image.open(FIGUR / f"Charakter_{name}.png").convert("RGBA")
+        pose_bild = Image.open(FIGUR / f"Charakter_{name}.webp").convert("RGBA")
         ablegen(haende(pose_bild, pose["haende"]), f"{name}_Hand")
     for pfad, (name, pose) in WAFFEN.items():
-        laden = Image.open(Path(f"assets/Waffen/{pfad}.png")).convert("RGBA")
+        laden = Image.open(Path(f"assets/Waffen/{pfad}.webp")).convert("RGBA")
         ablegen(lege_in_faust(laden, POSEN[pose]), name)
 
 

@@ -16,7 +16,7 @@ class Tagebuch extends StatelessWidget {
   final Widget oben;
   final Widget child;
 
-  static const String pfad = 'assets/UI/Tagebuch.png';
+  static const String pfad = 'assets/UI/Tagebuch.webp';
 
   /// Maße des Bildes, in seinen Bildpunkten.
   static const Size _bild = Size(740, 1286);
@@ -132,7 +132,7 @@ class TagebuchStrich extends StatelessWidget {
 class TagebuchStempel extends StatelessWidget {
   const TagebuchStempel({super.key});
 
-  static const String pfad = 'assets/UI/Stempel.png';
+  static const String pfad = 'assets/UI/Stempel.webp';
   static const double breite = 58;
 
   @override

@@ -34,7 +34,7 @@ const Lesson kraftPage = Lesson(
           'einen Grund hat, sich anzupassen.\n\n'
           '[[beispiel]] Wer diese Woche dreimal zehn Liegestütze schafft, '
           'versucht nächste Woche dreimal elf.\n\n'
-          '[[bild: assets/Faehigkeiten/Bestform.png | Mehr Last als gewohnt '
+          '[[bild: assets/Faehigkeiten/Bestform.webp | Mehr Last als gewohnt '
           '– der Muskel antwortet.]]',
     ),
     LessonSection(

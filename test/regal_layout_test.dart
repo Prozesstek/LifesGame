@@ -153,7 +153,7 @@ void main() {
     // `python tool/theorieregal.py`.
     for (final n in theoryGraph.nodes) {
       expect(
-        File('assets/Theorie/Zeichen/${n.iconId}.png').existsSync(),
+        File('assets/Theorie/Zeichen/${n.iconId}.webp').existsSync(),
         isTrue,
         reason: '${n.id}: ${n.iconId}',
       );

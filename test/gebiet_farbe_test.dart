@@ -35,6 +35,7 @@ import 'package:lifes_game/ui/palette.dart';
 import 'package:progression/progression.dart';
 import 'package:theory/theory.dart';
 
+import 'bild_helfer.dart';
 import 'test_view.dart';
 
 /// Jedes Gebiet trägt eine Farbe, überall dieselbe (26.10.2026).
@@ -249,7 +250,7 @@ void main() {
         GewohnheitsTafel.tafelPfad,
         GewohnheitsTafel.lichtPfad,
       ]) {
-        expect((await rootBundle.load(pfad)).lengthInBytes, greaterThan(100));
+        expect(await rootBundle.load(pfad), istWebp);
       }
     });
 

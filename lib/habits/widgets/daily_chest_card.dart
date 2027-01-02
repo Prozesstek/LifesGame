@@ -7,7 +7,7 @@ import '../../ui/palette.dart';
 import '../../ui/pixel_art.dart';
 
 /// Die Zeichnung der Truhe — Raven fc6 (`assets/RAVEN.md`).
-const String truhenBild = 'assets/Items/Truhe.png';
+const String truhenBild = 'assets/Items/Truhe.webp';
 
 /// **Die Tagestruhe** auf der Tagesliste (ADR-0044).
 ///

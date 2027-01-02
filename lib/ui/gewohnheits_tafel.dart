@@ -26,8 +26,8 @@ class GewohnheitsTafel extends StatelessWidget {
   /// Erledigt: Die Tafel tritt zurück.
   final bool blass;
 
-  static const String tafelPfad = 'assets/UI/Gewohnheit_Tafel.png';
-  static const String lichtPfad = 'assets/UI/Gewohnheit_Licht.png';
+  static const String tafelPfad = 'assets/UI/Gewohnheit_Tafel.webp';
+  static const String lichtPfad = 'assets/UI/Gewohnheit_Licht.webp';
 
   /// Wie viele Punkte ein gezeichneter Bildpunkt groß ist.
   static const double bildpunkt = 1.25;

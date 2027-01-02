@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,34 +29,23 @@ void main() {
   });
 
   group('Jede eingetragene Datei ist wirklich da', () {
-    test('sie ist ein PNG in der vereinbarten Größe', () async {
+    test('sie lässt sich öffnen und hat die vereinbarte Größe', () async {
       // **Früher stand hier „größer als 1000 Bytes".** Flache Pixelbilder
       // komprimieren darunter — die Grenze hat nichts über das Bild
-      // gesagt, nur über den Zufall. Signatur und Kantenlänge sagen etwas.
+      // gesagt, nur über den Zufall. Die Kantenlänge sagt etwas.
       for (final id in GearIcons.itemIds) {
         final pfad = GearIcons.forItemId(id)!;
 
         // `rootBundle` findet nur, was in `pubspec.yaml` steht — der Test
         // prueft damit Datei **und** Anmeldung in einem Zug.
         final daten = await rootBundle.load(pfad);
-        final bytes = daten.buffer.asUint8List(
-          daten.offsetInBytes,
-          daten.lengthInBytes,
+        final codec = await ui.instantiateImageCodec(
+          daten.buffer.asUint8List(daten.offsetInBytes, daten.lengthInBytes),
         );
-
-        expect(bytes.sublist(0, 8), <int>[
-          0x89,
-          0x50,
-          0x4E,
-          0x47,
-          0x0D,
-          0x0A,
-          0x1A,
-          0x0A,
-        ], reason: '$pfad ist kein PNG.');
-        // IHDR: Breite und Höhe als Big-Endian-Zahlen ab Byte 16.
-        final breite = daten.getUint32(16);
-        final hoehe = daten.getUint32(20);
+        final bild = (await codec.getNextFrame()).image;
+        final breite = bild.width;
+        final hoehe = bild.height;
+        bild.dispose();
         expect(breite, GearIcons.assetSize, reason: pfad);
         expect(hoehe, GearIcons.assetSize, reason: pfad);
       }

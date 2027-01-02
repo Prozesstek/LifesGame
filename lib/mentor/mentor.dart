@@ -50,7 +50,7 @@ abstract final class Mentor {
   /// jedem Satz. **Seit dem 03.11.2026 Frederiks Figur**: ein alter
   /// Zauberer mit Kapuze, Bart und Stab. Fehlt die Datei, zeigt der
   /// Kreis einen gezeichneten Kopf.
-  static const String bild = 'assets/Mentor/Mentor_Kopf.png';
+  static const String bild = 'assets/Mentor/Mentor_Kopf.webp';
 
   /// Was er im Beute-Dialog des ersten Siegs sagt. Den ersten
   /// Gegenstand legt das Spiel von selbst an (`Loadout._add`); der Satz

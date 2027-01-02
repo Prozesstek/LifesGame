@@ -14,7 +14,7 @@ class FaehigkeitenHintergrund extends StatelessWidget {
 
   final Widget child;
 
-  static const String bild = 'assets/UI/Faehigkeiten_Hintergrund.png';
+  static const String bild = 'assets/UI/Faehigkeiten_Hintergrund.webp';
 
   @override
   Widget build(BuildContext context) {

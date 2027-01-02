@@ -172,7 +172,7 @@ class TreeView extends StatelessWidget {
         Positioned.fromRect(
           rect: layout.regal,
           child: Image.asset(
-            'assets/Theorie/Regal.jpg',
+            'assets/Theorie/Regal.webp',
             fit: BoxFit.fill,
             filterQuality: FilterQuality.medium,
             excludeFromSemantics: true,
@@ -334,7 +334,7 @@ class PultBuch extends StatelessWidget {
     final zeichen = gewaehlt ? _zeichen * 1.08 : _zeichen;
 
     Widget bild(String name, [Color? f]) => Image.asset(
-      '$name.png',
+      '$name.webp',
       fit: BoxFit.fill,
       filterQuality: FilterQuality.medium,
       excludeFromSemantics: true,

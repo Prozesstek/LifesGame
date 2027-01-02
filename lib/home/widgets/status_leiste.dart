@@ -330,7 +330,7 @@ class LevelMedaillon extends StatelessWidget {
   final double anteil;
   final double groesse;
 
-  static const String pfad = 'assets/UI/Medaillon_Level.png';
+  static const String pfad = 'assets/UI/Medaillon_Level.webp';
 
   /// Wie viel des Bildes die Steinscheibe einnimmt, am Bild gemessen.
   static const double _scheibe = 0.62;

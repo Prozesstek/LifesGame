@@ -10,7 +10,7 @@ import 'package:flutter/services.dart';
 /// Die zwei gemalten Feuerschalen flackern und werfen Funken, die roten
 /// Augen im Schlund glimmen auf und blinzeln, Nebel zieht über die Knochen.
 ///
-/// Liegt über `Dungeon_Hintergrund.png` und rechnet dessen Bildpunkte so
+/// Liegt über `Dungeon_Hintergrund.webp` und rechnet dessen Bildpunkte so
 /// um wie `BoxFit.cover` — wer das Bild tauscht, misst hier neu
 /// ([feuerLinks], [feuerRechts], [augeLinks], [augeRechts]).
 ///

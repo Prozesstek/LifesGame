@@ -7,6 +7,8 @@ import 'package:gear/gear.dart';
 import 'package:lifes_game/gear/widgets/character_figure.dart';
 import 'package:lifes_game/ui/pixel_art.dart';
 
+import 'bild_helfer.dart';
+
 /// Helm, Rüstung und Waffe auf der Figur im Ausrüstungs-Bildschirm.
 ///
 /// Dieselben Nähte wie in `gear_icon_test.dart` — jeder Helm hat eine
@@ -37,17 +39,17 @@ void main() {
     }
   });
 
-  test('jede Zeichnung ist ein PNG in der Größe der Figur', () async {
-    final figur = await rootBundle.load(CharacterFigure.assetPath);
-    final breite = figur.getUint32(16);
-    final hoehe = figur.getUint32(20);
-    expect(breite, PixelArt.assetSize);
-
-    for (final pfad in CharacterFigure.overlays.values) {
+  test('jede Zeichnung ist ein WebP in der Größe der Figur', () async {
+    Future<(int, int)> groesse(String pfad) async {
       final daten = await rootBundle.load(pfad);
-      expect(daten.getUint32(0), 0x89504E47, reason: '$pfad ist kein PNG.');
-      expect(daten.getUint32(16), breite, reason: pfad);
-      expect(daten.getUint32(20), hoehe, reason: pfad);
+      expect(daten, istWebp, reason: pfad);
+      return bildGroesse(daten.buffer.asUint8List());
+    }
+
+    final figur = await groesse(CharacterFigure.assetPath);
+    expect(figur.$1, PixelArt.assetSize);
+    for (final pfad in CharacterFigure.overlays.values) {
+      expect(await groesse(pfad), figur, reason: pfad);
     }
   });
 

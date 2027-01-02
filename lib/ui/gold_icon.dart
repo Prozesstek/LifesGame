@@ -22,7 +22,7 @@ class GoldIcon extends StatelessWidget {
   /// Gezeichnete.
   final double size;
 
-  static const String assetPath = 'assets/Items/Gold.png';
+  static const String assetPath = 'assets/Items/Gold.webp';
 
   @override
   Widget build(BuildContext context) {

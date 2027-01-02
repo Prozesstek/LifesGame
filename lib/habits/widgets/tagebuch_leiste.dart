@@ -12,7 +12,7 @@ class Schriftband extends StatelessWidget {
 
   final String titel;
 
-  static const String pfad = 'assets/UI/Schriftband.png';
+  static const String pfad = 'assets/UI/Schriftband.webp';
 
   /// Maße des Bildes, in seinen Bildpunkten, und das freie Feld darin.
   static const Size _bild = Size(1163, 274);
@@ -78,7 +78,7 @@ class Schriftband extends StatelessWidget {
 class ZurueckStein extends StatelessWidget {
   const ZurueckStein({super.key});
 
-  static const String pfad = 'assets/UI/Knopf_Zurueck.png';
+  static const String pfad = 'assets/UI/Knopf_Zurueck.webp';
   static const double groesse = 42;
 
   @override
@@ -115,7 +115,7 @@ class PlusMedaillon extends StatelessWidget {
 
   final VoidCallback onTap;
 
-  static const String pfad = 'assets/UI/Medaillon_Plus.png';
+  static const String pfad = 'assets/UI/Medaillon_Plus.webp';
   static const double groesse = 72;
 
   @override

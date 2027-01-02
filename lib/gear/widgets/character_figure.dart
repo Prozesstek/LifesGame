@@ -6,25 +6,25 @@ import '../../ui/pixel_art.dart';
 import '../gear_icon.dart';
 
 /// **Wie die Figur steht** (AktivesBrett, 30.11.2026): je nach Waffe eine
-/// andere Pose. Ohne Waffe steht sie wie in `Charakter.png`.
+/// andere Pose. Ohne Waffe steht sie wie in `Charakter.webp`.
 enum FigurPose {
   /// Ein Arm gestreckt, die Klinge nach oben, der andere hängt.
-  schwert('assets/character/Charakter_Schwert.png'),
+  schwert('assets/character/Charakter_Schwert.webp'),
 
   /// Der Bogen in der einen Hand, die andere vor der Brust.
-  bogen('assets/character/Charakter_Bogen.png'),
+  bogen('assets/character/Charakter_Bogen.webp'),
 
   /// Wie der Bogen, der Stab steht fast senkrecht — auch der Speer.
-  stab('assets/character/Charakter_Stab.png');
+  stab('assets/character/Charakter_Stab.webp');
 
   const FigurPose(this.figur);
 
-  /// Die Figur in dieser Pose, deckungsgleich mit `Charakter.png`.
+  /// Die Figur in dieser Pose, deckungsgleich mit `Charakter.webp`.
   final String figur;
 
   /// Die Hände, die über Waffe und Rüstung liegen — die Finger
   /// umschließen den Griff.
-  String get haende => figur.replaceFirst('.png', '_Hand.png');
+  String get haende => figur.replaceFirst('.webp', '_Hand.webp');
 }
 
 /// Die Figur mit allem, was sie trägt — im Ausrüstungs-Bildschirm
@@ -43,7 +43,7 @@ class CharacterFigure extends StatelessWidget {
   final List<String> worn;
 
   /// Wo die Figur liegt: die Grundfigur im 64 × 64-Stil, ohne Kleidung.
-  static const String assetPath = 'assets/character/Charakter.png';
+  static const String assetPath = 'assets/character/Charakter.webp';
 
   /// In welcher Reihenfolge die Plätze auf der Figur liegen, von unten
   /// nach oben. Die Rüstung reicht bis unter den Helm, die Stiefel
@@ -71,50 +71,50 @@ class CharacterFigure extends StatelessWidget {
   /// Hand ersetzt, nimmt sie dort aus der Liste.
   static const Map<String, String> overlays = <String, String>{
     // Helm — gezeichnet
-    'gear-lederkappe': 'assets/character/Charakter_Lederkappe.png',
-    'gear-eisenhaube': 'assets/character/Charakter_Eisenhaube.png',
-    'gear-schuppenhaube': 'assets/character/Charakter_Schuppenhaube.png',
-    'gear-visierhelm': 'assets/character/Charakter_Visierhelm.png',
-    'gear-turnierhelm': 'assets/character/Charakter_Turnierhelm.png',
-    'gear-drachenhelm': 'assets/character/Charakter_Drachenhelm.png',
-    'gear-runenkrone': 'assets/character/Charakter_Runenkrone.png',
+    'gear-lederkappe': 'assets/character/Charakter_Lederkappe.webp',
+    'gear-eisenhaube': 'assets/character/Charakter_Eisenhaube.webp',
+    'gear-schuppenhaube': 'assets/character/Charakter_Schuppenhaube.webp',
+    'gear-visierhelm': 'assets/character/Charakter_Visierhelm.webp',
+    'gear-turnierhelm': 'assets/character/Charakter_Turnierhelm.webp',
+    'gear-drachenhelm': 'assets/character/Charakter_Drachenhelm.webp',
+    'gear-runenkrone': 'assets/character/Charakter_Runenkrone.webp',
     'gear-krone-des-hochwaechters':
-        'assets/character/Charakter_KroneDesHochwaechters.png',
+        'assets/character/Charakter_KroneDesHochwaechters.webp',
     // Seit ADR-0077 — umgefärbte Lederkappe, `tool/item_icons.py`
-    'gear-falkenhaube': 'assets/character/Charakter_Falkenhaube.png',
-    'gear-fledermaushaube': 'assets/character/Charakter_Fledermaushaube.png',
+    'gear-falkenhaube': 'assets/character/Charakter_Falkenhaube.webp',
+    'gear-fledermaushaube': 'assets/character/Charakter_Fledermaushaube.webp',
     // Rüstung — erzeugt
-    'gear-lederwams': 'assets/character/Charakter_Lederwams.png',
-    'gear-gestepptes-wams': 'assets/character/Charakter_GesteppteWams.png',
-    'gear-schuppenpanzer': 'assets/character/Charakter_Schuppenpanzer.png',
-    'gear-kettenpanzer': 'assets/character/Charakter_Kettenpanzer.png',
-    'gear-plattenharnisch': 'assets/character/Charakter_Plattenharnisch.png',
+    'gear-lederwams': 'assets/character/Charakter_Lederwams.webp',
+    'gear-gestepptes-wams': 'assets/character/Charakter_GesteppteWams.webp',
+    'gear-schuppenpanzer': 'assets/character/Charakter_Schuppenpanzer.webp',
+    'gear-kettenpanzer': 'assets/character/Charakter_Kettenpanzer.webp',
+    'gear-plattenharnisch': 'assets/character/Charakter_Plattenharnisch.webp',
     'gear-drachenschuppenpanzer':
-        'assets/character/Charakter_Drachenschuppenpanzer.png',
-    'gear-runenharnisch': 'assets/character/Charakter_Runenharnisch.png',
-    'gear-titanenpanzer': 'assets/character/Charakter_Titanenpanzer.png',
+        'assets/character/Charakter_Drachenschuppenpanzer.webp',
+    'gear-runenharnisch': 'assets/character/Charakter_Runenharnisch.webp',
+    'gear-titanenpanzer': 'assets/character/Charakter_Titanenpanzer.webp',
     // Seit ADR-0077 — umgefärbtes Lederwams, `tool/item_icons.py`
-    'gear-flickenmantel': 'assets/character/Charakter_Flickenmantel.png',
-    'gear-nachtmantel': 'assets/character/Charakter_Nachtmantel.png',
+    'gear-flickenmantel': 'assets/character/Charakter_Flickenmantel.webp',
+    'gear-nachtmantel': 'assets/character/Charakter_Nachtmantel.webp',
     // Schuhe — gezeichnet, `tool/pixel/schattenstiefel.px.js`
-    'gear-schattenstiefel': 'assets/character/Charakter_Schattenstiefel.png',
+    'gear-schattenstiefel': 'assets/character/Charakter_Schattenstiefel.webp',
     // Waffe — erzeugt mit `tool/figur_posen.py`: das Ladenbild in der
     // Faust seiner Pose (30.11.2026)
-    'gear-kurzbogen': 'assets/character/Charakter_Kurzbogen.png',
-    'gear-uebungsklinge': 'assets/character/Charakter_Uebungsklinge.png',
-    'gear-streitkolben': 'assets/character/Charakter_Streitkolben.png',
+    'gear-kurzbogen': 'assets/character/Charakter_Kurzbogen.webp',
+    'gear-uebungsklinge': 'assets/character/Charakter_Uebungsklinge.webp',
+    'gear-streitkolben': 'assets/character/Charakter_Streitkolben.webp',
     'gear-geschliffene-klinge':
-        'assets/character/Charakter_GeschliffeneKlinge.png',
-    'gear-kriegsstab': 'assets/character/Charakter_Kriegsstab.png',
-    'gear-eichenstab': 'assets/character/Charakter_Eichenstab.png',
-    'gear-wanderstab': 'assets/character/Charakter_Wanderstab.png',
-    'gear-runenstab': 'assets/character/Charakter_Runenstab.png',
-    'gear-sternenstab': 'assets/character/Charakter_Sternenstab.png',
-    'gear-zweihaender': 'assets/character/Charakter_Zweihaender.png',
-    'gear-langbogen': 'assets/character/Charakter_Langbogen.png',
-    'gear-sonnenklinge': 'assets/character/Charakter_Sonnenklinge.png',
-    'gear-langspeer': 'assets/character/Charakter_Langspeer.png',
-    'gear-blutsichel': 'assets/character/Charakter_Blutsichel.png',
+        'assets/character/Charakter_GeschliffeneKlinge.webp',
+    'gear-kriegsstab': 'assets/character/Charakter_Kriegsstab.webp',
+    'gear-eichenstab': 'assets/character/Charakter_Eichenstab.webp',
+    'gear-wanderstab': 'assets/character/Charakter_Wanderstab.webp',
+    'gear-runenstab': 'assets/character/Charakter_Runenstab.webp',
+    'gear-sternenstab': 'assets/character/Charakter_Sternenstab.webp',
+    'gear-zweihaender': 'assets/character/Charakter_Zweihaender.webp',
+    'gear-langbogen': 'assets/character/Charakter_Langbogen.webp',
+    'gear-sonnenklinge': 'assets/character/Charakter_Sonnenklinge.webp',
+    'gear-langspeer': 'assets/character/Charakter_Langspeer.webp',
+    'gear-blutsichel': 'assets/character/Charakter_Blutsichel.webp',
   };
 
   /// **Welche Pose eine Waffe verlangt** — nach der Art ihres Ladenbilds:
@@ -234,7 +234,7 @@ class CharacterKopf extends StatelessWidget {
   final List<String> worn;
 
   /// Der Ausschnitt auf der 256er-Fläche: Kopf samt Helm, ohne Rumpf.
-  /// Gemessen an `Charakter.png` (Kopf 88–168 × 24–108) und den höchsten
+  /// Gemessen an `Charakter.webp` (Kopf 88–168 × 24–108) und den höchsten
   /// Helmen (Lederkappe ab 12).
   static const Rect ausschnitt = Rect.fromLTWH(73, 8, 110, 110);
 

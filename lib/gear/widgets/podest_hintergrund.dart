@@ -26,7 +26,7 @@ class PodestHintergrund extends StatefulWidget {
   final Widget child;
 
   /// AktivesBretts KI-Bild, auf ein Raster von 4 Pixeln gelegt.
-  static const String bild = 'assets/UI/Ausruestung_Hintergrund.png';
+  static const String bild = 'assets/UI/Ausruestung_Hintergrund.webp';
 
   /// Wie groß das Bild in Bildpunkten ist.
   static const Size raster = Size(248, 396);

@@ -27,7 +27,7 @@ STREIFEN = {
 MINDESTBREITE = 30
 
 for name, ab in STREIFEN.items():
-    pfad = ORDNER / f"{name}.png"
+    pfad = ORDNER / f"{name}.webp"
     bild = np.array(Image.open(pfad).convert("RGBA"))
     weg = 0
     for k in range(bild.shape[1] // RAHMEN):
@@ -54,4 +54,4 @@ for name, ab in STREIFEN.items():
         teil[duenn] = 0
     print(name, "Schatten entfernt:", weg)
     if weg:
-        Image.fromarray(bild).save(pfad, optimize=True)
+        Image.fromarray(bild).save(pfad, lossless=True, quality=100, method=6)

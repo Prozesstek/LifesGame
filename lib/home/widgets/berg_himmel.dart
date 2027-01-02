@@ -37,7 +37,7 @@ class BergHimmel extends StatefulWidget {
   final double schleier;
   final Color schleierFarbe;
 
-  static const String bild = 'assets/UI/Startseite_Nacht.png';
+  static const String bild = 'assets/UI/Startseite_Nacht.webp';
 
   /// Die Maße der Vorlage — in ihnen ist gemessen, wo etwas leuchtet.
   static const Size bildGroesse = Size(756, 1344);
