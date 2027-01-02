@@ -10,7 +10,6 @@ import '../mentor/mentor_kasten.dart';
 import '../mentor/scheinwerfer.dart';
 import '../mentor/zeigefinger.dart';
 import '../skills/gebiet_farbe.dart';
-import '../skills/skills.dart';
 import '../skills/skills_provider.dart';
 import '../skills/widgets/skill_abzeichen.dart';
 import '../ui/der_reihe_nach.dart';
@@ -74,13 +73,12 @@ class _AreaPagerState extends ConsumerState<_AreaPager> {
     for (final id in theoryRootIds) id: <String>[id],
   };
 
-  /// Ob das Blatt über dem Startknoten offen ist, je Gebiet.
+  /// Das gewählte Buch je Gebiet, oder null — dann steht unten keine
+  /// Leiste.
   ///
-  /// **Startet geschlossen.** Ein Gebiet zu betreten ist keine Wahl —
-  /// erst ein Druck auf einen Knoten ist eine.
-  final Map<String, bool> _panelOpen = <String, bool>{
-    for (final id in theoryRootIds) id: false,
-  };
+  /// **Startet leer.** Ein Gebiet zu betreten ist keine Wahl — erst ein
+  /// Druck auf ein Buch ist eine.
+  final Map<String, String?> _gewaehlt = <String, String?>{};
 
   int _current = 0;
 
@@ -120,6 +118,7 @@ class _AreaPagerState extends ConsumerState<_AreaPager> {
       // dunklem, warmem Holz statt auf glattem Leder.
       child: Bibliothek(
         schleier: 0.55,
+        regalwand: !talentpunkt && !_zeigtEinstieg,
         child: TalentpunktEinfuehrung(
           aktiv: talentpunkt,
           punkte: available,
@@ -130,7 +129,10 @@ class _AreaPagerState extends ConsumerState<_AreaPager> {
             backgroundColor: Colors.transparent,
             appBar: SchildLeiste(
               titel: 'Theorie',
+              bild: SchildBild.holz,
               actions: <Widget>[
+                if (!talentpunkt && !_zeigtEinstieg)
+                  _LegendKnopf(rootId: _areaId),
                 Padding(
                   padding: const EdgeInsets.only(right: 12),
                   // Während der große in der Mitte steht, ist sein Platz
@@ -177,39 +179,18 @@ class _AreaPagerState extends ConsumerState<_AreaPager> {
                               )
                             : Column(
                                 children: <Widget>[
-                                  _Header(
-                                    graph: graph,
-                                    area: graph.nodeById(_areaId),
-                                    skills: ref.watch(skillsProvider),
-                                    areas:
-                                        <
-                                          (
-                                            TheoryNode,
-                                            ({int passed, int total}),
-                                          )
-                                        >[
-                                          for (final id in theoryRootIds)
-                                            if (graph.nodeById(id)
-                                                case final TheoryNode wurzel)
-                                              (
-                                                wurzel,
-                                                progress.progressBelow(
-                                                  id,
-                                                  graph,
-                                                  includeSelf: true,
-                                                ),
-                                              ),
-                                        ],
-                                    areaIndex: _current,
-                                    onSelectArea: _goToArea,
-                                    // Bis zu drei, der erste wie bisher: erst im
-                                    // Gebiet, das gerade offen ist, dann irgendwo,
-                                    // dann der Weg der Grundlagen — danach, was zum
-                                    // Gelesenen und zu den Gewohnheiten passt.
-                                    vorschlaege: ref.watch(
-                                      vorschlaegeProvider(_areaId),
+                                  Padding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                      12,
+                                      2,
+                                      12,
+                                      6,
                                     ),
-                                    onRead: _go,
+                                    child: AreaProgressRow(
+                                      areas: _staende(graph, progress),
+                                      current: _current,
+                                      onSelect: _goToArea,
+                                    ),
                                   ),
                                   Expanded(
                                     child: PageView.builder(
@@ -225,17 +206,39 @@ class _AreaPagerState extends ConsumerState<_AreaPager> {
                                           progress: progress,
                                           availablePoints: available,
                                           path: _paths[id]!,
-                                          panelOpen: _panelOpen[id]!,
-                                          onTogglePanel: () => setState(
-                                            () => _panelOpen[id] =
-                                                !_panelOpen[id]!,
+                                          selectedId: _gewaehlt[id],
+                                          onSelect: (knoten) => setState(
+                                            () => _gewaehlt[id] = knoten,
                                           ),
                                           onEnter: (node) => setState(() {
                                             _paths[id]!.add(node.id);
-                                            _panelOpen[id] = true;
+                                            _gewaehlt[id] = node.id;
                                           }),
                                           onLeave: _leave,
                                           onAction: _act,
+                                          // Bis zu drei, der erste wie
+                                          // bisher: erst im Gebiet, das
+                                          // gerade offen ist, dann
+                                          // irgendwo, dann der Weg der
+                                          // Grundlagen — danach, was zum
+                                          // Gelesenen und zu den
+                                          // Gewohnheiten passt.
+                                          vorschlaege: ref.watch(
+                                            vorschlaegeProvider(id),
+                                          ),
+                                          onRead: _go,
+                                          skill: switch (SkillArea.tryParse(
+                                            id,
+                                          )) {
+                                            final SkillArea g => SkillAbzeichen(
+                                              area: g,
+                                              skill: ref
+                                                  .watch(skillsProvider)
+                                                  .of(g),
+                                              aufDunkel: true,
+                                            ),
+                                            null => null,
+                                          },
                                           onPrevArea: i > 0
                                               ? () => _goToArea(i - 1)
                                               : null,
@@ -270,6 +273,18 @@ class _AreaPagerState extends ConsumerState<_AreaPager> {
       ref.watch(ersterStartProvider).schritt == Schritt.ersteSeite &&
       ref.watch(einstiegVorschlaegeProvider).isNotEmpty;
 
+  /// Die vier Gebiete mit ihrem Stand. Ein Knoten mit zwei Eltern zählt
+  /// in **beiden** mit — das ist keine Doppelzählung, sondern die Aussage
+  /// des Graphen: *Stress* gehört zu Körper und zu Geist.
+  static List<(TheoryNode, ({int passed, int total}))> _staende(
+    TheoryGraph graph,
+    TheoryProgress progress,
+  ) => <(TheoryNode, ({int passed, int total}))>[
+    for (final id in theoryRootIds)
+      if (graph.nodeById(id) case final TheoryNode wurzel)
+        (wurzel, progress.progressBelow(id, graph, includeSelf: true)),
+  ];
+
   /// Zum Gebiet [index] wechseln.
   ///
   /// Animiert und nicht gesprungen: Der Wisch bewegt die Seiten, und ein
@@ -290,7 +305,7 @@ class _AreaPagerState extends ConsumerState<_AreaPager> {
       // Zurückgehen ist kein Wählen. Der Knoten, auf dem man landet,
       // war eben noch der Weg dorthin -- er soll nicht so aussehen, als
       // stünde jetzt eine Entscheidung an.
-      _panelOpen[_areaId] = false;
+      _gewaehlt[_areaId] = null;
     });
   }
 
@@ -328,178 +343,23 @@ class _AreaPagerState extends ConsumerState<_AreaPager> {
   }
 }
 
-/// Fortschritt des Gebiets groß, Gesamtfortschritt klein daneben
-/// (ADR-0026, Punkt 6) — darunter die vier Gebiete mit ihrem Stand und
-/// „Weiterlesen“ (ADR-0056).
-///
-/// Ein Knoten mit zwei Eltern zählt in **beiden** Gebieten mit — das ist
-/// keine Doppelzählung, sondern die Aussage des Graphen: *Stress* gehört
-/// zu Körper und zu Geist.
-///
-/// Die freien Punkte stehen nicht hier, sondern als [PointsChip] in der
-/// Leiste darüber — sie gelten für alle vier Gebiete und wären hier eine
-/// Zahl, die beim Wischen mitwandert, ohne sich zu ändern.
-class _Header extends StatelessWidget {
-  const _Header({
-    required this.graph,
-    required this.area,
-    required this.skills,
-    required this.areas,
-    required this.areaIndex,
-    required this.onSelectArea,
-    required this.vorschlaege,
-    required this.onRead,
-  });
-
-  final TheoryGraph graph;
-  final TheoryNode? area;
-
-  /// Der Skill des Gebiets steht neben seinem Namen (ADR-0085): Was man
-  /// hier liest, lässt ihn wachsen.
-  final Skills skills;
-  final List<(TheoryNode, ({int passed, int total}))> areas;
-  final int areaIndex;
-  final ValueChanged<int> onSelectArea;
-
-  /// Was als Nächstes dran sein könnte — der Spieler muss nicht wählen,
-  /// darf aber: Der erste ist der Vorschlag, die anderen sind die Wahl.
-  final List<TheoryVorschlag> vorschlaege;
-  final ValueChanged<TheoryStep> onRead;
-
-  @override
-  Widget build(BuildContext context) {
-    final stand = areaIndex < areas.length
-        ? areas[areaIndex].$2
-        : (passed: 0, total: 0);
-    final gebiet = SkillArea.tryParse(area?.id);
-    final farbe = GebietFarbe.vonWurzel(area?.id ?? '', dunkel: true);
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 8, 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          // Beide Hälften müssen schrumpfen dürfen. Bei großer Schrift —
-          // und im Widget-Test, wo jede Glyphe quadratisch ist — passen
-          // die vollen Sätze sonst nicht nebeneinander.
-          Row(
-            children: <Widget>[
-              // **Das Fragezeichen steht immer am rechten Rand** (11.11.2026,
-              // Frederik): Mit `Spacer` neben zwei `Flexible` wanderte es mit
-              // der Länge des Namens — der Rest wurde nicht ganz verteilt.
-              Expanded(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: <Widget>[
-                    Flexible(
-                      flex: 3,
-                      child: Text(
-                        area?.name ?? '',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Palette.textOnDark,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    if (gebiet != null) ...<Widget>[
-                      const SizedBox(width: 8),
-                      SkillAbzeichen(
-                        area: gebiet,
-                        skill: skills.of(gebiet),
-                        aufDunkel: true,
-                      ),
-                    ],
-                    const SizedBox(width: 8),
-                    Flexible(
-                      flex: 2,
-                      child: Text(
-                        '${stand.passed} / ${stand.total}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: farbe,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    // „gesamt 17 von 59“ steht nicht mehr da: Die vier Balken
-                    // darunter sagen es schon, je Gebiet.
-                  ],
-                ),
-              ),
-              _LegendKnopf(farbe: farbe),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: AreaProgressRow(
-              areas: areas,
-              current: areaIndex,
-              onSelect: onSelectArea,
-            ),
-          ),
-          for (final (i, v) in vorschlaege.indexed) ...<Widget>[
-            SizedBox(height: i == 0 ? 8 : 5),
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              // Auf den ersten zeigt der Mentor, solange die erste Seite
-              // fehlt (ADR-0079): Er ist der kürzeste Weg zu ihr.
-              child: _mitFinger(
-                erster: i == 0,
-                child: ContinueReadingTile(
-                  node: v.node,
-                  grund: v.grund,
-                  farbe: switch (gebietVon(
-                    graph,
-                    v.node.id,
-                    bevorzugt: gebiet,
-                  )) {
-                    final SkillArea g => GebietFarbe.leder(g),
-                    null => farbe,
-                  },
-                  cost: v.step.needsOpening ? v.node.cost : null,
-                  onTap: () => onRead(v.step),
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// Der erste Vorschlag liegt im Ring des Mentors, die anderen nicht. Der
-/// Platz in der Liste wechselt nie, also baut sich nichts neu
-/// (`gotchas.md`).
-Widget _mitFinger({required bool erster, required Widget child}) {
-  if (!erster) return child;
-  return Zeigefinger(schritt: Schritt.ersteSeite, child: child);
-}
-
 /// Das Fragezeichen, das die Legende öffnet (ADR-0056).
 ///
 /// **Kein `IconButton`**: Das Theme macht jeden daraus eine Holzplanke,
 /// und ein Klotz neben einer Zahl liest sich als Hauptknopf.
 class _LegendKnopf extends StatelessWidget {
-  const _LegendKnopf({required this.farbe});
+  const _LegendKnopf({required this.rootId});
 
-  /// Die Farbe des Gebiets, aus dem die Legende geöffnet wird.
-  final Color farbe;
+  /// Das Gebiet, aus dem die Legende geöffnet wird — in seiner Farbe.
+  final String rootId;
 
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: 'Was die Zeichen bedeuten',
+      message: 'Was die Bücher bedeuten',
       child: Druck(
         child: InkWell(
-          onTap: () => showTreeLegend(context, farbe: farbe),
+          onTap: () => showTreeLegend(context, rootId: rootId),
           customBorder: const CircleBorder(),
           child: const Padding(
             padding: EdgeInsets.all(6),

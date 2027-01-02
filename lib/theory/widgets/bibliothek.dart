@@ -9,12 +9,24 @@ import '../../ui/palette.dart';
 /// Füllt den Bildschirm und wird mittig beschnitten; ein Schleier aus
 /// Leder dunkelt sie ab, damit davor Schrift auf dem Grund lesbar bleibt.
 class Bibliothek extends StatelessWidget {
-  const Bibliothek({required this.child, this.schleier = 0.45, super.key});
+  const Bibliothek({
+    required this.child,
+    this.schleier = 0.45,
+    this.regalwand = false,
+    super.key,
+  });
 
   final Widget child;
 
   /// Wie stark das Leder darüberliegt, 0 bis 1.
   final double schleier;
+
+  /// Statt des Raums die dunkle Rückwand des Regals (ADR-0112): Sie
+  /// setzt das Regal nach oben fort, hinter Schild und Gebiete.
+  final bool regalwand;
+
+  static const String wand = 'assets/Theorie/Wand.jpg';
+  static const double _wandSchleier = 0.42;
 
   static const String bild = 'assets/UI/Bibliothek.jpg';
 
@@ -24,13 +36,18 @@ class Bibliothek extends StatelessWidget {
       decoration: BoxDecoration(
         color: Palette.background,
         image: DecorationImage(
-          image: const AssetImage(bild),
-          fit: BoxFit.cover,
+          image: regalwand
+              ? const ExactAssetImage(wand, scale: 1.5)
+              : const AssetImage(bild),
+          fit: regalwand ? null : BoxFit.cover,
+          repeat: regalwand ? ImageRepeat.repeat : ImageRepeat.noRepeat,
           // Weich skaliert: Das Bild ist gemalt, nicht auf Pixel gesetzt,
           // und liegt ohnehin unter einem Schleier.
           filterQuality: FilterQuality.medium,
           colorFilter: ColorFilter.mode(
-            Palette.background.withValues(alpha: schleier),
+            Palette.background.withValues(
+              alpha: regalwand ? _wandSchleier : schleier,
+            ),
             BlendMode.srcATop,
           ),
         ),

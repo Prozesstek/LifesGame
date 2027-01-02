@@ -30,6 +30,7 @@ class SchildLeiste extends StatelessWidget implements PreferredSizeWidget {
     this.hintergrund = Colors.transparent,
     this.art = SchildArt.stahl,
     this.schild,
+    this.bild,
     super.key,
   });
 
@@ -48,6 +49,9 @@ class SchildLeiste extends StatelessWidget implements PreferredSizeWidget {
   /// Was statt des Schilds an Ketten hängt — bei den Gewohnheiten ein
   /// Schriftband. Es beginnt am oberen Rand des Bildschirms.
   final Widget? schild;
+
+  /// Ein gemaltes Brett statt des gezeichneten (ADR-0112).
+  final SchildBild? bild;
 
   /// Wie hoch die Zeile der Knöpfe ist.
   static const double hoehe = kToolbarHeight;
@@ -136,6 +140,7 @@ class SchildLeiste extends StatelessWidget implements PreferredSizeWidget {
                             titel: titel,
                             kettenLaenge: oben + kette,
                             art: art,
+                            bild: bild,
                           ),
                     ),
                   ),
@@ -213,12 +218,14 @@ class HaengeSchild extends StatefulWidget {
     required this.titel,
     required this.kettenLaenge,
     this.art = SchildArt.stahl,
+    this.bild,
     super.key,
   });
 
   final String titel;
   final double kettenLaenge;
   final SchildArt art;
+  final SchildBild? bild;
 
   /// Höhe des Bretts.
   static const double brett = 52;
@@ -284,10 +291,12 @@ class _HaengeSchildState extends State<HaengeSchild>
 
   @override
   Widget build(BuildContext context) {
+    final bild = widget.bild;
     final brett = SizedBox(
       height: HaengeSchild.brett,
-      child: CustomPaint(
-        painter: SchildMaler(art: widget.art),
+      child: _Brett(
+        art: widget.art,
+        bild: bild,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: SchildLeiste.luft),
           child: Center(
@@ -315,12 +324,22 @@ class _HaengeSchildState extends State<HaengeSchild>
           child: brett,
         ),
         Positioned(
-          left: 0,
-          right: 0,
+          // Die Ketten hängen in den Ringen des gemalten Bretts weiter
+          // innen als in den Ösen des gezeichneten.
+          left: bild?.kettenEinzug ?? 0,
+          right: bild?.kettenEinzug ?? 0,
           top: 0,
           // Ein Glied reicht in die Öse hinein.
-          height: widget.kettenLaenge + 2 * HaengeSchild.pixel,
-          child: const CustomPaint(painter: KettenMaler()),
+          height:
+              widget.kettenLaenge +
+              2 * HaengeSchild.pixel -
+              (bild?.ringHoehe ?? 0),
+          child: CustomPaint(
+            painter: bild == null
+                ? const KettenMaler()
+                // Vor der dunklen Holzwand verschwände die Schattenseite.
+                : const KettenMaler(tief: Color(0xFF55505C)),
+          ),
         ),
       ],
     );
@@ -334,6 +353,80 @@ class _HaengeSchildState extends State<HaengeSchild>
         ),
         child: schild,
       ),
+    );
+  }
+}
+
+/// **Ein gemaltes Brett** für ein Schild (ADR-0112): Enden mit Beschlag
+/// und Ring bleiben, gedehnt wird nur die Mitte zwischen den Ringen.
+enum SchildBild {
+  holz('assets/Theorie/Schild_Holz.png');
+
+  const SchildBild(this.pfad);
+
+  final String pfad;
+
+  /// Bildpunkte je logischem Punkt: Das Brett im Bild ist 155 hoch.
+  static const double dichte = 155 / HaengeSchild.brett;
+
+  /// Was im Bild zwischen den Ringen liegt.
+  static const Rect mitte = Rect.fromLTRB(118, 84, 322, 132);
+
+  /// So weit ragen die Ringe über das Brett.
+  double get ringHoehe => 31 / dichte;
+
+  /// So weit sitzt die Mitte der Ringe vom Rand, gegen die der Ösen des
+  /// gezeichneten Bretts gerechnet.
+  double get kettenEinzug =>
+      92 / dichte - (_kettenEinzug + 0.5) * HaengeSchild.pixel;
+}
+
+/// Das Brett hinter dem Titel, gezeichnet oder gemalt.
+class _Brett extends StatelessWidget {
+  const _Brett({required this.art, required this.bild, required this.child});
+
+  final SchildArt art;
+  final SchildBild? bild;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final gemalt = bild;
+    if (gemalt == null) {
+      return CustomPaint(
+        painter: SchildMaler(art: art),
+        child: child,
+      );
+    }
+    const d = SchildBild.dichte;
+    const m = SchildBild.mitte;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: <Widget>[
+        Positioned(
+          left: 0,
+          right: 0,
+          top: -gemalt.ringHoehe,
+          bottom: 0,
+          child: Image(
+            image: ExactAssetImage(gemalt.pfad, scale: d),
+            centerSlice: Rect.fromLTRB(
+              m.left / d,
+              m.top / d,
+              m.right / d,
+              m.bottom / d,
+            ),
+            fit: BoxFit.fill,
+            filterQuality: FilterQuality.medium,
+            excludeFromSemantics: true,
+          ),
+        ),
+        ConstrainedBox(
+          // Schmaler passten die beiden Enden nicht hinein.
+          constraints: const BoxConstraints(minWidth: 90),
+          child: child,
+        ),
+      ],
     );
   }
 }
@@ -455,13 +548,18 @@ class SchildMaler extends CustomPainter {
 /// **Die Ketten**: zwei Stränge aus Eisengliedern vom oberen Rand bis zu
 /// den Ösen des Bretts, Glieder abwechselnd von vorn und von der Seite.
 class KettenMaler extends CustomPainter {
-  const KettenMaler({this.pixel = HaengeSchild.pixel});
+  const KettenMaler({
+    this.pixel = HaengeSchild.pixel,
+    this.tief = const Color(0xFF2E2A33),
+  });
 
   final double pixel;
 
+  /// Die Schattenseite der Glieder.
+  final Color tief;
+
   static const Color _hell = Color(0xFFB9B6C0);
   static const Color _mitte = Color(0xFF6E6A76);
-  static const Color _tief = Color(0xFF2E2A33);
 
   /// Ein Glied von vorn ist so hoch, eines von der Seite [_steg].
   static const int _glied = 6, _steg = 3;
@@ -477,14 +575,14 @@ class KettenMaler extends CustomPainter {
         final rand = v == 0 || v == _glied - 1;
         if (rand) {
           if (dx.abs() == 2) continue;
-          return v == _glied - 1 ? _hell : _tief;
+          return v == _glied - 1 ? _hell : tief;
         }
         if (dx.abs() < 2) return null;
-        return dx < 0 ? _hell : _tief;
+        return dx < 0 ? _hell : tief;
       }
       // Von der Seite: ein Steg, drei breit.
       if (dx.abs() == 2) continue;
-      return dx < 0 ? _hell : (dx == 0 ? _mitte : _tief);
+      return dx < 0 ? _hell : (dx == 0 ? _mitte : tief);
     }
     return null;
   }
@@ -498,7 +596,7 @@ class KettenMaler extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(KettenMaler alt) => alt.pixel != pixel;
+  bool shouldRepaint(KettenMaler alt) => alt.pixel != pixel || alt.tief != tief;
 }
 
 /// Malt ein Raster aus Bildpunkten, je Farbe ein Pfad.

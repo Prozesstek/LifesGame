@@ -12,7 +12,9 @@ import 'package:lifes_game/save/save_providers.dart';
 import 'package:lifes_game/theory/lesson_screen.dart';
 import 'package:lifes_game/theory/skill_tree_screen.dart';
 import 'package:lifes_game/theory/theory_controller.dart';
+import 'package:lifes_game/theory/widgets/review_card.dart';
 import 'package:lifes_game/theory/widgets/tree_overview.dart';
+import 'package:lifes_game/theory/widgets/tree_view.dart';
 import 'package:progression/progression.dart';
 import 'package:theory/theory.dart';
 
@@ -68,7 +70,7 @@ void main() {
     }
   }
 
-  testWidgets('nach den Grundlagen stehen oben bis zu drei Vorschläge', (
+  testWidgets('nach den Grundlagen gibt es bis zu drei Vorschläge', (
     tester,
   ) async {
     useTallView(tester);
@@ -82,10 +84,29 @@ void main() {
     );
     await tester.pump();
 
+    // Die Rückfrage des Tages liegt als Dialog darüber.
+    await tester.pump();
+    await tester.tap(find.byKey(ReviewCard.zuklappenKey));
+    await tester.pumpAndSettle();
+
+    // Einer hängt als Schild im Bogen, „+2“ zeigt alle (ADR-0112).
+    final erster = tester.widget<ContinueReadingTile>(
+      find.byType(ContinueReadingTile),
+    );
+    await tester.tap(find.byKey(TreeViewKeys.weitere));
+    await tester.pumpAndSettle();
+
+    final blatt = find.byType(BottomSheet);
     final kacheln = tester
-        .widgetList<ContinueReadingTile>(find.byType(ContinueReadingTile))
+        .widgetList<ContinueReadingTile>(
+          find.descendant(
+            of: blatt,
+            matching: find.byType(ContinueReadingTile),
+          ),
+        )
         .toList();
     expect(kacheln, hasLength(3));
+    expect(kacheln.first.node.id, erster.node.id);
     expect(kacheln.map((k) => k.node.id).toSet(), hasLength(3));
     // Die Häkchen in Gesellschaft schlagen eine Seite dort vor.
     final passend = kacheln.where(

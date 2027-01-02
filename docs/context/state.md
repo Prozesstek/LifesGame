@@ -16,6 +16,31 @@
 
 ---
 
+## 02.01.2027, zuletzt: die Theorie ist ein Bücherregal
+
+Frederik, mit Entwurf und vier Bildern: Jeder Knoten ist ein Buch im Regal,
+das aktuelle liegt auf einem Pult, Wurzeln führen hinauf
+([ADR-0112](../decisions/0112-die-theorie-als-buecherregal.md)). Branch
+`feat/theorie-regal`.
+
+| Was | Wie |
+|---|---|
+| **Zustände** | gelesen mit Siegel, offen aufgeschlagen, goldene Kette für einen Punkt, graue Kette gesperrt, staubig „Inhalt folgt“ |
+| **Bedienung** | Knopf in einer Leiste unten; ein Buch ohne Kinder bleibt im Regal stehen |
+| **Weiterlesen** | ein Schild im Bogen, „+2“ zeigt die übrigen Vorschläge |
+| **Namen** | 41 lange Titel haben einen kurzen fürs Schild (`TheoryNode.kurz`) |
+
+In 390 × 844 und 360 × 640 gerendert. App 1253 (vorher 1264: die Tests der
+alten Anordnung sind durch weniger neue ersetzt).
+
+**Offen:** Gegenlesen der Kurznamen. Auf 360 × 640 sieht man das oberste
+Brett und „Weiterlesen“ erst nach dem Rollen. Die Vorlagen sind nach dem
+Magenta-Prompt für Gemini entstanden; ob wirklich von Gemini, steht noch aus.
+AktivesBrett hat es nicht gesehen. Ideen, nicht geplant: Orte, die mit dem
+Fortschritt wachsen, und ein Händler mit Dialogen.
+
+---
+
 ## 02.01.2027, danach: das Laufen im Dungeon, Schritt 1
 
 Frederik: Die Laufanimationen sehen aus „wie so ein 2000 browser game“.
@@ -2071,7 +2096,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1264, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1253, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 443, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

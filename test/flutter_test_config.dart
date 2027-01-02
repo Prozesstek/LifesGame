@@ -6,6 +6,7 @@ import 'package:lifes_game/combat/widgets/schlund_leben.dart';
 import 'package:lifes_game/haustier/widgets/haustier_bild.dart';
 import 'package:lifes_game/home/widgets/berg_himmel.dart';
 import 'package:lifes_game/lagerfeuer/widgets/feuer_bild.dart';
+import 'package:lifes_game/theory/widgets/regal_licht.dart';
 import 'package:lifes_game/ui/ladebildschirm.dart';
 import 'package:lifes_game/ui/pulsieren.dart';
 import 'package:lifes_game/ui/schild_leiste.dart';
@@ -43,5 +44,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   SpaeterLaden.vorbereiten = false;
   SpaeterLaden.voraus = false;
   Ladebildschirm.laeuft = false;
+  // Laterne und Kerze im Regal der Theorie.
+  RegalLicht.flackert = false;
   await testMain();
 }

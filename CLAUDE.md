@@ -373,11 +373,16 @@ durch die Grube ersetzt und gelöscht.
 | `lib/combat/widgets/siegerblatt_funde.dart` | **die Funde im Siegerblatt** (ADR-0083): drehen sich nacheinander um, **das Seltenste zuletzt**, Pfeil gegen das Getragene, Tipp öffnet das Blatt, Häkchen verkaufen | Flutter |
 | `lib/theory/theory_controller.dart` | Riverpod-Brücke Inhalt ↔ UI, **enthält keine Regeln** | Flutter |
 | `lib/theory/skill_tree_screen.dart` | vier Gebiete zum Wischen, Kopfzeile — **immer offen**, schlägt den Weg der Grundlagen vor; **solange die erste Seite fehlt, steht statt des Baums der Einstieg**: drei Seiten (`einstiegVorschlaegeProvider`) und „Baum selbst erkunden“ | Flutter |
-| `lib/theory/widgets/tree_view.dart` | ein Gebiet: Startknoten unten, eine Ebene darüber | Flutter |
-| `lib/theory/widgets/tree_layout.dart` | wo jeder Knoten sitzt — reine Rechnung, testbar | Flutter |
-| `lib/theory/widgets/tree_painter.dart` | die Verbindungslinien | Flutter |
-| `lib/theory/widgets/node_action_panel.dart` | der Knopf **über** dem Startknoten | Flutter |
-| `lib/theory/widgets/tree_overview.dart` | **der Überblick**: vier Gebiete mit Stand, „Weiterlesen“, Legende ([ADR-0056](docs/decisions/0056-ueberblick-im-wissensbaum.md)) | Flutter |
+| `lib/theory/widgets/tree_view.dart` | **ein Gebiet als Bücherregal** ([ADR-0112](docs/decisions/0112-die-theorie-als-buecherregal.md)): unten das Pult (`PultBuch`), darüber eine Ebene Bücher, im Bogen „Weiterlesen“, unten die Leiste des gewählten Buchs | Flutter |
+| `lib/theory/widgets/regal_layout.dart` | wo jedes Buch und jedes Schild im Regalbild steht, und welchen Weg die Wurzel nimmt — reine Rechnung; **höchstens sieben Bücher**; wer das Bild tauscht, misst hier neu | Flutter |
+| `lib/theory/widgets/regal_wurzeln.dart` | die Wurzeln vom Pult zu den Büchern: leuchtend, wo offen, sonst trocken | Flutter |
+| `lib/theory/widgets/theorie_buch.dart` | **welches Bild ein Knoten je Zustand trägt** (`TheorieBuch`), für Regal und Legende; dazu `NodeZeichen`, das gerasterte Zeichen | Flutter |
+| `lib/theory/widgets/buch_knoten.dart` | ein Buch samt Messingschild im Regal (`BuchKnoten`, `StaubBuch`, `KnotenSchild`) | Flutter |
+| `lib/theory/widgets/messing_schild.dart` | das Messingschild, in der Mitte zu dehnen | Flutter |
+| `lib/theory/widgets/regal_licht.dart` | Laterne und Kerze flackern, zehn Bilder je Sekunde; in Tests still (`RegalLicht.flackert`) | Flutter |
+| `tool/theorieregal.py` | schneidet Regal, Bücher, Ketten, Pult und Schilder aus `docs/vorlagen/theorie/` und rastert die Zeichen der Knoten (Python mit Pillow, numpy und scipy) | Python |
+| `lib/theory/widgets/node_action_panel.dart` | die Leiste unten: voller Titel, ein Satz, ein Knopf (ADR-0112) | Flutter |
+| `lib/theory/widgets/tree_overview.dart` | **der Überblick**: vier Gebiete mit Stand, die Zeile „Weiterlesen“, Legende ([ADR-0056](docs/decisions/0056-ueberblick-im-wissensbaum.md)) | Flutter |
 | `lib/theory/widgets/node_state.dart` | in welchem Zustand ein Knoten ist — eine Stelle | Flutter |
 | `lib/theory/lesson_screen.dart` | **in der Bibliothek**: Rätsel beim Mentor → Buch → der Mentor fragt ab → Ergebnis → **direkt zur nächsten Seite** ([ADR-0097](docs/decisions/0097-theorie-in-der-bibliothek.md)); Klang und Vibration je Antwort, Konfetti bei drei von drei, **gefeiert wird, wenn gezählt ist** | Flutter |
 | `lib/theory/antwort_klang.dart` | **wie eine Antwort klingt**: richtig klettert die Tonleiter, eine Stufe je Antwort in Folge; falsch klingt dumpf — reine Rechnung | Flutter |
@@ -413,7 +418,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1264 Tests
+flutter test             # 1253 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation
@@ -727,7 +732,8 @@ Mach es offensichtlich). Überschriften
 ohne Inhalt stehen als `TheoryPlaceholder` grau im Bild und lassen sich
 nicht öffnen. **Wer eine befüllt**, nimmt sie aus `theoryPlaceholders`
 und trägt sie mit **derselben Id** als Knoten ein — samt Einführungsseite
-in `area_pages.dart`.
+in `area_pages.dart`. **Ein langer Titel braucht `kurz`** für das Schild im
+Regal, und mehr als sieben Kinder passen nicht hinein (ADR-0112).
 
 **Jeder Knoten kostet einen Punkt, auch die Wurzeln**
 ([ADR-0051](docs/decisions/0051-wurzeln-kosten-einen-punkt.md)) **und

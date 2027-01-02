@@ -5,7 +5,8 @@ import 'package:lifes_game/progression/level_provider.dart';
 import 'package:lifes_game/theory/lesson_screen.dart';
 import 'package:lifes_game/theory/skill_tree_screen.dart';
 import 'package:lifes_game/theory/theory_controller.dart';
-import 'package:lifes_game/theory/widgets/node_bubble.dart';
+import 'package:lifes_game/theory/widgets/buch_knoten.dart';
+import 'package:lifes_game/theory/widgets/theorie_buch.dart';
 import 'package:lifes_game/theory/widgets/tree_overview.dart';
 import 'package:progression/progression.dart';
 import 'package:theory/theory.dart';
@@ -61,9 +62,9 @@ void main() {
     bestehe(c, themen.first.id);
     await baum(tester, c);
 
-    final blase = tester.widget<NodeBubble>(
+    final blase = tester.widget<BuchKnoten>(
       find.byWidgetPredicate(
-        (w) => w is NodeBubble && w.node.id == 'kraft-muskulatur',
+        (w) => w is BuchKnoten && w.node.id == 'kraft-muskulatur',
       ),
     );
     expect(blase.below, (passed: 1, total: themen.length));
@@ -85,7 +86,9 @@ void main() {
     final c = container(ohnePunkte: true);
     await baum(tester, c);
     final geist = theoryGraph.nodeById(theoryRootIds[1])!;
-    expect(find.text(geist.name), findsNothing);
+    // Der Name steht auch oben in der Kachel — auf dem Pult erst nachher.
+    final pult = find.bySemanticsLabel(RegExp('^${geist.name}, (offen|zu)'));
+    expect(pult, findsNothing);
 
     await tester.tap(
       find.descendant(
@@ -95,7 +98,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text(geist.name), findsWidgets);
+    expect(pult, findsOneWidget);
   });
 
   testWidgets('„Weiterlesen“ führt zur offenen Seite', (tester) async {
@@ -154,11 +157,11 @@ void main() {
   testWidgets('die Legende erklärt die Zeichen', (tester) async {
     await baum(tester, container());
 
-    await tester.tap(find.byTooltip('Was die Zeichen bedeuten'));
+    await tester.tap(find.byTooltip('Was die Bücher bedeuten'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Was die Zeichen bedeuten'), findsWidgets);
+    expect(find.text('Was die Bücher bedeuten'), findsWidgets);
     expect(find.text('Geöffnet, noch zu lesen'), findsOneWidget);
-    expect(find.byType(NodeStateBadge), findsWidgets);
+    expect(find.byType(TheorieBuch), findsWidgets);
   });
 }

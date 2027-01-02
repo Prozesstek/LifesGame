@@ -52,6 +52,15 @@ abstract final class GebietFarbe {
         final SkillArea area => auf(area, dunkel: dunkel),
         null => dunkel ? Palette.accentOnDark : Palette.accent,
       };
+
+  /// Das Leder der Bücher im Regal (ADR-0112), für die Wurzel [rootId].
+  static Color einband(String rootId) => switch (SkillArea.tryParse(rootId)) {
+    SkillArea.koerper => Palette.einbandKoerper,
+    SkillArea.geist => Palette.einbandGeist,
+    SkillArea.wissenschaft => Palette.einbandWissenschaft,
+    SkillArea.gesellschaft => Palette.einbandGesellschaft,
+    null => Palette.accentOnDark,
+  };
 }
 
 /// Zu welchem Gebiet ein Knoten des Baums gehört.
