@@ -21,6 +21,7 @@ import '../ui/aufstieg.dart';
 import '../ui/druck.dart';
 import '../ui/halten_und_ziehen.dart';
 import 'widgets/tagebuch.dart';
+import 'widgets/tagebuch_leiste.dart';
 import '../home/widgets/berg_himmel.dart';
 import '../theory/widgets/buch_stil.dart';
 
@@ -72,9 +73,13 @@ class HabitsScreen extends ConsumerWidget {
               backgroundColor: Colors.transparent,
               appBar: SchildLeiste(
                 titel: 'Gewohnheiten',
+                schild: const Schriftband(titel: 'Gewohnheiten'),
+                leading: Navigator.canPop(context)
+                    ? const ZurueckStein()
+                    : null,
                 actions: <Widget>[
                   Padding(
-                    padding: const EdgeInsets.only(right: 14),
+                    padding: const EdgeInsets.only(right: 6),
                     child: StatusLeiste(
                       xp: ref.watch(effectiveXpProvider),
                       gold: ref.watch(goldProvider),
@@ -83,7 +88,8 @@ class HabitsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-              floatingActionButton: _PlusKnopf(
+              floatingActionButton: PlusMedaillon(
+                key: plusKey,
                 onTap: () => _neueGewohnheit(context, ref),
               ),
               // **Ein Tagebuch vor dem Tal** (01.01.2027, Versuch).
@@ -347,33 +353,6 @@ class HabitsScreen extends ConsumerWidget {
       'Gestern ist gedeckt — deine Kette von $gerettet Tagen läuft '
       'weiter. Sie wird davon nicht länger.',
       icon: Icons.ac_unit,
-    );
-  }
-}
-
-/// **Der grüne Plus-Knopf unten rechts** (ADR-0089) — der einzige Weg zu
-/// einer neuen Gewohnheit, eigen oder aus einer Vorlage. Er ist immer
-/// da; was gerade nicht geht, sagt das Blatt dahinter.
-class _PlusKnopf extends StatelessWidget {
-  const _PlusKnopf({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Druck(
-      child: FloatingActionButton(
-        key: HabitsScreen.plusKey,
-        onPressed: onTap,
-        // Ein Beschlag wie an den Ecken des Buchs.
-        backgroundColor: Palette.einband,
-        foregroundColor: Palette.edelgold,
-        shape: const CircleBorder(
-          side: BorderSide(color: Palette.bronze, width: 3),
-        ),
-        tooltip: 'Neue Gewohnheit',
-        child: const Icon(Icons.add_rounded, size: 34),
-      ),
     );
   }
 }

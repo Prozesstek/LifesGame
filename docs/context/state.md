@@ -12,7 +12,25 @@
 > Wohin es geht, steht in [`ziele.md`](ziele.md) — mit Terminen und mit der
 > Liste dessen, was bis zum MVP ausdrücklich **nicht** angefasst wird.
 
-**Zuletzt aktualisiert:** 01.01.2027 · Frederik
+**Zuletzt aktualisiert:** 02.01.2027 · Frederik
+
+---
+
+## 02.01.2027: Schriftband, Medaillons und Stempel am Tagebuch
+
+Frederik, mit zwei Bildern: Bei den Gewohnheiten hängt statt des blauen
+Schilds ein **Schriftband** (`Schriftband`), dazu der Zurück-Knopf aus Stein,
+das Level und das Plus als Bronze-Medaillons und der Stempel „ERLEDIGT“.
+Geschnitten mit `tool/tagebuch.py`.
+
+**Ohne Rückfrage entschieden:** Der Titel steht in Cormorant wie überall
+(ADR-0111). Das Gold erscheint kurz **unter** dem Level statt daneben, sonst
+bliebe dem Band zu wenig Platz. Bei Erledigtem rückt die Flamme über den
+Stempel. Das Level ist hier immer Bronze, die Rahmen je zehn Level zeigt nur
+die Startseite. In 390 × 844 und 360 × 640 gerendert. App 1259.
+
+**Offen:** Woher die Vorlagen stammen; das Buch in höherer Auflösung.
+AktivesBrett hat es nicht gesehen.
 
 ---
 
@@ -30,8 +48,8 @@ Frederik, mit Entwurf und zwei Bildern (Buch, Wimpel):
 
 App 1257. In 390 × 844 und 360 × 640 gerendert.
 
-**Offen:** Schriftband, Plus-Knopf und Level-Medaillon als Bilder; bis dahin
-hängt dort das blaue Schild. Das Buch in höherer Auflösung (ab 1300 Pixel
+**Offen:** ~~Schriftband, Plus-Knopf und Level-Medaillon als Bilder~~
+(02.01.2027). Das Buch in höherer Auflösung (ab 1300 Pixel
 breit). Woher die Vorlagen stammen. AktivesBrett hat es nicht gesehen.
 
 ---
@@ -2031,7 +2049,7 @@ die zählt, ist der 26.10. (zwölf Tester im geschlossenen Test).
 | **Statistik** | Woche, Monat, Jahr, Gesamt mit Blättern; Raster, Balken, Kurve, Wochentage, je Gewohnheit, Rekorde, Jahresrückblick — **nur Gewohnheiten** | ADR-0087 |
 | **Prototyp** | das Dorf, nur im Entwicklermodus | — |
 
-**Tests:** App 1257, dazu die acht Packages (theory 223, habits 381, gear
+**Tests:** App 1259, dazu die acht Packages (theory 223, habits 381, gear
 144, action_combat 415, progression 58, abilities 43, identity 25,
 achievements 25) und der Prototyp `haustier` (21). **In der CI laufen nur die App-Tests** — der Umbau,
 der alle prüft, wartet auf den `workflow`-Scope (`verlauf.md`, 27.09.).

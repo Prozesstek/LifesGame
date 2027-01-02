@@ -187,8 +187,9 @@ durch die Grube ersetzt und gelöscht.
 | `lib/skills/widgets/gebiets_kacheln.dart` | **die vier Gebiete oben auf dem Gewohnheiten-Bildschirm** ([ADR-0092](docs/decisions/0092-gewohnheiten-aufgeraeumt.md)): je ein Wimpel (`GebietWimpel`, ADR-0111); die Funken eines Häkchens fliegen in die Kachel seines Gebiets | Flutter |
 | `lib/ui/runen_rahmen.dart` | **der Runenrahmen hinter „Heute“** (31.12.2026, Frederiks Bild), aus seinen Ecken zusammengesetzt statt gedehnt (`RahmenStueck`, reine Rechnung); über `Anschlagtafel(runen: true)` | Flutter |
 | `lib/habits/widgets/tagebuch.dart` | **das Tagebuch** ([ADR-0111](docs/decisions/0111-gewohnheiten-als-tagebuch.md)): das Buch steht, die Einträge rollen auf seiner Seite (`Tagebuch`), dazu Trennstrich und Stempel; wer das Bild tauscht, misst hier neu | Flutter |
+| `lib/habits/widgets/tagebuch_leiste.dart` | **was um das Tagebuch liegt** (02.01.2027, Frederiks Bilder): `Schriftband` statt des Schilds (über `SchildLeiste(schild:)`), `ZurueckStein`, `PlusMedaillon`; das Level dazu ist `LevelMedaillon` in `status_leiste.dart` | Flutter |
 | `lib/skills/widgets/gebiet_wimpel.dart` | **ein Gebiet als Wimpel mit Siegel** (`GebietWimpel`): graues Bild, gefärbt aus `GebietFarbe`, der Ring zeigt den Weg zur nächsten Stufe | Flutter |
-| `tool/tagebuch.py` | schneidet Buch und Wimpel aus `docs/vorlagen/tagebuch/` (Python mit Pillow, numpy und scipy) | Python |
+| `tool/tagebuch.py` | schneidet Buch, Wimpel, Schriftband, Medaillons und Stempel aus `docs/vorlagen/tagebuch/` (Python mit Pillow, numpy und scipy) | Python |
 | `lib/ui/linien_karte.dart` | **die Karte der Startseite** (01.01.2027, Frederiks Bild): Metallschiene mit Beschlägen und feiner Lichtlinie, im Code gemalt (`LinienKarte`) — Ei-Wahl, Lagerfeuer, erste Gewohnheit, Gebiet-Frage; `licht` färbt die Linie | Flutter |
 | `lib/ui/gewohnheits_tafel.dart` | **die Tafel einer Gewohnheit** (31.12.2026, Frederiks Bild): gemalter Metallrahmen in neun Stücken, links eine Leiste in der Farbe ihres Gebiets (ADR-0090) — auf „Heute“ und im Gewohnheiten-Bildschirm, über `Steckbrief(gewohnheit: true, streifen: …)` | Flutter |
 | `lib/skills/widgets/gebiets_balken.dart` | **der zweite Balken** auf der Startseite: blendet ein, wenn ein Häkchen seine grünen Funken wirft — dieselbe Erfahrung zählt fürs Level und fürs Gebiet; liegt immer da, damit die Funken ein Ziel haben | Flutter |
@@ -409,7 +410,7 @@ Packages.
 flutter pub get
 flutter run -d chrome    # laufen lassen (Windows-Desktop geht mangels VS nicht)
 flutter build apk --release --dart-define-from-file=feedback.json  # APK mit Feedback (ADR-0101)
-flutter test             # 1257 Tests
+flutter test             # 1259 Tests
 flutter analyze          # muss sauber sein
 
 # Balance der Grube prüfen -- seit ADR-0039 die maßgebliche Simulation

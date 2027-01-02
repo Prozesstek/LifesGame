@@ -77,6 +77,25 @@ void main() {
     expect(unten, lessThanOrEqualTo(oben));
   });
 
+  testWidgets('der Stempel verdeckt die Kette nicht', (tester) async {
+    await bildschirm(tester, zwei.check('a', heute).tracker);
+
+    final stempel = tester.getRect(find.byType(TagebuchStempel));
+    final flamme = tester.getRect(
+      find.byIcon(Icons.local_fire_department).first,
+    );
+    expect(stempel.overlaps(flamme), isFalse);
+  });
+
+  testWidgets('das Gold hält neben dem Level keinen Platz frei', (
+    tester,
+  ) async {
+    await bildschirm(tester, zwei);
+
+    final leiste = tester.getSize(find.byType(StatusLeiste));
+    expect(leiste.width, StatusLeiste.kleinerRing);
+  });
+
   testWidgets('alle vier sind gleich groß, auch mit langem Namen', (
     tester,
   ) async {
